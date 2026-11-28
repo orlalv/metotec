@@ -1,0 +1,24 @@
+name: clima-ref
+on: { push: { branches: [clima-ref], paths: [".github/workflows/clima-ref.yml", "qc/clima_ref.py"] } }
+permissions: { contents: write }
+concurrency: { group: datos-clima, cancel-in-progress: false }
+jobs:
+  clima:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy requests
+      - run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+          cd datos && git sparse-checkout set saclim ema15 clima_ref
+      - run: python qc/clima_ref.py datos
+      - name: Guardar
+        if: always()
+        run: |
+          cd datos
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add clima_ref && git commit -q -m "clima de referencia 2011-2025 (CR-DMC 0.1)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin datos && git push -q origin datos && break; sleep 10; done
