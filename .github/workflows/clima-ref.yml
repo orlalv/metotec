@@ -5,7 +5,7 @@ concurrency: { group: datos-clima, cancel-in-progress: false }
 jobs:
   clima:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,11 +14,19 @@ jobs:
       - run: |
           git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
           cd datos && git sparse-checkout set saclim ema15 clima_ref
+      - name: Bajar extremas, lluvia y HR que faltan (SACLIM público, 2011-2025)
+        run: |
+          python - <<'PY'
+          import sys, time; from pathlib import Path; sys.path.insert(0, "qc"); import series_h
+          cods = sorted(p.name for p in Path("datos/saclim").iterdir() if p.is_dir() and p.name[0].isdigit() and any(p.glob("*/Temperatura.csv.gz")))
+          print(len(cods), "estaciones SACLIM", flush=True)
+          print(series_h.actualizar("datos", cods, 2011, 2025, vars_=["TMaxima", "TMinima", "Agua6Horas", "Humedad"], solo_faltantes=True, pausa=0.2, limite=time.time() + 150 * 60))
+          PY
       - run: python qc/clima_ref.py datos
       - name: Guardar
         if: always()
         run: |
           cd datos
           git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
-          git add clima_ref && git commit -q -m "clima de referencia 2011-2025 (CR-DMC 0.1)" || exit 0
+          git add clima_ref saclim && git commit -q -m "clima de referencia + extremas/lluvia/HR SACLIM 2011-2025 (CR-DMC 0.1)" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin datos && git push -q origin datos && break; sleep 10; done
