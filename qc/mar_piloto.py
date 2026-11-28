@@ -23,7 +23,7 @@ URL = ("https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdc_oisst_v2_avhrr_by_t
        "sst%5B(2011-01-01):1:(last)%5D%5B(0.0)%5D%5B({lat})%5D%5B({lon})%5D")
 
 
-PSL = ("https://psl.noaa.gov/thredds/ncss/Datasets/noaa.oisst.v2.highres/sst.day.mean.{y}.nc?var=sst"
+PSL = ("https://psl.noaa.gov/thredds/ncss/grid/Datasets/noaa.oisst.v2.highres/sst.day.mean.{y}.nc?var=sst"
        "&latitude={lat}&longitude={lon}&time_start={y}-01-01T00:00:00Z&time_end={y}-12-31T23:59:59Z&accept=csv")
 
 
@@ -33,12 +33,12 @@ def bajar_psl(carpeta, hasta=2026):
     for cod, (_, la, lo) in ESTACIONES.items():
         partes = []
         for y in range(REF[0], hasta + 1):
-            for i in range(5):
+            for i in range(3):
                 try:
                     t = urllib.request.urlopen(PSL.format(y=y, lat=la, lon=lo + 360), timeout=120).read().decode()
                     break
                 except Exception as e:
-                    print(cod, y, "reintento", e); time.sleep(15)
+                    print(cod, y, "reintento", e); time.sleep(10)
             else:
                 continue
             l = t.strip().splitlines(); partes += l if not partes else l[1:]
