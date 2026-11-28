@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-11-28T11:56:25+00:00",
+ "inicio": "2026-11-28T12:16:01+00:00",
  "errores": [],
  "estaciones": 133,
- "con_datos": 126,
- "registros": 5257,
- "desde": "2026-11-28 10:56:00",
- "hasta": "2026-11-28 11:48:00",
+ "con_datos": 124,
+ "registros": 4740,
+ "desde": "2026-11-28 11:16:00",
+ "hasta": "2026-11-28 12:10:00",
  "horas_archivadas": 2,
  "modelo": 6384,
  "wrf": "sin corridas nuevas",
@@ -21,15 +21,15 @@
  "wrf_ref": 660,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2026-11-28T11:40Z"
+  "ultima": "2026-11-28T12:00Z"
  },
  "externas": {
   "estaciones": 263,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-11-28T11:15:54Z",
-  "pp_archivadas": 8998,
-  "ta_archivadas": 9048,
+  "generado": "2026-11-28T12:15:45Z",
+  "pp_archivadas": 8826,
+  "ta_archivadas": 8875,
   "desviadas": 14,
   "kv_desvio": "200"
  },
@@ -38,15 +38,15 @@
   "filas": 57075,
   "activa": true
  },
- "consenso_quitados": 9,
+ "consenso_quitados": 8,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1631,
+ "ob_filas": 1636,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 480,
+  "observaciones": 472,
   "fallas": 0,
-  "hallazgos": 285,
+  "hallazgos": 307,
   "kv": "200",
   "completitud": "200"
  },
@@ -56,7 +56,7 @@
  ],
  "super": {
   "estaciones": 101,
-  "hallazgos": 86,
+  "hallazgos": 83,
   "kv": "200"
  },
  "historial": {
@@ -72,31 +72,13 @@
  "boletin": {
   "dia": "2026-11-28",
   "estaciones": 26,
-  "hallazgos": 16,
+  "hallazgos": 17,
   "cambios": 0,
   "kv": "200"
  },
  "productos": {
   "extremas": "200",
   "lluvia_obs": "sin cambios"
- },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 5,
-   "revisar": 21,
-   "sin_dato_con_lluvia": 8,
-   "ok": 93
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 214,
-   "imerg_pasos_nuevos": 12,
-   "externas": 330
-  },
-  "kv": "200"
  },
  "reputacion": {
   "resumen": {
@@ -111,12 +93,12 @@
   "kv": "200"
  },
  "kv": "200",
- "alertas": 48,
+ "alertas": 43,
  "resumen": {
-  "bien": 90,
-  "sospechoso": 11,
-  "erróneo": 26,
+  "bien": 93,
+  "sospechoso": 10,
+  "erróneo": 24,
   "sin datos": 6
  },
- "fin": "2026-11-28T12:03:54+00:00"
+ "fin": "2026-11-28T12:20:48+00:00"
 }
