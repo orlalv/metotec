@@ -1,13 +1,13 @@
 {
  "version": "0.1",
- "inicio": "2026-11-28T14:06:07+00:00",
+ "inicio": "2026-11-28T14:15:53+00:00",
  "errores": [],
  "estaciones": 136,
  "con_datos": 124,
- "registros": 4229,
- "desde": "2026-11-28 13:05:01",
- "hasta": "2026-11-28 13:55:00",
- "horas_archivadas": 1,
+ "registros": 4798,
+ "desde": "2026-11-28 13:16:00",
+ "hasta": "2026-11-28 14:10:00",
+ "horas_archivadas": 2,
  "modelo": 6528,
  "wrf": "sin corridas nuevas",
  "corridas": [
@@ -20,35 +20,35 @@
  ],
  "wrf_ref": 660,
  "satelite": {
-  "imagenes": 69,
-  "ultima": "2026-11-28T13:50Z"
+  "imagenes": 68,
+  "ultima": "2026-11-28T14:00Z"
  },
  "externas": {
   "estaciones": 263,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-11-28T13:15:37Z",
-  "pp_archivadas": 9050,
-  "ta_archivadas": 9100,
-  "desviadas": 19,
-  "kv_desvio": "sin cambios"
+  "generado": "2026-11-28T14:15:37Z",
+  "pp_archivadas": 8875,
+  "ta_archivadas": 8924,
+  "desviadas": 17,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 21,
   "filas": 57075,
   "activa": true
  },
- "consenso_quitados": 2,
+ "consenso_quitados": 3,
  "incendios_cerca": 2,
  "kv_incendios": "200",
- "ob_filas": 1886,
+ "ob_filas": 1890,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 486,
+  "observaciones": 485,
   "fallas": 0,
-  "hallazgos": 302,
+  "hallazgos": 301,
   "kv": "200",
-  "completitud": "sin cambios"
+  "completitud": "200"
  },
  "diario": [
   "2026-11-27",
@@ -56,7 +56,7 @@
  ],
  "super": {
   "estaciones": 104,
-  "hallazgos": 62,
+  "hallazgos": 59,
   "kv": "200"
  },
  "historial": {
@@ -85,20 +85,20 @@
    "cuarentena": 4,
    "en_revision": 31,
    "operativa": 101,
-   "verde": 34,
-   "amarillo": 72,
+   "verde": 39,
+   "amarillo": 67,
    "rojo": 30,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "kv": "200",
- "alertas": 42,
+ "alertas": 39,
  "resumen": {
   "bien": 93,
   "sospechoso": 11,
   "erróneo": 23,
   "sin datos": 9
  },
- "fin": "2026-11-28T14:10:55+00:00"
+ "fin": "2026-11-28T14:20:39+00:00"
 }
