@@ -18,4 +18,4 @@ Criterios:
 Salida: <raiz>/clima_ref/2011-2025/<cod>.json, resumen.csv y LEEME.md.
 Uso: python qc/clima_ref.py RAIZ_DATOS [--desde 2011 --hasta 2025] [--cods …]
 
-Estaciones: 137. Generado 2026-11-28 14:29 UTC.
+Estaciones: 137. Generado 2026-11-28 15:20 UTC.
