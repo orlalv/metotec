@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-11-29T08:15:59+00:00",
+ "inicio": "2026-11-29T08:25:41+00:00",
  "errores": [],
  "estaciones": 136,
- "con_datos": 122,
- "registros": 4818,
- "desde": "2026-11-29 07:15:01",
- "hasta": "2026-11-29 08:10:00",
+ "con_datos": 123,
+ "registros": 5153,
+ "desde": "2026-11-29 07:25:01",
+ "hasta": "2026-11-29 08:18:00",
  "horas_archivadas": 2,
  "modelo": 6528,
  "wrf": "sin corridas nuevas",
@@ -19,8 +19,8 @@
  ],
  "wrf_ref": 654,
  "satelite": {
-  "imagenes": 67,
-  "ultima": "2026-11-29T08:00Z"
+  "imagenes": 68,
+  "ultima": "2026-11-29T08:10Z"
  },
  "externas": {
   "estaciones": 265,
@@ -30,7 +30,7 @@
   "pp_archivadas": 9128,
   "ta_archivadas": 9177,
   "desviadas": 20,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 22,
@@ -40,14 +40,14 @@
  "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1125,
+ "ob_filas": 1197,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 448,
   "fallas": 0,
   "hallazgos": 298,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-11-28",
@@ -78,20 +78,20 @@
    "cuarentena": 6,
    "en_revision": 29,
    "operativa": 101,
-   "verde": 45,
-   "amarillo": 61,
+   "verde": 43,
+   "amarillo": 63,
    "rojo": 30,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "kv": "200",
- "alertas": 16,
+ "alertas": 11,
  "resumen": {
-  "bien": 112,
-  "sospechoso": 3,
-  "erróneo": 10,
+  "bien": 114,
+  "sospechoso": 2,
+  "erróneo": 9,
   "sin datos": 11
  },
- "fin": "2026-11-29T08:22:18+00:00"
+ "fin": "2026-11-29T08:28:56+00:00"
 }
