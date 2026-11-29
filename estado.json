@@ -1,13 +1,13 @@
 {
  "version": "0.1",
- "inicio": "2026-11-29T00:05:59+00:00",
+ "inicio": "2026-11-29T00:16:28+00:00",
  "errores": [],
  "estaciones": 135,
  "con_datos": 121,
- "registros": 4198,
- "desde": "2026-11-28 23:05:01",
- "hasta": "2026-11-28 23:55:00",
- "horas_archivadas": 1,
+ "registros": 4781,
+ "desde": "2026-11-28 23:16:00",
+ "hasta": "2026-11-29 00:10:00",
+ "horas_archivadas": 2,
  "modelo": 6480,
  "wrf": "sin corridas nuevas",
  "corridas": [
@@ -16,44 +16,45 @@
   "2026112812_ecmwf",
   "2026112812_gfs"
  ],
- "wrf_ref": 660,
+ "wrf_ref": 659,
  "satelite": {
   "imagenes": 64,
-  "ultima": "2026-11-28T23:50Z"
+  "ultima": "2026-11-29T00:00Z"
  },
  "externas": {
   "estaciones": 264,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-11-28T23:15:30Z",
-  "pp_archivadas": 9051,
-  "ta_archivadas": 9101,
-  "desviadas": 28,
-  "kv_desvio": "sin cambios"
+  "generado": "2026-11-29T00:16:05Z",
+  "pp_archivadas": 9069,
+  "ta_archivadas": 9118,
+  "desviadas": 26,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 21,
   "filas": 57075,
   "activa": true
  },
- "consenso_quitados": 8,
+ "consenso_quitados": 5,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3146,
+ "ob_filas": 3150,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 515,
+  "observaciones": 491,
   "fallas": 0,
-  "hallazgos": 290,
+  "hallazgos": 301,
   "kv": "200",
   "completitud": "200"
  },
  "diario": [
-  "2026-11-28"
+  "2026-11-28",
+  "2026-11-29"
  ],
  "super": {
   "estaciones": 103,
-  "hallazgos": 61,
+  "hallazgos": 62,
   "kv": "200"
  },
  "historial": {
@@ -71,43 +72,25 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 5,
-   "revisar": 21,
-   "sin_dato_con_lluvia": 8,
-   "ok": 93
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 226,
-   "imerg_pasos_nuevos": 12,
-   "externas": 330
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
    "en_revision": 30,
    "operativa": 101,
-   "verde": 37,
-   "amarillo": 69,
+   "verde": 43,
+   "amarillo": 63,
    "rojo": 29,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "kv": "200",
- "alertas": 47,
+ "alertas": 44,
  "resumen": {
-  "bien": 91,
-  "sospechoso": 13,
+  "bien": 92,
+  "sospechoso": 12,
   "erróneo": 23,
   "sin datos": 8
  },
- "fin": "2026-11-29T00:10:11+00:00"
+ "fin": "2026-11-29T00:22:36+00:00"
 }
