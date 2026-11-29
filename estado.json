@@ -1,15 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-11-29T22:56:26+00:00",
- "errores": [
-  "modelo: lote 1: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}; lote 2: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}; lote 3: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}"
- ],
+ "inicio": "2026-11-29T23:05:54+00:00",
+ "errores": [],
  "estaciones": 131,
- "con_datos": 125,
- "registros": 5200,
- "desde": "2026-11-29 21:56:00",
- "hasta": "2026-11-29 22:50:00",
+ "con_datos": 122,
+ "registros": 4229,
+ "desde": "2026-11-29 22:06:00",
+ "hasta": "2026-11-29 23:00:00",
  "horas_archivadas": 2,
+ "modelo": 6288,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026112800_ecmwf",
@@ -20,19 +19,19 @@
   "2026112900_gfs",
   "2026112912_gfs"
  ],
- "wrf_ref": 648,
+ "wrf_ref": 756,
  "satelite": {
   "imagenes": 60,
-  "ultima": "2026-11-29T22:40Z"
+  "ultima": "2026-11-29T22:50Z"
  },
  "externas": {
   "estaciones": 266,
   "con_vecinas": 108,
   "desactivadas": 0,
   "generado": "2026-11-29T22:16:02Z",
-  "pp_archivadas": 9080,
-  "ta_archivadas": 9128,
-  "desviadas": 16,
+  "pp_archivadas": 8903,
+  "ta_archivadas": 8950,
+  "desviadas": 12,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -40,7 +39,7 @@
   "filas": 60183,
   "activa": true
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 5,
  "incendios_cerca": 3,
  "kv_incendios": "200",
  "ob_filas": 3007,
@@ -50,7 +49,7 @@
   "fallas": 0,
   "hallazgos": 303,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-11-28",
@@ -58,7 +57,7 @@
  ],
  "super": {
   "estaciones": 99,
-  "hallazgos": 64,
+  "hallazgos": 74,
   "kv": "200"
  },
  "historial": {
@@ -81,20 +80,20 @@
    "cuarentena": 3,
    "en_revision": 27,
    "operativa": 101,
-   "verde": 43,
-   "amarillo": 63,
+   "verde": 44,
+   "amarillo": 62,
    "rojo": 25,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "kv": "200",
- "alertas": 21,
+ "alertas": 22,
  "resumen": {
-  "bien": 109,
+  "bien": 108,
   "sospechoso": 10,
-  "erróneo": 7,
+  "erróneo": 8,
   "sin datos": 5
  },
- "fin": "2026-11-29T23:03:24+00:00"
+ "fin": "2026-11-29T23:09:45+00:00"
 }
