@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-11-29T11:55:57+00:00",
+ "inicio": "2026-11-29T12:05:59+00:00",
  "errores": [],
- "estaciones": 131,
- "con_datos": 125,
- "registros": 5237,
- "desde": "2026-11-29 10:55:01",
- "hasta": "2026-11-29 11:50:00",
+ "estaciones": 132,
+ "con_datos": 123,
+ "registros": 4434,
+ "desde": "2026-11-29 11:05:01",
+ "hasta": "2026-11-29 12:00:00",
  "horas_archivadas": 2,
- "modelo": 6288,
+ "modelo": 6336,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026112800_ecmwf",
@@ -18,18 +18,18 @@
   "2026112900_ecmwf",
   "2026112900_gfs"
  ],
- "wrf_ref": 654,
+ "wrf_ref": 763,
  "satelite": {
   "imagenes": 68,
-  "ultima": "2026-11-29T11:40Z"
+  "ultima": "2026-11-29T11:50Z"
  },
  "externas": {
   "estaciones": 265,
-  "con_vecinas": 107,
+  "con_vecinas": 108,
   "desactivadas": 0,
   "generado": "2026-11-29T11:36:00Z",
-  "pp_archivadas": 8973,
-  "ta_archivadas": 9025,
+  "pp_archivadas": 8952,
+  "ta_archivadas": 9003,
   "desviadas": 18,
   "kv_desvio": "200"
  },
@@ -41,12 +41,12 @@
  "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1621,
+ "ob_filas": 1622,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 477,
+  "observaciones": 480,
   "fallas": 0,
-  "hallazgos": 295,
+  "hallazgos": 294,
   "kv": "200",
   "completitud": "200"
  },
@@ -55,8 +55,8 @@
   "2026-11-29"
  ],
  "super": {
-  "estaciones": 99,
-  "hallazgos": 56,
+  "estaciones": 100,
+  "hallazgos": 57,
   "kv": "200"
  },
  "historial": {
@@ -80,43 +80,25 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 5,
-   "revisar": 21,
-   "sin_dato_con_lluvia": 8,
-   "ok": 91
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 238,
-   "imerg_pasos_nuevos": 11,
-   "externas": 330
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
-   "en_revision": 26,
+   "en_revision": 27,
    "operativa": 101,
-   "verde": 43,
-   "amarillo": 63,
-   "rojo": 25,
+   "verde": 39,
+   "amarillo": 67,
+   "rojo": 26,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "kv": "200",
- "alertas": 20,
+ "alertas": 21,
  "resumen": {
-  "bien": 107,
-  "sospechoso": 7,
-  "erróneo": 11,
+  "bien": 108,
+  "sospechoso": 8,
+  "erróneo": 10,
   "sin datos": 6
  },
- "fin": "2026-11-29T12:02:53+00:00"
+ "fin": "2026-11-29T12:12:12+00:00"
 }
