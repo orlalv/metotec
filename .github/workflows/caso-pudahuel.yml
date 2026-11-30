@@ -9,7 +9,8 @@ jobs:
       - run: pip install -q pillow requests pandas
       - run: git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos && cd datos && git sparse-checkout set casos
       - env: { DMC_USUARIO: "${{ secrets.DMC_USUARIO }}", DMC_TOKEN: "${{ secrets.DMC_TOKEN }}" }
-        run: python qc/guardar_caso.py --cod 330021 --lat -33.39 --lon -70.79 --desde 2026-11-30T02 --hasta 2026-11-30T12 --nombre pudahuel_SAT1 --salida datos/casos --nota "Alerta SAT1 (N 0 informado y satélite con ≥ 90 % de nubes a 10 km) de 04 a 10 UTC; HR sube a 84 % con Td 14,5 °C. Por revisar: ¿nube baja/niebla no vista de noche o falsa alarma?"
+        run: |
+          python qc/guardar_caso.py --cod 330021 --lat -33.39 --lon -70.79 --desde 2026-11-30T02 --hasta 2026-11-30T12 --nombre pudahuel_SAT1 --salida datos/casos --nota "Alerta SAT1 (N 0 informado y satélite con ≥ 90 % de nubes a 10 km) de 04 a 10 UTC; HR sube a 84 % con Td 14,5 °C. Por revisar ¿nube baja/niebla no vista de noche o falsa alarma?"
       - run: |
           cd datos && git config user.name qc-metotec && git config user.email contacto.metotec@gmail.com
           git add casos && git commit -qm "caso guardado: Pudahuel SAT1 30-11-2026" && for i in 1 2 3; do git pull -q --rebase origin datos && git push -q origin datos && break; sleep 5; done
