@@ -1,16 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-11-30T19:56:13+00:00",
- "errores": [
-  "modelo_parcial: 3 lotes sin respuesta (lote 4: HTTP 503 {\"error\":true,\"reason\":\"The service is overloaded\"})"
- ],
+ "inicio": "2026-11-30T20:15:59+00:00",
+ "errores": [],
  "estaciones": 138,
- "con_datos": 125,
- "registros": 5278,
- "desde": "2026-11-30 18:55:01",
- "hasta": "2026-11-30 19:50:00",
+ "con_datos": 124,
+ "registros": 4724,
+ "desde": "2026-11-30 19:15:01",
+ "hasta": "2026-11-30 20:10:00",
  "horas_archivadas": 2,
- "modelo": 3600,
+ "modelo": 6624,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026112900_ecmwf",
@@ -24,16 +22,16 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 67,
-  "ultima": "2026-11-30T19:40Z"
+  "ultima": "2026-11-30T20:00Z"
  },
  "externas": {
-  "estaciones": 266,
+  "estaciones": 265,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-11-30T19:16:15Z",
-  "pp_archivadas": 9095,
-  "ta_archivadas": 9146,
-  "desviadas": 17,
+  "generado": "2026-11-30T20:15:42Z",
+  "pp_archivadas": 8918,
+  "ta_archivadas": 8968,
+  "desviadas": 15,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -41,15 +39,15 @@
   "filas": 63198,
   "activa": true
  },
- "consenso_quitados": 3,
+ "consenso_quitados": 4,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2644,
+ "ob_filas": 2649,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 533,
+  "observaciones": 537,
   "fallas": 0,
-  "hallazgos": 299,
+  "hallazgos": 301,
   "kv": "200",
   "completitud": "200"
  },
@@ -59,7 +57,7 @@
  ],
  "super": {
   "estaciones": 106,
-  "hallazgos": 73,
+  "hallazgos": 83,
   "kv": "200"
  },
  "historial": {
@@ -91,12 +89,12 @@
   "kv": "200"
  },
  "kv": "200",
- "alertas": 28,
+ "alertas": 46,
  "resumen": {
-  "bien": 103,
-  "sospechoso": 14,
-  "erróneo": 10,
+  "bien": 106,
+  "sospechoso": 12,
+  "erróneo": 9,
   "sin datos": 11
  },
- "fin": "2026-11-30T20:04:17+00:00"
+ "fin": "2026-11-30T20:20:29+00:00"
 }
