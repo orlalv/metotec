@@ -130,8 +130,9 @@ async function dibujarCira(div, nota, e, t, prod){
   if (!ts || ts[1] > 40 * 6e4){ div.innerHTML = ""; nota.innerHTML = `<span style="color:var(--err)">CIRA no tiene esta hora</span> (SLIDER guarda solo los últimos días). Use los otros canales.`; return; }
   const ESC = [[3, 90, "≈ 360 km"], [3, 170, "≈ 700 km"], [2, 150, "≈ 1.200 km"], [1, 150, "≈ 2.400 km"]], [z, R, anchoTxt] = ESC[Math.min(ESC.length - 1, ESCALA)];
   const n = String(ts[0]), nt = 2 ** z, T = 678, W = T * nt, [cx, cy] = escaneo(e.lat, e.lon), px = cx * W, py = cy * W;
-  const cv = document.createElement("canvas"); cv.width = cv.height = 2 * R; cv.style.cssText = "width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto;image-rendering:pixelated";
-  const g = cv.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, 2 * R, 2 * R); div.innerHTML = "";
+  const K = Math.max(1, Math.round(560 / (2 * R))), S = 2 * R * K, C0 = S / 2;
+  const cv = document.createElement("canvas"); cv.width = cv.height = S; cv.style.cssText = "width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto;image-rendering:pixelated";
+  const g = cv.getContext("2d"); g.imageSmoothingEnabled = false; g.fillStyle = "#000"; g.fillRect(0, 0, S, S); div.innerHTML = "";
   const bar = document.createElement("div"); bar.style.cssText = "display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:6px;font-size:12px";
   bar.innerHTML = `<button type="button" data-z="-1" style="font:700 14px inherit;width:34px;height:30px;border-radius:6px;border:1px solid var(--bd);background:none;color:inherit;cursor:pointer" title="Acercar">+</button><span>Ancho ${anchoTxt}</span><button type="button" data-z="1" style="font:700 14px inherit;width:34px;height:30px;border-radius:6px;border:1px solid var(--bd);background:none;color:inherit;cursor:pointer" title="Alejar">−</button>`;
   bar.querySelectorAll("button").forEach(b => { const nz = ESCALA + +b.dataset.z; b.disabled = nz < 0 || nz > ESC.length - 1; b.style.opacity = b.disabled ? .4 : 1; b.addEventListener("click", () => { ESCALA = nz; dibujarCira(div, nota, e, t, prod); }); });
@@ -139,12 +140,13 @@ async function dibujarCira(div, nota, e, t, prod){
   const x0 = px - R, y0 = py - R, carg = [];
   for (let ty = Math.floor(y0 / T); ty <= Math.floor((py + R) / T); ty++) for (let tx = Math.floor(x0 / T); tx <= Math.floor((px + R) / T); tx++){
     const p = `imagery/${n.slice(0, 4)}/${n.slice(4, 6)}/${n.slice(6, 8)}/goes-19---full_disk/${prod}/${n}/${String(z).padStart(2, "0")}/${String(ty).padStart(3, "0")}_${String(tx).padStart(3, "0")}.png`;
-    carg.push(new Promise(ok => { const im = new Image(); im.onload = () => { g.drawImage(im, tx * T - x0, ty * T - y0, T, T); ok(1); }; im.onerror = () => ok(0); im.src = SL(p); })); }
+    carg.push(new Promise(ok => { const im = new Image(); im.onload = () => { g.imageSmoothingEnabled = false; g.drawImage(im, (tx * T - x0) * K, (ty * T - y0) * K, T * K, T * K); ok(1); }; im.onerror = () => ok(0); im.src = SL(p); })); }
   const bien = (await Promise.all(carg)).filter(Boolean).length;
   const kmPx = r => { const [ax, ay] = escaneo(e.lat + r / 111.2, e.lon); return Math.hypot((ax - cx) * W, (ay - cy) * W); };
-  if (ESCALA >= 2){ [[100, [3, 4]]].forEach(([r, d]) => { g.beginPath(); g.setLineDash(d); g.strokeStyle = "#fff"; g.lineWidth = 1; g.arc(R, R, kmPx(r), 0, 2 * Math.PI); g.stroke(); }); }
-  [[30, [6, 6]], [10, []]].forEach(([r, d]) => { g.beginPath(); g.setLineDash(d); g.strokeStyle = "#ff3b30"; g.lineWidth = 2; g.arc(R, R, kmPx(r), 0, 2 * Math.PI); g.stroke(); });
-  g.setLineDash([]); g.beginPath(); g.arc(R, R, 4, 0, 2 * Math.PI); g.fillStyle = "#ff3b30"; g.fill(); g.strokeStyle = "#fff"; g.stroke();
+  const anillo = (r, d, col, w) => { g.setLineDash(d); g.beginPath(); g.arc(C0, C0, r, 0, 2 * Math.PI); g.lineWidth = w + 2.5; g.strokeStyle = "rgba(0,0,0,.85)"; g.stroke(); g.beginPath(); g.arc(C0, C0, r, 0, 2 * Math.PI); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
+  if (ESCALA >= 2) anillo(kmPx(100) * K, [6, 6], "#fff", 1.5);
+  anillo(kmPx(30) * K, [10, 7], "#ff3b30", 2.5); anillo(kmPx(10) * K, [], "#ff3b30", 2.5);
+  g.setLineDash([]); g.beginPath(); g.arc(C0, C0, 3.5, 0, 2 * Math.PI); g.fillStyle = "#ff3b30"; g.fill(); g.lineWidth = 2; g.strokeStyle = "#fff"; g.stroke();
   const hh = `${n.slice(8, 10)}:${n.slice(10, 12)}`;
   nota.innerHTML = (bien ? `Capas de nubes (algoritmo CLAVR-x de NOAA/CIRA) a las ${hh} UTC: separa nubes <b>bajas, medias y altas</b> según la altura del tope; colores según la leyenda de <a href="https://slider.cira.colostate.edu/?sat=goes-19&sec=full_disk&p[0]=${prod}" target="_blank" rel="noopener">SLIDER</a>. Vista del satélite (no es mapa): norte arriba aproximado.` : `<span style="color:var(--err)">No se pudo cargar la imagen de CIRA.</span>`) + " Fuente: NOAA/CIRA RAMMB SLIDER. Círculos de 10 y 30 km; clic en una fila para otra hora.";
 }
