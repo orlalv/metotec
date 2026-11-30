@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
 const NIVT = ["info", "revisar", "dudoso"], NIVC = ["var(--info)", "var(--sos)", "var(--err)"];
 const NOM = {RANGO: "Fuera de rango físico", TNTX: "Mínima mayor que máxima", IGUAL: "Mínima igual a máxima", CLIMA: "Fuera de lo normal del mes",
-  PICO: "Pico aislado", REPE: "Valor repetido", ENTEROS: "Mes con valores enteros", HUECO: "Mes sin datos"};
+  PICO: "Valor aislado", REPE: "Valor repetido", ENTEROS: "Mes con valores enteros", HUECO: "Mes sin datos"};
 const MES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 let clave = () => "", RES = null, E = null, anio = null, verVar = "tx", filtro = "", soloDud = true, fuente = "dia";
 Object.assign(NOM, {DIG: "Posible error de digitación", PEGADO: "Valor pegado", HRTD: "HR no calza con Ts y Td", TDTS: "Td mayor que Ts", SALTO: "Salto de presión", EXTH: "Extrema y Ts horarias", PERIODO: "Mes completo con problemas"});

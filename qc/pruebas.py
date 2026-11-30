@@ -256,7 +256,7 @@ def saltos(D):
                 if sig and abs(x[i + 1] - x[i]) > s1 and (x[i + 1] - x[i]) * d1 < 0 and abs(x[i + 1] - x[i - 1]) <= s1 / 2:
                     ref = (x[i - 1] + x[i + 1]) / 2
                     c = (3, 2 if abs(d1) > s2 else 1, i, "salto", ref,
-                         f"pico: {x[i - 1]:.1f} → {x[i]:.1f} → {x[i + 1]:.1f} (se aleja {abs(d1):.1f} y vuelve); valor esperado ≈ {ref:.1f}")
+                         f"valor aislado: {x[i - 1]:.1f} → {x[i]:.1f} → {x[i + 1]:.1f} (se aleja {abs(d1):.1f} y vuelve); valor esperado ≈ {ref:.1f}")
                 elif not sig:
                     c = (1, 1 if abs(d1) <= s2 else 2, i, "salto", x[i - 1], f"cambio de {abs(d1):.1f} en {dt[i]:.0f} min (falta el dato siguiente para saber si vuelve)")
                 else:

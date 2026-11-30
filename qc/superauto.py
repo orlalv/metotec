@@ -503,7 +503,7 @@ def _extremas_red(est, V):
                 continue
             if v < LIM_T[0] or v > LIM_T[1]:
                 f["hallazgos"].append(_h(None, "ZE04", 2, "ext", f["ultima"], f"La temperatura {nom} de las últimas 24 h, armada con los minutos, es {v:.1f} °C: fuera de rango físico. "
-                                         f"Son picos del sensor; la extrema del día queda inválida hasta corregir esos minutos.", ingresado=f"T {nom} 24 h {v:.1f} °C", deberia=f"entre {LIM_T[0]:.0f} y {LIM_T[1]:.0f} °C"))
+                                         f"Son valores aislados del sensor; la extrema del día queda inválida hasta corregir esos minutos.", ingresado=f"T {nom} 24 h {v:.1f} °C", deberia=f"entre {LIM_T[0]:.0f} y {LIM_T[1]:.0f} °C"))
                 continue
             ref = [R[c]["res"][k] + 0.0065 * ((R[c].get("alt") or 0) - z) for c in (V or {}).get(cod, []) if c in R and R[c]["res"].get(k) is not None
                    and LIM_T[0] <= R[c]["res"][k] <= LIM_T[1]]

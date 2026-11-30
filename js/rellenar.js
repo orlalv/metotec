@@ -87,7 +87,7 @@ async function cargar(){
 // huecos (> 5 min), valores fuera de rango, picos aislados y valores pegados. «Anterior/Siguiente» y la lista llevan a cada uno.
 let REV = null, FOCO = null;
 const PICO_U = {T: 3, Td: 4, HR: 15, P_est: 2, P_mar: 2, P_std: 2}, PEGADO = {T: 2, Td: 3, HR: 3, P_est: 4, P_mar: 4, P_std: 4};   // h
-const TIPOS = {rr6: ["RRR6 no cuadra", "#56CCF2"], rr24: ["RRR24 no cuadra", "#9B8AFB"], hueco: ["Hueco", "#8aa0c8"], rango: ["Fuera de rango", "#eb5757"], pico: ["Pico aislado", "#F2994A"], pegado: ["Valor pegado", "#f2c94c"]};
+const TIPOS = {rr6: ["RRR6 no cuadra", "#56CCF2"], rr24: ["RRR24 no cuadra", "#9B8AFB"], hueco: ["Hueco", "#8aa0c8"], rango: ["Fuera de rango", "#eb5757"], pico: ["Valor aislado", "#F2994A"], pegado: ["Valor pegado", "#f2c94c"]};
 const diaUTC = t => new Date(t).toISOString().slice(0, 10);
 const durTxt = ms => { const m = Math.round(ms / 60e3); return m >= 1440 ? `${Math.floor(m / 1440)} d ${Math.floor(m % 1440 / 60)} h` : m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`; };
 function revisar(){
