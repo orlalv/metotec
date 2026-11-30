@@ -104,7 +104,34 @@ function cambios(e, hora){
 /* Imagen GOES-19 de la hora de la observación (NASA GIBS), con círculos de 10 y 30 km; clic en una fila de la tabla cambia la hora */
 const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
 const SATC = {ir: {t: "Infrarrojo (día y noche)", id: "GOES-East_ABI_Band13_Clean_Infrared", niv: "GoogleMapsCompatible_Level6", z: 6, ext: "png", op: .8},
-  geo: {t: "GeoColor (de noche: nubes bajas en celeste)", id: "GOES-East_ABI_GeoColor", niv: "GoogleMapsCompatible_Level7", z: 7, ext: "jpeg", op: 1}};
+  geo: {t: "GeoColor (de noche: nubes bajas en celeste)", id: "GOES-East_ABI_GeoColor", niv: "GoogleMapsCompatible_Level7", z: 7, ext: "jpeg", op: 1},
+  alt: {t: "Nubes bajas · medias · altas", id: "GOES-East_ABI_Band13_Clean_Infrared", niv: "GoogleMapsCompatible_Level6", z: 6, ext: "png", op: .85, clases: true}};
+/* Clases por temperatura del tope (banda 13): se decodifica cada píxel con la paleta oficial de GIBS */
+const CLASES = [[-30, [236, 72, 153], "Altas (tope < −30 °C)"], [-10, [250, 204, 21], "Medias (−30 a −10 °C)"], [3, [56, 189, 248], "Bajas (−10 a 3 °C)"]];
+let PALETA = null;
+async function paleta(){
+  if (PALETA) return PALETA;
+  for (const u of ["https://gibs.earthdata.nasa.gov/colormaps/v1.3/GOES-East_ABI_Band13_Clean_Infrared.xml", "https://gibs.earthdata.nasa.gov/colormaps/v1.3/Clean_Longwave_Infrared_Window_Band.xml", "https://gibs.earthdata.nasa.gov/colormaps/v1.0/Clean_Longwave_Infrared_Window_Band.xml"]){
+    try { const r = await fetch(u); if (!r.ok) continue; const x = new DOMParser().parseFromString(await r.text(), "text/xml"), m = new Map();
+      x.querySelectorAll("ColorMapEntry").forEach(e => { const rgb = e.getAttribute("rgb"); if (!rgb || e.getAttribute("transparent") === "true") return;
+        const n = ((e.getAttribute("value") || "") + " " + (e.getAttribute("label") || "")).match(/-?\d+(\.\d+)?/); if (!n) return;
+        let v = +n[0]; if (v > 100) v -= 273.15; m.set(rgb.replace(/\s/g, ""), v); });
+      if (m.size > 20) return (PALETA = m); } catch (e) {}
+  }
+  throw new Error("sin paleta");
+}
+function capaClases(url, opc){
+  const G = L.GridLayer.extend({createTile(co, hecho){ const c = document.createElement("canvas"); c.width = c.height = 256;
+    const img = new Image(); img.crossOrigin = "anonymous";
+    img.onload = () => { try { const g = c.getContext("2d"); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, 256, 256), a = d.data;
+        for (let i = 0; i < a.length; i += 4){ if (!a[i + 3]){ continue; } const T = PALETA.get(a[i] + "," + a[i + 1] + "," + a[i + 2]);
+          const k = T == null ? null : CLASES.find(([lim]) => T < lim); if (!k){ a[i + 3] = 0; continue; } a[i] = k[1][0]; a[i + 1] = k[1][1]; a[i + 2] = k[1][2]; a[i + 3] = 200; }
+        g.putImageData(d, 0, 0); hecho(null, c); } catch (e){ hecho(e, c); } };
+    img.onerror = () => hecho(new Error("tesela"), c);
+    img.src = L.Util.template(url, {z: co.z, x: co.x, y: co.y});
+    return c; }});
+  return new G(opc);
+}
 const SAT_REGLA = /^SAT|^E0[3-8]$|^C1[159]$|^C0[147]$|^C3[25]$|^C40$/;
 function satelite(cont, e, hora, regla){
   if (!window.L || !e || e.lat == null || e.lon == null) return;
@@ -127,8 +154,10 @@ function satelite(cont, e, hora, regla){
     th.textContent = `${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)} UTC`;
     if (Date.now() - ms > 88 * 864e5){ nota.innerHTML = "NASA GIBS guarda GOES solo ~90 días: para esta fecha use Precipitación → Verificar → «GOES original (NOAA)»."; capa = null; return; }
     let ok = 0, mal = 0;
-    capa = L.tileLayer(`${GIBS}${c.id}/default/${iso}/${c.niv}/{z}/{y}/{x}.${c.ext}`, {pane: "sat", maxNativeZoom: c.z, maxZoom: 12, opacity: c.op, attribution: "NASA GIBS · NOAA GOES-19"}).addTo(mapa);
-    const info = () => { nota.innerHTML = (mal && !ok ? `<span style="color:var(--err)">sin imagen para esa hora</span>` : `Imagen de las ${new Date(Date.parse(t + ":00Z") - desfase * 6e5).toISOString().slice(11, 16)} UTC`) + " · círculos de 10 y 30 km (los que usa la regla). Clic en una fila de la tabla para ver otra hora." + (canal === "ir" ? " Infrarrojo: blanco = nube fría (alta); gris = nube baja o suelo." : " GeoColor de noche: nubes bajas y niebla en celeste, nubes altas en blanco."); };
+    const url = `${GIBS}${c.id}/default/${iso}/${c.niv}/{z}/{y}/{x}.${c.ext}`, op = {pane: "sat", maxNativeZoom: c.z, maxZoom: 12, opacity: c.op, attribution: "NASA GIBS · NOAA GOES-19"};
+    if (c.clases && !PALETA){ nota.textContent = "Cargando paleta de temperaturas…"; paleta().then(dibujar, () => { nota.innerHTML = `<span style="color:var(--err)">No se pudo leer la paleta de GIBS: use Infrarrojo.</span>`; }); return; }
+    capa = (c.clases ? capaClases(url, op) : L.tileLayer(url, op)).addTo(mapa);
+    const info = () => { nota.innerHTML = (mal && !ok ? `<span style="color:var(--err)">sin imagen para esa hora</span>` : `Imagen de las ${new Date(Date.parse(t + ":00Z") - desfase * 6e5).toISOString().slice(11, 16)} UTC`) + " · círculos de 10 y 30 km (los que usa la regla). Clic en una fila de la tabla para ver otra hora." + (canal === "ir" ? " Infrarrojo: gris = superficie tibia (suelo o nube baja); colores = nubes frías." : canal === "alt" ? " " + CLASES.map(([, c, t]) => `<span style="display:inline-block;width:10px;height:10px;background:rgb(${c});border-radius:2px;vertical-align:-1px"></span> ${t}`).join(" · ") + ". Estimado por la temperatura del tope: una nube baja muy tibia (niebla, estratos de costa) puede no aparecer; confírmela con GeoColor." : " GeoColor de noche: nubes bajas y niebla en celeste, nubes altas en blanco."); };
     capa.on("tileload", () => { ok++; info(); }); capa.on("tileerror", () => { mal++; info(); if (!ok && mal >= 4 && (desfase || 0) < 3){ desfase = (desfase || 0) + 1; dibujar(); } }); info(); };
   box.querySelectorAll(".sgsatb").forEach(b => b.addEventListener("click", () => { canal = b.dataset.c;
     desfase = 0; box.querySelectorAll(".sgsatb").forEach(x => { const on = x === b; x.style.background = on ? "var(--oro)" : "none"; x.style.color = on ? "#000" : "inherit"; }); dibujar(); }));
