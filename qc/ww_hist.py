@@ -1,7 +1,7 @@
 """Historia de fenómenos (ww) y condiciones de cada observación, para los «límites de ocurrencia» (nivel 3).
 Fuente: historialDeCodificacion (SYNOP de cada día, público), decodificado con periodo.decodificar_synop.
 Uso: python qc/ww_hist.py RAIZ_DATOS COD [--desde 2016 --hasta 2025]
-Salida: RAIZ/ww/<cod>/<año>.csv.gz con hora, ww, W1, W2, N, dd, ff, racha, VV, Ts, Td, Nh, CL, CM, CH, capa1 (tipo, altura). Reanuda: salta años ya hechos."""
+Salida: RAIZ/ww/<cod>/<año>.csv.gz (SYNOP) y <año>_metar.csv.gz (METAR/SPECI: fenómenos, visibilidad, viento, racha, T, Td, QNH, nubes) con hora, ww, W1, W2, N, dd, ff, racha, VV, Ts, Td, Nh, CL, CM, CH, capa1 (tipo, altura). Reanuda: salta años ya hechos."""
 import argparse, sys, time, gzip, io, csv
 from datetime import date, timedelta
 from pathlib import Path
@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import periodo as PE
 import sensorial as SEN
 
+COLS_M = ["hora", "tipo", "wx", "re", "vis", "dd", "ff", "VRB", "racha", "T", "Td", "Q", "nubes", "auto"]
 COLS = ["hora", "ww", "W1", "W2", "N", "dd", "ff", "VRB", "racha", "VV", "Ts", "Td", "Nh", "CL", "CM", "CH", "C1", "h1"]
 
 
@@ -25,10 +26,10 @@ def main():
     a.add_argument("--pausa", type=float, default=0.25); o = a.parse_args()
     sal = Path(o.raiz) / "ww" / o.cod; sal.mkdir(parents=True, exist_ok=True)
     for an in range(o.desde, o.hasta + 1):
-        f = sal / f"{an}.csv.gz"
-        if f.exists():
+        f, fm = sal / f"{an}.csv.gz", sal / f"{an}_metar.csv.gz"
+        if f.exists() and fm.exists():
             continue
-        filas, fallas, d = [], 0, date(an, 1, 1)
+        filas, metar, fallas, d = [], [], 0, date(an, 1, 1)
         while d.year == an:
             for k in range(3):
                 try:
@@ -45,12 +46,21 @@ def main():
                         continue
                     if x:
                         filas.append(fila(d.isoformat(), hh, x))
+                for hh, msg in m["metar"]:
+                    try:
+                        x = PE.decodificar_metar(msg)
+                    except Exception:
+                        continue
+                    metar.append([f"{d.isoformat()} {hh}", "SPECI" if msg.startswith("SPECI") else "METAR", " ".join(x["fen"]), " ".join(x["re"]), x.get("vis"),
+                                  x.get("dd"), x.get("ff"), int(bool(x.get("vrb"))), x.get("fx"), x.get("T"), x.get("Td"), x.get("Q"),
+                                  " ".join(f"{a}{h}{c or ''}" for a, h, c in x["nubes"]), int(x["auto"])])
             d += timedelta(days=1); time.sleep(o.pausa)
         if not filas and fallas > 300:
             print(o.cod, an, "sin respuesta del portal; se reintentará", flush=True); continue
-        b = io.StringIO(); w = csv.writer(b); w.writerow(COLS); w.writerows(filas)
-        f.write_bytes(gzip.compress(b.getvalue().encode()))
-        print(o.cod, an, len(filas), "observaciones,", fallas, "días con falla", flush=True)
+        for ff_, cols, rows in ((f, COLS, filas), (fm, COLS_M, metar)):
+            b = io.StringIO(); w = csv.writer(b); w.writerow(cols); w.writerows(rows)
+            ff_.write_bytes(gzip.compress(b.getvalue().encode()))
+        print(o.cod, an, len(filas), "SYNOP,", len(metar), "METAR/SPECI,", fallas, "días con falla", flush=True)
 
 
 if __name__ == "__main__":
