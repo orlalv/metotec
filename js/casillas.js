@@ -82,7 +82,7 @@ function tabla(cas, hora, msg, regla){
   const cmp = new Set(offs.map(o => new Date(Date.parse(clave.replace(" ", "T") + ":00Z") + o * 3600e3).toISOString().slice(0, 16).replace("T", " ")));
   const sep = ix => nInv ? (ix === nInv ? "border-left:3px solid var(--oro);" : "") + (ix >= nInv ? "opacity:.55;" : "") : "";
   const algunaMal = cols.some(([el, c]) => mal.has(c) && ((cas[clave] || {})[el] || {})[c] != null);
-  const filas = ts.map(t => `<tr${t === clave ? ' class="sgalerta"' : ""}><td style="white-space:nowrap"><b>${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)}</b></td><td style="white-space:nowrap;font-weight:700;cursor:help;text-decoration:underline dotted" title="${esc(metarClaro((cas[t] || {}).WWMETAR, (cas[t] || {}).reWW))}">${esc(metarTxt((cas[t] || {}).WWMETAR, (cas[t] || {}).reWW)) || "—"}</td>${cols.map(([el, c], ix) => {
+  const filas = ts.map(t => `<tr data-t="${t}"${t === clave ? ' class="sgalerta"' : ""}><td style="white-space:nowrap"><b>${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)}</b></td><td style="white-space:nowrap;font-weight:700;cursor:help;text-decoration:underline dotted" title="${esc(metarClaro((cas[t] || {}).WWMETAR, (cas[t] || {}).reWW))}">${esc(metarTxt((cas[t] || {}).WWMETAR, (cas[t] || {}).reWW)) || "—"}</td>${cols.map(([el, c], ix) => {
     const x = ((cas[t] || {})[el] || {})[c], k = comp(c), f = SIG[k];
     const tt = x == null ? "" : typeof x === "number" && f ? (f(x) || "") : "";
     const comp_ = cmp.has(t) && mal.has(c) && x != null;
@@ -101,10 +101,46 @@ function cambios(e, hora){
     `<tr${x.hora === clave ? ' class="sgalerta"' : ""}><td>${f2(x.visto)}</td><td>${f2(x.hora)}</td><td>${esc(x.el)} · ${esc(x.c)}</td><td>${x.antes == null ? "—" : esc(x.antes)}</td><td>${x.despues == null ? "(borrado)" : esc(x.despues)}</td></tr>`).join("")}</table>
     <p class="sgnota">Si la alerta es de una observación que aparece aquí, la corrección ya se leyó; la alerta se recalcula en la misma pasada.</p>`;
 }
+/* Imagen GOES-19 de la hora de la observación (NASA GIBS), con círculos de 10 y 30 km; clic en una fila de la tabla cambia la hora */
+const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
+const SATC = {ir: {t: "Infrarrojo (día y noche)", id: "GOES-East_ABI_Band13_Clean_Infrared", niv: "GoogleMapsCompatible_Level8", z: 8, ext: "png", op: .8},
+  geo: {t: "GeoColor (de noche: nubes bajas en celeste)", id: "GOES-East_ABI_GeoColor", niv: "GoogleMapsCompatible_Level7", z: 7, ext: "jpeg", op: 1}};
+const SAT_REGLA = /^SAT|^E0[3-8]$|^C1[159]$|^C0[147]$|^C3[25]$|^C40$/;
+function satelite(cont, e, hora, regla){
+  if (!window.L || !e || e.lat == null || e.lon == null) return;
+  const box = document.createElement("div"); box.className = "sgsat";
+  box.innerHTML = `<h4 style="margin:12px 0 4px">Satélite GOES-19 sobre la estación · <span class="sgsath"></span></h4>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${Object.entries(SATC).map(([k, c], i) => `<button type="button" data-c="${k}" class="sgsatb" style="font:600 12px inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--bd);background:${i ? "none" : "var(--oro)"};color:${i ? "inherit" : "#000"};cursor:pointer">${esc(c.t)}</button>`).join("")}</div>
+    <div class="sgsatm" style="height:320px;border-radius:8px;overflow:hidden;border:1px solid var(--bd)"></div>
+    <p class="sgnota sgsatn"></p>`;
+  cont.appendChild(box);
+  const mapa = L.map(box.querySelector(".sgsatm"), {attributionControl: true, zoomControl: true}).setView([e.lat, e.lon], 9);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "© OpenStreetMap · CARTO"}).addTo(mapa);
+  mapa.createPane("sat").style.zIndex = 350; mapa.createPane("ref").style.zIndex = 450;
+  [[30, "6 6"], [10, ""]].forEach(([r, d]) => L.circle([e.lat, e.lon], {pane: "ref", radius: r * 1000, color: "#ff3b30", weight: 2, dashArray: d, fill: false}).bindTooltip(r + " km").addTo(mapa));
+  L.circleMarker([e.lat, e.lon], {pane: "ref", radius: 5, color: "#fff", weight: 2, fillColor: "#ff3b30", fillOpacity: 1}).addTo(mapa);
+  let capa = null, canal = "ir", t = hora.slice(0, 16).replace(" ", "T");
+  const nota = box.querySelector(".sgsatn"), th = box.querySelector(".sgsath");
+  const dibujar = () => {
+    if (capa) mapa.removeLayer(capa);
+    const c = SATC[canal], ms = Date.parse(t + ":00Z"), iso = new Date(ms).toISOString().slice(0, 19) + "Z";
+    th.textContent = `${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)} UTC`;
+    if (Date.now() - ms > 88 * 864e5){ nota.innerHTML = "NASA GIBS guarda GOES solo ~90 días: para esta fecha use Precipitación → Verificar → «GOES original (NOAA)»."; capa = null; return; }
+    let ok = 0, mal = 0;
+    capa = L.tileLayer(`${GIBS}${c.id}/default/${iso}/${c.niv}/{z}/{y}/{x}.${c.ext}`, {pane: "sat", maxNativeZoom: c.z, maxZoom: 12, opacity: c.op, attribution: "NASA GIBS · NOAA GOES-19"}).addTo(mapa);
+    const info = () => { nota.innerHTML = (mal && !ok ? `<span style="color:var(--err)">sin imagen para esa hora</span>` : `Imagen de las ${t.slice(11, 16)} UTC`) + " · círculos de 10 y 30 km (los que usa la regla). Clic en una fila de la tabla para ver otra hora." + (canal === "ir" ? " Infrarrojo: blanco = nube fría (alta); gris = nube baja o suelo." : " GeoColor de noche: nubes bajas y niebla en celeste, nubes altas en blanco."); };
+    capa.on("tileload", () => { ok++; info(); }); capa.on("tileerror", () => { mal++; info(); }); info(); };
+  box.querySelectorAll(".sgsatb").forEach(b => b.addEventListener("click", () => { canal = b.dataset.c;
+    box.querySelectorAll(".sgsatb").forEach(x => { const on = x === b; x.style.background = on ? "var(--oro)" : "none"; x.style.color = on ? "#000" : "inherit"; }); dibujar(); }));
+  cont.querySelectorAll(".sgcas tr[data-t]").forEach(tr => { tr.style.cursor = "pointer"; tr.addEventListener("click", () => {
+    t = tr.dataset.t.replace(" ", "T"); cont.querySelectorAll(".sgcas tr[data-t]").forEach(x => x.style.boxShadow = x === tr ? "inset 3px 0 0 var(--oro)" : ""); dibujar(); }); });
+  setTimeout(() => { mapa.invalidateSize(); dibujar(); }, 50);
+}
 function abrir(cont, e, hora, msg, regla){
   const d = document.createElement("div"); d.innerHTML = (e && e.cas ? tabla(e.cas, hora, msg, regla) : "") + (e ? cambios(e, hora) : "");
   if (!e || !e.cas) d.innerHTML = `<p class="sgnota">No hay casillas guardadas para esta estación (se llenan en la próxima pasada del control).</p>`;
   cont.appendChild(d);
+  if (SAT_REGLA.test(regla || "")) try { satelite(d, e, hora, regla); } catch (err) { console.warn("satélite", err); }
 }
 window.CAS = {abrir, tiene, SIG, comp};
 })();
