@@ -103,7 +103,7 @@ function cambios(e, hora){
 }
 /* Imagen GOES-19 de la hora de la observación (NASA GIBS), con círculos de 10 y 30 km; clic en una fila de la tabla cambia la hora */
 const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
-const SATC = {ir: {t: "Infrarrojo (día y noche)", id: "GOES-East_ABI_Band13_Clean_Infrared", niv: "GoogleMapsCompatible_Level8", z: 8, ext: "png", op: .8},
+const SATC = {ir: {t: "Infrarrojo (día y noche)", id: "GOES-East_ABI_Band13_Clean_Infrared", niv: "GoogleMapsCompatible_Level6", z: 6, ext: "png", op: .8},
   geo: {t: "GeoColor (de noche: nubes bajas en celeste)", id: "GOES-East_ABI_GeoColor", niv: "GoogleMapsCompatible_Level7", z: 7, ext: "jpeg", op: 1}};
 const SAT_REGLA = /^SAT|^E0[3-8]$|^C1[159]$|^C0[147]$|^C3[25]$|^C40$/;
 function satelite(cont, e, hora, regla){
@@ -115,25 +115,25 @@ function satelite(cont, e, hora, regla){
     <p class="sgnota sgsatn"></p>`;
   cont.appendChild(box);
   const mapa = L.map(box.querySelector(".sgsatm"), {attributionControl: true, zoomControl: true}).setView([e.lat, e.lon], 9);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "© OpenStreetMap · CARTO"}).addTo(mapa);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "© OpenStreetMap"}).addTo(mapa);
   mapa.createPane("sat").style.zIndex = 350; mapa.createPane("ref").style.zIndex = 450;
   [[30, "6 6"], [10, ""]].forEach(([r, d]) => L.circle([e.lat, e.lon], {pane: "ref", radius: r * 1000, color: "#ff3b30", weight: 2, dashArray: d, fill: false}).bindTooltip(r + " km").addTo(mapa));
   L.circleMarker([e.lat, e.lon], {pane: "ref", radius: 5, color: "#fff", weight: 2, fillColor: "#ff3b30", fillOpacity: 1}).addTo(mapa);
-  let capa = null, canal = "ir", t = hora.slice(0, 16).replace(" ", "T");
+  let capa = null, canal = "ir", t = hora.slice(0, 16).replace(" ", "T"), desfase = 0;
   const nota = box.querySelector(".sgsatn"), th = box.querySelector(".sgsath");
   const dibujar = () => {
     if (capa) mapa.removeLayer(capa);
-    const c = SATC[canal], ms = Date.parse(t + ":00Z"), iso = new Date(ms).toISOString().slice(0, 19) + "Z";
+    const c = SATC[canal], ms = Date.parse(t + ":00Z") - (desfase || 0) * 6e5, iso = new Date(ms).toISOString().slice(0, 19) + "Z";
     th.textContent = `${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)} UTC`;
     if (Date.now() - ms > 88 * 864e5){ nota.innerHTML = "NASA GIBS guarda GOES solo ~90 días: para esta fecha use Precipitación → Verificar → «GOES original (NOAA)»."; capa = null; return; }
     let ok = 0, mal = 0;
     capa = L.tileLayer(`${GIBS}${c.id}/default/${iso}/${c.niv}/{z}/{y}/{x}.${c.ext}`, {pane: "sat", maxNativeZoom: c.z, maxZoom: 12, opacity: c.op, attribution: "NASA GIBS · NOAA GOES-19"}).addTo(mapa);
-    const info = () => { nota.innerHTML = (mal && !ok ? `<span style="color:var(--err)">sin imagen para esa hora</span>` : `Imagen de las ${t.slice(11, 16)} UTC`) + " · círculos de 10 y 30 km (los que usa la regla). Clic en una fila de la tabla para ver otra hora." + (canal === "ir" ? " Infrarrojo: blanco = nube fría (alta); gris = nube baja o suelo." : " GeoColor de noche: nubes bajas y niebla en celeste, nubes altas en blanco."); };
-    capa.on("tileload", () => { ok++; info(); }); capa.on("tileerror", () => { mal++; info(); }); info(); };
+    const info = () => { nota.innerHTML = (mal && !ok ? `<span style="color:var(--err)">sin imagen para esa hora</span>` : `Imagen de las ${new Date(Date.parse(t + ":00Z") - desfase * 6e5).toISOString().slice(11, 16)} UTC`) + " · círculos de 10 y 30 km (los que usa la regla). Clic en una fila de la tabla para ver otra hora." + (canal === "ir" ? " Infrarrojo: blanco = nube fría (alta); gris = nube baja o suelo." : " GeoColor de noche: nubes bajas y niebla en celeste, nubes altas en blanco."); };
+    capa.on("tileload", () => { ok++; info(); }); capa.on("tileerror", () => { mal++; info(); if (!ok && mal >= 4 && (desfase || 0) < 3){ desfase = (desfase || 0) + 1; dibujar(); } }); info(); };
   box.querySelectorAll(".sgsatb").forEach(b => b.addEventListener("click", () => { canal = b.dataset.c;
-    box.querySelectorAll(".sgsatb").forEach(x => { const on = x === b; x.style.background = on ? "var(--oro)" : "none"; x.style.color = on ? "#000" : "inherit"; }); dibujar(); }));
+    desfase = 0; box.querySelectorAll(".sgsatb").forEach(x => { const on = x === b; x.style.background = on ? "var(--oro)" : "none"; x.style.color = on ? "#000" : "inherit"; }); dibujar(); }));
   cont.querySelectorAll(".sgcas tr[data-t]").forEach(tr => { tr.style.cursor = "pointer"; tr.addEventListener("click", () => {
-    t = tr.dataset.t.replace(" ", "T"); cont.querySelectorAll(".sgcas tr[data-t]").forEach(x => x.style.boxShadow = x === tr ? "inset 3px 0 0 var(--oro)" : ""); dibujar(); }); });
+    t = tr.dataset.t.replace(" ", "T"); desfase = 0; cont.querySelectorAll(".sgcas tr[data-t]").forEach(x => x.style.boxShadow = x === tr ? "inset 3px 0 0 var(--oro)" : ""); dibujar(); }); });
   setTimeout(() => { mapa.invalidateSize(); dibujar(); }, 50);
 }
 function abrir(cont, e, hora, msg, regla){
