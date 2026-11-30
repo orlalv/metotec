@@ -11,7 +11,7 @@ const COLS = [["pp", "Precipitación", "sup_prc"], ["ext", "Extremas", "sup_ext"
 const NOTA = {
   pp: "Agua caída del pluviómetro: lluvia con aire seco, más de 2 mm en un minuto, el mismo valor repetido 10 minutos (pluviómetro pegado) el acumulado de 6 h contra la suma de los minutos y, contra el satélite GOES, lluvia con cielo despejado o pluviómetro en 0 durante 4 h o más con lluvia estimada y nube fría.",
   esp: "Comparación con todas las estaciones cercanas (DMC e INIA y otras externas, con menor peso): Ts, Td, HR y QFF (diferencia sostenida), viento medio, dirección y calma prolongada, lluvia sí/no, hora desfasada, deriva lenta de varios días, y mínima, máxima y amplitud del día. Solo estaciones automáticas sin observador.",
-  ext: "Extremas: Tn12/Tx12 contra la temperatura por minuto de las últimas 24 h, mínima y máxima de 24 h fuera de rango físico (picos del sensor), contra las vecinas (> 6 °C sospechoso, > 10 °C erróneo), amplitud del día contra las vecinas, el mismo valor 3 días seguidos y Tn12 mayor que Tx12.",
+  ext: "Extremas: Tn12/Tx12 contra la temperatura por minuto de las últimas 24 h, mínima y máxima de 24 h fuera de rango físico (valores aislados del sensor), contra las vecinas (> 6 °C sospechoso, > 10 °C erróneo), amplitud del día contra las vecinas, el mismo valor 3 días seguidos y Tn12 mayor que Tx12.",
   pre: "QFF contra la mediana de las vecinas y contra el modelo (diferencia sostenida en 2 de las últimas 3 horas), QFE pegado 3 h, QFE lejos de lo esperado por altura, saltos groseros, cambio sobre 10 hPa en 3 h y QFF contra el QFE reducido.",
   tem: "Ts, Td y HR contra la mediana de las vecinas (≥ 3, corregida por altura) y contra el modelo, con diferencia sostenida en 2 de las últimas 3 horas; Td mayor que Ts, HR que no calza con Ts y Td, valores pegados (3 h; HR 8 h), saltos groseros Ts fuera de lo habitual para la zona y Ts que casi no varía en 24 h (poco probable).",
   vie: "Viento contra las vecinas (sostenido) y contra el modelo, calma prolongada con viento en las vecinas, cambio del viento medio sobre 15 kt en 10 min, viento o dirección pegados, dirección fuera de 0–360, racha menor que el medio, viento medio sobre 70 kt o racha más de 4 veces el medio (poco probables)."};
@@ -171,7 +171,7 @@ function pintarBol(F){
   const f = v => v == null ? "—" : String(v), fuera = v => v != null && (v < -35 || v > 45);
   const L = [...F].sort((a, b) => (b.e.lat ?? -99) - (a.e.lat ?? -99)).map(({e, H}) => ({e, H, b: e.bol || {}}));
   const dia = (L.find(x => x.b.dia) || {}).b?.dia;
-  const mot = (x, k) => { if (fuera(x.b[k])) return "Fuera de rango físico: picos del sensor"; const r = x.H.find(h => ["ZE04", "ZE05", "ZE07", "ZE08"].includes(h.regla) && h.msg.includes(k === "tmin" ? "mínima" : "máxima")); return r ? r.msg : ""; };
+  const mot = (x, k) => { if (fuera(x.b[k])) return "Fuera de rango físico: valores aislados del sensor"; const r = x.H.find(h => ["ZE04", "ZE05", "ZE07", "ZE08"].includes(h.regla) && h.msg.includes(k === "tmin" ? "mínima" : "máxima")); return r ? r.msg : ""; };
   const est = (x, k) => { const m = mot(x, k); return m ? (fuera(x.b[k]) ? "color:var(--err);font-weight:700" : `color:${NIVC[(x.H.find(h => h.msg === m) || {}).nivel] || "var(--err)"};font-weight:700`) : ""; };
   const nMal = L.filter(x => mot(x, "tmin") || mot(x, "tmax")).length, n = L.filter(x => x.b.n).length;
   $("#zOut").innerHTML = !dia ? `<p style="color:var(--sos)">El boletín automático se arma en la próxima pasada del control.</p>` :
