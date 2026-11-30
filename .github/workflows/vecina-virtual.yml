@@ -1,0 +1,38 @@
+# Vecina virtual de las estaciones aisladas: recalibración semanal (lunes 06:17 UTC) con el minutario y el WRF archivados.
+# Deja <datos>/vecina_virtual.json; el control en vivo la usa solo como referencia informativa (no genera alertas).
+name: Vecina virtual
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Inicio de la calibración (AAAA-MM-DD; vacío = últimos 60 días)"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: vecina-virtual
+  cancel-in-progress: false
+jobs:
+  calibrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas numpy requests
+      - name: Rama de datos
+        run: git clone -q --depth 1 --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+      - name: Calibrar y validar
+        run: python qc/vecina_virtual.py --datos datos --csv datos/vecina_virtual.csv ${{ inputs.desde && format('--desde {0}', inputs.desde) || '' }}
+      - name: Guardar
+        run: |
+          cd datos
+          git config user.name "qc-metotec"
+          git config user.email "contacto.metotec@gmail.com"
+          git add vecina_virtual.json vecina_virtual.csv
+          git commit -q -m "vecina virtual $(date -u +%Y-%m-%d)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin datos && git push -q origin datos && break; sleep 5; done
