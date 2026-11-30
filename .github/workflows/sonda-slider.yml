@@ -1,0 +1,14 @@
+name: sonda-slider
+on: { push: { branches: [sonda-slider] } }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://slider.cira.colostate.edu/data
+          curl -s $B/json/goes-19/full_disk/cloud_layers_cira_clavr-x/latest_times.json | head -c 300; echo
+          T=$(curl -s $B/json/goes-19/full_disk/cloud_layers_cira_clavr-x/latest_times.json | grep -o '[0-9]\{14\}' | head -1); echo T=$T
+          D=${T:0:4}/${T:4:2}/${T:6:2}
+          for u in "$B/imagery/$D/goes-19---full_disk/cloud_layers_cira_clavr-x/$T/04/012_008.png" "$B/imagery/$D/goes-19---full_disk/cloud_layers_cira_clavr-x/$T/00/000_000.png" "$B/imagery/$D/goes-19---full_disk/cloud_layers_cira_clavr-x/"; do echo "== $u"; curl -s -o /tmp/o -w "%{http_code} %{content_type} %{size_download} %{redirect_url}\n" "$u"; head -c 400 /tmp/o | tr -d '\0' | head -20; echo; done
+          curl -s "$B/imagery/$D/goes-19---full_disk/cloud_layers_cira_clavr-x/$T/" | head -c 800; echo
+          curl -s "https://slider.cira.colostate.edu/js/define-products.js" | grep -n -A12 "cloud_layers_cira_clavr-x" | head -40
