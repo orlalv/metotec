@@ -116,6 +116,7 @@ function escaneo(lat, lon){ const g = G19, la = lat * Math.PI / 180, lo = lon * 
   const pc = Math.atan(g.rpol ** 2 / g.req ** 2 * Math.tan(la)), rc = g.rpol / Math.sqrt(1 - g.e ** 2 * Math.cos(pc) ** 2);
   const sx = g.H - rc * Math.cos(pc) * Math.cos(lo - g.lon0), sy = -rc * Math.cos(pc) * Math.sin(lo - g.lon0), sz = rc * Math.sin(pc);
   return [(Math.asin(-sy / Math.hypot(sx, sy, sz)) + g.ext) / (2 * g.ext), (g.ext - Math.atan(sz / sx)) / (2 * g.ext)]; }
+let ESCALA = 0;
 const SL = p => "/api/slider?p=" + encodeURIComponent(p), TIEMPOS = {};
 async function tiemposCira(prod){ if (TIEMPOS[prod]) return TIEMPOS[prod];
   for (const f of ["latest_times_5760.json", "latest_times.json"]){ try { const r = await fetch(SL(`json/goes-19/full_disk/${prod}/${f}`)); if (!r.ok) continue;
@@ -127,15 +128,21 @@ async function dibujarCira(div, nota, e, t, prod){
   const aMs = n => Date.UTC(+String(n).slice(0, 4), +String(n).slice(4, 6) - 1, +String(n).slice(6, 8), +String(n).slice(8, 10), +String(n).slice(10, 12)), m0 = aMs(obj);
   const ts = L_.map(n => [n, Math.abs(aMs(n) - m0)]).sort((a, b) => a[1] - b[1])[0];
   if (!ts || ts[1] > 40 * 6e4){ div.innerHTML = ""; nota.innerHTML = `<span style="color:var(--err)">CIRA no tiene esta hora</span> (SLIDER guarda solo los últimos días). Use los otros canales.`; return; }
-  const n = String(ts[0]), z = 3, nt = 2 ** z, T = 678, W = T * nt, [cx, cy] = escaneo(e.lat, e.lon), px = cx * W, py = cy * W, R = 90;
+  const ESC = [[3, 90, "≈ 360 km"], [3, 170, "≈ 700 km"], [2, 150, "≈ 1.200 km"], [1, 150, "≈ 2.400 km"]], [z, R, anchoTxt] = ESC[Math.min(ESC.length - 1, ESCALA)];
+  const n = String(ts[0]), nt = 2 ** z, T = 678, W = T * nt, [cx, cy] = escaneo(e.lat, e.lon), px = cx * W, py = cy * W;
   const cv = document.createElement("canvas"); cv.width = cv.height = 2 * R; cv.style.cssText = "width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto;image-rendering:pixelated";
-  const g = cv.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, 2 * R, 2 * R); div.innerHTML = ""; div.appendChild(cv);
+  const g = cv.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, 2 * R, 2 * R); div.innerHTML = "";
+  const bar = document.createElement("div"); bar.style.cssText = "display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:6px;font-size:12px";
+  bar.innerHTML = `<button type="button" data-z="-1" style="font:700 14px inherit;width:34px;height:30px;border-radius:6px;border:1px solid var(--bd);background:none;color:inherit;cursor:pointer" title="Acercar">+</button><span>Ancho ${anchoTxt}</span><button type="button" data-z="1" style="font:700 14px inherit;width:34px;height:30px;border-radius:6px;border:1px solid var(--bd);background:none;color:inherit;cursor:pointer" title="Alejar">−</button>`;
+  bar.querySelectorAll("button").forEach(b => { const nz = ESCALA + +b.dataset.z; b.disabled = nz < 0 || nz > ESC.length - 1; b.style.opacity = b.disabled ? .4 : 1; b.addEventListener("click", () => { ESCALA = nz; dibujarCira(div, nota, e, t, prod); }); });
+  div.appendChild(bar); div.appendChild(cv);
   const x0 = px - R, y0 = py - R, carg = [];
   for (let ty = Math.floor(y0 / T); ty <= Math.floor((py + R) / T); ty++) for (let tx = Math.floor(x0 / T); tx <= Math.floor((px + R) / T); tx++){
     const p = `imagery/${n.slice(0, 4)}/${n.slice(4, 6)}/${n.slice(6, 8)}/goes-19---full_disk/${prod}/${n}/${String(z).padStart(2, "0")}/${String(ty).padStart(3, "0")}_${String(tx).padStart(3, "0")}.png`;
     carg.push(new Promise(ok => { const im = new Image(); im.onload = () => { g.drawImage(im, tx * T - x0, ty * T - y0, T, T); ok(1); }; im.onerror = () => ok(0); im.src = SL(p); })); }
   const bien = (await Promise.all(carg)).filter(Boolean).length;
   const kmPx = r => { const [ax, ay] = escaneo(e.lat + r / 111.2, e.lon); return Math.hypot((ax - cx) * W, (ay - cy) * W); };
+  if (ESCALA >= 2){ [[100, [3, 4]]].forEach(([r, d]) => { g.beginPath(); g.setLineDash(d); g.strokeStyle = "#fff"; g.lineWidth = 1; g.arc(R, R, kmPx(r), 0, 2 * Math.PI); g.stroke(); }); }
   [[30, [6, 6]], [10, []]].forEach(([r, d]) => { g.beginPath(); g.setLineDash(d); g.strokeStyle = "#ff3b30"; g.lineWidth = 2; g.arc(R, R, kmPx(r), 0, 2 * Math.PI); g.stroke(); });
   g.setLineDash([]); g.beginPath(); g.arc(R, R, 4, 0, 2 * Math.PI); g.fillStyle = "#ff3b30"; g.fill(); g.strokeStyle = "#fff"; g.stroke();
   const hh = `${n.slice(8, 10)}:${n.slice(10, 12)}`;
