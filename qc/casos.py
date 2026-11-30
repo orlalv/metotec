@@ -242,6 +242,22 @@ def prueba_campo_cruzado():
         FALLAS.append("C60: no debía avisar con datos normales")
 
 
+def prueba_viento_de_2_minutos_y_otra_hora():
+    """Sff: el viento anotado no calza con el de 10 min, pero sí con el de 2 min (o con el de 10 min de otra hora): el aviso lo explica."""
+    t = pd.Timestamp("2026-11-12 18:00")
+    A = minutario(t, horas=2, T=20.0, Td=10.0, HR=52.0, ff10=10.0, dd10=200.0, ff2=22.0, dd2=200.0, fx10=14.0)
+    h = S.revisar("230001", {t: obs(Ts=20.0, Td=10.0, HR=52, VTO=(200, 22))}, A, horas=1)
+    r = [x for x in h if x["regla"] == "Sff"]
+    if not r or "2 minutos" not in r[0]["msg"]:
+        FALLAS.append(f"Sff: 22 kt con ff10 10 y ff2 22 debía decir «viento de 2 minutos» → {[x['msg'] for x in r]}")
+    A = minutario(t, horas=2, T=20.0, Td=10.0, HR=52.0, ff10=10.0, dd10=200.0, ff2=10.0, dd2=200.0, fx10=14.0)
+    A.loc[(A["momento"] > t - pd.Timedelta(minutes=100)) & (A["momento"] <= t - pd.Timedelta(minutes=80)), "ff10"] = 22.0
+    h = S.revisar("230001", {t: obs(Ts=20.0, Td=10.0, HR=52, VTO=(200, 22))}, A, horas=1)
+    r = [x for x in h if x["regla"] == "Sff"]
+    if not r or "otra hora" not in r[0]["msg"]:
+        FALLAS.append(f"Sff: 22 kt que se dio hora y media antes debía decir «otra hora» → {[x['msg'] for x in r]}")
+
+
 def prueba_tiempo_pasado_sin_hora_propia():
     """E10: el ww y el METAR de la propia hora son tiempo presente: no cuentan para W1 W2. Intermedias 3 h, principales 6 h."""
     t = pd.Timestamp("2026-11-13 09:00")

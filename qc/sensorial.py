@@ -940,6 +940,13 @@ def frente_sensor(t, o, A, sesgo=None):
         rango_txt = (f"entre {lo:g} y {hi:g} {u}" if hi > lo else f"{lo:g} {u}") + f" de {(t - pd.Timedelta(minutes=VENTANA)):%H:%M} a {t:%H:%M}"
         add("S" + el, niv, f"{el} anotado {x} {u} y la estación automática marcó {rango_txt} (diferencia {d:.1f} {u}"
             + (f", descontada la diferencia propia de la estación {b:+.1f}" if b else "") + "); el valor no aparece en ningún minuto de la hora previa." + extra)
+    def _otra_ventana(A, t, col, x, horas=2, tol=1.0):
+        """Momento (fuera de la ventana de la observación, dentro de las 2 h previas) en que el sensor marcó ese valor, o None."""
+        if col not in A:
+            return None
+        w = A[(A["momento"] > t - pd.Timedelta(hours=horas)) & (A["momento"] <= t - pd.Timedelta(minutes=VENTANA + 1))]
+        w = w[(w[col] - x).abs() <= tol]
+        return None if w.empty else w["momento"].max()
     ff = v(o, "VTO", "ff")
     sff = W["ff10"].dropna() if "ff10" in W else pd.Series(dtype=float)
     if not len(sff) and pd.notna(r.get("ff10")):
@@ -953,7 +960,14 @@ def frente_sensor(t, o, A, sesgo=None):
             add("Sffkmh", 2, f"viento anotado {ff} kt y la estación automática marcó " + (f"entre {lo:.0f} y {hi:.0f} kt" if round(hi) > round(lo) else f"{lo:.0f} kt")
                 + f": {ff} km/h son {kmh:.0f} kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería {round(kmh)} kt)")
         elif d > DIF_FF and not _sensor_marco(A, t, "ff10", ff, TOL_BASE["ff"]):
-            add("Sff", 2 if d > 2 * DIF_FF else 1, f"viento anotado {ff} kt y la estación automática marcó " + (f"entre {lo:.0f} y {hi:.0f} kt en los {VENTANA} min previos" if hi > lo else f"{lo:.0f} kt"))
+            txt = f"viento anotado {ff} kt y la estación automática marcó " + (f"entre {lo:.0f} y {hi:.0f} kt en los {VENTANA} min previos" if hi > lo else f"{lo:.0f} kt")
+            s2m = W["ff2"].dropna() if "ff2" in W else pd.Series(dtype=float)
+            otra = _otra_ventana(A, t, "ff10", ff)
+            if len(s2m) and float(s2m.min()) - 1 <= ff <= float(s2m.max()) + 1:
+                txt += f". Coincide con el viento de 2 minutos ({s2m.min():.0f}–{s2m.max():.0f} kt): para SYNOP y METAR corresponde el promedio de 10 minutos"
+            elif otra:
+                txt += f". Ese viento de 10 min se dio a las {otra:%H:%M}, fuera de la ventana de la observación: probable lectura a otra hora"
+            add("Sff", 2 if d > 2 * DIF_FF else 1, txt)
     ffa = r.get("ff10")
     dd, dda = v(o, "VTO", "dd"), r.get("dd10")
     if dd and dda is not None and pd.notna(dda) and (ff or 0) >= 6 and (ffa or 0) >= 6:
@@ -987,8 +1001,10 @@ def frente_sensor(t, o, A, sesgo=None):
                 add("Sracha", 1, f"racha informada {rach} kt, pero en ninguna ventana de 10 min que termina entre {rango} la racha superó al medio en 10 kt "
                     f"(lo más cerca: {mx['fx']:.0f} kt sobre {mx['med']:.0f} kt): no correspondía informar racha")
             elif rach is not None and con and min(abs(rach - q["fx"]) for q in con) >= 5:
+                otra = _otra_ventana(A, t, "fx10", rach)
                 add("Sracha", 1, f"racha informada {rach} kt y la racha de la estación automática en las ventanas posibles ({rango}) fue de "
-                    f"{_rng(con)} kt: no calza con ningún momento posible")
+                    f"{_rng(con)} kt: no calza con ningún momento posible"
+                    + (f". Esa racha se dio a las {otra:%H:%M}, fuera de la ventana de 10 min de la observación: probable lectura a otra hora" if otra else ""))
     rr = v(o, "RRR6", "RRR6")
     if ingresado(o, "RRR6", "RRR6"):
         w = A[(A["momento"] > t - pd.Timedelta(hours=6)) & (A["momento"] <= t)]
