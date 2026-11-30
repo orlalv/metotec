@@ -640,7 +640,7 @@ def _espaciales_extra(raiz, A, E, V, fin):
     return out
 
 
-# ------------------------------------------------------------------ Six Sigma
+# ------------------------------------------------------------------ Desviación respecto de vecinas (σ)
 # Diferencia de cada estación contra la mediana de sus vecinas, en σ de SU PROPIA diferencia habitual (media y σ móviles ~30 días, guardadas en datos/sigma/estado.json).
 SIX_VARS = {"T": ("Ts", "°C", True, 0.3), "Td": ("Td", "°C", False, 0.5), "HR": ("HR", "%", False, 3.0), "P_mar": ("QFF", "hPa", False, 0.3), "ff10": ("Viento medio", "kt", False, 1.5)}
 SIX_MIN_N, SIX_VENT, SIX_SOSP, SIX_ERR = 72, 720, 3.5, 6.0      # 3 días de horas para empezar · ventana ~30 días · 3,5σ sospechoso · 6σ erróneo
