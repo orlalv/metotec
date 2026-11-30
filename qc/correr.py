@@ -394,7 +394,7 @@ def main():
         estado["errores"].append(f"satelite: {e}")
 
     clusters = leer_clusters(Path(__file__).parent / "clusters.csv")
-    V = P.vecinas_de(E, clusters=clusters)
+    V = P.vecinas_de(E)      # criterio propio: distancia ≤ 120 km y altura ≤ 500 m (los grupos de Dinámica Costera quedan para series y homogeneización)
     aisladas = {c for c, L in V.items() if len(L) < 3}
 
     XEXT = None       # vecinas externas (INIA…): solo para comparar, nunca se muestran como estaciones
