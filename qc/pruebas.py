@@ -349,25 +349,31 @@ VEC = {  # var: (piso de dispersión, diferencia mínima sospechosa, diferencia 
 CALMA_H, CALMA_VEC = 6, 5      # viento: calma (0 kt) ≥ 6 h seguidas mientras la mediana de las vecinas tiene ≥ 5 kt en esas horas
 
 
-def vecinas_de(E, radio=120, dz=500, clusters=None):
-    """Vecinas de cada estación: misma agrupación si hay clusters, si no, por distancia y diferencia de altura."""
+def vecinas_de(E, radio=120, dz=500, clusters=None, radio_grupo=200):
+    """Vecinas de cada estación (criterio mixto, probado con Ts horaria 2024):
+    1) por distancia (≤ radio) y diferencia de altura (≤ dz), excluyendo las de OTRO grupo (clusters: estudio de Dinámica Costera);
+    2) si así quedan menos de 3, se completan con estaciones del MISMO grupo hasta radio_grupo km y 2·dz.
+    Solo por grupo empeoraba la comparación (más ruido) en 12 de 19 estaciones; solo por distancia dejaba más aisladas."""
     V = {}
     rows = E.dropna(subset=["lat", "lon"]).to_dict("records")
     for a in rows:
-        L = []
+        ga = (clusters or {}).get(a["codigo"])
+        L, extra = [], []
         for b in rows:
             if a["codigo"] == b["codigo"]:
                 continue
             d = distancia_km(a["lat"], a["lon"], b["lat"], b["lon"])
-            ga, gb = (clusters or {}).get(a["codigo"]), (clusters or {}).get(b["codigo"])
-            if ga is not None:
-                # misma agrupación climática y a menos de 200 km (las agrupaciones abarcan zonas muy amplias)
-                ok = ga == gb and d <= 200 and abs((a["alt"] or 0) - (b["alt"] or 0)) <= 2 * dz
-            else:
-                ok = d <= radio and abs((a["alt"] or 0) - (b["alt"] or 0)) <= dz
-            if ok:
+            gb = (clusters or {}).get(b["codigo"])
+            dzab = abs((a["alt"] or 0) - (b["alt"] or 0))
+            mismo = ga is None or gb is None or ga == gb
+            if d <= radio and dzab <= dz and mismo:
                 L.append((b["codigo"], d))
-        V[a["codigo"]] = [c for c, _ in sorted(L, key=lambda x: x[1])[:12]]
+            elif ga is not None and gb == ga and d <= radio_grupo and dzab <= 2 * dz:
+                extra.append((b["codigo"], d))
+        L = sorted(L, key=lambda x: x[1])
+        if len(L) < 3:
+            L += sorted(extra, key=lambda x: x[1])[:3 - len(L)]
+        V[a["codigo"]] = [c for c, _ in L[:12]]
     return V
 
 
