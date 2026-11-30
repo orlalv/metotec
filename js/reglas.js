@@ -12,7 +12,7 @@ const N = {
   C27: "W1 menor que W2", C29: "Tormenta sin capa Cb", C30: "Precipitación continua solo con cumuliformes", C31: "Llovizna solo con cumuliformes",
   C32: "Capa TCu con CL incorrecto", C33: "Visibilidad < 5000 m sin fenómeno", C34: "METAR DZ/RA sin precipitación en SYNOP",
   C35: "METAR BR distinto del ww", C36: "METAR FG sin niebla en ww", C37: "METAR HZ distinto del ww", C38: "St muy alto", C39: "Nube baja muy alta",
-  C43: "METAR BR y FG juntos", C44: "METAR fenómeno repetido", C45: "METAR con intensidad donde no corresponde", C46: "METAR SH mal combinado", C47: "METAR DR mal combinado", C48: "METAR ventisca baja con poco viento", C49: "METAR BR y HZ juntos", C53: "METAR VC mal combinado", C54: "METAR MI/BC/PR sin niebla", C55: "METAR TS mal combinado", C56: "METAR VCFG con visibilidad baja", C57: "METAR FZ mal combinado", C58: "METAR tiempo reciente igual al presente", C59: "METAR tiempo reciente igual al ww del SYNOP", C50: "METAR FG bajo 0 °C sin FZ", C51: "METAR FG con HR baja", C52: "METAR precipitaciones mezcladas en grupos separados", C40: "CL sin su capa", C41: "Td mayor que Ts", C41H: "HR no calza con Ts y Td",
+  C43: "METAR BR y FG juntos", C44: "METAR fenómeno repetido", C45: "METAR con intensidad donde no corresponde", C46: "METAR SH mal combinado", C47: "METAR DR mal combinado", C48: "METAR ventisca baja con poco viento", C49: "METAR BR y HZ juntos", C53: "METAR VC mal combinado", C54: "METAR MI/BC/PR sin niebla", C55: "METAR TS mal combinado", C56: "METAR VCFG con visibilidad baja", C57: "METAR FZ mal combinado", C58: "METAR tiempo reciente igual al presente", C59: "METAR tiempo reciente igual al ww del SYNOP", C50: "METAR FG bajo 0 °C sin FZ", C51: "METAR FG con HR baja", C52: "METAR precipitaciones mezcladas en grupos separados", C40: "CL sin su capa", C41: "Td mayor que Ts", C41H: "HR no calza con Ts y Td", C60: "Campo cruzado (valor copiado en otra casilla)",
   E01: "Fin de precipitación sin ww 20–27", E03: "Llovizna a chubasco sin cambio de nubes", E04: "Chubasco a lluvia continua sin cambio de nubes",
   E05: "Niebla adelgaza y baja la visibilidad", E06: "Niebla espesa y sube la visibilidad", E07: "ww 01 con N que sube", E08: "ww 03 con N que baja",
   E09: "Salto de QFE en una hora", E10: "Tiempo pasado (W1) incorrecto", E11: "W1 sin ww que lo respalde", E12: "Precipitación con RRR6 0",
@@ -42,7 +42,7 @@ const html = (c, esc) => `${esc(nombre(c))}${(N[c] || esSaclim(c)) && !SIN_CODIG
 // a qué pestaña va cada regla de observaciones (cada alerta vive en un solo lugar; lo demás queda en «Observaciones»)
 const PESTANA = {SEXT: "ext", SEXH: "ext", SEXF: "ext", SEXC: "ext", SXRA: "ext", SXRV: "ext", SXRH: "ext", RHA: "rec", RHM: "rec", RHP: "rec", RHPM: "rec", RHV: "rec", RHVM: "rec",
   SRRR6: "pp", SPRE: "pp", E12: "pp", E13: "pp", E17: "pp",
-  STs: "tem", STd: "tem", SHR: "tem", SBTs: "tem", SBTd: "tem", SBHR: "tem", C41: "tem", C41H: "tem"};
+  STs: "tem", STd: "tem", SHR: "tem", SBTs: "tem", SBTd: "tem", SBHR: "tem", C41: "tem", C41H: "tem", C60: "tem"};
 const pestana = c => PESTANA[c] || (/^Z[TPVRECM]\d\d$/.test(c) ? "super" : "obs");
 
 /* Registro de cambios de reglas. Al cambiar una regla o umbral en qc/, agregar una fila ARRIBA: [fecha AAAA-MM-DD, códigos, qué cambió, por qué].

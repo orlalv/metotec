@@ -227,6 +227,21 @@ def prueba_columnas_ingresado_y_c41():
         FALLAS.append(f"C41: Td 11.5 con Ts 10 y sensor Td 8.0 debía dar «Td 8.0» → {r}")
 
 
+def prueba_campo_cruzado():
+    """C60: la Td copiada en la casilla de HR (Arica 26-04-2022: HR 13.8 = Td 13.8) y QFE = QFF."""
+    t = pd.Timestamp("2026-11-12 18:00")
+    A = minutario(t, horas=2, T=20.0, Td=13.8, HR=66.0)
+    h = S.revisar("180005", {t: obs(Ts=20.0, Td=13.8, HR=13.8)}, A, horas=1)
+    if not any(x["regla"] == "C60" for x in h):
+        FALLAS.append(f"C60: HR 13.8 igual a Td 13.8 debía avisar campo cruzado → {[x['regla'] for x in h]}")
+    h = S.revisar("180005", {t: obs(Ts=20.0, Td=13.8, HR=66, QFE=1008.2, QFF=1008.2)}, A, horas=1)
+    if not any(x["regla"] == "C60" and "QFE" in x["msg"] for x in h):
+        FALLAS.append(f"C60: QFE = QFF debía avisar → {[x['regla'] for x in h]}")
+    h = S.revisar("180005", {t: obs(Ts=20.0, Td=13.8, HR=66, QFE=1008.2, QFF=1014.6)}, A, horas=1)
+    if any(x["regla"] == "C60" for x in h):
+        FALLAS.append("C60: no debía avisar con datos normales")
+
+
 def prueba_tiempo_pasado_sin_hora_propia():
     """E10: el ww y el METAR de la propia hora son tiempo presente: no cuentan para W1 W2. Intermedias 3 h, principales 6 h."""
     t = pd.Timestamp("2026-11-13 09:00")

@@ -504,6 +504,14 @@ def codificacion(o):
             add("C38", 1, f"St con base a {h_:g} m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían {h_ / 3.281:.0f} m")
         elif C_ in (5, 6, 8, 9, 10) and h_ > 3000:
             add("C39", 1, f"{NOM_C.get(C_, C_)} con base a {h_:g} m: muy alta para una nube baja. Si el dato viene del cielómetro (en pies) serían {h_ / 3.281:.0f} m")
+    # C60 · campo cruzado: un valor copiado en la casilla de otra variable (HR = Td, QFF = QFE en estaciones bajas)
+    HRc, QFEc, QFFc = v(o, "HR"), v(o, "QFE"), v(o, "QFF")
+    if HRc is not None and Td is not None and HRc == Td and HRc < 40 and Td > 3 and Ts is not None and abs(hr_de(Ts, Td) - HRc) > 15:
+        add("C60", 2, f"HR {HRc:g} % es igual al Td ({Td:g} °C): probable copia de casilla. Con Ts {Ts} °C y Td {Td} °C la HR es {hr_de(Ts, Td):.0f} %")
+    if HRc is not None and Ts is not None and HRc == Ts and Td is not None and abs(hr_de(Ts, Td) - HRc) > 15:
+        add("C60", 2, f"HR {HRc:g} % es igual a la Ts ({Ts:g} °C): probable copia de casilla. Con Ts y Td la HR es {hr_de(Ts, Td):.0f} %")
+    if QFEc is not None and QFFc is not None and QFEc == QFFc and QFFc < 1040:
+        add("C60", 1, f"QFE y QFF iguales ({QFEc:g} hPa): salvo en una estación a nivel del mar, la QFF queda sobre la QFE (≈ 1,2 hPa cada 10 m de altura). Probable copia de casilla")
     # coherencia Ts–Td–HR (fórmula de Magnus, la que usan las estaciones)
     if Ts is not None and Td is not None:
         if Td > Ts + 0.05:
