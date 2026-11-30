@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-11-30T13:06:05+00:00",
+ "inicio": "2026-11-30T13:15:52+00:00",
  "errores": [],
  "estaciones": 133,
  "con_datos": 124,
- "registros": 4337,
- "desde": "2026-11-30 12:05:01",
- "hasta": "2026-11-30 13:00:00",
+ "registros": 4901,
+ "desde": "2026-11-30 12:15:01",
+ "hasta": "2026-11-30 13:08:00",
  "horas_archivadas": 2,
  "modelo": 6384,
  "wrf": "sin corridas nuevas",
@@ -18,16 +18,16 @@
   "2026113000_ecmwf",
   "2026113000_gfs"
  ],
- "wrf_ref": 749,
+ "wrf_ref": 642,
  "satelite": {
-  "imagenes": 70,
-  "ultima": "2026-11-30T12:40Z"
+  "imagenes": 69,
+  "ultima": "2026-11-30T13:00Z"
  },
  "externas": {
   "estaciones": 264,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-11-30T12:15:39Z",
+  "generado": "2026-11-30T13:15:35Z",
   "pp_archivadas": 8949,
   "ta_archivadas": 8997,
   "desviadas": 7,
@@ -41,14 +41,14 @@
  "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1757,
+ "ob_filas": 1761,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 484,
+  "observaciones": 490,
   "fallas": 0,
-  "hallazgos": 326,
+  "hallazgos": 323,
   "kv": "200",
-  "completitud": "sin cambios"
+  "completitud": "200"
  },
  "diario": [
   "2026-11-29",
@@ -56,7 +56,7 @@
  ],
  "super": {
   "estaciones": 101,
-  "hallazgos": 50,
+  "hallazgos": 51,
   "kv": "200"
  },
  "historial": {
@@ -79,27 +79,27 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "sin cambios"
+  "lluvia_obs": "200"
  },
  "reputacion": {
   "resumen": {
    "cuarentena": 2,
    "en_revision": 30,
    "operativa": 101,
-   "verde": 43,
-   "amarillo": 63,
+   "verde": 44,
+   "amarillo": 62,
    "rojo": 27,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "kv": "200",
- "alertas": 23,
+ "alertas": 20,
  "resumen": {
-  "bien": 110,
-  "sospechoso": 7,
+  "bien": 111,
+  "sospechoso": 6,
   "erróneo": 10,
   "sin datos": 6
  },
- "fin": "2026-11-30T13:09:48+00:00"
+ "fin": "2026-11-30T13:20:42+00:00"
 }
