@@ -43,8 +43,8 @@ def horario(D):
 
 
 # ------------------------------------------------------------------ 1. rango
-LIM = {"T": (-40, 45), "Td": (-60, 35), "HR": (1, 100), "P_est": (450, 1080), "P_mar": (920, 1060),
-       "ff10": (0, 150), "dd10": (0, 360), "rr1m": (0, 8), "Rad": (0, 1600)}
+import limites as LIMITES_
+LIM = LIMITES_.tabla(["T", "Td", "HR", "P_est", "P_mar", "ff10", "dd10", "rr1m", "Rad"])      # tabla única: qc/limites.py
 
 
 def rango(D):
@@ -118,8 +118,54 @@ def rango_zona(D, E):
     return out
 
 
+# ------------------------------------------------------------------ 1c. límite climatológico (por estación, mes y hora)
+# Climatología de referencia 2011–2025 (qc/clima_ref.py → datos/clima_ref/2011-2025/<cod>.json): p01 y p99 de cada mes y hora UTC
+# con ≥ 8 años limpios. Fuera de [p01 − k·σr, p99 + k·σr] el valor es raro para esa estación en esa época: informativo
+# (no es error: puede ser un extremo real, p. ej. El Niño 2026 en Arica; lo confirma o descarta el resto de los controles).
+CLIMA_DIR, CLIMA_K = "clima_ref/2011-2025", 1.0
+CLIMA_VAR = {"T": "Ts", "Td": "Td", "HR": "HR", "P_est": "QFE", "P_mar": "QFF"}
+_CLIMA = {}
+MESES_ = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def clima_de(raiz, cod):
+    if cod not in _CLIMA:
+        import json, os
+        f = os.path.join(raiz, CLIMA_DIR, f"{cod}.json")
+        try:
+            _CLIMA[cod] = json.load(open(f, encoding="utf-8")).get("horaria", {}) if os.path.exists(f) else None
+        except Exception:
+            _CLIMA[cod] = None
+    return _CLIMA[cod]
+
+
+def rango_clima(H, raiz, k=CLIMA_K):
+    out = []
+    if H is None or H.empty:
+        return out
+    for cod, g in H.groupby("codigo"):
+        C = clima_de(raiz, str(cod))
+        if not C:
+            continue
+        r = g.iloc[-1]; t = pd.Timestamp(r.momento)
+        for v, cv in CLIMA_VAR.items():
+            if v not in g or pd.isna(r.get(v)):
+                continue
+            c = C.get(cv, {}).get(str(t.month), {}).get(str(t.hour))
+            if not c or c.get("p01") is None or c.get("p99") is None:
+                continue
+            m = k * (c.get("sdr") or 0)
+            lo, hi, x = c["p01"] - m, c["p99"] + m, float(r[v])
+            if x < lo or x > hi:
+                lado = "bajo" if x < lo else "sobre"
+                out.append(alerta(cod, "clima", v, 0, r.momento, x, c["med"],
+                                  f"{ {'T': 'Temperatura', 'Td': 'Punto de rocío', 'HR': 'HR', 'P_est': 'QFE', 'P_mar': 'QFF'}[v]} {x:.1f} {lado} lo habitual para la estación en {MESES_[t.month - 1]} a las {t:%H} UTC "
+                                  f"(1–99 %: {c['p01']:.1f} a {c['p99']:.1f}; mediana {c['med']:.1f}; {c['años']} años 2011–2025)"))
+    return out
+
+
 # ------------------------------------------------------------------ 1b. extremas de la estación (Tn12 / Tx12)
-LIM_EXT = (-35, 45)
+LIM_EXT = LIMITES_.lim("T")
 
 
 def extremas(A):

@@ -99,7 +99,7 @@ def extremas_oficiales(js):
     return out
 
 
-LIM_FISICO = (-60.0, 60.0)      # °C: fuera de esto el valor del resumen diario es imposible (ej. 322.0 °C de Frei, 13-11-2026)
+LIM_FISICO = tuple(float(x) for x in __import__("limites").lim("T"))      # °C: fuera de esto el valor del resumen diario es imposible (ej. 322.0 °C de Frei, 13-11-2026)
 DIF_MAX = 2.0                   # °C: diferencia máxima aceptada entre la extrema del resumen y los minutos
 
 

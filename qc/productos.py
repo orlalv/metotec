@@ -14,7 +14,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 CL = ZoneInfo("America/Santiago")
-RANGO = {"T": (-60, 50), "fx10": (0, 150)}          # rango físico: fuera de él, el dato no entra al ranking
+import limites as _L
+RANGO = _L.tabla(["T", "fx10"])          # rango físico: fuera de él, el dato no entra al ranking
 SENSOR_VAR = {"T": "termohigrómetro", "fx10": "anemómetro", "rr1m": "pluviómetro"}
 TOP = 10
 COBERTURA = 0.8                                      # fracción mínima del tiempo transcurrido con dato

@@ -559,8 +559,8 @@ def codificacion(o):
 
 
 # ======================================================================= valores inusuales (con o sin observador)
-LIMITES = {"Ts": (-40, 45, "°C"), "Td": (-50, 35, "°C"), "HR": (1, 100, "%"), "QFE": (500, 1080, "hPa"), "QFF": (900, 1080, "hPa"),
-           "QNH": (900, 1080, "hPa")}
+import limites as _L
+LIMITES = {k: _L.con_unidad(k) for k in ("Ts", "Td", "HR", "QFE", "QFF", "QNH")}      # tabla única: qc/limites.py
 SALTO = {"Ts": 6, "Td": 8, "HR": 30, "QFE": 3, "QFF": 3, "QNH": 3}       # cambio en 1 h que, si se devuelve a la hora siguiente, es un pico aislado
 
 

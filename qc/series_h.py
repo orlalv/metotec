@@ -21,7 +21,8 @@ VARS_SERIES = ["Temperatura", "PuntoRocio", "PresionQFE", "PresionQFF", "Viento"
 UA = {"User-Agent": "METOTEC control de calidad de series (DMC)"}
 NOM = {"Ts": "Ts", "Td": "Td", "HR": "HR", "QFE": "QFE", "QFF": "QFF", "ff": "viento", "RRR6": "RRR6"}
 UNI = {"Ts": "°C", "Td": "°C", "HR": "%", "QFE": "hPa", "QFF": "hPa", "ff": "kt", "RRR6": "mm"}
-RANGO = {"Ts": (-35, 46), "Td": (-50, 32), "HR": (1, 100), "QFE": (500, 1080), "QFF": (920, 1060), "ff": (0, 120), "RRR6": (0, 300)}
+import limites as _L
+RANGO = _L.tabla(["Ts", "Td", "HR", "QFE", "QFF", "ff", "RRR6"])      # tabla única: qc/limites.py
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 

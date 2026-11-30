@@ -16,7 +16,8 @@ import numpy as np, pandas as pd
 
 MAX_H = 10
 MIN_CLIMA = 30                      # años·días mínimos por (mes, hora) para usar el ciclo diario
-RANGO = {"Ts": (-35, 46), "Td": (-50, 32), "QFE": (500, 1080), "QFF": (920, 1060)}
+import limites as _L
+RANGO = _L.tabla(["Ts", "Td", "QFE", "QFF"])      # tabla única: qc/limites.py
 
 
 def _es(T):
