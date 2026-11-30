@@ -561,7 +561,7 @@ def codificacion(o):
 # ======================================================================= valores inusuales (con o sin observador)
 import limites as _L
 LIMITES = {k: _L.con_unidad(k) for k in ("Ts", "Td", "HR", "QFE", "QFF", "QNH")}      # tabla única: qc/limites.py
-SALTO = {"Ts": 6, "Td": 8, "HR": 30, "QFE": 3, "QFF": 3, "QNH": 3}       # cambio en 1 h que, si se devuelve a la hora siguiente, es un pico aislado
+SALTO = {k: _L.pico_horario(k) for k in ("Ts", "Td", "HR", "QFE", "QFF", "QNH")}       # cambio en 1 h que, si se devuelve a la hora siguiente, es un pico aislado
 
 
 def inusuales(t, o, hist, A=None):

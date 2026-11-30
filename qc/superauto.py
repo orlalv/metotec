@@ -14,15 +14,15 @@ import pruebas as P
 import externas_vec as EV
 
 # --- umbrales estrictos (sospechoso, erróneo)
-SALTO_T = (5, 8)           # °C entre minutos consecutivos: solo saltos groseros (el ruido normal del sensor no avisa)
-SALTO_TD = (6.0, 10.0)
-SALTO_HR = (30, 45)
-SALTO_P = (2.0, 4.0)       # hPa
-SALTO_FF10 = (15, 25)      # kt: cambio del viento medio entre dos ventanas de 10 min seguidas (no entre minutos: un minuto casi no mueve un promedio de 10)
+SALTO_T = __import__("limites").salto("T")           # °C entre minutos consecutivos: solo saltos groseros (el ruido normal del sensor no avisa)
+SALTO_TD = __import__("limites").salto("Td")
+SALTO_HR = __import__("limites").salto("HR")
+SALTO_P = __import__("limites").salto("P_est")       # hPa
+SALTO_FF10 = __import__("limites").salto("ff")      # kt: cambio del viento medio entre dos ventanas de 10 min seguidas (no entre minutos: un minuto casi no mueve un promedio de 10)
 TOL_EXT = (1.0, 1.5)      # °C (sospechoso, erróneo): la extrema sale de muestras de segundos y puede pasar ~1 °C al valor por minuto; la normal acepta 1.5
 TOL_HR = (6, 12)           # % entre HR informada y la calculada con Ts y Td
 TOL_QFF = (3.0, 6.0)       # hPa entre QFF informado y el reducido desde QFE
-PEGADO_H = {"T": 3, "Td": 3, "P_est": 3, "HR": 8}      # horas sin cambio (la normal: 3, 3, 3, 10)
+PEGADO_H = dict(__import__("limites").PEGADO_H)      # horas sin cambio (la normal: 3, 3, 3, 10)
 VAR3H_P = 10.0             # hPa en 3 h
 PP_MIN_HR = 55             # % : lluvia con aire más seco que esto es dudosa
 PP_MIN_MIN = 5             # minutos con lluvia para avisar

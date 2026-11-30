@@ -221,29 +221,58 @@ def extremas(A):
 
 
 # ------------------------------------------------------------------ 2. saltos
-SALTO = {"T": (4, 8), "HR": (25, 45), "P_est": (1.5, 3)}   # máximo cambio en ≤ 10 min (sospechoso, erróneo)
+# Pico (se aleja y vuelve) contra escalón (se aleja y se queda): umbrales en qc/limites.py
+SALTO_VARS = ["T", "Td", "HR", "P_est", "ff10"]
 
 
 def saltos(D):
+    """Nivel 2 · cambios bruscos entre datos seguidos (≤ 10 min; el viento medio de 10 min se mira cada 10 min).
+    pico → prueba «salto» (falla de sensor, se agrupa por episodio); escalón → prueba «escalon» (informativo salvo enorme)."""
     out = []
     for cod, g in D.groupby("codigo"):
-        g = g.sort_values("momento")
-        dt = g["momento"].diff().dt.total_seconds() / 60
-        for v, (s1, s2) in SALTO.items():
-            d = g[v].diff().abs()
-            m = (dt <= 10) & d.notna()
-            if not m.any():
+        g = g.sort_values("momento").drop_duplicates("momento")
+        for v in SALTO_VARS:
+            if v not in g:
                 continue
-            i = d[m].idxmax()
-            dmax = d[i]
-            if dmax > s1:
-                out.append(alerta(cod, "salto", v, 2 if dmax > s2 else 1, g.at[i, "momento"], g.at[i, v], g[v].shift().at[i],
-                                  f"cambio de {dmax:.1f} en {dt[i]:.0f} min"))
+            s = g[["momento", v]].dropna()
+            if v == "ff10":
+                s = s[s["momento"].dt.minute % 10 == 0]
+                lim_dt = 10
+            else:
+                lim_dt = 10
+            if len(s) < 2:
+                continue
+            x = s[v].to_numpy(dtype=float); t = s["momento"].to_numpy()
+            dt = pd.Series(t).diff().dt.total_seconds().div(60).to_numpy()
+            s1, s2 = LIMITES_.salto(v); grande = LIMITES_.escalon_error(v)
+            peor = None
+            for i in range(1, len(x)):
+                if not dt[i] <= lim_dt:
+                    continue
+                d1 = x[i] - x[i - 1]
+                if abs(d1) <= s1:
+                    continue
+                sig = i + 1 < len(x) and dt[i + 1] <= lim_dt
+                if sig and abs(x[i + 1] - x[i]) > s1 and (x[i + 1] - x[i]) * d1 < 0 and abs(x[i + 1] - x[i - 1]) <= s1 / 2:
+                    ref = (x[i - 1] + x[i + 1]) / 2
+                    c = (3, 2 if abs(d1) > s2 else 1, i, "salto", ref,
+                         f"pico: {x[i - 1]:.1f} → {x[i]:.1f} → {x[i + 1]:.1f} (se aleja {abs(d1):.1f} y vuelve); valor esperado ≈ {ref:.1f}")
+                elif not sig:
+                    c = (1, 1 if abs(d1) <= s2 else 2, i, "salto", x[i - 1], f"cambio de {abs(d1):.1f} en {dt[i]:.0f} min (falta el dato siguiente para saber si vuelve)")
+                else:
+                    niv = 2 if abs(d1) > grande else 0
+                    c = (2 if niv else 0, niv, i, "escalon", x[i - 1],
+                         f"escalón: {x[i - 1]:.1f} → {x[i]:.1f} en {dt[i]:.0f} min y se mantiene ({x[i + 1]:.1f})" + (" — cambio enorme, revisar sensor" if niv else " — puede ser real (frente, brisa, chubasco)"))
+                if peor is None or (c[0], abs(d1)) > (peor[0], abs(x[peor[2]] - x[peor[2] - 1])):
+                    peor = c
+            if peor:
+                _, niv, i, pr, ref, msg = peor
+                out.append(alerta(cod, pr, v, niv, pd.Timestamp(t[i]), x[i], ref, msg))
     return out
 
 
 # ------------------------------------------------------------------ 3. valor pegado
-HORAS_PEGADO = {"T": 3, "Td": 3, "P_est": 3, "HR": 10}     # la HR puede quedar quieta varias horas: se avisa desde 10 h
+HORAS_PEGADO = LIMITES_.PEGADO_H     # tabla única: qc/limites.py (la HR se avisa desde 10 h)
 
 
 def pegados(D, horas=None):
@@ -258,8 +287,12 @@ def pegados(D, horas=None):
             s = g[v].dropna()
             if len(s) < 6:
                 continue
-            if v == "HR" and s.min() >= 99:
-                continue          # saturación sostenida es posible (niebla)
+            if v == "HR" and s.min() >= LIMITES_.HR_SATURADA:
+                Tg, Tdg = g["T"].dropna(), g["Td"].dropna()
+                lluvia = "rr1m" in g and g["rr1m"].fillna(0).sum() > 0
+                saturado = len(Tg) and len(Tdg) and (Tg.mean() - Tdg.mean()) <= 1.0
+                if s.min() >= 99 or lluvia or saturado:
+                    continue      # saturación sostenida con niebla o lluvia es real
             if s.max() == s.min():
                 out.append(alerta(cod, "pegado", v, 1 if v == "P_est" else 2, g["momento"].max(), s.iloc[-1], None,
                                   f"sin cambio durante {hv} h"))

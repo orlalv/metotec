@@ -41,3 +41,30 @@ def con_unidad(v):
 def tabla(nombres):
     """{nombre: (mín, máx)} para los nombres que usa un módulo."""
     return {n: lim(n) for n in nombres}
+
+
+# ======================================================================= Nivel 2 · comportamiento en el tiempo
+# Umbrales únicos para todos los módulos (tiempo real, súper automático, observaciones y series).
+# SALTO: cambio entre datos seguidos (≤ 10 min en las automáticas): (sospechoso, erróneo).
+#   Pico  = se aleja y vuelve (anterior ≈ siguiente)  → sospechoso/erróneo (casi siempre sensor o digitación).
+#   Escalón = se aleja y se queda                      → informativo (puede ser un frente, la brisa, un chubasco),
+#             salvo que supere ESCALON_ERROR → erróneo.
+SALTO = {"T": (5, 8), "Td": (6, 10), "HR": (30, 45), "P_est": (2, 4), "ff": (15, 25)}
+ESCALON_ERROR = {"T": 12, "Td": 15, "HR": 60, "P_est": 6, "ff": 35}
+# PICO_HORARIO: observaciones y series horarias (cambio en 1 h que vuelve a la hora siguiente)
+PICO_HORARIO = {"T": 6, "Td": 8, "HR": 30, "P_est": 3, "P_mar": 3}
+# PEGADO: horas sin ningún cambio. La HR saturada (≥ 97 %) con niebla o lluvia no cuenta.
+PEGADO_H = {"T": 3, "Td": 3, "P_est": 3, "HR": 10}
+HR_SATURADA = 97
+
+
+def salto(v):
+    return SALTO[ALIAS.get(v, v)]
+
+
+def escalon_error(v):
+    return ESCALON_ERROR[ALIAS.get(v, v)]
+
+
+def pico_horario(v):
+    return PICO_HORARIO[ALIAS.get(v, v)]
