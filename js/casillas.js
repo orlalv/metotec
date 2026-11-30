@@ -105,10 +105,42 @@ function cambios(e, hora){
 const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
 const SATC = {ir: {t: "Infrarrojo (día y noche)", id: "GOES-East_ABI_Band13_Clean_Infrared", niv: "GoogleMapsCompatible_Level6", z: 6, ext: "png", op: .8},
   geo: {t: "GeoColor (de noche: nubes bajas en celeste)", id: "GOES-East_ABI_GeoColor", niv: "GoogleMapsCompatible_Level7", z: 7, ext: "jpeg", op: 1},
-  alt: {t: "Nubes bajas · medias · altas", id: "GOES-East_ABI_Band13_Clean_Infrared", niv: "GoogleMapsCompatible_Level6", z: 6, ext: "png", op: .85, clases: true}};
+  cira: {t: "Capas de nubes (CIRA)", cira: "cloud_layers_cira_clavr-x"},
+  alt: {t: "Bajas · medias · altas (aprox. IR)", id: "GOES-East_ABI_Band13_Clean_Infrared", niv: "GoogleMapsCompatible_Level6", z: 6, ext: "png", op: .85, clases: true}};
 /* Clases por temperatura del tope (banda 13): se decodifica cada píxel con la paleta oficial de GIBS */
 const CLASES = [[-30, [236, 72, 153], "Altas (tope < −30 °C)"], [-10, [250, 204, 21], "Medias (−30 a −10 °C)"], [3, [56, 189, 248], "Bajas (−10 a 3 °C)"]];
 let PALETA = null;
+/* SLIDER (CIRA): disco completo de GOES-19 en la proyección del satélite; se ubica la estación con la fórmula de NOAA (GOES-R PUG) */
+const G19 = {lon0: -75.2 * Math.PI / 180, H: 42164160, req: 6378137, rpol: 6356752.31414, e: 0.0818191910435, ext: 0.151872};
+function escaneo(lat, lon){ const g = G19, la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+  const pc = Math.atan(g.rpol ** 2 / g.req ** 2 * Math.tan(la)), rc = g.rpol / Math.sqrt(1 - g.e ** 2 * Math.cos(pc) ** 2);
+  const sx = g.H - rc * Math.cos(pc) * Math.cos(lo - g.lon0), sy = -rc * Math.cos(pc) * Math.sin(lo - g.lon0), sz = rc * Math.sin(pc);
+  return [(Math.asin(-sy / Math.hypot(sx, sy, sz)) + g.ext) / (2 * g.ext), (g.ext - Math.atan(sz / sx)) / (2 * g.ext)]; }
+const SL = p => "/api/slider?p=" + encodeURIComponent(p), TIEMPOS = {};
+async function tiemposCira(prod){ if (TIEMPOS[prod]) return TIEMPOS[prod];
+  for (const f of ["latest_times_5760.json", "latest_times.json"]){ try { const r = await fetch(SL(`json/goes-19/full_disk/${prod}/${f}`)); if (!r.ok) continue;
+    const L = ((await r.text()).match(/\d{14}/g) || []).map(Number); if (L.length) return (TIEMPOS[prod] = L); } catch (e) {} }
+  return []; }
+async function dibujarCira(div, nota, e, t, prod){
+  div.innerHTML = "Buscando la imagen de CIRA…";
+  const L_ = await tiemposCira(prod), obj = +t.replace(/\D/g, "").slice(0, 12) * 100;
+  const aMs = n => Date.UTC(+String(n).slice(0, 4), +String(n).slice(4, 6) - 1, +String(n).slice(6, 8), +String(n).slice(8, 10), +String(n).slice(10, 12)), m0 = aMs(obj);
+  const ts = L_.map(n => [n, Math.abs(aMs(n) - m0)]).sort((a, b) => a[1] - b[1])[0];
+  if (!ts || ts[1] > 40 * 6e4){ div.innerHTML = ""; nota.innerHTML = `<span style="color:var(--err)">CIRA no tiene esta hora</span> (SLIDER guarda solo los últimos días). Use los otros canales.`; return; }
+  const n = String(ts[0]), z = 4, nt = 2 ** z, T = 678, W = T * nt, [cx, cy] = escaneo(e.lat, e.lon), px = cx * W, py = cy * W, R = 170;
+  const cv = document.createElement("canvas"); cv.width = cv.height = 2 * R; cv.style.cssText = "width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto;image-rendering:auto";
+  const g = cv.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, 2 * R, 2 * R); div.innerHTML = ""; div.appendChild(cv);
+  const x0 = px - R, y0 = py - R, carg = [];
+  for (let ty = Math.floor(y0 / T); ty <= Math.floor((py + R) / T); ty++) for (let tx = Math.floor(x0 / T); tx <= Math.floor((px + R) / T); tx++){
+    const p = `imagery/${n.slice(0, 4)}/${n.slice(4, 6)}/${n.slice(6, 8)}/goes-19---full_disk/${prod}/${n}/${String(z).padStart(2, "0")}/${String(ty).padStart(3, "0")}_${String(tx).padStart(3, "0")}.png`;
+    carg.push(new Promise(ok => { const im = new Image(); im.onload = () => { g.drawImage(im, tx * T - x0, ty * T - y0, T, T); ok(1); }; im.onerror = () => ok(0); im.src = SL(p); })); }
+  const bien = (await Promise.all(carg)).filter(Boolean).length;
+  const kmPx = r => { const [ax, ay] = escaneo(e.lat + r / 111.2, e.lon); return Math.hypot((ax - cx) * W, (ay - cy) * W); };
+  [[30, [6, 6]], [10, []]].forEach(([r, d]) => { g.beginPath(); g.setLineDash(d); g.strokeStyle = "#ff3b30"; g.lineWidth = 2; g.arc(R, R, kmPx(r), 0, 2 * Math.PI); g.stroke(); });
+  g.setLineDash([]); g.beginPath(); g.arc(R, R, 4, 0, 2 * Math.PI); g.fillStyle = "#ff3b30"; g.fill(); g.strokeStyle = "#fff"; g.stroke();
+  const hh = `${n.slice(8, 10)}:${n.slice(10, 12)}`;
+  nota.innerHTML = (bien ? `Capas de nubes (algoritmo CLAVR-x de NOAA/CIRA) a las ${hh} UTC: separa nubes <b>bajas, medias y altas</b> según la altura del tope; colores según la leyenda de <a href="https://slider.cira.colostate.edu/?sat=goes-19&sec=full_disk&p[0]=${prod}" target="_blank" rel="noopener">SLIDER</a>. Vista del satélite (no es mapa): norte arriba aproximado.` : `<span style="color:var(--err)">No se pudo cargar la imagen de CIRA.</span>`) + " Fuente: NOAA/CIRA RAMMB SLIDER. Círculos de 10 y 30 km; clic en una fila para otra hora.";
+}
 async function paleta(){
   if (PALETA) return PALETA;
   for (const u of ["https://gibs.earthdata.nasa.gov/colormaps/v1.3/GOES-East_ABI_Band13_Clean_Infrared.xml", "https://gibs.earthdata.nasa.gov/colormaps/v1.3/Clean_Longwave_Infrared_Window_Band.xml", "https://gibs.earthdata.nasa.gov/colormaps/v1.0/Clean_Longwave_Infrared_Window_Band.xml"]){
@@ -138,7 +170,7 @@ function satelite(cont, e, hora, regla){
   const box = document.createElement("div"); box.className = "sgsat";
   box.innerHTML = `<h4 style="margin:12px 0 4px">Satélite GOES-19 sobre la estación · <span class="sgsath"></span></h4>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${Object.entries(SATC).map(([k, c], i) => `<button type="button" data-c="${k}" class="sgsatb" style="font:600 12px inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--bd);background:${i ? "none" : "var(--oro)"};color:${i ? "inherit" : "#000"};cursor:pointer">${esc(c.t)}</button>`).join("")}</div>
-    <div class="sgsatm" style="height:320px;border-radius:8px;overflow:hidden;border:1px solid var(--bd)"></div>
+    <div class="sgsatm" style="height:320px;border-radius:8px;overflow:hidden;border:1px solid var(--bd)"></div><div class="sgsatc" style="display:none"></div>
     <p class="sgnota sgsatn"></p>`;
   cont.appendChild(box);
   const mapa = L.map(box.querySelector(".sgsatm"), {attributionControl: true, zoomControl: true}).setView([e.lat, e.lon], 9);
@@ -150,7 +182,10 @@ function satelite(cont, e, hora, regla){
   const nota = box.querySelector(".sgsatn"), th = box.querySelector(".sgsath");
   const dibujar = () => {
     if (capa) mapa.removeLayer(capa);
-    const c = SATC[canal], ms = Date.parse(t + ":00Z") - (desfase || 0) * 6e5, iso = new Date(ms).toISOString().slice(0, 19) + "Z";
+    const c0 = SATC[canal], mapaDiv = box.querySelector(".sgsatm"), ciraDiv = box.querySelector(".sgsatc");
+    mapaDiv.style.display = c0.cira ? "none" : ""; ciraDiv.style.display = c0.cira ? "" : "none"; if (!c0.cira) setTimeout(() => mapa.invalidateSize(), 30);
+    if (c0.cira){ capa = null; th.textContent = `${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)} UTC`; dibujarCira(ciraDiv, nota, e, t, c0.cira); return; }
+    const c = c0, ms = Date.parse(t + ":00Z") - (desfase || 0) * 6e5, iso = new Date(ms).toISOString().slice(0, 19) + "Z";
     th.textContent = `${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)} UTC`;
     if (Date.now() - ms > 88 * 864e5){ nota.innerHTML = "NASA GIBS guarda GOES solo ~90 días: para esta fecha use Precipitación → Verificar → «GOES original (NOAA)»."; capa = null; return; }
     let ok = 0, mal = 0;
