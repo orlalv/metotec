@@ -127,8 +127,8 @@ async function dibujarCira(div, nota, e, t, prod){
   const aMs = n => Date.UTC(+String(n).slice(0, 4), +String(n).slice(4, 6) - 1, +String(n).slice(6, 8), +String(n).slice(8, 10), +String(n).slice(10, 12)), m0 = aMs(obj);
   const ts = L_.map(n => [n, Math.abs(aMs(n) - m0)]).sort((a, b) => a[1] - b[1])[0];
   if (!ts || ts[1] > 40 * 6e4){ div.innerHTML = ""; nota.innerHTML = `<span style="color:var(--err)">CIRA no tiene esta hora</span> (SLIDER guarda solo los últimos días). Use los otros canales.`; return; }
-  const n = String(ts[0]), z = 4, nt = 2 ** z, T = 678, W = T * nt, [cx, cy] = escaneo(e.lat, e.lon), px = cx * W, py = cy * W, R = 170;
-  const cv = document.createElement("canvas"); cv.width = cv.height = 2 * R; cv.style.cssText = "width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto;image-rendering:auto";
+  const n = String(ts[0]), z = 3, nt = 2 ** z, T = 678, W = T * nt, [cx, cy] = escaneo(e.lat, e.lon), px = cx * W, py = cy * W, R = 90;
+  const cv = document.createElement("canvas"); cv.width = cv.height = 2 * R; cv.style.cssText = "width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto;image-rendering:pixelated";
   const g = cv.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, 2 * R, 2 * R); div.innerHTML = ""; div.appendChild(cv);
   const x0 = px - R, y0 = py - R, carg = [];
   for (let ty = Math.floor(y0 / T); ty <= Math.floor((py + R) / T); ty++) for (let tx = Math.floor(x0 / T); tx <= Math.floor((px + R) / T); tx++){
