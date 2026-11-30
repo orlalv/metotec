@@ -49,8 +49,8 @@ def main():
     d0 = datetime.strptime(o.desde, "%Y-%m-%dT%H").replace(tzinfo=timezone.utc); d1 = datetime.strptime(o.hasta, "%Y-%m-%dT%H").replace(tzinfo=timezone.utc)
     sal = Path(o.salida) / f"{d0:%Y-%m-%d}_{o.cod}_{o.nombre}"; (sal / "img").mkdir(parents=True, exist_ok=True)
     try:
-        import dmc; obs = json.loads(dmc.descargar(f"getRecientesSaclim/{o.cod}", timeout=90)) if hasattr(dmc, "descargar") else None
-        (sal / "saclim_recientes.json").write_text(json.dumps(obs, ensure_ascii=False)[:5_000_000]); print("casillas SACLIM guardadas")
+        import dmc; obs = dmc.descargar(f"getRecientesSaclim/{o.cod}", timeout=90); obs = json.loads(obs) if isinstance(obs, (str, bytes)) else obs
+        (sal / "saclim_recientes.json").write_text(json.dumps(obs, ensure_ascii=False, default=str)); print("casillas SACLIM guardadas")
     except Exception as e: print("SACLIM", e)
     try: tiempos = [int(x) for x in __import__("re").findall(r"\d{14}", get(SL + "json/goes-19/full_disk/cloud_layers_cira_clavr-x/latest_times_5760.json").decode())]
     except Exception as e: tiempos = []; print("CIRA tiempos", e)
