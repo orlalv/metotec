@@ -1,0 +1,13 @@
+name: sonda-ww
+on: { push: { branches: [sonda-ww] } }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B="https://climatologia.meteochile.gob.cl/application/datos/getDatosSaclim/330020_2015"
+          for v in TiempoPresente TiempoPresenteSinop WWSINOP Fenomenos Fenomeno TiempoPasado Nubosidad Visibilidad NubosidadTotal Nubes CodigoSinop Sinop Observacion; do
+            c=$(curl -s -o /tmp/o -w "%{http_code} %{size_download}" "${B}_${v}_"); echo "$v $c"; done
+          curl -s "https://climatologia.meteochile.gob.cl/application/datos/getDatosSaclim/" | head -c 600; echo
+          curl -s "https://climatologia.meteochile.gob.cl/application/index/datosSaclim/330020" | grep -o "getDatosSaclim/[^\"']*" | sort -u | head -40
+          curl -s "https://climatologia.meteochile.gob.cl/application/historico/datosDescarga/330020" | grep -oi "saclim[^\"']*" | sort -u | head -40
