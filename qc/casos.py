@@ -258,6 +258,18 @@ def prueba_viento_de_2_minutos_y_otra_hora():
         FALLAS.append(f"Sff: 22 kt que se dio hora y media antes debía decir «otra hora» → {[x['msg'] for x in r]}")
 
 
+def prueba_txam_leida_de_24h():
+    """TxAM a las 12 UTC igual a la máxima de ayer en la tarde (fuera del bloque 00–12): el aviso dice «T 24H» en vez de «T 12H»."""
+    t = pd.Timestamp("2026-11-29 12:00")
+    A = minutario(t, horas=26, T=15.0, Td=8.0, HR=60.0)
+    A.loc[(A["momento"] >= pd.Timestamp("2026-11-28 18:00")) & (A["momento"] <= pd.Timestamp("2026-11-28 19:30")), "T"] = 31.2
+    A.loc[(A["momento"] >= pd.Timestamp("2026-11-29 06:00")) & (A["momento"] <= pd.Timestamp("2026-11-29 06:20")), "T"] = 18.4
+    h = S.revisar("330020", {t: obs(Ts=15.0, Td=8.0, HR=63, TxAM=31.2)}, A, horas=1)
+    r = [x for x in h if x["regla"] == "SEXT"]
+    if not r or "T 24H" not in r[0]["msg"] or "18.4" not in r[0]["msg"]:
+        FALLAS.append(f"SEXT: TxAM 31.2 (máxima de ayer) debía decir «T 24H» y la real 18.4 → {[x['msg'] for x in r]}")
+
+
 def prueba_tiempo_pasado_sin_hora_propia():
     """E10: el ww y el METAR de la propia hora son tiempo presente: no cuentan para W1 W2. Intermedias 3 h, principales 6 h."""
     t = pd.Timestamp("2026-11-13 09:00")

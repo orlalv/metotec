@@ -1139,7 +1139,15 @@ def _extremas(t, o, A, codigo, hist=None, oficial=None):
             otra = {"TnAM": "TnPM", "TxAM": "TxPM", "TnPM": "TnAM", "TxPM": "TxAM"}[el]
             rep = len(Wp) > 0 and abs(x - float(Wp["T"].min() if minimo else Wp["T"].max())) <= 0.6 and \
                   (x <= float(Wp["T"].min()) + 0.05 if minimo else x >= float(Wp["T"].max()) - 0.05)
-            nota_rep = (f"Parece la {nom} del período anterior ({otra}) repetida en la {el}. ") if rep else ""
+            if rep:
+                tp = Wp.loc[(Wp["T"] - x).abs() <= 0.6, "momento"]
+                cuando = f" (a las {a_loc(tp.iloc[0]):%H:%M} local del período anterior)" if len(tp) else ""
+                lin = "MNM" if minimo else "MAX"
+                nota_rep = (f"Coincide con la {nom} de las últimas 24 h{cuando}, fuera del bloque de la {el}: probable lectura de "
+                            f"«T 24H {lin}» en vez de «T 12H {lin}» en la pantalla de la estación, o lectura después de las {t:%H} UTC "
+                            f"(la ventana de 12 h ya se corrió). ")
+            else:
+                nota_rep = ""
             add("SEXT", 2 if nunca or abs(d) > 0.5 else 1,
                 (f"{el} {x} °C: la estación automática nunca {'bajó' if minimo else 'subió'} a ese valor en el período ({periodo} local); " if nunca
                  else f"{el} {x} °C, pero ") + f"la {nom} real fue {real:.1f} °C ({fuente}), cerca de las {horas_real}. " + nota_rep +
