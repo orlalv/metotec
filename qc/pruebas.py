@@ -246,8 +246,29 @@ def saltos(D):
             dt = pd.Series(t).diff().dt.total_seconds().div(60).to_numpy()
             s1, s2 = LIMITES_.salto(v); grande = LIMITES_.escalon_error(v)
             peor = None
+            # meseta: escalón de ida, escalón de vuelta (sentido contrario) dentro de MESETA_H y vuelta al nivel de antes;
+            # todo el tramo del medio queda desplazado al menos medio umbral
+            cubiertos = set()
             for i in range(1, len(x)):
-                if not dt[i] <= lim_dt:
+                if not dt[i] <= lim_dt or abs(x[i] - x[i - 1]) <= s1:
+                    continue
+                d1, base = x[i] - x[i - 1], x[i - 1]
+                for j in range(i + 1, len(x)):
+                    if (t[j] - t[i]) / np.timedelta64(1, "h") > LIMITES_.MESETA_H:
+                        break
+                    if j - i >= 2 and dt[j] <= lim_dt and abs(x[j] - x[j - 1]) > s1 and (x[j] - x[j - 1]) * d1 < 0 and abs(x[j] - base) < s1 / 2:
+                        tramo = x[i:j]
+                        if np.all(np.abs(tramo - base) >= s1 / 2):
+                            desp = float(np.median(tramo) - base); dur = (t[j - 1] - t[i]) / np.timedelta64(1, "m") + 1
+                            niv = 2 if abs(desp) > s2 or np.ptp(tramo) == 0 else 1
+                            c = (4, niv, i, "salto", base,
+                                 f"meseta: de {pd.Timestamp(t[i]):%H:%M} a {pd.Timestamp(t[j - 1]):%H:%M} ({dur:.0f} min) quedó desplazada {desp:+.1f} y volvió a {x[j]:.1f}; valor esperado ≈ {base:.1f}")
+                            if peor is None or c[0] > peor[0] or (c[0] == peor[0] and abs(desp) > abs(x[peor[2]] - x[peor[2] - 1])):
+                                peor = c
+                            cubiertos.update({i, j})
+                        break
+            for i in range(1, len(x)):
+                if not dt[i] <= lim_dt or i in cubiertos:
                     continue
                 d1 = x[i] - x[i - 1]
                 if abs(d1) <= s1:

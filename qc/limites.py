@@ -56,6 +56,8 @@ PICO_HORARIO = {"T": 6, "Td": 8, "HR": 30, "P_est": 3, "P_mar": 3}
 # PEGADO: horas sin ningún cambio. La HR saturada (≥ 97 %) con niebla o lluvia no cuenta.
 PEGADO_H = {"T": 3, "Td": 3, "P_est": 3, "HR": 10}
 HR_SATURADA = 97
+# MESETA: escalón que vuelve al nivel de antes dentro de estas horas (tramo desplazado = falla, como un valor aislado largo)
+MESETA_H = 6
 
 
 def salto(v):
