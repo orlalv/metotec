@@ -1,0 +1,13 @@
+name: Firma agua sondeo portal
+on:
+  push:
+    branches: [analisis-firma-agua]
+    paths: [".github/workflows/firma-agua-sondeo.yml", "qc/firma_agua_sondeo_portal.py"]
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env: { DMC_USUARIO: "${{ secrets.DMC_USUARIO }}", DMC_TOKEN: "${{ secrets.DMC_TOKEN }}" }
+        run: python qc/firma_agua_sondeo_portal.py
