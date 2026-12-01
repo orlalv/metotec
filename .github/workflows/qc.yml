@@ -55,7 +55,8 @@ jobs:
           git config user.email "contacto.metotec@gmail.com"
           git add -A
           git commit -q -m "datos $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
-          git push -q origin datos
+          for i in 1 2 3 4 5 6; do git push -q origin datos && exit 0; git pull -q --rebase -X ours origin datos || git rebase --abort; sleep $((RANDOM % 15 + 5)); done
+          exit 1
 
   # Cadena: el cron de GitHub es poco confiable, así que cada ejecución deja lanzada la siguiente (cada 10 minutos).
   siguiente:
