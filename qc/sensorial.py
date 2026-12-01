@@ -504,6 +504,13 @@ def codificacion(o):
             add("C38", 1, f"St con base a {h_:g} m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían {h_ / 3.281:.0f} m")
         elif C_ in (5, 6, 8, 9, 10) and h_ > 3000:
             add("C39", 1, f"{NOM_C.get(C_, C_)} con base a {h_:g} m: muy alta para una nube baja. Si el dato viene del cielómetro (en pies) serían {h_ / 3.281:.0f} m")
+    # C61 · racha informada que no supera al viento medio en 10 kt (norma de cifrado: solo se informa si lo supera en 10 kt o más)
+    rch, ffm = (o.get("Racha") or {}).get("fmfm"), v(o, "VTO", "ff")
+    if isinstance(rch, (int, float)) and ffm is not None and rch > 0:
+        if rch <= ffm:
+            add("C61", 2, f"racha {rch:g} kt no supera al viento medio ({ffm:g} kt): la racha debe ser mayor que el viento medio")
+        elif rch - ffm < 10:
+            add("C61", 1, f"racha {rch:g} kt con viento medio {ffm:g} kt: supera al medio en solo {rch - ffm:g} kt; se informa solo si lo supera en 10 kt o más")
     # C60 · campo cruzado: un valor copiado en la casilla de otra variable (HR = Td, QFF = QFE en estaciones bajas)
     HRc, QFEc, QFFc = v(o, "HR"), v(o, "QFE"), v(o, "QFF")
     if HRc is not None and Td is not None and HRc == Td and HRc < 40 and Td > 3 and Ts is not None and abs(hr_de(Ts, Td) - HRc) > 15:

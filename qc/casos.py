@@ -270,6 +270,17 @@ def prueba_txam_leida_de_24h():
         FALLAS.append(f"SEXT: TxAM 31.2 (máxima de ayer) debía decir «T 24H» y la real 18.4 → {[x['msg'] for x in r]}")
 
 
+def prueba_racha_contra_viento_medio():
+    """C61: racha 15 kt con viento medio 12 kt no corresponde (debe superarlo en 10 kt); racha 25 con 12, sí."""
+    t = pd.Timestamp("2026-11-12 18:00")
+    o = obs(Ts=20.0, Td=10.0, HR=52, VTO=(200, 12)); o["Racha"] = {"fmfm": 15}
+    if not any(x["regla"] == "C61" for x in S.revisar("230001", {t: o}, None, horas=1)):
+        FALLAS.append("C61: racha 15 con medio 12 debía avisar")
+    o = obs(Ts=20.0, Td=10.0, HR=52, VTO=(200, 12)); o["Racha"] = {"fmfm": 25}
+    if any(x["regla"] == "C61" for x in S.revisar("230001", {t: o}, None, horas=1)):
+        FALLAS.append("C61: racha 25 con medio 12 no debía avisar")
+
+
 def prueba_tiempo_pasado_sin_hora_propia():
     """E10: el ww y el METAR de la propia hora son tiempo presente: no cuentan para W1 W2. Intermedias 3 h, principales 6 h."""
     t = pd.Timestamp("2026-11-13 09:00")
