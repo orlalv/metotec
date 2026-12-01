@@ -6,6 +6,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy netCDF4
-      - name: Rancagua 340045, máximas 14, 15 y 16-12-2022 (esperado: solo el 15 marca)
+      - name: Rancagua 340045, máximas 14, 15 y 16-12-2022 (se espera que solo marque el 15)
         run: |
           for d in 2022-12-14 2022-12-15 2022-12-16; do python qc/incendios_hist.py -34.17222 -70.77611 ${d}T19:00 3 5; done
