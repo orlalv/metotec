@@ -1,0 +1,17 @@
+{
+"o|270001|2026-11-15 00:00|SEXF": {
+"msg": "Se dio una máxima AM (22.3 °C a las 19:01), más alta que la de la tarde (22.0 °C), y no se ingresó. Debería ir: Tmax AM 22.3 °C a las 19:01",
+"t": "2026-11-16T11:28:45",
+"v": "resuelto"
+},
+"o|330021|2026-11-15 15:00|E10": {
+"msg": "tiempo pasado: en las 3 h anteriores hubo llovizna (-DZ en el METAR de las 13 UTC), que corresponde a W 5, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 5, W2 2",
+"t": "2026-11-16T11:49:42",
+"v": "resuelto"
+},
+"o|330021|2026-11-15 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo llovizna (-DZ en el METAR de las 13 UTC), que corresponde a W 5, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 5, W2 2",
+"t": "2026-11-16T11:49:40",
+"v": "resuelto"
+}
+}

@@ -1,0 +1,102 @@
+{
+"a|400013|2026-11-13 06:59|episodio|barómetro": {
+"msg": "",
+"t": "2026-11-17T17:27:23",
+"v": "omitir"
+},
+"b|2026-11-13|Desierto de Atacama, Caldera Ad.|rr24": {
+"msg": "Agua caída 24 h del boletín S/P; el pluviómetro automático sumó 0.2 mm de 12 a 12 UTC. Debería ir: 0.2 mm (según la estación automática).",
+"t": "2026-11-13T17:10:16",
+"v": "omitir"
+},
+"o|330020|2026-11-13 04:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-11-13T18:44:09",
+"v": "omitir"
+},
+"o|330020|2026-11-13 05:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-11-13T18:44:07",
+"v": "omitir"
+},
+"o|330020|2026-11-13 07:00|1673": {
+"msg": "RAPIDEZ MEDIA  debe ser Menor  a 10 nudos que RACHA del Viento   o  Rapidez Media = 0 (calma)",
+"t": "2026-11-13T18:44:04",
+"v": "omitir"
+},
+"o|330020|2026-11-13 07:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-11-13T18:44:06",
+"v": "omitir"
+},
+"o|330031|2026-11-13 00:00|SEXT": {
+"msg": "Tmax PM 17.3 °C, pero la máxima real fue 17.6 °C (según la extrema de la estación), cerca de las 15:33, 15:46. Debería ir: 17.6 °C a las 15:33 o 15:46 (el minutario empata en esas horas)",
+"t": "2026-11-16T11:28:38",
+"v": "resuelto"
+},
+"o|330163|2026-11-13 14:00|C41": {
+"msg": "HR 42 %: con Ts 28.9 °C y Td 15.9 °C corresponde 45 %. Si la HR es correcta, el Td sería 14.7 °C; si el Td es correcto, debería ir HR 45 %",
+"t": "2026-11-13T14:56:14",
+"v": "resuelto"
+},
+"o|430009|2026-11-13 13:00|C41": {
+"msg": "HR 59 %: con Ts 14.2 °C y Td 7.1 °C corresponde 62 %. Si la HR es correcta, el Td sería 6.3 °C; si el Td es correcto, debería ir HR 62 %",
+"t": "2026-11-13T14:56:43",
+"v": "resuelto"
+},
+"o|510005|2026-11-13 00:00|SEXT": {
+"msg": "Tmax PM 15.5 °C, pero la máxima real fue 15.9 °C (según la extrema de la estación), cerca de las 19:07. Debería ir: 15.9 °C a las 19:07",
+"t": "2026-11-16T11:28:38",
+"v": "resuelto"
+},
+"o|530005|2026-11-13 11:00|E20": {
+"msg": "QNH 1015.8 hPa: la secuencia de las horas vecinas esperaba ~1013.5 hPa. Parece un dígito cambiado (1015.8 en vez de 1013.8). Debería ir: 1013.8 hPa",
+"t": "2026-11-13T15:14:44",
+"v": "resuelto"
+},
+"o|950001|2026-11-13 00:00|3117": {
+"msg": "Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",
+"t": "2026-11-13T19:36:01",
+"v": "omitir"
+},
+"o|950001|2026-11-13 00:00|SEXH": {
+"msg": "Tmin PM con hora 08:14 del 12/11: queda fuera del período de la mínima (09:00–21:00 local). La mínima real fue -0.5 °C cerca de las 09:02, 09:41. Debería ir: 09:02 o 09:41",
+"t": "2026-11-16T11:28:43",
+"v": "resuelto"
+},
+"o|950001|2026-11-13 00:00|SEXT": {
+"msg": "Tmin PM -2.1 °C: la estación automática nunca bajó a ese valor en el período (09:00–21:00 local); la mínima real fue -0.5 °C (según el minutario), cerca de las 09:02, 09:41. Parece la mínima del período anterior (Tmin AM) repetida en la Tmin PM. Debería ir: -0.5 °C a las 09:02 o 09:41 (el minutario empata en esas horas)",
+"t": "2026-11-16T11:28:37",
+"v": "resuelto"
+},
+"o|950001|2026-11-13 06:00|3117": {
+"msg": "Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",
+"t": "2026-11-13T19:35:58",
+"v": "omitir"
+},
+"o|950001|2026-11-13 09:00|3117": {
+"msg": "Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",
+"t": "2026-11-13T19:35:59",
+"v": "omitir"
+},
+"o|950001|2026-11-13 12:00|C10": {
+"msg": "chubasco (ww 84) sin nubes que lo den: CL 6 y ninguna capa de Cu, TCu, Cb ni Sc",
+"t": "2026-11-13T18:18:43",
+"v": "omitir"
+},
+"o|950001|2026-11-13 13:00|SPRE": {
+"msg": "el pluviómetro automático marcó 0.2 mm a las 12:41 (en los 20 min previos a la observación) y se informó METAR código 3 código 3: llovía al observar. Debería ir: precipitación en el METAR (RA, DZ o SHRA)",
+"t": "2026-11-13T17:28:09",
+"v": "omitir"
+},
+"o|950001|2026-11-13 14:00|SPRE": {
+"msg": "el pluviómetro automático marcó 0.2 mm a las 13:45 (en los 20 min previos a la observación) y se informó METAR código 3 BR: llovía al observar. Debería ir: precipitación en el METAR (RA, DZ o SHRA)",
+"t": "2026-11-13T17:28:00",
+"v": "omitir"
+},
+"o|950001|2026-11-13 15:00|C34": {
+"msg": "el METAR informa RA y el SYNOP ww 10 no tiene precipitación",
+"t": "2026-11-13T18:21:10",
+"v": "resuelto"
+}
+}
