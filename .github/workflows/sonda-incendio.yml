@@ -1,0 +1,9 @@
+name: sonda-incendio
+on: { push: { branches: [sonda-incendio] } }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy netCDF4
+      - run: python qc/focos_goes16.py -34.17222 -70.77611 2022-12-15 12 23 30
