@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-01T14:16:15+00:00",
+ "inicio": "2026-12-01T14:26:06+00:00",
  "errores": [
-  "modelo: lote 1: HTTP 503 {\"error\":true,\"reason\":\"The service is overloaded\"}; lote 2: HTTP 503 {\"reason\":\"The service is overloaded\",\"error\":true}; lote 3: HTTP 503 {\"error\":true,\"reason\":\"The service is overloaded\"}"
+  "modelo: lote 1: HTTP 503 {\"error\":true,\"reason\":\"The service is overloaded\"}; lote 2: HTTP 503 {\"error\":true,\"reason\":\"The service is overloaded\"}; lote 3: HTTP 503 {\"error\":true,\"reason\":\"The service is overloaded\"}"
  ],
  "estaciones": 136,
- "con_datos": 124,
- "registros": 4980,
- "desde": "2026-12-01 13:16:00",
- "hasta": "2026-12-01 14:10:00",
+ "con_datos": 127,
+ "registros": 5359,
+ "desde": "2026-12-01 13:26:00",
+ "hasta": "2026-12-01 14:20:00",
  "horas_archivadas": 2,
  "wrf": "sin corridas nuevas",
  "corridas": [
@@ -22,16 +22,16 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-01T14:00Z"
+  "ultima": "2026-12-01T14:10Z"
  },
  "externas": {
   "estaciones": 265,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-12-01T13:15:56Z",
-  "pp_archivadas": 8905,
-  "ta_archivadas": 8955,
-  "desviadas": 13,
+  "generado": "2026-12-01T14:25:49Z",
+  "pp_archivadas": 9126,
+  "ta_archivadas": 9179,
+  "desviadas": 14,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -43,14 +43,14 @@
  "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1876,
+ "ob_filas": 1961,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 499,
   "fallas": 0,
   "hallazgos": 335,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-11-30",
@@ -58,7 +58,7 @@
  ],
  "super": {
   "estaciones": 104,
-  "hallazgos": 42,
+  "hallazgos": 41,
   "kv": "200"
  },
  "historial": {
@@ -89,8 +89,8 @@
    "cuarentena": 4,
    "en_revision": 29,
    "operativa": 103,
-   "verde": 36,
-   "amarillo": 72,
+   "verde": 38,
+   "amarillo": 70,
    "rojo": 28,
    "listas_para_aprobar": 0
   },
@@ -98,12 +98,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 25,
+ "alertas": 15,
  "resumen": {
   "bien": 113,
-  "sospechoso": 6,
-  "erróneo": 8,
+  "sospechoso": 5,
+  "erróneo": 9,
   "sin datos": 9
  },
- "fin": "2026-12-01T14:23:01+00:00"
+ "fin": "2026-12-01T14:33:26+00:00"
 }
