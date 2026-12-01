@@ -2,28 +2,27 @@ name: Ocurrencia climatologica
 on:
   push:
     branches: [ocurrencia]
-    paths: [".github/workflows/ocurrencia.yml", "qc/ocurrencia.py"]
+    paths: [".github/workflows/ocurrencia.yml", "qc/ocurrencia.py", "qc/ocurrencia_metar.py"]
 permissions:
   contents: write
 jobs:
   oc:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q pandas numpy
-      - name: Esperar la descarga de ww (hasta 5 h, mínimo 45 estaciones)
+      - name: Esperar a que termine la descarga de ww (hasta 5,5 h)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for i in $(seq 1 60); do
-            n=$(gh api "repos/${{ github.repository }}/contents/ww?ref=datos" -q 'length' || echo 0)
-            pend=$(gh run list -R ${{ github.repository }} -b ww-hist -w ww-hist -s in_progress --json databaseId -q 'length'; gh run list -R ${{ github.repository }} -b ww-hist -w ww-hist -s queued --json databaseId -q 'length')
-            echo "estaciones con ww: $n · corridas pendientes: $(echo $pend | tr '\n' ' ')"
-            if [ "$n" -ge 48 ] || [ "$(echo $pend | tr -d ' 0\n')" = "" ]; then break; fi
+          for i in $(seq 1 66); do
+            p=$(gh run list -R ${{ github.repository }} -b ww-hist -w ww-hist --json status -q '[.[]|select(.status!="completed")]|length')
+            echo "corridas de ww-hist sin terminar: $p"
+            [ "$p" = "0" ] && break
             sleep 300
           done
       - name: Datos
@@ -31,7 +30,9 @@ jobs:
           git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
           cd datos && git sparse-checkout set ww && git checkout -q datos -- estaciones.json || true
       - name: Ocurrencia
-        run: python qc/ocurrencia.py --datos datos --salida datos/ocurrencia --estaciones datos/estaciones.json
+        run: |
+          python qc/ocurrencia.py --datos datos --salida datos/ocurrencia --estaciones datos/estaciones.json
+          cd qc && python ocurrencia_metar.py --datos ../datos --salida ../datos/ocurrencia --estaciones ../datos/estaciones.json
       - name: Guardar
         if: always()
         run: |
