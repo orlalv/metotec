@@ -2,14 +2,15 @@
 Fuente: historialDeCodificacion (SYNOP de cada día, público), decodificado con periodo.decodificar_synop.
 Uso: python qc/ww_hist.py RAIZ_DATOS COD [--desde 2016 --hasta 2025]
 Salida: RAIZ/ww/<cod>/<año>.csv.gz (SYNOP) y <año>_metar.csv.gz (METAR/SPECI: fenómenos, visibilidad, viento, racha, T, Td, QNH, nubes) con hora, ww, W1, W2, N, dd, ff, racha, VV, Ts, Td, Nh, CL, CM, CH, capa1 (tipo, altura). Reanuda: salta años ya hechos."""
-import argparse, sys, time, gzip, io, csv
+import argparse, re, sys, time, gzip, io, csv
 from datetime import date, timedelta
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import periodo as PE
 import sensorial as SEN
 
-COLS_M = ["hora", "tipo", "wx", "re", "vis", "dd", "ff", "VRB", "racha", "T", "Td", "Q", "nubes", "auto"]
+COLS_M = ["hora", "tipo", "wx", "re", "vis", "dd", "ff", "VRB", "racha", "T", "Td", "Q", "nubes", "auto", "tendencia", "msg"]
+RX_TEND = re.compile(r"\s(TEMPO|BECMG|NOSIG|RMK|FM\d{4}|TL\d{4}|AT\d{4})(\s|=|$)")
 COLS = ["hora", "ww", "W1", "W2", "N", "dd", "ff", "VRB", "racha", "VV", "Ts", "Td", "Nh", "CL", "CM", "CH", "C1", "h1"]
 
 
@@ -48,12 +49,14 @@ def main():
                         filas.append(fila(d.isoformat(), hh, x))
                 for hh, msg in m["metar"]:
                     try:
-                        x = PE.decodificar_metar(msg)
+                        cuerpo = RX_TEND.split(msg, maxsplit=1)[0]   # sin la tendencia (TEMPO/BECMG/NOSIG) ni RMK
+                        tend = msg[len(cuerpo):].strip()
+                        x = PE.decodificar_metar(cuerpo)
                     except Exception:
                         continue
                     metar.append([f"{d.isoformat()} {hh}", "SPECI" if msg.startswith("SPECI") else "METAR", " ".join(x["fen"]), " ".join(x["re"]), x.get("vis"),
                                   x.get("dd"), x.get("ff"), int(bool(x.get("vrb"))), x.get("fx"), x.get("T"), x.get("Td"), x.get("Q"),
-                                  " ".join(f"{a}{h}{c or ''}" for a, h, c in x["nubes"]), int(x["auto"])])
+                                  " ".join(f"{a}{h}{c or ''}" for a, h, c in x["nubes"]), int(x["auto"]), tend, msg.strip()])
             d += timedelta(days=1); time.sleep(o.pausa)
         if not filas and fallas > 300:
             print(o.cod, an, "sin respuesta del portal; se reintentará", flush=True); continue
