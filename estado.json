@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-01T05:56:25+00:00",
+ "inicio": "2026-12-01T06:06:09+00:00",
  "errores": [],
  "estaciones": 133,
- "con_datos": 125,
- "registros": 5205,
- "desde": "2026-12-01 04:55:01",
- "hasta": "2026-12-01 05:50:00",
+ "con_datos": 123,
+ "registros": 4617,
+ "desde": "2026-12-01 05:05:01",
+ "hasta": "2026-12-01 06:00:00",
  "horas_archivadas": 2,
  "modelo": 6384,
  "wrf": "sin corridas nuevas",
@@ -16,18 +16,18 @@
   "2026103012_ecmwf",
   "2026103012_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
   "imagenes": 68,
-  "ultima": "2026-12-01T05:40Z"
+  "ultima": "2026-12-01T05:50Z"
  },
  "externas": {
   "estaciones": 265,
   "con_vecinas": 109,
   "desactivadas": 0,
   "generado": "2026-12-01T05:15:52Z",
-  "pp_archivadas": 9060,
-  "ta_archivadas": 9110,
+  "pp_archivadas": 8887,
+  "ta_archivadas": 8936,
   "desviadas": 15,
   "kv_desvio": "200"
  },
@@ -37,13 +37,13 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 1,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3891,
+ "ob_filas": 869,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 488,
+  "observaciones": 500,
   "fallas": 0,
   "hallazgos": 318,
   "kv": "200",
@@ -75,31 +75,13 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 5,
-   "revisar": 23,
-   "sin_dato_con_lluvia": 7,
-   "ok": 92
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 279,
-   "imerg_pasos_nuevos": 10,
-   "externas": 331
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 5,
    "en_revision": 26,
    "operativa": 102,
-   "verde": 38,
-   "amarillo": 69,
+   "verde": 14,
+   "amarillo": 93,
    "rojo": 26,
    "listas_para_aprobar": 0
   },
@@ -107,12 +89,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 31,
+ "alertas": 40,
  "resumen": {
-  "bien": 109,
-  "sospechoso": 8,
-  "erróneo": 9,
+  "bien": 106,
+  "sospechoso": 10,
+  "erróneo": 10,
   "sin datos": 7
  },
- "fin": "2026-12-01T06:01:28+00:00"
+ "fin": "2026-12-01T06:10:59+00:00"
 }
