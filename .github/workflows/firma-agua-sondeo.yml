@@ -9,5 +9,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
-      - env: { DMC_USUARIO: "${{ secrets.DMC_USUARIO }}", DMC_TOKEN: "${{ secrets.DMC_TOKEN }}" }
+      - name: sondeo
         run: python qc/firma_agua_sondeo_portal.py

@@ -1,30 +1,28 @@
-"""Sondeo del portal (RE3017/RE5006): envía el formulario y muestra qué devuelve (enlaces de descarga, formato)."""
-import re, html, requests
+"""Sondeo: rutas /application/datos/ del portal para minutarios EMA (como getDatosSaclim)."""
+import re, html, requests, io, zipfile
 B = "https://climatologia.meteochile.gob.cl"
 s = requests.Session(); s.headers["User-Agent"] = "Mozilla/5.0"
-def csrf(prod):
-    h = s.get(f"{B}/application/requerimiento/producto/{prod}", timeout=60).text
-    return re.search(r'name="csrf"[^>]*value="([^"]+)"|value="([^"]+)"[^>]*name="csrf"', h).group(1) or ""
-def mostrar(r, tag):
-    ct = r.headers.get("content-type", ""); print(f"== {tag} -> {r.status_code} {ct} {len(r.content)}B url={r.url}")
-    print("   CD:", r.headers.get("content-disposition"))
-    if "html" in ct:
-        h = r.text
-        for a in sorted(set(re.findall(r'href="([^"]+)"', h))):
-            a = html.unescape(a)
-            if any(k in a.lower() for k in ("descarga", "csv", "zip", "minut", "re3017", "re5006", "download", "archivo", "datos")):
-                print("   A", a)
-        for f in re.findall(r"<form[^>]*>", h): print("   FORM", html.unescape(f))
-        for i in re.findall(r"<(?:input|select|option)[^>]*>", h)[:60]: print("   IN", html.unescape(i)[:160])
-        m = re.search(r"<main.*?</main>|<div class=\"container.*", h, re.S)
-        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)); i = txt.find("Estaci"); print("   TXT", txt[-2500:])
-    else:
-        print("   HEAD", r.content[:800])
-c = csrf("RE3017")
-r = s.post(f"{B}/application/requerimiento/procesaFormularioEstacion/RE3017", data={"codigo": "330020", "csrf": c, "send": "Generar"}, timeout=180)
-mostrar(r, "RE3017 330020")
-c = csrf("RE5006")
-for f in ("10-07-2025", "2025-07-10", "10/07/2025"):
-    r = s.post(f"{B}/application/requerimiento/procesaFormularioEstacionFecha/RE5006", data={"codigo": "330020", "fecha": f, "csrf": c, "send": "Generar"}, timeout=180)
-    mostrar(r, "RE5006 " + f)
-    if "html" not in r.headers.get("content-type", ""): break
+for p in ["/application/historico/datosHistoricosEma/330020", "/application/diario/datosDiariosEstacionAutomatica/330020/2025/07/10"]:
+    h = s.get(B + p, timeout=60).text
+    print("==", p)
+    for a in sorted(set(re.findall(r"""(?:href|src|action|url)\s*[=:]\s*["']([^"']+)""", h))):
+        a = html.unescape(a)
+        if "datos" in a.lower() and "producto" not in a: print("  L", a)
+    for m in sorted(set(re.findall(r"/application/datos/[A-Za-z]+[^\"'<> ]*", h))): print("  D", html.unescape(m))
+    i = h.find("descargaDatos"); print("  FRAG", re.sub(r"\s+", " ", html.unescape(h[i-200:i+3000])) if i > 0 else "-")
+def prueba(u):
+    try:
+        q = s.get(B + u, timeout=120)
+    except Exception as e:
+        print("ERR", u, e); return
+    tipo = q.headers.get("content-type", ""); print(f"-- {u} -> {q.status_code} {tipo} {len(q.content)}B")
+    if q.content[:2] == b"PK":
+        z = zipfile.ZipFile(io.BytesIO(q.content))
+        for n in z.namelist()[:3]:
+            t = z.read(n).decode("utf-8", "replace").splitlines(); print("   ZIP", n, len(t), "líneas"); print("   ", t[:4])
+    elif "html" not in tipo: print("   ", q.content[:300])
+for v in ("AguaCaida", "Agua6Horas", "AguaCaidaDelMinuto", "Precipitacion", "Temperatura"):
+    prueba(f"/application/datos/getDatosSaclim/330020_2025_{v}_")
+for f in ("getDatosEma", "getDatosMinutarios", "getDatosEmaMinutarios", "getDatosMinutariosEma", "getDatosHistoricosEma", "getDatosEmaMensual"):
+    for suf in ("/330020_2025_07_", "/330020_2025_AguaCaida_", "/330020_2025_"):
+        prueba(f"/application/datos/{f}{suf}")
