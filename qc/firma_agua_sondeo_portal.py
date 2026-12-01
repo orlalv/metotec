@@ -1,33 +1,30 @@
-"""Sondeo del portal de climatología (RE3017/RE5006): forma de descarga de minutarios. Imprime formularios, scripts y prueba URLs."""
-import os, re, requests
+"""Sondeo del portal (RE3017/RE5006): envía el formulario y muestra qué devuelve (enlaces de descarga, formato)."""
+import re, html, requests
 B = "https://climatologia.meteochile.gob.cl"
 s = requests.Session(); s.headers["User-Agent"] = "Mozilla/5.0"
-u, t = os.environ.get("DMC_USUARIO", ""), os.environ.get("DMC_TOKEN", "")
-def ver(path, **kw):
-    try:
-        r = s.get(B + path, timeout=60, **kw)
-    except Exception as e:
-        print("ERR", path, e); return None
-    ct = r.headers.get("content-type", "")
-    print(f"== {path} -> {r.status_code} {ct} {len(r.content)}B")
-    return r
-for p in ["/application/requerimiento/producto/RE3017", "/application/requerimiento/producto/RE5006"]:
-    r = ver(p)
-    if not r: continue
-    h = r.text
-    for m in re.findall(r"<form[^>]*>", h, re.I): print("FORM", m)
-    for m in re.findall(r"<(?:input|select|button)[^>]*>", h, re.I): print("IN", m[:200])
-    for m in re.findall(r"<script[^>]*src=\"([^\"]+)\"", h, re.I): print("JS", m)
-    for blk in re.findall(r"<script[^>]*>(.*?)</script>", h, re.S | re.I):
-        if any(k in blk for k in ("ajax", "url", "href", "location", "submit", "fetch", "RE3017", "RE5006")):
-            print("SCRIPT>>", re.sub(r"\s+", " ", blk)[:3000])
-    i = h.find("Estaci"); print("FRAG", re.sub(r"\s+", " ", h[max(0, i-1500):i+4000]))
-# rutas candidatas
-for p in ["/application/productos/datosMinutariosMensuales/330020/2025/7",
-          "/application/productos/RE3017/330020/2025/7",
-          "/application/requerimiento/descarga/RE3017?codigo=330020&anio=2025&mes=7",
-          "/application/servicios/getDatosMinutariosEma/330020/2025/7",
-          "/application/servicios/getDatosEmaMinutarios/330020/2025/7",
-          "/application/servicios/getDatosRecientesEma/330020/2025/7/10"]:
-    r = ver(p, params={"usuario": u, "token": t})
-    if r is not None: print("   ", re.sub(r"\s+", " ", r.text[:300]))
+def csrf(prod):
+    h = s.get(f"{B}/application/requerimiento/producto/{prod}", timeout=60).text
+    return re.search(r'name="csrf"[^>]*value="([^"]+)"|value="([^"]+)"[^>]*name="csrf"', h).group(1) or ""
+def mostrar(r, tag):
+    ct = r.headers.get("content-type", ""); print(f"== {tag} -> {r.status_code} {ct} {len(r.content)}B url={r.url}")
+    print("   CD:", r.headers.get("content-disposition"))
+    if "html" in ct:
+        h = r.text
+        for a in sorted(set(re.findall(r'href="([^"]+)"', h))):
+            a = html.unescape(a)
+            if any(k in a.lower() for k in ("descarga", "csv", "zip", "minut", "re3017", "re5006", "download", "archivo", "datos")):
+                print("   A", a)
+        for f in re.findall(r"<form[^>]*>", h): print("   FORM", html.unescape(f))
+        for i in re.findall(r"<(?:input|select|option)[^>]*>", h)[:60]: print("   IN", html.unescape(i)[:160])
+        m = re.search(r"<main.*?</main>|<div class=\"container.*", h, re.S)
+        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)); i = txt.find("Estaci"); print("   TXT", txt[-2500:])
+    else:
+        print("   HEAD", r.content[:800])
+c = csrf("RE3017")
+r = s.post(f"{B}/application/requerimiento/procesaFormularioEstacion/RE3017", data={"codigo": "330020", "csrf": c, "send": "Generar"}, timeout=180)
+mostrar(r, "RE3017 330020")
+c = csrf("RE5006")
+for f in ("10-07-2025", "2025-07-10", "10/07/2025"):
+    r = s.post(f"{B}/application/requerimiento/procesaFormularioEstacionFecha/RE5006", data={"codigo": "330020", "fecha": f, "csrf": c, "send": "Generar"}, timeout=180)
+    mostrar(r, "RE5006 " + f)
+    if "html" not in r.headers.get("content-type", ""): break
