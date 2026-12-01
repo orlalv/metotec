@@ -1,0 +1,36 @@
+name: Firma del agua (análisis, sin alertas)
+on:
+  push:
+    branches: [analisis-firma-agua]
+    paths: [".github/workflows/firma-agua.yml", "qc/firma_agua_*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: firma-agua
+  cancel-in-progress: false
+jobs:
+  descarga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pandas
+      - name: Rama de datos
+        run: git clone -q --depth 1 --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+      - name: Descargar
+        env:
+          DMC_USUARIO: ${{ secrets.DMC_USUARIO }}
+          DMC_TOKEN: ${{ secrets.DMC_TOKEN }}
+        run: python qc/firma_agua_descarga.py --datos datos --plan qc/firma_agua_plan.json --minutos 160
+      - name: Guardar
+        if: always()
+        run: |
+          cd datos
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add -A firma_agua
+          git commit -q -m "firma del agua: lluvia histórica $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin datos && git push -q origin datos && break; sleep 5; done
