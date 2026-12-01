@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-01T13:56:04+00:00",
+ "inicio": "2026-12-01T14:06:24+00:00",
  "errores": [
-  "modelo: lote 1: HTTP 503 {\"error\":true,\"reason\":\"The service is overloaded\"}; lote 2: HTTP 503 {\"reason\":\"The service is overloaded\",\"error\":true}; lote 3: HTTP 503 {\"reason\":\"The service is overloaded\",\"error\":true}"
+  "modelo: lote 1: HTTP 503 {\"error\":true,\"reason\":\"The service is overloaded\"}; lote 2: HTTP 503 {\"error\":true,\"reason\":\"The service is overloaded\"}; lote 3: HTTP 503 {\"reason\":\"The service is overloaded\",\"error\":true}"
  ],
  "estaciones": 136,
- "con_datos": 127,
- "registros": 5363,
- "desde": "2026-12-01 12:55:01",
- "hasta": "2026-12-01 13:50:00",
+ "con_datos": 124,
+ "registros": 4457,
+ "desde": "2026-12-01 13:06:00",
+ "hasta": "2026-12-01 14:00:00",
  "horas_archivadas": 2,
  "wrf": "sin corridas nuevas",
  "corridas": [
@@ -19,19 +19,19 @@
   "2026120100_ecmwf",
   "2026120100_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-01T13:40Z"
+  "ultima": "2026-12-01T13:50Z"
  },
  "externas": {
   "estaciones": 265,
   "con_vecinas": 109,
   "desactivadas": 0,
   "generado": "2026-12-01T13:15:56Z",
-  "pp_archivadas": 9079,
-  "ta_archivadas": 9130,
-  "desviadas": 16,
+  "pp_archivadas": 8905,
+  "ta_archivadas": 8955,
+  "desviadas": 13,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -50,7 +50,7 @@
   "fallas": 0,
   "hallazgos": 336,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-11-30",
@@ -82,15 +82,15 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "200"
+  "lluvia_obs": "sin cambios"
  },
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
    "en_revision": 29,
    "operativa": 103,
-   "verde": 38,
-   "amarillo": 70,
+   "verde": 12,
+   "amarillo": 96,
    "rojo": 28,
    "listas_para_aprobar": 0
   },
@@ -101,9 +101,9 @@
  "alertas": 25,
  "resumen": {
   "bien": 112,
-  "sospechoso": 6,
-  "erróneo": 9,
+  "sospechoso": 7,
+  "erróneo": 8,
   "sin datos": 9
  },
- "fin": "2026-12-01T14:03:14+00:00"
+ "fin": "2026-12-01T14:13:11+00:00"
 }
