@@ -2,13 +2,13 @@ name: Simulacion QC
 on:
   push:
     branches: [simulacion-qc]
-    paths: [".github/workflows/simulacion-qc.yml", "qc/prueba_simulada.py"]
+    paths: [".github/workflows/simulacion-qc.yml", "qc/prueba_simulada_red.py"]
 permissions:
   contents: write
 jobs:
   sim:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,9 +18,9 @@ jobs:
       - name: Datos minutarios
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
-          cd datos && git sparse-checkout set ema/2026/11 clima_ref && git checkout -q datos -- estaciones.json || true
+          cd datos && git sparse-checkout set ema/2026/11 ob/2026/11 clima_ref && git checkout -q datos -- estaciones.json || true
       - name: Simular
-        run: python qc/prueba_simulada.py --datos datos --dias 2026-11-10:2026-11-24 --n 300 --salida datos/simulacion
+        run: python qc/prueba_simulada_red.py --datos datos --aprende 2026-11-10:2026-11-16 --ensayo 2026-11-17:2026-11-28 --n 600 --salida datos/simulacion
       - name: Guardar
         if: always()
         run: |
