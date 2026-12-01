@@ -8,7 +8,7 @@ Archivo: <datos>/ema/AAAA/MM/DD/HH.csv.gz (hora UTC de inicio), una fila por est
 Resultados: qc_ultimo.json; si hay credenciales de Cloudflare se suben al KV (clave "qc/ultimo").
 """
 import argparse, json, os, sys, traceback
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -584,6 +584,20 @@ def main():
             estado["reputacion"] = REP.correr(a.datos, subir=subir_kv)
         except Exception:
             estado["errores"].append(f"reputacion: {traceback.format_exc(limit=2)}")
+    try:   # nivel 9 · archivo de las marcas del equipo (Resuelto, Falsa alarma, Omitir, Real) para medir el desempeño de cada regla
+        hoy = datetime.now(timezone.utc).date(); n = 0
+        atras = 4 if (Path(a.datos) / "rev").exists() else 30      # la primera vez se recupera el último mes
+        for k in range(atras):
+            dia = (hoy - timedelta(days=k)).isoformat()
+            R = leer_kv(f"qc/rev/{dia}")
+            if R:
+                f = Path(a.datos) / "rev" / dia[:4] / f"{dia}.json"; f.parent.mkdir(parents=True, exist_ok=True)
+                txt = json.dumps(R, ensure_ascii=False, sort_keys=True, indent=0)
+                if not f.exists() or f.read_text(encoding="utf-8") != txt:
+                    f.write_text(txt, encoding="utf-8"); n += 1
+        estado["marcas_archivadas"] = n
+    except Exception:
+        estado["errores"].append(f"marcas: {traceback.format_exc(limit=2)}")
     txt = json.dumps(res, ensure_ascii=False, default=str)
     Path(a.salida).write_text(txt, encoding="utf-8")
     estado["kv"] = subir_kv("qc/ultimo", txt)
