@@ -1,35 +1,32 @@
 {
  "version": "0.1",
- "inicio": "2026-12-01T11:05:57+00:00",
+ "inicio": "2026-12-01T11:16:15+00:00",
  "errores": [],
- "estaciones": 135,
+ "estaciones": 108,
  "con_datos": 123,
- "registros": 4191,
- "desde": "2026-12-01 10:05:01",
- "hasta": "2026-12-01 11:00:00",
+ "registros": 4806,
+ "desde": "2026-12-01 10:16:00",
+ "hasta": "2026-12-01 11:10:00",
  "horas_archivadas": 2,
  "modelo": 6480,
- "wrf": "sin corridas nuevas",
- "corridas": [
-  "2026103000_ecmwf",
-  "2026103000_gfs",
-  "2026103012_ecmwf",
-  "2026103012_gfs",
-  "2026120100_gfs"
+ "wrf": "corridas nuevas",
+ "nuevas": [
+  "2026120100_ecmwf"
  ],
- "wrf_ref": 749,
+ "fallas": 27,
+ "wrf_ref": 642,
  "satelite": {
-  "imagenes": 69,
-  "ultima": "2026-12-01T10:50Z"
+  "imagenes": 70,
+  "ultima": "2026-12-01T11:00Z"
  },
  "externas": {
   "estaciones": 265,
   "con_vecinas": 108,
   "desactivadas": 0,
-  "generado": "2026-12-01T10:16:09Z",
-  "pp_archivadas": 8746,
-  "ta_archivadas": 8794,
-  "desviadas": 16,
+  "generado": "2026-12-01T11:15:56Z",
+  "pp_archivadas": 8906,
+  "ta_archivadas": 8957,
+  "desviadas": 17,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -41,10 +38,10 @@
  "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1491,
+ "ob_filas": 1495,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 469,
+  "observaciones": 456,
   "fallas": 0,
   "hallazgos": 328,
   "kv": "200",
@@ -56,7 +53,7 @@
  ],
  "super": {
   "estaciones": 103,
-  "hallazgos": 52,
+  "hallazgos": 49,
   "kv": "200"
  },
  "historial": {
@@ -87,8 +84,8 @@
    "cuarentena": 4,
    "en_revision": 29,
    "operativa": 102,
-   "verde": 12,
-   "amarillo": 95,
+   "verde": 11,
+   "amarillo": 96,
    "rojo": 28,
    "listas_para_aprobar": 0
   },
@@ -96,12 +93,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 39,
+ "alertas": 41,
  "resumen": {
   "bien": 107,
   "sospechoso": 10,
   "erróneo": 9,
   "sin datos": 9
  },
- "fin": "2026-12-01T11:10:31+00:00"
+ "fin": "2026-12-01T11:25:05+00:00"
 }
