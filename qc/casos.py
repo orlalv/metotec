@@ -281,6 +281,25 @@ def prueba_racha_contra_viento_medio():
         FALLAS.append("C61: racha 25 con medio 12 no debía avisar")
 
 
+def prueba_nubosidad_salto_y_oscilacion():
+    """E21: N 8 → 0 en una hora sin fenómeno; E22: 8 → 0 → 8 (valor aislado) y 8 7 8 6 0 0 8 (oscila). Con niebla que se disipa, no avisa."""
+    t = pd.Timestamp("2026-11-12 18:00")
+    h = lambda k: t - pd.Timedelta(hours=k)
+    r = S.revisar("330020", {h(1): obs(N=8, ww=2), t: obs(N=0, ww=2)}, None, horas=1)
+    if not any(x["regla"] == "E21" for x in r):
+        FALLAS.append(f"E21: N 8 → 0 debía avisar → {[x['regla'] for x in r]}")
+    r = S.revisar("330020", {h(1): obs(N=8, ww=45, VV=200), t: obs(N=0, ww=2, VV=10000)}, None, horas=1)
+    if any(x["regla"] == "E21" for x in r):
+        FALLAS.append("E21: niebla que se disipa (8 → 0 con VV 200 → 10000) no debía avisar")
+    r = S.revisar("330020", {h(2): obs(N=8, ww=2), h(1): obs(N=0, ww=2), t: obs(N=8, ww=2)}, None, horas=1)
+    if not any(x["regla"] == "E22" for x in r):
+        FALLAS.append(f"E22: 8 → 0 → 8 debía avisar → {[x['regla'] for x in r]}")
+    sec = [8, 7, 8, 6, 0, 0, 8]
+    r = S.revisar("330020", {h(6 - i): obs(N=n, ww=2) for i, n in enumerate(sec)}, None, horas=1)
+    if not any(x["regla"] in ("E21", "E22") for x in r):
+        FALLAS.append(f"E22: secuencia {sec} debía avisar → {[x['regla'] for x in r]}")
+
+
 def prueba_tiempo_pasado_sin_hora_propia():
     """E10: el ww y el METAR de la propia hora son tiempo presente: no cuentan para W1 W2. Intermedias 3 h, principales 6 h."""
     t = pd.Timestamp("2026-11-13 09:00")

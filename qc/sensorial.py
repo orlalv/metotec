@@ -754,6 +754,26 @@ def evolucion(t, o, hist, A=None):
                 add("E07", 1, f"ww 01 (las nubes se disuelven) pero N subió de {Na} a {N}")
             if ww == 3 and N < Na:
                 add("E08", 1, f"ww 03 (las nubes se forman) pero N bajó de {Na} a {N}")
+        # E21 · salto brusco de nubosidad en una hora (8 → 0, 0 → 8, 7 → 1…) sin fenómeno que lo explique
+        n_ok = lambda x: x is not None and 0 <= x <= 8
+        if n_ok(N) and n_ok(Na) and abs(N - Na) >= 6:
+            fen = lambda w: w is not None and (w in PRECIP or 40 <= w <= 49 or w == 10 or 20 <= w <= 29)
+            cambio_vv = VV is not None and VVa not in (None, 0) and abs(VV - VVa) / VVa > 0.5
+            if not (fen(ww) or fen(wa) or cambio_vv or (ww == 1 and N < Na) or (ww == 3 and N > Na)):
+                add("E21", 1, f"la nubosidad pasó de N {Na} a N {N} en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas")
+        # E22 · nubosidad que va y vuelve (8 → 0 → 8) o que oscila varias veces seguidas
+        ant2 = hist.get(t - pd.Timedelta(hours=2))
+        N2 = v(ant2, "N") if ant2 else None
+        if n_ok(N2) and n_ok(Na) and n_ok(N) and abs(Na - N2) >= 5 and abs(Na - N) >= 5 and abs(N - N2) <= 2:
+            add("E22", 1, f"N {Na} a las {(t - pd.Timedelta(hours=1)):%H} UTC entre N {N2} y N {N}: la hora anterior parece un valor aislado de nubosidad")
+        else:
+            serie_n = [v(hist.get(t - pd.Timedelta(hours=k)), "N") if hist.get(t - pd.Timedelta(hours=k)) else None for k in range(6, -1, -1)]
+            serie_n = [x for x in serie_n if n_ok(x)]
+            if len(serie_n) >= 5:
+                d = [b - a for a, b in zip(serie_n, serie_n[1:])]
+                vueltas = sum(1 for x, y in zip(d, d[1:]) if x * y < 0 and abs(x) >= 3 and abs(y) >= 3)
+                if vueltas >= 3:
+                    add("E22", 1, f"la nubosidad oscila en las últimas horas ({' '.join(str(x) for x in serie_n)} octas) sin fenómeno que lo explique: revisar la secuencia")
         qa, qn = v(ant, "QFE"), v(o, "QFE")       # QFE: en estaciones altas el QFF depende de la temperatura
         if qa is not None and qn is not None and abs(qn - qa) > 2.5:
             add("E09", 1, f"QFE cambió {qn - qa:+.1f} hPa en una hora")
