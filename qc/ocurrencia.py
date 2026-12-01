@@ -59,17 +59,18 @@ def main():
     tot = D.groupby(["codigo", "anio", "mes"]).size().rename("n")
     fen = D.dropna(subset=["cat"]).groupby(["codigo", "anio", "mes", "cat"]).size().rename("k")
     casos = []
-    for (cod, anio, mes, cat), k in fen.items():
-        otros_all = fen.loc[cod].drop(index=anio, level=0, errors="ignore")
-        en_otros = otros_all.xs(cat, level=2, drop_level=False).sum() if cat in otros_all.index.get_level_values(2) else 0
-        n_otros_mes = tot.loc[cod].drop(index=anio, level=0, errors="ignore").xs(mes, level=1).sum() if mes in tot.loc[cod].index.get_level_values(1) else 0
-        try:
-            k_otros_mes = otros_all.xs((mes, cat), level=(1, 2)).sum()
-        except KeyError:
-            k_otros_mes = 0
-        anios_otros = tot.loc[cod].index.get_level_values(0).unique().drop(anio, errors="ignore").size
-        if anios_otros < 5:
+    T = tot.to_dict(); Fd = fen.to_dict()
+    anios_de = D.groupby("codigo")["anio"].unique().to_dict()
+    tot_cm = D.groupby(["codigo", "mes"]).size().to_dict()
+    fen_cmc = D.dropna(subset=["cat"]).groupby(["codigo", "mes", "cat"]).size().to_dict()
+    fen_cc = D.dropna(subset=["cat"]).groupby(["codigo", "cat"]).size().to_dict()
+    fen_cac = D.dropna(subset=["cat"]).groupby(["codigo", "anio", "cat"]).size().to_dict()
+    for (cod, anio, mes, cat), k in Fd.items():
+        if len(set(anios_de[cod]) - {anio}) < 5:
             continue
+        en_otros = fen_cc.get((cod, cat), 0) - fen_cac.get((cod, anio, cat), 0)
+        n_otros_mes = tot_cm.get((cod, mes), 0) - T.get((cod, anio, mes), 0)
+        k_otros_mes = fen_cmc.get((cod, mes, cat), 0) - k
         if en_otros == 0:
             grado = "nunca visto"
         elif n_otros_mes and k_otros_mes <= 2 and k_otros_mes / n_otros_mes < 0.001:
