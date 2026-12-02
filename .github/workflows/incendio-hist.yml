@@ -1,11 +1,21 @@
-name: Incendio histórico (prueba)
-on: { push: { branches: [incendio-hist], paths: [".github/workflows/incendio-hist.yml", "qc/incendios_hist.py"] } }
+name: Incendio histórico (imagen)
+on: { push: { branches: [incendio-hist], paths: [".github/workflows/incendio-hist.yml", "qc/incendio_imagen.py"] } }
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q numpy netCDF4
-      - name: Rancagua 340045, máximas 14, 15 y 16-12-2022 (se espera que solo marque el 15)
+      - run: pip install -q numpy netCDF4 matplotlib
+      - name: Rancagua 340045, 15-12-2022 18 20 UTC
         run: |
-          for d in 2022-12-14 2022-12-15 2022-12-16; do python qc/incendios_hist.py -34.17222 -70.77611 ${d}T19:00 3 5; done
+          mkdir -p /tmp/o
+          for h in 18:20 18:30; do python qc/incendio_imagen.py -34.17222 -70.77611 2022-12-15T$h /tmp/o/rancagua_${h/:/}.png "Rancagua"; done
+      - name: Guardar en datos
+        run: |
+          git fetch -q --depth=1 origin datos && git worktree add -q d origin/datos && cd d && git checkout -q -B datos
+          mkdir -p casos/2022-12-15_340045_rancagua_incendio && cp /tmp/o/*.png casos/2022-12-15_340045_rancagua_incendio/
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add casos && git commit -q -m "imagen GOES incendio Rancagua 15-12-2022" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin datos && git push -q origin datos && break; sleep 7; done
