@@ -33,7 +33,7 @@ def leer(raiz):
         fr.append(d)
     D = pd.concat(fr, ignore_index=True)
     D["hora"] = pd.to_datetime(D["hora"], errors="coerce")
-    D = D.dropna(subset=["hora"]).drop_duplicates(["codigo", "hora"])
+    D = D.dropna(subset=["hora"]).drop_duplicates(["codigo", "hora"], keep="last")
     D["ww"] = pd.to_numeric(D["ww"], errors="coerce")
     D["cat"] = D["ww"].map(C)
     D["anio"], D["mes"] = D["hora"].dt.year, D["hora"].dt.month

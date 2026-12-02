@@ -99,7 +99,7 @@ def leer_metar(raiz):
             d["codigo"] = f.parent.name; fr.append(d)
     M = pd.concat(fr, ignore_index=True)
     M["hora"] = pd.to_datetime(M["hora"], errors="coerce")
-    M = M.dropna(subset=["hora"]).drop_duplicates(["codigo", "hora", "tipo"])
+    M = M.dropna(subset=["hora"]).drop_duplicates(["codigo", "hora", "tipo"], keep="last")
     M["wx"] = M["wx"].fillna("").str.strip()
     for v in ("T", "Td", "vis"):
         M[v] = pd.to_numeric(M[v], errors="coerce")
@@ -171,7 +171,7 @@ def main():
         print(K[K.grado == "nunca visto"].head(40).to_string(index=False))
     # 3. SYNOP contra METAR a la misma hora
     D = leer_synop(a.datos)
-    Mh = M[M.tipo == "METAR"].drop_duplicates(["codigo", "hora"]).set_index(["codigo", "hora"])
+    Mh = M[M.tipo == "METAR"].drop_duplicates(["codigo", "hora"], keep="last").set_index(["codigo", "hora"])
     X = D.join(Mh[["wx", "vis", "cats"]], on=["codigo", "hora"], how="inner")
     X = X[X.ww.notna() | (X.wx != "")]
     def grupo(cats):

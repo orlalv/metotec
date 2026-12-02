@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q pandas numpy
-      - name: Esperar a que termine la descarga de ww (hasta 5,5 h)
+      - name: Esperar a que termine la descarga de ww
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
