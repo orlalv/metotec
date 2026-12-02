@@ -1,12 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-02T08:06:10+00:00",
- "errores": [],
+ "inicio": "2026-12-02T08:16:35+00:00",
+ "errores": [
+  "externas: Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 470, in _make_request\n    self._validate_conn(conn)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 1125, in _validate_conn\n    conn.connect()\nTimeoutError: _ssl.c:994: The handshake operation timed out\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 696, in send\n    resp = conn.urlopen(\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\nurllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=30)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 402, in main\n    XEXT = EV.cargar(leer_kv, E, ahora=fin)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/metotec/metotec/qc/externas_vec.py\", line 136, in cargar\n    o = leer_kv(KV_OFF)\n        ^^^^^^^^^^^^^^^\nrequests.exceptions.ReadTimeout: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=30)\n"
+ ],
  "estaciones": 133,
  "con_datos": 121,
- "registros": 4205,
- "desde": "2026-12-02 07:05:01",
- "hasta": "2026-12-02 08:00:00",
+ "registros": 4826,
+ "desde": "2026-12-02 07:16:00",
+ "hasta": "2026-12-02 08:10:00",
  "horas_archivadas": 2,
  "modelo": 6384,
  "wrf": "sin corridas nuevas",
@@ -17,20 +19,10 @@
   "2026120112_gfs",
   "2026120200_gfs"
  ],
- "wrf_ref": 749,
+ "wrf_ref": 642,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-02T07:50Z"
- },
- "externas": {
-  "estaciones": 266,
-  "con_vecinas": 109,
-  "desactivadas": 0,
-  "generado": "2026-12-02T07:25:59Z",
-  "pp_archivadas": 8799,
-  "ta_archivadas": 8848,
-  "desviadas": 13,
-  "kv_desvio": "200"
+  "ultima": "2026-12-02T08:00Z"
  },
  "calibracion": {
   "dias": 25,
@@ -38,15 +30,15 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 7,
+ "consenso_quitados": 10,
  "incendios_cerca": 1,
  "kv_incendios": "200",
- "ob_filas": 1116,
+ "ob_filas": 1120,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 480,
+  "observaciones": 458,
   "fallas": 0,
-  "hallazgos": 311,
+  "hallazgos": 313,
   "kv": "200",
   "completitud": "200"
  },
@@ -56,7 +48,7 @@
  ],
  "super": {
   "estaciones": 101,
-  "hallazgos": 77,
+  "hallazgos": 78,
   "kv": "200"
  },
  "historial": {
@@ -81,8 +73,8 @@
    "cuarentena": 4,
    "en_revision": 24,
    "operativa": 105,
-   "verde": 40,
-   "amarillo": 70,
+   "verde": 42,
+   "amarillo": 68,
    "rojo": 23,
    "listas_para_aprobar": 0
   },
@@ -90,12 +82,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 42,
+ "alertas": 52,
  "resumen": {
-  "bien": 95,
-  "sospechoso": 20,
+  "bien": 91,
+  "sospechoso": 24,
   "erróneo": 10,
   "sin datos": 8
  },
- "fin": "2026-12-02T08:11:17+00:00"
+ "fin": "2026-12-02T08:21:10+00:00"
 }
