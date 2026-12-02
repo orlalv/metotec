@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 env:
-  CLONE: git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+  CLONE: git clone -q --depth 1 --filter=blob:none --sparse --branch datos https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} datos
 jobs:
   red:
     runs-on: ubuntu-latest
