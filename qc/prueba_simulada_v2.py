@@ -73,6 +73,7 @@ def iny_pegado(W, v, x, i):
     W.loc[k, v] = W.loc[k[0], v]
 def iny_td_mayor(W, v, x, i): W.loc[W.index[i], "Td"] = W.loc[W.index[i], "T"] + x
 def iny_fuera(W, v, x, i): W.loc[W.index[i], v] = x
+def iny_hr(W, v, x, i): W.loc[W.index[i:], "HR"] = (W.loc[W.index[i:], "HR"] + x).clip(upper=100)
 
 PEG = [1, 2, 2.5, 3, 3.5, 4]
 ERRORES = [
@@ -84,6 +85,7 @@ ERRORES = [
     ("sensor pegado (h)", "HR", [2, 4, 6, 8, 10], {"pegado"}, iny_pegado),
     ("sensor pegado (h)", "ff10", PEG, {"pegado"}, iny_pegado),
     ("sensor pegado (h)", "Rad", PEG, {"pegado"}, iny_pegado),
+    ("HR que no calza con T y Td (Magnus)", "HR", [-30, -20, -10, 5, 10, 20], {"coherencia"}, iny_hr),
     ("valor aislado", "T", [1, 2, 3, 5, 8, 10], {"salto"}, iny_aislado),
     ("valor aislado", "Td", [1, 2, 4, 6, 10], {"salto"}, iny_aislado),
     ("valor aislado", "HR", [5, 10, 20, 30, 45], {"salto"}, iny_aislado),
@@ -161,7 +163,7 @@ def parte(a):
     out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
     det, des = [], []
     for ci, (e, v, x, esp, f) in enumerate(CASOS):
-        if ci % a.partes != a.parte:
+        if ci % a.partes != a.parte or (a.solo and a.solo not in e):
             continue
         r = random.Random(SEMILLA + ci); k = n = 0; cond = []
         for _ in range(a.n):
@@ -184,7 +186,7 @@ def parte(a):
                 des.append(dict(error=e, var=v, tamano=x, por=col, grupo=g, ensayos=len(s), detectados=int(s.ok.sum()), POD=round(100 * s.ok.mean(), 1), IC95_bajo=l2, IC95_alto=h2))
         print(f"{e:30s} {v:6s} {x:>6} → {100 * k / max(n, 1):5.1f} % ({k}/{n})", flush=True)
     pd.DataFrame(det).to_csv(out / "deteccion.csv", index=False); pd.DataFrame(des).to_csv(out / "desglose.csv", index=False)
-    if a.parte == 0:      # falsas alarmas (tipo B y A) solo en la parte 0
+    if a.parte == 0 and not a.sin_fa:      # falsas alarmas (tipo B y A) solo en la parte 0
         sanas = random.Random(SEMILLA - 1).sample(range(len(G)), min(a.n_sanas, len(G)))
         fa, detalle = {}, []
         for j in sanas:
@@ -249,6 +251,7 @@ if __name__ == "__main__":
     ap.add_argument("--datos", default="datos"); ap.add_argument("--dias", default="2026-11-10:2026-11-24")
     ap.add_argument("--n", type=int, default=1000); ap.add_argument("--n_sanas", type=int, default=1000); ap.add_argument("--n_sint", type=int, default=200)
     ap.add_argument("--parte", type=int, default=0); ap.add_argument("--partes", type=int, default=1)
+    ap.add_argument("--solo", default=""); ap.add_argument("--sin_fa", action="store_true")
     ap.add_argument("--unir", nargs="*"); ap.add_argument("--salida", default="datos/simulacion")
     a = ap.parse_args()
     unir(a) if a.unir else parte(a)

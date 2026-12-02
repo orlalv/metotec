@@ -130,6 +130,8 @@ def main():
     ap.add_argument("--datos", default="datos"); ap.add_argument("--aprende", default="2026-11-10:2026-11-16")
     ap.add_argument("--ensayo", default="2026-11-17:2026-11-26"); ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--salida", default="datos/simulacion")
+    ap.add_argument("--parte", type=int, default=0); ap.add_argument("--partes", type=int, default=1)
+    ap.add_argument("--sufijo", default="")
     a = ap.parse_args()
     random.seed(11); np.random.seed(11)
     E = pd.read_json(Path(a.datos) / "estaciones.json", dtype={"codigo": str}); E["codigo"] = E["codigo"].astype(str)
@@ -188,15 +190,26 @@ def main():
     ERR = [
         ("sesgo", "T", [0.5, 1, 2, 3, 4, 6], sesgo), ("sesgo", "Td", [1, 2, 4, 6, 8], sesgo), ("sesgo", "HR", [5, 10, 15, 20, 30], sesgo),
         ("sesgo", "P_mar", [0.5, 1, 1.5, 2, 3, 5], sesgo), ("factor", "ff10", [1.2, 1.5, 2, 3], factor), ("giro de la veleta", "dd10", [45, 90, 135, 180], girar)]
-    filas, fa, nfa = [], {}, 0
-    # falsas alarmas (sin error)
-    for _ in range(a.n):
-        cod, t, Hw, Mw = ensayo(); nfa += 1
-        for r in detectar(Hw, cod, t, Mw):
-            fa[r] = fa.get(r, 0) + 1
-    print("falsas alarmas en", nfa, "ensayos:", fa, flush=True)
-    for nom, v, tams, f in ERR:
-        for x in tams:
+    filas, fa, nfa, det_fa = [], {}, 0, []
+    # falsas alarmas (sin error): solo en la parte 0; cada alerta queda con su detalle para revisar si era un error real
+    if a.parte == 0:
+        for _ in range(a.n):
+            cod, t, Hw, Mw = ensayo(); nfa += 1
+            for r in detectar(Hw, cod, t, Mw):
+                fa[r] = fa.get(r, 0) + 1
+                var = r.split(":")[1] if ":" in r else {"ZC01": "T", "ZC02": "Td", "ZC03": "HR", "ZC04": "P_mar", "ZC05": "ff10", "ZM01": "T", "ZM02": "Td", "ZM03": "HR", "ZM04": "P_mar", "ZM05": "ff10", "ZC08": "dd10"}.get(r)
+                fila = dict(codigo=cod, momento=t, regla=r, var=var)
+                if var and var in Hw:
+                    yo = Hw[(Hw.codigo == cod) & (Hw.momento == Hw.momento.max())][var]
+                    vec = Hw[(Hw.codigo != cod) & (Hw.momento == Hw.momento.max())][var]
+                    fila.update(valor=None if yo.empty else float(yo.iloc[-1]), mediana_vecinas=None if vec.empty else float(vec.median()), n_vecinas=int(vec.notna().sum()))
+                det_fa.append(fila)
+        print("falsas alarmas en", nfa, "ensayos:", fa, flush=True)
+    casos = [(nom, v, x, f) for nom, v, tams, f in ERR for x in tams]
+    for i, (nom, v, x, f) in enumerate(casos):
+        if i % a.partes != a.parte:
+            continue
+        if True:
             cuenta = {"vecinas": 0, "sigma": 0, "modelo": 0, "direccion": 0, "cualquiera": 0}; n = 0
             for _ in range(a.n):
                 cod, t, Hw, Mw = ensayo()
@@ -217,7 +230,9 @@ def main():
             filas.append(fila); print(fila, flush=True)
     # deriva lenta: crece por día durante DERIVA_DIAS días (solo cuenta ZC10)
     Hd0 = H.copy()
-    for v, tasas in (("T", [0.1, 0.2, 0.35, 0.5, 0.8]), ("P_mar", [0.1, 0.2, 0.35, 0.5, 0.8])):
+    for v, tasas in ((() if a.parte != a.partes - 1 else (("T", [0.1, 0.2, 0.35, 0.5, 0.8]), ("P_mar", [0.1, 0.2, 0.35, 0.5, 0.8])))):
+        pass
+    for v, tasas in ((("T", [0.1, 0.2, 0.35, 0.5, 0.8]), ("P_mar", [0.1, 0.2, 0.35, 0.5, 0.8])) if a.parte == a.partes - 1 else ()):
         for x in tasas:
             k = n = 0
             for _ in range(max(200, a.n // 5)):
@@ -232,9 +247,12 @@ def main():
             filas.append(dict(error="deriva lenta (por día)", var=v, tamano=x, ensayos=n, POD_deriva=round(100 * k / n, 1), POD_cualquiera=round(100 * k / n, 1), IC95_bajo=lo, IC95_alto=hi))
             print(filas[-1], flush=True)
     out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(filas).to_csv(out / "red_deteccion.csv", index=False)
-    pd.DataFrame([dict(regla=r, alertas=c, ensayos=nfa, por_100=round(100 * c / nfa, 2)) for r, c in sorted(fa.items())]).to_csv(out / "red_falsas_alarmas.csv", index=False)
-    (out / "red_resumen.json").write_text(json.dumps(dict(aprende=a.aprende, ensayo=a.ensayo, n=a.n, sigma_aprendidas=len(st), semilla=11), ensure_ascii=False, indent=1))
+    sf = a.sufijo
+    pd.DataFrame(filas).to_csv(out / f"red_deteccion{sf}.csv", index=False)
+    if a.parte == 0:
+        pd.DataFrame([dict(regla=r, alertas=c, ensayos=nfa, por_100=round(100 * c / nfa, 2)) for r, c in sorted(fa.items())]).to_csv(out / f"red_falsas_alarmas{sf}.csv", index=False)
+        pd.DataFrame(det_fa).to_csv(out / f"red_fa_detalle{sf}.csv", index=False)
+    (out / f"red_resumen{sf}.json").write_text(json.dumps(dict(aprende=a.aprende, ensayo=a.ensayo, n=a.n, sigma_aprendidas=len(st), semilla=11), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

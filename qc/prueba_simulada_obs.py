@@ -236,6 +236,22 @@ def sat_tormenta(o, x, t, obs):
     put(o, "WWSINOP", 95, "ww"); return True
 
 
+def neblina_vis_baja(o, x, t, obs):
+    """Neblina (ww 10) con visibilidad < 1000 m (debió ser niebla)."""
+    put(o, "WWSINOP", 10, "ww"); put(o, "VVSINOP", 600, "VV"); return True
+
+
+def niebla_seca(o, x, t, obs):
+    """Niebla (ww 45) con Ts − Td ≥ x °C y visibilidad < 1000 m (aire demasiado seco para niebla)."""
+    ts, td = num(o, "Ts", "Ts"), num(o, "Td", "Td")
+    if ts is None or td is None or not x <= ts - td < x + 2:      # se usa el aire real: solo se agrega la niebla
+        return False
+    put(o, "WWSINOP", 45, "ww"); put(o, "VVSINOP", 500, "VV"); return True
+
+
+ERRORES += [("Neblina (ww 10) con visibilidad < 1000 m", [None], neblina_vis_baja),
+            ("Niebla (ww 45) con aire seco (Ts − Td, °C)", [3, 5, 8], niebla_seca)]
+
 SATERR = [
     ("Satélite: N 0 con cielo cubierto", [None], sat_n0),
     ("Satélite: N 8 con cielo despejado", [None], sat_n8),
@@ -253,6 +269,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--datos", default="datos"); ap.add_argument("--dias", default="2026-11-12:2026-11-28")
     ap.add_argument("--n", type=int, default=400); ap.add_argument("--salida", default="datos/simulacion")
+    ap.add_argument("--n_fa", type=int, default=0); ap.add_argument("--solo_fa", action="store_true")
+    ap.add_argument("--solo", default=""); ap.add_argument("--sufijo", default="")
     a = ap.parse_args()
     random.seed(23); np.random.seed(23)
     d0, d1 = a.dias.split(":")
@@ -269,17 +287,25 @@ def main():
             print("revisar", cod, t, repr(ex)[:200]); return None
 
     # hallazgos en observaciones sin tocar
-    fa, nfa = Counter(), 0
-    for cod, t in random.sample(cand, min(a.n, len(cand))):
+    fa, nfa, det = Counter(), 0, []
+    for cod, t in random.sample(cand, min(a.n_fa or a.n, len(cand))):
         r = revisar(cod, t, O[cod])
         if r is None:
             continue
         nfa += 1
         for h in r:
             fa[h["regla"]] += 1
+            det.append(dict(codigo=cod, hora=str(t), regla=h["regla"], **{k: v for k, v in h.items() if k not in ("regla", "hora", "codigo")}))
     print("sin error:", nfa, "observaciones;", sum(fa.values()), "hallazgos", fa.most_common(12), flush=True)
     filas = []
+    out = Path(a.salida); out.mkdir(parents=True, exist_ok=True); sf = a.sufijo
+    pd.DataFrame(det).to_csv(out / f"obs_fa_detalle{sf}.csv", index=False)
+    pd.DataFrame([dict(regla=r, hallazgos=c, observaciones=nfa, por_100=round(100 * c / nfa, 2)) for r, c in fa.most_common()]).to_csv(out / f"obs_sin_error{sf}.csv", index=False)
+    if a.solo_fa:
+        return
     for nom, tams, f in ERRORES:
+        if a.solo and not any(x in nom for x in a.solo.split("|")):
+            continue
         for x in tams:
             k = n = intentos = 0; reglas = Counter(); sat_k = [0]
             while n < a.n and intentos < a.n * 20:
@@ -311,9 +337,8 @@ def main():
                               reglas=" · ".join(f"{r} ({c})" for r, c in reglas.most_common(4))))
             print(filas[-1], flush=True)
     out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(filas).to_csv(out / "obs_deteccion.csv", index=False)
-    pd.DataFrame([dict(regla=r, hallazgos=c, observaciones=nfa, por_100=round(100 * c / nfa, 2)) for r, c in fa.most_common()]).to_csv(out / "obs_sin_error.csv", index=False)
-    (out / "obs_resumen.json").write_text(json.dumps(dict(dias=a.dias, n=a.n, observaciones_sin_error=nfa, hallazgos_sin_error=sum(fa.values()), semilla=23), ensure_ascii=False, indent=1))
+    pd.DataFrame(filas).to_csv(out / f"obs_deteccion{sf}.csv", index=False)
+    (out / f"obs_resumen{sf}.json").write_text(json.dumps(dict(dias=a.dias, n=a.n, observaciones_sin_error=nfa, hallazgos_sin_error=sum(fa.values()), semilla=23), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

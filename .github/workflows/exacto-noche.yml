@@ -1,0 +1,101 @@
+name: EXACTO-DMC noche (niveles 3, 4, 5, firma del agua y SACLIM)
+on:
+  push:
+    branches: [simulacion-qc]
+    paths: [".github/workflows/exacto-noche.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  CLONE: git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+jobs:
+  red:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { parte: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy requests
+      - run: $CLONE && cd datos && git sparse-checkout set ob/2026/11 ob/2026/12 ema/2026/11 && git checkout -q datos -- estaciones.json || true
+      - run: python qc/prueba_simulada_red.py --datos datos --aprende 2026-11-10:2026-11-16 --ensayo 2026-11-17:2026-11-28 --n 1000 --parte ${{ matrix.parte }} --partes 6 --sufijo _p${{ matrix.parte }} --salida out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "red${{ matrix.parte }}", path: out }
+  obs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { tarea: [fa, nuevos] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy requests
+      - run: $CLONE && cd datos && git sparse-checkout set ema/2026/11 sensorial/2026/11 sat/2026/11 && git checkout -q datos -- estaciones.json || true
+      - if: matrix.tarea == 'fa'
+        run: python qc/prueba_simulada_obs.py --datos datos --dias 2026-11-12:2026-11-29 --n_fa 1000 --solo_fa --sufijo _fa1000 --salida out
+      - if: matrix.tarea == 'nuevos'
+        run: python qc/prueba_simulada_obs.py --datos datos --dias 2026-11-12:2026-11-29 --n 1000 --n_fa 50 --solo "Neblina|Niebla (ww 45) con aire" --sufijo _nivel3 --salida out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "obs-${{ matrix.tarea }}", path: out }
+  hr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy requests
+      - run: $CLONE && cd datos && git sparse-checkout set ema/2026/11 && git checkout -q datos -- estaciones.json || true
+      - run: python qc/prueba_simulada_v2.py --datos datos --dias 2026-11-10:2026-11-24 --n 1000 --solo "HR que no calza" --sin_fa --salida out && mv out/deteccion.csv out/deteccion_hr_magnus.csv && mv out/desglose.csv out/desglose_hr_magnus.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "hr", path: out }
+  firma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy
+      - run: $CLONE && cd datos && git sparse-checkout set firma_agua imerg/2025 goes_pt/2025 && git checkout -q datos -- estaciones.json || true
+      - run: python qc/prueba_firma_b.py datos out 1000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "firma", path: out }
+  saclim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy requests
+      - run: $CLONE && cd datos && git sparse-checkout set sensorial
+      - run: python qc/prueba_saclim_reglas.py datos out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "saclim", path: out }
+  guardar:
+    needs: [red, obs, hr, firma, saclim]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: res }
+      - name: Unir y guardar en datos/simulacion/noche
+        run: |
+          $CLONE && cd datos && git sparse-checkout set simulacion && cd ..
+          mkdir -p datos/simulacion/noche && find res -type f -exec cp {} datos/simulacion/noche/ \;
+          cd datos/simulacion/noche && python3 - <<'PY'
+          import glob, pandas as pd
+          fs = sorted(glob.glob("red_deteccion_p*.csv"))
+          if fs: pd.concat([pd.read_csv(f) for f in fs if open(f).read().strip()], ignore_index=True).to_csv("red_deteccion_n1000.csv", index=False)
+          PY
+          cd ../..
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add -A simulacion/noche && git commit -q -m "EXACTO-DMC noche $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase -X ours origin datos && git push -q origin datos && break; sleep 10; done
