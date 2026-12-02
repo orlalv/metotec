@@ -1,0 +1,20 @@
+name: Peru sondeo
+on:
+  push: { branches: [peru-prueba], paths: [qc/peru_sondeo.py, .github/workflows/peru-sondeo.yml] }
+  workflow_dispatch:
+permissions: { contents: write }
+env:
+  CLONE: git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 qc/peru_sondeo.py || true
+      - name: Guardar en datos/peru
+        run: |
+          $CLONE && cd datos && git sparse-checkout set peru && cd ..
+          mkdir -p datos/peru && cp -r salida/peru/* datos/peru/
+          cd datos && git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add -A peru && git commit -q -m "Sondeo SENAMHI/Tacna $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase -X ours origin datos && git push -q origin datos && break; sleep 10; done
