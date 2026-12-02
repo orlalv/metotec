@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-02T18:26:22+00:00",
+ "inicio": "2026-12-02T18:36:11+00:00",
  "errores": [],
- "estaciones": 132,
- "con_datos": 125,
- "registros": 5203,
- "desde": "2026-12-02 17:26:00",
- "hasta": "2026-12-02 18:18:00",
+ "estaciones": 133,
+ "con_datos": 126,
+ "registros": 4657,
+ "desde": "2026-12-02 17:36:00",
+ "hasta": "2026-12-02 18:30:00",
  "horas_archivadas": 2,
- "modelo": 6336,
+ "modelo": 6384,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026120100_ecmwf",
@@ -21,17 +21,17 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-02T18:10Z"
+  "ultima": "2026-12-02T18:20Z"
  },
  "externas": {
   "estaciones": 265,
-  "con_vecinas": 109,
+  "con_vecinas": 110,
   "desactivadas": 0,
   "generado": "2026-12-02T18:17:21Z",
-  "pp_archivadas": 9050,
-  "ta_archivadas": 9101,
+  "pp_archivadas": 9079,
+  "ta_archivadas": 9130,
   "desviadas": 23,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 25,
@@ -39,16 +39,16 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 1,
+ "consenso_quitados": 2,
  "incendios_cerca": 4,
  "kv_incendios": "200",
- "ob_filas": 2444,
+ "ob_filas": 2464,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 529,
   "fallas": 0,
   "hallazgos": 333,
-  "kv": "200",
+  "kv": "sin cambios",
   "completitud": "sin cambios"
  },
  "diario": [
@@ -56,7 +56,7 @@
   "2026-12-02"
  ],
  "super": {
-  "estaciones": 100,
+  "estaciones": 101,
   "hallazgos": 87,
   "kv": "200"
  },
@@ -79,11 +79,11 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 2,
-   "en_revision": 24,
+   "en_revision": 25,
    "operativa": 106,
    "verde": 106,
    "amarillo": 5,
-   "rojo": 21,
+   "rojo": 22,
    "listas_para_aprobar": 0
   },
   "kv": "200"
@@ -93,9 +93,9 @@
  "alertas": 25,
  "resumen": {
   "bien": 107,
-  "sospechoso": 10,
+  "sospechoso": 11,
   "erróneo": 10,
   "sin datos": 5
  },
- "fin": "2026-12-02T18:31:28+00:00"
+ "fin": "2026-12-02T18:40:06+00:00"
 }
