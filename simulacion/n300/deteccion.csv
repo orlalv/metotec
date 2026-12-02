@@ -1,62 +1,82 @@
-error,var,tamano,ensayos,detectados,POD,IC95_bajo,IC95_alto
-valor aislado,T,1.0,300,0,0.0,0.0,1.3
-valor aislado,T,2.0,300,0,0.0,0.0,1.3
-valor aislado,T,3.0,300,0,0.0,0.0,1.3
-valor aislado,T,5.0,300,34,11.3,8.2,15.4
-valor aislado,T,8.0,300,298,99.3,97.6,99.8
-valor aislado,T,10.0,300,298,99.3,97.6,99.8
-valor aislado,Td,1.0,300,0,0.0,0.0,1.3
-valor aislado,Td,2.0,300,0,0.0,0.0,1.3
-valor aislado,Td,4.0,300,0,0.0,0.0,1.3
-valor aislado,Td,6.0,300,57,19.0,15.0,23.8
-valor aislado,Td,10.0,300,298,99.3,97.6,99.8
-valor aislado,HR,5.0,300,0,0.0,0.0,1.3
-valor aislado,HR,10.0,300,0,0.0,0.0,1.3
-valor aislado,HR,20.0,300,0,0.0,0.0,1.3
-valor aislado,HR,30.0,300,27,9.0,6.3,12.8
-valor aislado,HR,45.0,300,300,100.0,98.7,100.0
-valor aislado,P_est,0.5,300,0,0.0,0.0,1.3
-valor aislado,P_est,1.0,300,0,0.0,0.0,1.3
-valor aislado,P_est,2.0,300,23,7.7,5.2,11.2
-valor aislado,P_est,4.0,300,294,98.0,95.7,99.1
-valor aislado,ff10,5.0,300,0,0.0,0.0,1.3
-valor aislado,ff10,10.0,300,0,0.0,0.0,1.3
-valor aislado,ff10,15.0,300,73,24.3,19.8,29.5
-valor aislado,ff10,25.0,300,297,99.0,97.1,99.7
-meseta (≈2 h desplazada),T,1.0,300,0,0.0,0.0,1.3
-meseta (≈2 h desplazada),T,2.0,300,0,0.0,0.0,1.3
-meseta (≈2 h desplazada),T,3.0,300,0,0.0,0.0,1.3
-meseta (≈2 h desplazada),T,5.0,300,36,12.0,8.8,16.2
-meseta (≈2 h desplazada),T,8.0,300,300,100.0,98.7,100.0
-escalón permanente (sesgo),T,1.0,300,0,0.0,0.0,1.3
-escalón permanente (sesgo),T,2.0,300,0,0.0,0.0,1.3
-escalón permanente (sesgo),T,3.0,300,0,0.0,0.0,1.3
-escalón permanente (sesgo),T,5.0,300,0,0.0,0.0,1.3
-escalón permanente (sesgo),T,8.0,300,0,0.0,0.0,1.3
-escalón permanente (sesgo),T,15.0,300,297,99.0,97.1,99.7
-escalón permanente (sesgo),P_est,0.5,300,0,0.0,0.0,1.3
-escalón permanente (sesgo),P_est,1.0,300,0,0.0,0.0,1.3
-escalón permanente (sesgo),P_est,2.0,300,0,0.0,0.0,1.3
-escalón permanente (sesgo),P_est,4.0,300,0,0.0,0.0,1.3
-escalón permanente (sesgo),P_est,8.0,300,293,97.7,95.3,98.9
-sensor pegado (h),T,1.0,300,0,0.0,0.0,1.3
-sensor pegado (h),T,2.0,300,0,0.0,0.0,1.3
-sensor pegado (h),T,3.0,300,294,98.0,95.7,99.1
-sensor pegado (h),T,4.0,300,289,96.3,93.6,97.9
-sensor pegado (h),P_est,1.0,300,0,0.0,0.0,1.3
-sensor pegado (h),P_est,2.0,300,2,0.7,0.2,2.4
-sensor pegado (h),P_est,3.0,300,282,94.0,90.7,96.2
-sensor pegado (h),P_est,4.0,300,291,97.0,94.4,98.4
-deriva lenta (°C en 12 h),T,0.5,300,0,0.0,0.0,1.3
-deriva lenta (°C en 12 h),T,1.0,300,0,0.0,0.0,1.3
-deriva lenta (°C en 12 h),T,2.0,300,0,0.0,0.0,1.3
-deriva lenta (°C en 12 h),T,4.0,300,0,0.0,0.0,1.3
-Td mayor que T (°C),Td,0.3,300,0,0.0,0.0,1.3
-Td mayor que T (°C),Td,1.0,300,300,100.0,98.7,100.0
-Td mayor que T (°C),Td,3.0,300,300,100.0,98.7,100.0
-factor de escala del viento,ff10,1.2,300,0,0.0,0.0,1.3
-factor de escala del viento,ff10,1.5,300,0,0.0,0.0,1.3
-factor de escala del viento,ff10,2.0,300,1,0.3,0.1,1.9
-valor fuera de rango físico,T,-80.0,300,300,100.0,98.7,100.0
-valor fuera de rango físico,T,70.0,300,300,100.0,98.7,100.0
-valor fuera de rango físico,T,99.0,300,300,100.0,98.7,100.0
+tipo,error,var,tamano,ensayos,detectados,POD,IC95_bajo,IC95_alto,POD_300,cambio_pts,criterio
+B,valor fuera de rango físico,T,-80.0,1000,1000,100.0,99.6,100.0,100.0,0.0,✓
+B,valor fuera de rango físico,T,70.0,1000,1000,100.0,99.6,100.0,100.0,0.0,✓
+B,valor fuera de rango físico,T,99.0,1000,1000,100.0,99.6,100.0,100.0,0.0,✓
+B,Td mayor que T (°C),Td,0.3,1000,0,0.0,0.0,0.4,0.0,0.0,✗
+B,Td mayor que T (°C),Td,1.0,1000,999,99.9,99.4,100.0,100.0,-0.1,✓
+B,Td mayor que T (°C),Td,3.0,1000,1000,100.0,99.6,100.0,100.0,0.0,✓
+B,sensor pegado (h),T,1.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,sensor pegado (h),T,2.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,sensor pegado (h),T,2.5,1000,8,0.8,0.4,1.6,,,
+B,sensor pegado (h),T,3.0,1000,956,95.6,94.1,96.7,98.0,-2.4,✓
+B,sensor pegado (h),T,3.5,1000,965,96.5,95.2,97.5,,,✓
+B,sensor pegado (h),T,4.0,1000,956,95.6,94.1,96.7,96.3,-0.7,✓
+B,sensor pegado (h),Td,1.0,1000,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),Td,2.0,1000,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),Td,2.5,1000,5,0.5,0.2,1.2,,,
+B,sensor pegado (h),Td,3.0,1000,953,95.3,93.8,96.4,,,✓
+B,sensor pegado (h),Td,3.5,1000,958,95.8,94.4,96.9,,,✓
+B,sensor pegado (h),Td,4.0,1000,948,94.8,93.2,96.0,,,✗
+B,sensor pegado (h),P_est,1.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,sensor pegado (h),P_est,2.0,1000,3,0.3,0.1,0.9,0.7,-0.4,
+B,sensor pegado (h),P_est,2.5,1000,22,2.2,1.5,3.3,,,
+B,sensor pegado (h),P_est,3.0,1000,960,96.0,94.6,97.0,94.0,2.0,✓
+B,sensor pegado (h),P_est,3.5,1000,959,95.9,94.5,97.0,,,✓
+B,sensor pegado (h),P_est,4.0,1000,955,95.5,94.0,96.6,97.0,-1.5,✓
+B,sensor pegado (h),HR,2.0,1000,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),HR,4.0,1000,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),HR,6.0,1000,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),HR,8.0,1000,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),HR,10.0,1000,901,90.1,88.1,91.8,,,✗
+B,sensor pegado (h),ff10,1.0,1000,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),ff10,2.0,1000,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),ff10,2.5,1000,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),ff10,3.0,1000,0,0.0,0.0,0.4,,,✗
+B,sensor pegado (h),ff10,3.5,1000,0,0.0,0.0,0.4,,,✗
+B,sensor pegado (h),ff10,4.0,1000,0,0.0,0.0,0.4,,,✗
+B,sensor pegado (h),Rad,1.0,854,0,0.0,0.0,0.4,,,
+B,sensor pegado (h),Rad,2.0,841,0,0.0,0.0,0.5,,,
+B,sensor pegado (h),Rad,2.5,819,0,0.0,-0.0,0.5,,,
+B,sensor pegado (h),Rad,3.0,826,0,0.0,0.0,0.5,,,✗
+B,sensor pegado (h),Rad,3.5,828,0,0.0,0.0,0.5,,,✗
+B,sensor pegado (h),Rad,4.0,836,0,0.0,-0.0,0.5,,,✗
+B,valor aislado,T,1.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,T,2.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,T,3.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,T,5.0,1000,130,13.0,11.1,15.2,11.3,1.7,
+B,valor aislado,T,8.0,1000,993,99.3,98.6,99.7,99.3,0.0,
+B,valor aislado,T,10.0,1000,990,99.0,98.2,99.5,99.3,-0.3,
+B,valor aislado,Td,1.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,Td,2.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,Td,4.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,Td,6.0,1000,182,18.2,15.9,20.7,19.0,-0.8,
+B,valor aislado,Td,10.0,1000,989,98.9,98.0,99.4,99.3,-0.4,
+B,valor aislado,HR,5.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,HR,10.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,HR,20.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,HR,30.0,1000,82,8.2,6.7,10.1,9.0,-0.8,
+B,valor aislado,HR,45.0,1000,991,99.1,98.3,99.5,100.0,-0.9,
+B,valor aislado,P_est,0.5,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,P_est,1.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,P_est,2.0,1000,74,7.4,5.9,9.2,7.7,-0.3,
+B,valor aislado,P_est,4.0,1000,974,97.4,96.2,98.2,98.0,-0.6,
+B,valor aislado,ff10,5.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,ff10,10.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,valor aislado,ff10,15.0,1000,270,27.0,24.3,29.8,24.3,2.7,
+B,valor aislado,ff10,25.0,1000,992,99.2,98.4,99.6,99.0,0.2,
+B,meseta (≈2 h desplazada),T,1.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,meseta (≈2 h desplazada),T,2.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,meseta (≈2 h desplazada),T,3.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,meseta (≈2 h desplazada),T,5.0,1000,110,11.0,9.2,13.1,12.0,-1.0,
+B,meseta (≈2 h desplazada),T,8.0,1000,993,99.3,98.6,99.7,100.0,-0.7,
+B,escalón permanente (sesgo),T,1.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,escalón permanente (sesgo),T,2.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,escalón permanente (sesgo),T,3.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,escalón permanente (sesgo),T,5.0,1000,2,0.2,0.1,0.7,0.0,0.2,
+B,escalón permanente (sesgo),T,8.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,escalón permanente (sesgo),T,15.0,1000,993,99.3,98.6,99.7,99.0,0.3,
+B,escalón permanente (sesgo),P_est,0.5,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,escalón permanente (sesgo),P_est,1.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,escalón permanente (sesgo),P_est,2.0,1000,0,0.0,0.0,0.4,0.0,0.0,
+B,escalón permanente (sesgo),P_est,4.0,1000,1,0.1,0.0,0.6,0.0,0.1,
+B,escalón permanente (sesgo),P_est,8.0,1000,979,97.9,96.8,98.6,97.7,0.2,
