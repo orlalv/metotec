@@ -11,7 +11,7 @@ def L(*a): print(*a); print(*a, file=log); log.flush()
 
 BASE = "https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/"
 try:
-    html = get(BASE); open(f"{OUT}/mapa.html", "w").write(html)
+    html = get(BASE, 150); open(f"{OUT}/mapa.html", "w").write(html)
     m = re.search(r"PruebaTest\s*=\s*(\[.*?\]);", html, re.S)
     est = json.loads(m.group(1)) if m else []
     L("estaciones en el mapa:", len(est))
