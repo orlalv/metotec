@@ -1,0 +1,47 @@
+name: Simulacion QC n1000
+on:
+  push:
+    branches: [simulacion-qc]
+    paths: [".github/workflows/simulacion-v2.yml", "qc/prueba_simulada_v2.py"]
+permissions:
+  contents: write
+jobs:
+  parte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: { parte: [0, 1, 2, 3, 4, 5, 6, 7] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy requests
+      - name: Datos minutarios
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+          cd datos && git sparse-checkout set ema/2026/11 && git checkout -q datos -- estaciones.json || true
+      - name: Simular parte
+        run: python qc/prueba_simulada_v2.py --datos datos --dias 2026-11-10:2026-11-24 --n 1000 --n_sanas 1000 --n_sint 200 --parte ${{ matrix.parte }} --partes 8 --salida parte${{ matrix.parte }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "parte${{ matrix.parte }}", path: "parte${{ matrix.parte }}" }
+  unir:
+    needs: parte
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy
+      - uses: actions/download-artifact@v4
+      - name: Unir y guardar
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+          cd datos && git sparse-checkout set simulacion && cd ..
+          python qc/prueba_simulada_v2.py --unir $(ls -d parte*) --salida datos/simulacion
+          cd datos
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add -A simulacion
+          git commit -q -m "simulacion QC nivel 2, 1000 ensayos $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase -X ours origin datos && git push -q origin datos && break; sleep 10; done
