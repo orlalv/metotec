@@ -10,6 +10,16 @@
 "t": "2026-12-03T13:02:13",
 "v": "resuelto"
 },
+"o|330007|2026-12-03 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-03T15:56:51",
+"v": "falsa"
+},
+"o|330007|2026-12-03 00:00|SBQFF": {
+"msg": "QFF del observador difiere en forma constante -0.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-03T15:56:54",
+"v": "falsa"
+},
 "o|330020|2026-12-03 04:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-03T15:22:12",
@@ -29,6 +39,11 @@
 "msg": "QFF menor en 513.6 hPa que la mediana de sus 7 estaciones vecinas (diferencia sostenida en las últimas horas; revisar el sensor). La referencia incluye 4 estaciones externas de menor peso (COLUN 2, INIA 2).",
 "t": "2026-12-03T01:19:58",
 "v": "falsa"
+},
+"o|410005|2026-12-03 00:00|E14": {
+"msg": "ppp 0.2 hPa, pero el QFE anotado cambió -0.9 hPa en 3 horas",
+"t": "2026-12-03T15:53:43",
+"v": "resuelto"
 },
 "o|410005|2026-12-03 06:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
