@@ -35,14 +35,34 @@
 "t": "2026-12-03T16:32:09",
 "v": "resuelto"
 },
+"o|270001|2026-12-03 15:00|E16": {
+"msg": "característica a 3 (presión que sube) con QFE que bajó -1.8 hPa",
+"t": "2026-12-03T17:57:29",
+"v": "resuelto"
+},
+"o|270001|2026-12-03 15:00|SQFE": {
+"msg": "QFE anotado 1007.6 hPa y la estación automática marcó entre 1011.1 y 1011.2 hPa de 14:45 a 15:00 (diferencia 3.5 hPa, descontada la diferencia propia de la estación +3.5); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-03T18:00:31",
+"v": "resuelto"
+},
 "o|270001|2026-12-03 15:00|Sffkmh": {
 "msg": "viento anotado 14 kt y la estación automática marcó entre 6 y 7 kt: 14 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",
 "t": "2026-12-03T16:20:57",
 "v": "resuelto"
 },
+"o|270001|2026-12-03 16:00|E09": {
+"msg": "QFE cambió +3.6 hPa en una hora",
+"t": "2026-12-03T17:57:27",
+"v": "resuelto"
+},
 "o|270001|2026-12-03 16:00|Sffkmh": {
 "msg": "viento anotado 15 kt y la estación automática marcó 8 kt: 15 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",
 "t": "2026-12-03T16:19:00",
+"v": "resuelto"
+},
+"o|270001|2026-12-03 17:00|Sffkmh": {
+"msg": "viento anotado 19 kt y la estación automática marcó entre 8 y 9 kt: 19 km/h son 10 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 10 kt)",
+"t": "2026-12-03T17:53:33",
 "v": "resuelto"
 },
 "o|290004|2026-12-03 12:00|E14": {
@@ -73,6 +93,11 @@
 "o|330031|2026-12-03 09:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-03T13:19:18",
+"v": "resuelto"
+},
+"o|350007|2026-12-03 12:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-03T17:59:02",
 "v": "resuelto"
 },
 "o|400013|2026-12-03T00:00|ZC04": {
