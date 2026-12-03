@@ -1,4 +1,10 @@
 {
+"b|2026-12-03|Carlos Ibañez, Punta Arenas Ap.|acum": {
+"msg": "A la fecha 310.8 mm; ayer era 312.4 mm y las 24 h son 0.0: debería ser 312.4 mm. Debería ir: 312.4 mm (según el cálculo).",
+"t": "2026-12-03T14:02:41",
+"v": "resuelto",
+"valor": "310.8"
+},
 "o|290004|2026-12-03 12:00|E14": {
 "msg": "ppp 1.7 hPa, pero el QFE anotado cambió +3.4 hPa en 3 horas",
 "t": "2026-12-03T13:02:13",
@@ -27,6 +33,21 @@
 "o|450004|2026-12-03 12:00|E16": {
 "msg": "característica a 0 (presión que sube) con QFE que bajó -0.6 hPa",
 "t": "2026-12-03T13:04:44",
+"v": "resuelto"
+},
+"o|550001|2026-12-03 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.7 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-03T13:55:06",
+"v": "falsa"
+},
+"o|550001|2026-12-03 06:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-03T13:53:54",
+"v": "falsa"
+},
+"o|550001|2026-12-03 12:00|E15": {
+"msg": "característica a 8 (presión que baja) con QFE que subió +0.7 hPa",
+"t": "2026-12-03T13:53:08",
 "v": "resuelto"
 }
 }
