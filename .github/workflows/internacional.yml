@@ -1,0 +1,34 @@
+name: Prueba internacional
+on:
+  push: { branches: [internacional], paths: [qc/externos.py, .github/workflows/internacional.yml] }
+  workflow_dispatch:
+permissions: { contents: write }
+env:
+  CLONE: git clone -q --depth 1 --filter=blob:none --sparse --branch datos https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} datos
+jobs:
+  pais:
+    strategy: { fail-fast: false, matrix: { pais: [CH, DE, BR] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy scipy pyarrow
+      - run: python qc/externos.py --pais ${{ matrix.pais }} --n 1000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "int-${{ matrix.pais }}", path: "salida/internacional/*.csv\nsalida/internacional/*.json\nsalida/internacional/*_exacto/*", if-no-files-found: ignore }
+  guardar:
+    needs: pais
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: res }
+      - run: |
+          $CLONE && cd datos && git sparse-checkout set simulacion && cd ..
+          mkdir -p datos/simulacion/internacional && cp -r res/* datos/simulacion/internacional/ || true
+          cd datos && git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add -A simulacion/internacional && git commit -q -m "Prueba internacional $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase -X ours origin datos && git push -q origin datos && break; sleep 10; done
