@@ -150,6 +150,16 @@
 "t": "2026-12-03T13:04:44",
 "v": "resuelto"
 },
+"o|450005|2026-12-03 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.9 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-03T18:11:26",
+"v": "falsa"
+},
+"o|450005|2026-12-03 15:00|E15": {
+"msg": "característica a 8 (presión que baja) con QFE que subió +0.7 hPa",
+"t": "2026-12-03T18:10:54",
+"v": "resuelto"
+},
 "o|510005|2026-12-03 15:00|Sffkmh": {
 "msg": "viento anotado 17 kt y la estación automática marcó entre 7 y 11 kt: 17 km/h son 9 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 9 kt)",
 "t": "2026-12-03T16:05:19",
@@ -158,6 +168,11 @@
 "o|530005|2026-12-03 12:00|E14": {
 "msg": "ppp 0 hPa, pero el QFE anotado cambió -0.6 hPa en 3 horas",
 "t": "2026-12-03T14:23:02",
+"v": "resuelto"
+},
+"o|530907|2026-12-03 06:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -1.0 hPa",
+"t": "2026-12-03T18:16:20",
 "v": "resuelto"
 },
 "o|550001|2026-12-03 00:00|SBQFE": {
