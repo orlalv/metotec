@@ -14,6 +14,16 @@
 "t": "2026-12-02T17:58:38",
 "v": "resuelto"
 },
+"o|270001|2026-12-02 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (SHRA en el METAR de las 14 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-03T18:04:47",
+"v": "resuelto"
+},
+"o|270001|2026-12-02 18:00|Sffkmh": {
+"msg": "viento anotado 18 kt y la estación automática marcó entre 9 y 10 kt: 18 km/h son 10 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 10 kt)",
+"t": "2026-12-03T18:06:27",
+"v": "resuelto"
+},
 "o|270001|2026-12-02 19:00|Sffkmh": {
 "msg": "viento anotado 21 kt y la estación automática marcó entre 10 y 11 kt: 21 km/h son 11 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 11 kt)",
 "t": "2026-12-03T16:47:50",
@@ -67,6 +77,11 @@
 "o|330007|2026-12-02 22:00|Sffkmh": {
 "msg": "viento anotado 10 kt y la estación automática marcó entre 6 y 7 kt: 10 km/h son 5 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 5 kt)",
 "t": "2026-12-03T15:58:36",
+"v": "resuelto"
+},
+"o|330028|2026-12-02 12:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-03T18:06:01",
 "v": "resuelto"
 },
 "o|330031|2026-12-02 00:00|2043": {

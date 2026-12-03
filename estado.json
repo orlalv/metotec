@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T17:56:35+00:00",
+ "inicio": "2026-12-03T18:05:49+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 135,
- "con_datos": 125,
- "registros": 5270,
- "desde": "2026-12-03 16:56:00",
- "hasta": "2026-12-03 17:50:00",
+ "con_datos": 122,
+ "registros": 4354,
+ "desde": "2026-12-03 17:05:01",
+ "hasta": "2026-12-03 18:00:00",
  "horas_archivadas": 2,
  "modelo": 6480,
  "wrf": "sin corridas nuevas",
@@ -20,7 +20,7 @@
   "2026120300_ecmwf",
   "2026120300_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
   "imagenes": 70,
   "ultima": "2026-12-02T19:10Z"
@@ -30,9 +30,9 @@
   "con_vecinas": 109,
   "desactivadas": 0,
   "generado": "2026-12-03T17:16:08Z",
-  "pp_archivadas": 8854,
+  "pp_archivadas": 8683,
   "ta_archivadas": 6362,
-  "desviadas": 32,
+  "desviadas": 28,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -49,9 +49,9 @@
   "estaciones": 63,
   "observaciones": 522,
   "fallas": 0,
-  "hallazgos": 333,
+  "hallazgos": 334,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-02",
@@ -59,7 +59,7 @@
  ],
  "super": {
   "estaciones": 103,
-  "hallazgos": 71,
+  "hallazgos": 69,
   "kv": "200"
  },
  "historial": {
@@ -79,24 +79,6 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 5,
-   "revisar": 23,
-   "sin_dato_con_lluvia": 6,
-   "ok": 93
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 316,
-   "imerg_pasos_nuevos": 12,
-   "externas": 332
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 3,
@@ -111,12 +93,12 @@
  },
  "marcas_archivadas": 2,
  "kv": "200",
- "alertas": 34,
+ "alertas": 36,
  "resumen": {
   "bien": 105,
   "sospechoso": 11,
   "erróneo": 11,
   "sin datos": 8
  },
- "fin": "2026-12-03T18:02:17+00:00"
+ "fin": "2026-12-03T18:09:52+00:00"
 }
