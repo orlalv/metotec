@@ -1,13 +1,13 @@
 name: Prueba internacional
 on:
-  push: { branches: [internacional], paths: [qc/externos.py, .github/workflows/internacional.yml] }
+  push: { branches: [internacional, peru-express], paths: [qc/externos.py, .github/workflows/internacional.yml] }
   workflow_dispatch:
 permissions: { contents: write }
 env:
   CLONE: git clone -q --depth 1 --filter=blob:none --sparse --branch datos https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} datos
 jobs:
   pais:
-    strategy: { fail-fast: false, matrix: { pais: [CH, DE, BR] } }
+    strategy: { fail-fast: false, matrix: { pais: [PE] } }
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q pandas numpy scipy pyarrow
-      - run: python qc/externos.py --pais ${{ matrix.pais }} --n 1000
+      - run: python qc/externos.py --pais ${{ matrix.pais }} --n 500
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "int-${{ matrix.pais }}", path: "salida/internacional/*.csv\nsalida/internacional/*.json\nsalida/internacional/*_exacto/*", if-no-files-found: ignore }

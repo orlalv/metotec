@@ -129,6 +129,51 @@ def brasil(base="A001", n_vec=2, anios=range(2021, 2026)):
     return pd.concat(out).dropna(subset=["momento"]), list(meta.values())
 
 
+def senamhi_sondeo():
+    """Intento rápido SENAMHI (puede bloquear IPs de nube); solo registra qué responde."""
+    for u in ["https://www.senamhi.gob.pe/mapas/mapa-estaciones-2/", "https://www.senamhi.gob.pe/site/descarga-datos/",
+              "https://www.senamhi.gob.pe/?p=estaciones", "https://www.datosabiertos.gob.pe/search/field_topic/medio-ambiente?query=senamhi"]:
+        try:
+            b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "es-PE,es"}), timeout=40).read()
+            print("SENAMHI OK", u, len(b), flush=True)
+        except Exception as e:
+            print("SENAMHI FALLA", u, repr(e)[:160], flush=True)
+
+
+def peru(n=4, centro=(-18.05, -70.27), anios=(2024, 2025, 2026)):
+    """NOAA ISD (global-hourly): estaciones peruanas más cercanas a Tacna/Arica."""
+    senamhi_sondeo()
+    H = pd.read_csv(io.BytesIO(get("https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv")), dtype=str)
+    H = H[(H.CTRY == "PE")].dropna(subset=["LAT", "LON"])
+    H["LAT"] = H.LAT.astype(float); H["LON"] = H.LON.astype(float); H = H[H.END >= "20260101"]
+    H["km"] = [km(centro[0], centro[1], a, b) for a, b in zip(H.LAT, H.LON)]
+    H = H.sort_values("km").head(n); print(H[["USAF", "WBAN", "STATION NAME", "km"]].to_string(), flush=True)
+    out, meta = [], []
+    for _, r in H.iterrows():
+        sid = r.USAF + r.WBAN; cod = "PE-" + r.USAF
+        for y in anios:
+            try:
+                D = pd.read_csv(io.BytesIO(get(f"https://www.ncei.noaa.gov/data/global-hourly/access/{y}/{sid}.csv", 300)), dtype=str, low_memory=False)
+            except Exception as e:
+                print("ISD sin", sid, y, e); continue
+            def num(col, esc=10.0, falt=("+9999", "99999")):
+                if col not in D: return np.nan
+                v = D[col].str.split(",").str[0]
+                return pd.to_numeric(v.where(~v.isin(falt)), errors="coerce") / esc
+            T = num("TMP"); Td = num("DEW"); P = num("SLP")
+            ff = pd.to_numeric(D["WND"].str.split(",").str[3], errors="coerce") if "WND" in D else np.nan
+            if isinstance(ff, pd.Series): ff = ff.where(ff != 9999) / 10 * KT
+            o = pd.DataFrame({"codigo": cod, "momento": pd.to_datetime(D.DATE, errors="coerce").dt.floor("h"), "T": T, "Td": Td, "P_mar": P, "ff10": ff})
+            o["HR"] = 100 * np.exp(17.625 * o.Td / (243.04 + o.Td)) / np.exp(17.625 * o["T"] / (243.04 + o["T"]))
+            o["P_est"] = np.nan
+            out.append(o.dropna(subset=["momento"]).drop_duplicates(["codigo", "momento"]))
+        meta.append(dict(codigo=cod, nombre=str(r["STATION NAME"]).title(), lat=r.LAT, lon=r.LON, alt=float(r["ELEV(M)"] or 0)))
+        print("PE", cod, r["STATION NAME"], flush=True)
+    D = pd.concat(out)
+    D = D.set_index("momento").groupby("codigo").resample("1h").first().drop(columns="codigo", errors="ignore").reset_index()
+    return D, meta
+
+
 def climatologia(D, sal, pais):
     """p1–p99 por estación, mes y hora con los años previos; cuenta horas fuera en el último año."""
     H = D[D.momento.dt.minute == 0].copy(); H["mes"] = H.momento.dt.month; H["hora"] = H.momento.dt.hour
@@ -148,7 +193,7 @@ def climatologia(D, sal, pais):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--pais", required=True); ap.add_argument("--n", type=int, default=1000); ap.add_argument("--salida", default="salida/internacional")
     a = ap.parse_args(); sal = Path(a.salida); sal.mkdir(parents=True, exist_ok=True)
-    D, meta = {"CH": suiza, "DE": alemania, "BR": brasil}[a.pais]()
+    D, meta = {"CH": suiza, "DE": alemania, "BR": brasil, "PE": peru}[a.pais]()
     D = D.drop_duplicates(["codigo", "momento"]).sort_values(["codigo", "momento"])
     for c in ("P_mar", "P_std", "Rad", "fx10", "dd2", "ff2", "rr1m", "rr6", "rr24", "Tn12", "Tx12"):     # las pruebas esperan todas las columnas de una EMA chilena
         if c not in D:
@@ -157,11 +202,11 @@ def main():
     (sal / f"{a.pais}_estaciones.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     print(a.pais, "filas", len(D), "estaciones", D.codigo.nunique(), D.momento.min(), D.momento.max(), flush=True)
     climatologia(D, sal, a.pais)
-    if a.pais in ("CH", "DE"):            # EXACTO tipo B con las mismas pruebas del nivel 2–3 de la red DMC
+    if a.pais in ("CH", "DE", "PE"):            # EXACTO tipo B con las mismas pruebas del nivel 2–3 de la red DMC
         import prueba_simulada_v2 as V
         d = sal / f"{a.pais}_dir"; d.mkdir(exist_ok=True); (d / "estaciones.json").write_text(json.dumps(meta))
         V.cargar = lambda raiz, d0, d1: D
-        ns = argparse.Namespace(datos=str(d), dias="2024-12-01:2026-12-01", n=a.n, n_sanas=1000, n_sint=50, parte=0, partes=1, solo="", sin_fa=False, unir=None, salida=str(sal / f"{a.pais}_exacto"))
+        ns = argparse.Namespace(datos=str(d), dias=("2024-01-01:2026-12-01" if a.pais == "PE" else "2024-12-01:2026-12-01"), n=a.n, n_sanas=1000, n_sint=50, parte=0, partes=1, solo="", sin_fa=False, unir=None, salida=str(sal / f"{a.pais}_exacto"))
         V.parte(ns)
 
 
