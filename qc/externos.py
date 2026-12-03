@@ -145,7 +145,7 @@ def peru(n=4, centro=(-18.05, -70.27), anios=(2024, 2025, 2026)):
     senamhi_sondeo()
     H = pd.read_csv(io.BytesIO(get("https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv")), dtype=str)
     H = H[(H.CTRY == "PE")].dropna(subset=["LAT", "LON"])
-    H["LAT"] = H.LAT.astype(float); H["LON"] = H.LON.astype(float); H = H[H.END >= "20260101"]
+    H["LAT"] = H.LAT.astype(float); H["LON"] = H.LON.astype(float); print("PE en ISD", len(H), H.END.max(), flush=True); H = H[H.END >= "20250601"]
     H["km"] = [km(centro[0], centro[1], a, b) for a, b in zip(H.LAT, H.LON)]
     H = H.sort_values("km").head(n); print(H[["USAF", "WBAN", "STATION NAME", "km"]].to_string(), flush=True)
     out, meta = [], []
