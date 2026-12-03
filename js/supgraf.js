@@ -70,8 +70,17 @@ function linea(F, vs, o = {}){
   const t0 = F[0].t, t1 = F[F.length - 1].t, x = t => mi + (t - t0) / ((t1 - t0) || 1) * (W - mi - md);
   const otros = (o.barras ? [] : o.otros || []).filter(q => q.F && q.F.length);
   const Z = F.flatMap(r => vs.map(v => r[v]).filter(y => y != null)).concat(otros.flatMap(q => q.F.map(r => r[vs[0]]).filter(y => y != null))); if (!Z.length) return "";
-  let lo = Math.min(...Z), hi = Math.max(...Z); if (o.cero) lo = Math.min(0, lo); if (hi - lo < 1e-6){ lo -= 1; hi += 1; } const pad = (hi - lo) * .1; if (!o.cero) lo -= pad; hi += pad;
-  const y = v => mt + (1 - (v - lo) / (hi - lo)) * (Ht - mt - mb), tk = ticks(lo, hi), dec = tk.paso < 1 ? (tk.paso < .1 ? 2 : 1) : 0;
+  // escala ajustada a las vecinas: si la estación está muy lejos de ellas (error grosero), no se deja que aplaste el gráfico
+  let fuera = null, Zs = Z;
+  if (otros.length && !o.cero && vs.length === 1){
+    const N = otros.flatMap(q => q.F.map(r => r[vs[0]]).filter(y => y != null)), S = F.map(r => r[vs[0]]).filter(y => y != null);
+    if (N.length > 5 && S.length){
+      const nlo = Math.min(...N), nhi = Math.max(...N), sp = Math.max(nhi - nlo, 2), dentro = S.filter(y => y >= nlo - 3 * sp && y <= nhi + 3 * sp);
+      if (dentro.length < S.length * .5){ const med = [...S].sort((a, b) => a - b)[Math.floor(S.length / 2)]; fuera = {med, abajo: med < nlo, ref: (nlo + nhi) / 2}; Zs = N.concat(dentro); }
+    }
+  }
+  let lo = Math.min(...Zs), hi = Math.max(...Zs); if (o.cero) lo = Math.min(0, lo); if (hi - lo < 1e-6){ lo -= 1; hi += 1; } const pad = (hi - lo) * .1; if (!o.cero) lo -= pad; hi += pad;
+  const y = v => mt + (1 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * (Ht - mt - mb), tk = ticks(lo, hi), dec = tk.paso < 1 ? (tk.paso < .1 ? 2 : 1) : 0;
   const ejes = tk.T.map(v => `<line x1="${mi}" x2="${W - md}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--bd)" stroke-width=".6" stroke-dasharray="${v === 0 ? "0" : "2 3"}"/><text x="${mi - 6}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--mu)">${v.toFixed(dec)}</text>`).join("");
   const largo = (t1 - t0) / 864e5, paso = largo <= 1.2 ? 3 * 3600e3 : largo <= 3 ? 6 * 3600e3 : largo <= 9 ? 864e5 : largo <= 40 ? 5 * 864e5 : 30 * 864e5, ej = [];
   for (let t = Math.ceil(t0 / paso) * paso; t <= t1; t += paso) ej.push(t);
@@ -88,10 +97,21 @@ function linea(F, vs, o = {}){
     return (mx === mn ? "" : m(mx, true) + m(mn, false)); })();
   const dibO = otros.map(q => { const P = q.F.filter(r => r[vs[0]] != null && r.t >= t0 && r.t <= t1); return P.length ? `<path fill="none" stroke="${q.color}" stroke-width="1" stroke-opacity=".85" stroke-linejoin="round" d="${suave(P, vs[0], x, y)}"/>` : ""; }).join("");
   const mk = (o.marcas || []).filter(t => t >= t0 && t <= t1).map(t => `<line x1="${x(t).toFixed(1)}" x2="${x(t).toFixed(1)}" y1="${mt}" y2="${Ht - mb}" stroke="#e5534b" stroke-width="1.4" stroke-dasharray="4 3"/>`).join("") + (o.sel && o.sel >= t0 && o.sel <= t1 ? `<line x1="${x(o.sel).toFixed(1)}" x2="${x(o.sel).toFixed(1)}" y1="${mt}" y2="${Ht - mb}" stroke="var(--oro)" stroke-width="2.4"/>` : "");
+  let extra = "", dh = 0;
+  if (fuera){ const yy = fuera.abajo ? Ht - mb - 6 : mt + 12;
+    extra += `<rect x="${mi}" y="${(fuera.abajo ? Ht - mb - 20 : mt).toFixed(1)}" width="${W - mi - md}" height="20" fill="#e5534b" opacity=".16"/><text x="${(mi + W - md) / 2}" y="${yy.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e5534b">${fuera.abajo ? "▼" : "▲"} la estación está fuera de escala: ≈ ${fuera.med.toFixed(dec > 0 ? 1 : 0)} ${V[vs[0]][1]} (vecinas ≈ ${fuera.ref.toFixed(0)})</text>`; }
+  if (otros.length && !o.barras && vs.length === 1){      // panel de diferencia con la mediana de las vecinas
+    const v = vs[0], k = t => Math.round(t / 6e5), M = new Map();
+    otros.forEach(q => q.F.forEach(r => { if (r[v] != null){ const kk = k(r.t); (M.get(kk) || M.set(kk, []).get(kk)).push(r[v]); } }));
+    const D = F.filter(r => r[v] != null && M.has(k(r.t))).map(r => { const L = M.get(k(r.t)).sort((a, b) => a - b); return {t: r.t, d: r[v] - L[Math.floor(L.length / 2)]}; });
+    if (D.length > 3){ dh = 84; const y1 = Ht + 18, y2 = Ht + dh - 6, dl = Math.min(0, ...D.map(r => r.d)), du = Math.max(0, ...D.map(r => r.d)), rg = (du - dl) || 1, yd = d => y2 - (d - dl) / rg * (y2 - y1);
+      const pts = D.map(r => `${x(r.t).toFixed(1)},${yd(r.d).toFixed(1)}`).join(" "), last = D[D.length - 1].d;
+      extra += `<line x1="${mi}" x2="${W - md}" y1="${yd(0).toFixed(1)}" y2="${yd(0).toFixed(1)}" stroke="var(--mu)" stroke-width=".8" stroke-dasharray="3 3"/><polyline points="${pts}" fill="none" stroke="#e5534b" stroke-width="1.4"/><text x="${mi}" y="${(y1 - 6).toFixed(1)}" font-size="10.5" fill="var(--mu)">diferencia con la mediana de las vecinas (${V[v][1]}) · ahora ${last >= 0 ? "+" : ""}${last.toFixed(1)}</text><text x="${mi - 6}" y="${(yd(0) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--mu)">0</text>`; }
+  }
   const id = "c" + (++CHN); CH.set(id, {otros, F, vs, W, mi, md, t0, t1, mt, Ht, mb, y, x, lo, hi, dia: o.dia});
   if (CH.size > 80) CH.delete(CH.keys().next().value);
   return `<div class="supch" data-id="${id}"><div class="sgb"><button class="ab" data-sgz title="Ampliar">⤢</button><button data-sgd title="Descargar imagen (PNG)">⬇</button></div><h5 style="padding-right:70px">${vs.map(v => `<span><i style="background:${V[v][2]}"></i>${esc(V[v][0])} <small>(${V[v][1]})</small></span>`).join("")}${otros.map(q => `<span><i style="background:${q.color}"></i>${esc(q.nom)} <small>(${esc(V[vs[0]][0])}, punteado)</small></span>`).join("")}${(o.marcas || []).length ? '<small style="color:#e5534b">┆ alerta</small>' : ""}</h5>
-    <svg viewBox="0 0 ${W} ${Ht}">${ejes}${eje}${dib}${dibO}${ext}${mk}<line class="xh" y1="${mt}" y2="${Ht - mb}" stroke="var(--tx)" stroke-width="1" opacity="0" stroke-dasharray="3 3"/><g class="dots"></g></svg><div class="sgtip" hidden></div></div>`;
+    <svg viewBox="0 0 ${W} ${Ht + dh}">${ejes}${eje}${dib}${dibO}${ext}${mk}${extra}<line class="xh" y1="${mt}" y2="${Ht - mb}" stroke="var(--tx)" stroke-width="1" opacity="0" stroke-dasharray="3 3"/><g class="dots"></g></svg><div class="sgtip" hidden></div></div>`;
 }
 // ampliar / descargar un gráfico
 function descargar(box){
