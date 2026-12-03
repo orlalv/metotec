@@ -1,0 +1,111 @@
+{
+ "pronostico_historico": {
+  "horas": 16732,
+  "MAE": 0.88,
+  "r": 0.927,
+  "sigma": 1.17,
+  "umbral": 4.09,
+  "MAE_solo_modelo": 1.46,
+  "deteccion": [
+   {
+    "error": "sesgo 6 h",
+    "tamano": 1,
+    "n": 993,
+    "pct": 0.3,
+    "IC95": "0.1–0.9"
+   },
+   {
+    "error": "sesgo 6 h",
+    "tamano": 2,
+    "n": 994,
+    "pct": 2.9,
+    "IC95": "2.0–4.2"
+   },
+   {
+    "error": "sesgo 6 h",
+    "tamano": 3,
+    "n": 997,
+    "pct": 27.5,
+    "IC95": "24.8–30.3"
+   },
+   {
+    "error": "sesgo 6 h",
+    "tamano": 4,
+    "n": 995,
+    "pct": 72.7,
+    "IC95": "69.8–75.3"
+   },
+   {
+    "error": "sesgo 6 h",
+    "tamano": 5,
+    "n": 993,
+    "pct": 93.4,
+    "IC95": "91.6–94.7"
+   },
+   {
+    "error": "pegado",
+    "tamano": 3,
+    "n": 993,
+    "pct": 1.2,
+    "IC95": "0.7–2.1"
+   },
+   {
+    "error": "pegado",
+    "tamano": 6,
+    "n": 992,
+    "pct": 5.5,
+    "IC95": "4.3–7.1"
+   },
+   {
+    "error": "pegado",
+    "tamano": 12,
+    "n": 993,
+    "pct": 13.8,
+    "IC95": "11.8–16.1"
+   },
+   {
+    "error": "aislado",
+    "tamano": 3,
+    "n": 989,
+    "pct": 13.9,
+    "IC95": "11.8–16.1"
+   },
+   {
+    "error": "aislado",
+    "tamano": 5,
+    "n": 996,
+    "pct": 82.5,
+    "IC95": "80.0–84.8"
+   },
+   {
+    "error": "aislado",
+    "tamano": 8,
+    "n": 993,
+    "pct": 99.7,
+    "IC95": "99.1–99.9"
+   }
+  ],
+  "falsas_alarmas_por_100": 2.4,
+  "ventanas_sanas": 995,
+  "coef": [
+   -1.32134,
+   0.42937,
+   0.63459,
+   0.60409,
+   0.37769,
+   -0.51807,
+   -0.11239,
+   -0.11311
+  ],
+  "variables": [
+   "1",
+   "m",
+   "n",
+   "a",
+   "c1",
+   "s1",
+   "c2",
+   "s2"
+  ]
+ }
+}
