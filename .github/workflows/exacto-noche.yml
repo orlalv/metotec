@@ -86,6 +86,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { path: res }
+      - run: pip install -q pandas
       - name: Unir y guardar en datos/simulacion/noche
         run: |
           $CLONE && cd datos && git sparse-checkout set simulacion && cd ..
