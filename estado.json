@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T18:36:01+00:00",
+ "inicio": "2026-12-03T18:45:59+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 135,
- "con_datos": 126,
- "registros": 4567,
- "desde": "2026-12-03 17:35:01",
- "hasta": "2026-12-03 18:30:00",
+ "con_datos": 121,
+ "registros": 4836,
+ "desde": "2026-12-03 17:46:00",
+ "hasta": "2026-12-03 18:40:00",
  "horas_archivadas": 2,
  "modelo": 6480,
  "wrf": "sin corridas nuevas",
@@ -22,8 +22,8 @@
  ],
  "wrf_ref": 642,
  "satelite": {
-  "imagenes": 70,
-  "ultima": "2026-12-02T19:10Z"
+  "imagenes": 1,
+  "ultima": "2026-12-03T18:30Z"
  },
  "externas": {
   "estaciones": 266,
@@ -41,10 +41,10 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 4,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2490,
+ "ob_filas": 2514,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 524,
@@ -84,21 +84,21 @@
    "cuarentena": 3,
    "en_revision": 26,
    "operativa": 106,
-   "verde": 104,
-   "amarillo": 7,
+   "verde": 103,
+   "amarillo": 8,
    "rojo": 24,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
- "marcas_archivadas": 3,
+ "marcas_archivadas": 2,
  "kv": "200",
- "alertas": 27,
+ "alertas": 26,
  "resumen": {
   "bien": 106,
   "sospechoso": 11,
   "erróneo": 10,
   "sin datos": 8
  },
- "fin": "2026-12-03T18:40:22+00:00"
+ "fin": "2026-12-03T18:49:50+00:00"
 }
