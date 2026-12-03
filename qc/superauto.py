@@ -659,6 +659,7 @@ def _six_sigma(raiz, A, E, V, fin, leer=None, malos=None):
     except Exception:
         S = {}
     st, ult = S.get("st", {}), pd.Timestamp(S["ultima"]) if S.get("ultima") else None
+    zprev = S.get("z", {})     # última hora evaluada de cada estación|variable: para exigir «2 h seguidas» entre corridas
     if ult is None and leer is not None:        # primera vez: arranca con los ~4 días que haya en el archivo para no esperar 3 días
         try:
             A = leer(96); ult = fin - pd.Timedelta(hours=96)
@@ -698,6 +699,10 @@ def _six_sigma(raiz, A, E, V, fin, leer=None, malos=None):
                     st[k] = [n + 1, round(m + a * dm, 4), round((1 - a) * (var + a * dm * dm), 5)]
     for k, L in zs.items():
         cod, v = k.split("|"); nom, un, _, _ = SIX_VARS[v]
+        p = zprev.get(k)        # cada corrida ve casi siempre una sola hora nueva: se suma la última hora de la corrida anterior si es la inmediatamente previa
+        if p and pd.Timestamp(p[0]) == L[0][0] - pd.Timedelta(hours=1):
+            L = [(pd.Timestamp(p[0]), p[1], None, None, None)] + L
+        zprev[k] = [f"{L[-1][0]:%Y-%m-%dT%H:%M}", round(float(L[-1][1]), 2)]
         L = L[-2:]
         if len(L) == 2 and all(abs(x[1]) >= SIX_SOSP for x in L) and np.sign(L[0][1]) == np.sign(L[1][1]):
             t, z, d, m, sd = L[-1]
@@ -705,7 +710,9 @@ def _six_sigma(raiz, A, E, V, fin, leer=None, malos=None):
                 f"{nom} {d:+.1f} {un} contra la mediana de sus vecinas; lo habitual en esta estación es {m:+.1f} ± {sd:.1f} {un} → {abs(z):.1f}σ ({'muy' if abs(z) >= SIX_ERR else ''} poco probable, sostenido 2 h).".replace("( ", "("),
                 ingresado=f"{d:+.1f} {un} vs vecinas", deberia=f"{m:+.1f} ± {sd:.1f} {un}"), sigma=round(abs(z), 1), var=v))
     if len(H):
-        S = {"ultima": f"{H['momento'].max():%Y-%m-%dT%H:%M}", "st": st}
+        lim = H["momento"].max() - pd.Timedelta(hours=6)
+        zprev = {k: x for k, x in zprev.items() if pd.Timestamp(x[0]) >= lim}
+        S = {"ultima": f"{H['momento'].max():%Y-%m-%dT%H:%M}", "st": st, "z": zprev}
         f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(S, separators=(",", ":")), encoding="utf-8")
     return out
 
