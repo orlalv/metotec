@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T21:16:19+00:00",
+ "inicio": "2026-12-03T21:25:59+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 134,
- "con_datos": 124,
- "registros": 4888,
- "desde": "2026-12-03 20:15:01",
- "hasta": "2026-12-03 21:10:00",
+ "con_datos": 127,
+ "registros": 5413,
+ "desde": "2026-12-03 20:25:01",
+ "hasta": "2026-12-03 21:20:00",
  "horas_archivadas": 2,
  "modelo": 6432,
  "wrf": "sin corridas nuevas",
@@ -23,17 +23,17 @@
  ],
  "wrf_ref": 642,
  "satelite": {
-  "imagenes": 12,
-  "ultima": "2026-12-03T21:00Z"
+  "imagenes": 13,
+  "ultima": "2026-12-03T21:10Z"
  },
  "externas": {
   "estaciones": 266,
   "con_vecinas": 109,
   "desactivadas": 0,
   "generado": "2026-12-03T21:15:58Z",
-  "pp_archivadas": 8686,
-  "ta_archivadas": 6881,
-  "desviadas": 28,
+  "pp_archivadas": 8837,
+  "ta_archivadas": 7031,
+  "desviadas": 29,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -42,17 +42,17 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 12,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2777,
+ "ob_filas": 2861,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 533,
   "fallas": 0,
   "hallazgos": 322,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-02",
@@ -60,7 +60,7 @@
  ],
  "super": {
   "estaciones": 102,
-  "hallazgos": 85,
+  "hallazgos": 83,
   "kv": "200"
  },
  "historial": {
@@ -93,12 +93,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 50,
+ "alertas": 26,
  "resumen": {
-  "bien": 99,
-  "sospechoso": 17,
-  "erróneo": 11,
+  "bien": 105,
+  "sospechoso": 13,
+  "erróneo": 9,
   "sin datos": 7
  },
- "fin": "2026-12-03T21:20:57+00:00"
+ "fin": "2026-12-03T21:30:06+00:00"
 }
