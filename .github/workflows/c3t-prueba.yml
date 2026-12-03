@@ -1,0 +1,26 @@
+name: C3T prueba EXACTO
+on:
+  push: { branches: [c3t-prototipo], paths: [qc/c3t.py, qc/c3t_prueba.py, .github/workflows/c3t-prueba.yml] }
+  workflow_dispatch:
+permissions: { contents: write }
+env:
+  CLONE: git clone -q --depth 1 --filter=blob:none --sparse --branch datos https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} datos
+jobs:
+  c3t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy scipy
+      - run: $CLONE && cd datos && git sparse-checkout set ema/2026/11 ema/2026/12 normal && git checkout -q datos -- estaciones.json
+      - run: python qc/c3t_prueba.py --datos datos --desde 2026-11-08 --hasta 2026-12-03 --n 1000 --salida salida/c3t
+      - name: Guardar en datos/simulacion/c3t
+        if: always()
+        run: |
+          cd datos && git sparse-checkout add simulacion && cd ..
+          mkdir -p datos/simulacion/c3t && cp salida/c3t/* datos/simulacion/c3t/ || true
+          cd datos && git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add -A simulacion/c3t && git commit -q -m "C3T EXACTO $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase -X ours origin datos && git push -q origin datos && break; sleep 10; done
