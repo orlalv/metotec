@@ -145,22 +145,38 @@ def peru(n=4, centro=(-18.05, -70.27), anios=(2024, 2025, 2026)):
     senamhi_sondeo()
     H = pd.read_csv(io.BytesIO(get("https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv")), dtype=str)
     H = H[(H.CTRY == "PE")].dropna(subset=["LAT", "LON"])
-    H["LAT"] = H.LAT.astype(float); H["LON"] = H.LON.astype(float); print("PE en ISD", len(H), H.END.max(), flush=True); H = H[H.END >= "20250601"]
+    H["LAT"] = H.LAT.astype(float); H["LON"] = H.LON.astype(float); print("PE en ISD", len(H), H.END.max(), flush=True); H = H[H.END >= "20240601"]
     H["km"] = [km(centro[0], centro[1], a, b) for a, b in zip(H.LAT, H.LON)]
-    H = H.sort_values("km").head(n); print(H[["USAF", "WBAN", "STATION NAME", "km"]].to_string(), flush=True)
+    H = H.sort_values("km").head(n).copy(); print(H[["USAF", "WBAN", "STATION NAME", "km"]].to_string(), flush=True)
     out, meta = [], []
     for _, r in H.iterrows():
         sid = r.USAF + r.WBAN; cod = "PE-" + r.USAF
         for y in anios:
-            try:
-                D = pd.read_csv(io.BytesIO(get(f"https://www.ncei.noaa.gov/data/global-hourly/access/{y}/{sid}.csv", 300)), dtype=str, low_memory=False)
-            except Exception as e:
-                print("ISD sin", sid, y, e); continue
+            D = None
+            for u in (f"https://www.ncei.noaa.gov/data/global-hourly/access/{y}/{sid}.csv",):
+                try:
+                    b = get(u, 300); print("ISD", u, len(b), b[:150], flush=True)
+                    D = pd.read_csv(io.BytesIO(b), dtype=str, low_memory=False)
+                except Exception as e:
+                    print("ISD sin", u, e, flush=True)
+            if D is None:
+                for u in (f"https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/{y}/psv/GHCNh_PEM000{r.USAF[:5]}_{y}.psv",):
+                    try:
+                        b = get(u, 300); print("GHCNh", u, len(b), b[:300], flush=True)
+                        G = pd.read_csv(io.BytesIO(b), sep="|", dtype=str, low_memory=False)
+                        D = pd.DataFrame({"DATE": G["DATE"], "TMP": G["temperature"].astype(str) , "DEW": G["dew_point_temperature"].astype(str), "SLP": G.get("sea_level_pressure", pd.Series(dtype=str)).astype(str), "GH": 1})
+                    except Exception as e:
+                        print("GHCNh sin", u, e, flush=True)
+            if D is None:
+                continue
             def num(col, esc=10.0, falt=("+9999", "99999")):
                 if col not in D: return np.nan
                 v = D[col].str.split(",").str[0]
                 return pd.to_numeric(v.where(~v.isin(falt)), errors="coerce") / esc
-            T = num("TMP"); Td = num("DEW"); P = num("SLP")
+            if "GH" in D:
+                T = pd.to_numeric(D.TMP, errors="coerce"); Td = pd.to_numeric(D.DEW, errors="coerce"); P = pd.to_numeric(D.SLP, errors="coerce")
+            else:
+                T = num("TMP"); Td = num("DEW"); P = num("SLP")
             ff = pd.to_numeric(D["WND"].str.split(",").str[3], errors="coerce") if "WND" in D else np.nan
             if isinstance(ff, pd.Series): ff = ff.where(ff != 9999) / 10 * KT
             o = pd.DataFrame({"codigo": cod, "momento": pd.to_datetime(D.DATE, errors="coerce").dt.floor("h"), "T": T, "Td": Td, "P_mar": P, "ff10": ff})
