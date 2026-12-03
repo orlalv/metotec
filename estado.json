@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T11:56:03+00:00",
+ "inicio": "2026-12-03T12:06:04+00:00",
  "errores": [],
  "estaciones": 136,
- "con_datos": 127,
- "registros": 5376,
- "desde": "2026-12-03 10:55:01",
- "hasta": "2026-12-03 11:50:00",
+ "con_datos": 125,
+ "registros": 4752,
+ "desde": "2026-12-03 11:05:01",
+ "hasta": "2026-12-03 12:00:00",
  "horas_archivadas": 2,
  "modelo": 6528,
  "wrf": "sin corridas nuevas",
@@ -18,7 +18,7 @@
   "2026120300_ecmwf",
   "2026120300_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
   "imagenes": 70,
   "ultima": "2026-12-02T19:10Z"
@@ -27,10 +27,10 @@
   "estaciones": 266,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-12-03T11:16:02Z",
-  "pp_archivadas": 8821,
-  "ta_archivadas": 8872,
-  "desviadas": 29,
+  "generado": "2026-12-03T11:59:09Z",
+  "pp_archivadas": 8649,
+  "ta_archivadas": 8699,
+  "desviadas": 25,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -39,15 +39,15 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 6,
+ "consenso_quitados": 7,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1634,
+ "ob_filas": 1635,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 463,
+  "observaciones": 486,
   "fallas": 0,
-  "hallazgos": 324,
+  "hallazgos": 328,
   "kv": "200",
   "completitud": "200"
  },
@@ -57,7 +57,7 @@
  ],
  "super": {
   "estaciones": 104,
-  "hallazgos": 87,
+  "hallazgos": 99,
   "kv": "200"
  },
  "historial": {
@@ -75,13 +75,31 @@
  "boletin": {
   "dia": "2026-12-03",
   "estaciones": 26,
-  "hallazgos": 8,
-  "cambios": 2,
+  "hallazgos": 22,
+  "cambios": 4,
   "kv": "200"
  },
  "productos": {
   "extremas": "200",
   "lluvia_obs": "sin cambios"
+ },
+ "pluviometros": {
+  "resumen": {
+   "sospecha_obstruccion": 5,
+   "revisar": 23,
+   "sin_dato_con_lluvia": 6,
+   "ok": 93
+  },
+  "fuentes": {
+   "vecinas": true,
+   "modelo": true,
+   "satelite": true,
+   "imerg": true,
+   "satelite_horas": 316,
+   "imerg_pasos_nuevos": 14,
+   "externas": 332
+  },
+  "kv": "200"
  },
  "reputacion": {
   "resumen": {
@@ -97,12 +115,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 49,
+ "alertas": 50,
  "resumen": {
-  "bien": 99,
-  "sospechoso": 15,
-  "erróneo": 13,
+  "bien": 103,
+  "sospechoso": 12,
+  "erróneo": 12,
   "sin datos": 9
  },
- "fin": "2026-12-03T11:59:59+00:00"
+ "fin": "2026-12-03T12:10:33+00:00"
 }
