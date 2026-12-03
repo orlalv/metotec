@@ -12,7 +12,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-03 12:59",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "HR · rango: 376 valores fuera de rango físico [1, 100] (valor 0.0)"
 ]
@@ -31,7 +31,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-03 12:17",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 523.1)",
 "QFE · rango: 6 valores fuera de lo habitual para la zona centro [936, 1016] (valor 504.1)",
@@ -50,7 +50,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-03 14:59",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "radiación · rango: 196 valores fuera de rango físico [0, 1600] (valor 2349.97)",
 "radiación · rango: 20 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1477.44)"
@@ -70,7 +70,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-03 15:07",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "QFF · rango: 8 valores fuera de rango físico [900, 1080] (valor 519.0)",
 "QFE · rango: 8 valores fuera de lo habitual para la zona sur [946, 1026] (valor 505.3)",
@@ -93,7 +93,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-03 17:00",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "HR · rango: 357 valores fuera de rango físico [1, 100] (valor 0.0)"
 ]
@@ -112,7 +112,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-03 15:53",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "QFF · rango: 7 valores fuera de rango físico [900, 1080] (valor 550.3)",
 "QFE · rango: 7 valores fuera de lo habitual para la zona centro [886, 966] (valor 505.4)",
@@ -133,7 +133,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-03 12:59",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "QFF · rango: 355 valores fuera de rango físico [900, 1080] (valor 503.7)",
 "QFE · rango: 355 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.6)"
@@ -154,7 +154,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-03 12:51",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "HR · rango: 16 valores fuera de rango físico [1, 100] (valor 0.0)",
 "Ts · rango: 7 valores fuera de lo habitual para la zona centro [-8, 42] (valor -14.7)",
@@ -176,7 +176,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-03 15:42",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "radiación · rango: 2 valores fuera de rango físico [0, 1600] (valor 1659.66)",
 "radiación · rango: 20 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1397.1)"
@@ -194,7 +194,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-03 14:55",
-"visto": "2026-12-03 18:26",
+"visto": "2026-12-03 18:36",
 "detalle": [
 "radiación · rango: 14 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1377.04)"
 ]
@@ -208,14 +208,17 @@
 "Td"
 ],
 "pruebas": [
-"rango"
+"rango",
+"salto"
 ],
-"nivel": 1,
-"fin": "2026-12-03 17:53",
-"visto": "2026-12-03 18:26",
+"nivel": 2,
+"fin": "2026-12-03 18:03",
+"visto": "2026-12-03 18:36",
 "detalle": [
-"Ts · rango: 11 valores fuera de lo habitual para la zona norte costero [5, 38] (valor 4.5)",
-"Td · rango: 10 valores fuera de lo habitual para la zona norte costero [-5, 33] (valor -6.0)"
+"Ts · rango: 19 valores fuera de lo habitual para la zona norte costero [5, 38] (valor 4.5)",
+"Td · rango: 18 valores fuera de lo habitual para la zona norte costero [-5, 33] (valor -6.0)",
+"Ts · salto: meseta: de 18:03 a 18:11 (9 min) quedó desplazada -22.8 y volvió a 16.2; valor esperado ≈ 14.9 (valor 2.2)",
+"Td · salto: meseta: de 18:03 a 18:11 (9 min) quedó desplazada -26.2 y volvió a 7.9; valor esperado ≈ 7.6 (valor -6.7)"
 ]
 }
 }
