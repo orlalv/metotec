@@ -1,15 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T16:47:30+00:00",
+ "inicio": "2026-12-03T16:56:34+00:00",
  "errores": [
-  "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n",
-  "historial: Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 470, in _make_request\n    self._validate_conn(conn)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 1125, in _validate_conn\n    conn.connect()\nTimeoutError: _ssl.c:994: The handshake operation timed out\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 696, in send\n    resp = conn.urlopen(\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\nurllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=60)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 575, in main\n    estado[\"historial\"] = {d: subir_kv(f\"qc/hist/{d}\", t) for d, t in dias.items()}\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 90, in subir_kv\n    r = requests.put(u, headers={\"Authorization\": f\"Bearer {tok}\", \"Content-Type\": \"application/json\"}, data=texto.encode(\"utf-8\"), timeout=60)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nrequests.exceptions.ReadTimeout: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=60)\n"
+  "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 135,
- "con_datos": 120,
- "registros": 4764,
- "desde": "2026-12-03 15:46:00",
- "hasta": "2026-12-03 16:40:00",
+ "con_datos": 125,
+ "registros": 5221,
+ "desde": "2026-12-03 15:55:01",
+ "hasta": "2026-12-03 16:50:00",
  "horas_archivadas": 2,
  "modelo": 6480,
  "wrf": "sin corridas nuevas",
@@ -33,8 +32,8 @@
   "generado": "2026-12-03T16:25:49Z",
   "pp_archivadas": 8869,
   "ta_archivadas": 6201,
-  "desviadas": 29,
-  "kv_desvio": "sin cambios"
+  "desviadas": 30,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 26,
@@ -42,17 +41,17 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 1,
+ "consenso_quitados": 6,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2259,
+ "ob_filas": 2265,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 515,
+  "observaciones": 516,
   "fallas": 0,
-  "hallazgos": 332,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "hallazgos": 330,
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-02",
@@ -60,8 +59,20 @@
  ],
  "super": {
   "estaciones": 103,
-  "hallazgos": 69,
+  "hallazgos": 75,
   "kv": "200"
+ },
+ "historial": {
+  "2026-11-13": "200",
+  "2026-11-18": "200",
+  "2026-11-22": "200",
+  "2026-11-25": "200",
+  "2026-11-26": "200",
+  "2026-11-29": "200",
+  "2026-11-30": "200",
+  "2026-12-01": "200",
+  "2026-12-02": "200",
+  "2026-12-03": "200"
  },
  "boletin": "fuera de horario",
  "productos": {
@@ -73,21 +84,21 @@
    "cuarentena": 3,
    "en_revision": 26,
    "operativa": 106,
-   "verde": 103,
-   "amarillo": 8,
+   "verde": 102,
+   "amarillo": 9,
    "rojo": 24,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
- "marcas_archivadas": 2,
+ "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 17,
+ "alertas": 34,
  "resumen": {
-  "bien": 111,
-  "sospechoso": 7,
-  "erróneo": 9,
+  "bien": 105,
+  "sospechoso": 12,
+  "erróneo": 10,
   "sin datos": 8
  },
- "fin": "2026-12-03T16:53:15+00:00"
+ "fin": "2026-12-03T17:01:22+00:00"
 }
