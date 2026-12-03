@@ -26,6 +26,9 @@ jobs:
           DMC_USUARIO: ${{ secrets.DMC_USUARIO }}
           DMC_TOKEN: ${{ secrets.DMC_TOKEN }}
         run: python qc/firma_agua_descarga.py --datos datos --plan qc/firma_agua_plan.json --minutos 160
+      - name: Mostrar 520006
+        if: always()
+        run: for f in datos/firma_agua/520006/*.csv.gz; do echo "== $f"; zcat "$f" | awk -F';' 'NR==1 || $2!="" && $2!="0"'; done
       - name: Guardar
         if: always()
         run: |
