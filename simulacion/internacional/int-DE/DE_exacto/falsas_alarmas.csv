@@ -1,0 +1,8 @@
+tipo,caso,prueba,var,alertas,ventanas,ensayos,por_100_ventanas,IC95_bajo,IC95_alto
+B,ventanas reales sanas,pegado,P_est,183,1000,1000,18.3,16.0,20.8
+B,ventanas reales sanas,salto,HR,1,1000,1000,0.1,0.0,0.6
+B,ventanas reales sanas,salto,ff10,1,1000,1000,0.1,0.0,0.6
+A,calma y presión estable,pegado,P_est,1,50,50,2.0,0.4,10.5
+A,HR en saturación real,pegado,P_est,7,50,50,14.0,7.0,26.2
+A,helada con T casi constante,pegado,HR,50,50,50,100.0,92.9,100.0
+A,helada con T casi constante,pegado,P_est,8,50,50,16.0,8.3,28.5
