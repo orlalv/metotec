@@ -170,6 +170,16 @@
 "t": "2026-12-03T16:05:19",
 "v": "resuelto"
 },
+"o|510005|2026-12-03 16:00|Sffkmh": {
+"msg": "viento anotado 15 kt y la estación automática marcó entre 9 y 12 kt: 15 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",
+"t": "2026-12-03T19:27:17",
+"v": "resuelto"
+},
+"o|510005|2026-12-03 19:00|Sffkmh": {
+"msg": "viento anotado 21 kt y la estación automática marcó entre 12 y 15 kt: 21 km/h son 11 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 11 kt)",
+"t": "2026-12-03T19:30:57",
+"v": "resuelto"
+},
 "o|520002|2026-12-03 03:00|E14": {
 "msg": "ppp 2 hPa, pero el QFE anotado cambió -0.8 hPa en 3 horas",
 "t": "2026-12-03T18:34:21",
@@ -188,6 +198,11 @@
 "o|520002|2026-12-03 18:00|E14": {
 "msg": "ppp 7 hPa, pero el QFE anotado cambió -1.1 hPa en 3 horas",
 "t": "2026-12-03T18:41:38",
+"v": "resuelto"
+},
+"o|520003|2026-12-03 12:00|E20": {
+"msg": "ff 27 kt: la secuencia de las horas vecinas esperaba ~13 kt. Parece un dígito cambiado (27 en vez de 17). Debería ir: 17 kt",
+"t": "2026-12-03T19:36:09",
 "v": "resuelto"
 },
 "o|530005|2026-12-03 12:00|E14": {
@@ -215,14 +230,34 @@
 "t": "2026-12-03T13:53:08",
 "v": "resuelto"
 },
+"o|560002|2026-12-03 03:00|E14": {
+"msg": "ppp 0.9 hPa, pero el QFE anotado cambió -2.2 hPa en 3 horas",
+"t": "2026-12-03T19:25:24",
+"v": "resuelto"
+},
 "o|560002|2026-12-03 09:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-03T19:16:04",
+"v": "resuelto"
+},
+"o|560002|2026-12-03 09:00|E14": {
+"msg": "ppp 4 hPa, pero el QFE anotado cambió -1.6 hPa en 3 horas",
+"t": "2026-12-03T19:33:50",
+"v": "resuelto"
+},
+"o|560002|2026-12-03 09:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -1.6 hPa",
+"t": "2026-12-03T19:34:39",
 "v": "resuelto"
 },
 "o|560002|2026-12-03 09:00|E20": {
 "msg": "QFE 1011.4 hPa: se sale de la secuencia de las horas vecinas (esperado ~1005.8 hPa, 3 horas antes y 3 después); no lo explica un error de tecla simple",
 "t": "2026-12-03T19:24:10",
 "v": "omitir"
+},
+"o|560002|2026-12-03 12:00|E14": {
+"msg": "ppp 7.1 hPa, pero el QFE anotado cambió -1.5 hPa en 3 horas",
+"t": "2026-12-03T19:33:51",
+"v": "resuelto"
 }
 }

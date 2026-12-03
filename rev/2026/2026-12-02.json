@@ -149,6 +149,11 @@
 "t": "2026-12-03T18:36:39",
 "v": "resuelto"
 },
+"o|460002|2026-12-02 09:00|E20": {
+"msg": "ff 2 kt: la secuencia de las horas vecinas esperaba ~22 kt. Parece coma corrida (2 en vez de 20). Debería ir: 20 kt",
+"t": "2026-12-03T19:33:34",
+"v": "resuelto"
+},
 "o|470001|2026-12-02 15:00|E14": {
 "msg": "ppp 1.2 hPa, pero el QFE anotado cambió -2.1 hPa en 3 horas",
 "t": "2026-12-03T13:17:06",
@@ -199,6 +204,11 @@
 "t": "2026-12-03T18:33:07",
 "v": "resuelto"
 },
+"o|520003|2026-12-02 06:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -2.0 hPa",
+"t": "2026-12-03T19:37:14",
+"v": "resuelto"
+},
 "o|530005|2026-12-02 18:00|E16": {
 "msg": "característica a 3 (presión que sube) con QFE que bajó -1.6 hPa",
 "t": "2026-12-03T15:34:12",
@@ -212,6 +222,26 @@
 "o|550001|2026-12-02 23:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-03T13:57:18",
+"v": "resuelto"
+},
+"o|550002|2026-12-02 09:00|E14": {
+"msg": "ppp 0.6 hPa, pero el QFE anotado cambió +14.0 hPa en 3 horas",
+"t": "2026-12-03T19:38:34",
+"v": "resuelto"
+},
+"o|550002|2026-12-02 09:00|E15": {
+"msg": "característica a 7 (presión que baja) con QFE que subió +14.0 hPa",
+"t": "2026-12-03T19:41:09",
+"v": "falsa"
+},
+"o|550002|2026-12-02 12:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió -14.0 hPa en 3 horas",
+"t": "2026-12-03T19:37:45",
+"v": "resuelto"
+},
+"o|560002|2026-12-02 18:00|E14": {
+"msg": "ppp 2 hPa, pero el QFE anotado cambió -1.0 hPa en 3 horas",
+"t": "2026-12-03T19:26:31",
 "v": "resuelto"
 }
 }
