@@ -1,0 +1,8 @@
+name: DWD mirar presión
+on: { push: { branches: [internacional], paths: [".github/workflows/dwd-mirar.yml"] } }
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for s in 05538 02738; do curl -s -o t.zip https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/recent/10minutenwerte_TU_${s}_akt.zip; unzip -o -q t.zip; f=$(ls produkt*${s}*.txt | head -1); echo "== $s"; head -3 $f; echo "PP_10 más frecuentes:"; cut -d';' -f4 $f | sort | uniq -c | sort -rn | head -5; rm -f produkt*; done
