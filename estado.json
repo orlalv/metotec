@@ -1,16 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T13:56:26+00:00",
- "errores": [
-  "modelo_parcial: 1 lotes sin respuesta (lote 1: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=60))"
- ],
+ "inicio": "2026-12-03T14:16:01+00:00",
+ "errores": [],
  "estaciones": 138,
- "con_datos": 127,
- "registros": 5244,
- "desde": "2026-12-03 12:55:01",
- "hasta": "2026-12-03 13:50:00",
+ "con_datos": 124,
+ "registros": 4884,
+ "desde": "2026-12-03 13:16:00",
+ "hasta": "2026-12-03 14:10:00",
  "horas_archivadas": 2,
- "modelo": 5424,
+ "modelo": 6624,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026120200_ecmwf",
@@ -29,10 +27,10 @@
   "estaciones": 266,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-12-03T13:15:51Z",
-  "pp_archivadas": 8834,
-  "ta_archivadas": 8886,
-  "desviadas": 31,
+  "generado": "2026-12-03T14:15:45Z",
+  "pp_archivadas": 8662,
+  "ta_archivadas": 8713,
+  "desviadas": 29,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -41,15 +39,15 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 6,
+ "consenso_quitados": 9,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1887,
+ "ob_filas": 1891,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 494,
+  "observaciones": 499,
   "fallas": 0,
-  "hallazgos": 335,
+  "hallazgos": 333,
   "kv": "200",
   "completitud": "200"
  },
@@ -83,7 +81,7 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "200"
+  "lluvia_obs": "sin cambios"
  },
  "reputacion": {
   "resumen": {
@@ -97,14 +95,14 @@
   },
   "kv": "200"
  },
- "marcas_archivadas": 2,
+ "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 26,
+ "alertas": 38,
  "resumen": {
-  "bien": 112,
-  "sospechoso": 5,
-  "erróneo": 10,
+  "bien": 107,
+  "sospechoso": 11,
+  "erróneo": 9,
   "sin datos": 11
  },
- "fin": "2026-12-03T14:07:49+00:00"
+ "fin": "2026-12-03T14:20:07+00:00"
 }
