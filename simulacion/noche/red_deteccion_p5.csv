@@ -1,0 +1,16 @@
+error,var,tamano,ensayos,POD_vecinas,POD_sigma,POD_modelo,POD_direccion,POD_cualquiera,IC95_bajo,IC95_alto,POD_deriva
+sesgo,T,6.0,1000,86.6,55.0,74.0,0.0,92.3,90.5,93.8,
+sesgo,HR,5.0,1000,1.3,0.4,1.4,0.0,2.8,1.9,4.0,
+sesgo,P_mar,1.0,1000,9.6,8.6,3.3,0.0,19.6,17.3,22.2,
+factor,ff10,1.5,1000,3.0,4.6,2.9,0.0,7.3,5.8,9.1,
+giro de la veleta,dd10,180.0,1000,0.0,0.0,0.0,18.2,18.2,15.9,20.7,
+deriva lenta (por día),T,0.1,200,,,,,0.5,0.1,2.8,0.5
+deriva lenta (por día),T,0.2,200,,,,,6.5,3.8,10.8,6.5
+deriva lenta (por día),T,0.35,200,,,,,15.5,11.1,21.2,15.5
+deriva lenta (por día),T,0.5,200,,,,,26.0,20.4,32.5,26.0
+deriva lenta (por día),T,0.8,200,,,,,47.5,40.7,54.4,47.5
+deriva lenta (por día),P_mar,0.1,200,,,,,0.0,0.0,1.9,0.0
+deriva lenta (por día),P_mar,0.2,200,,,,,1.0,0.3,3.6,1.0
+deriva lenta (por día),P_mar,0.35,200,,,,,18.0,13.3,23.9,18.0
+deriva lenta (por día),P_mar,0.5,200,,,,,29.0,23.2,35.6,29.0
+deriva lenta (por día),P_mar,0.8,200,,,,,60.5,53.6,67.0,60.5

@@ -1,0 +1,172 @@
+codigo,hora,regla,tipo,nivel,msg,revisado,ingresado,deberia
+520006,2026-11-29 00:00:00,E19,evolucion,1,QFF 1004.6: pasó de 1001.1 a 1004.6 en una hora,no,QFF 1004.6 hPa,QFF 1001.1 hPa (según las horas vecinas)
+330163,2026-11-19 12:00:00,SEXT,sensor,2,"Tmax AM 27.4 °C: la estación automática nunca subió a ese valor en el período (21:00–09:00 local); la máxima real fue 18.5 °C (según el minutario), cerca de las 21:01. Coincide con la máxima de las últimas 24 h (a las 15:17 local del período anterior), fuera del bloque de la Tmax AM: probable lectura de «T 24H MAX» en vez de «T 12H MAX» en la pantalla de la estación, o lectura después de las 12 UTC (la ventana de 12 h ya se corrió). Debería ir: 18.5 °C a las 21:01",no,,
+330163,2026-11-19 12:00:00,SEXH,sensor,1,Tmax AM con hora 20:00 del 18/11: queda fuera del período de la máxima (21:00–09:00 local). La máxima real fue 18.5 °C cerca de las 21:01. Debería ir: 21:01,no,,
+270001,2026-11-28 23:00:00,Sffkmh,sensor,2,"viento anotado 16 kt y la estación automática marcó entre 9 y 10 kt: 16 km/h son 9 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 9 kt)",no,ff 16 kt,ff 19 kt (según las horas vecinas)
+320041,2026-11-17 05:00:00,C41H,codificacion,1,"HR 95 %: con Ts 14 °C y Td 13.7 °C corresponde 98 %. Si la HR es correcta, el Td sería 13.2 °C; si el Td es correcto, debería ir HR 98 %",no,Ts 14 · Td 13.7 · HR 95,HR 98 % (o Td 13.2 °C)
+180005,2026-11-28 22:00:00,1955,sistema,1,"ALERTA : Rango de Altura (hshshs) de Nubes Medias As, Ac :  2000 metros <= hshshs <= 5500 metros",no,,
+180005,2026-11-25 09:00:00,E18,evolucion,1,la base de Sc pasó de 390 m a 1170 m (×3.0): parece anotada en pies (en metros serían 357 m),no,,
+380029,2026-11-22 12:00:00,SXRH,sensor,0,Tmax AM 12.8 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+530005,2026-11-13 13:00:00,Sdd,sensor,1,dirección anotada 29° y la estación automática marca 298° (diferencia 91°),no,dd 29 °,dd 340 ° (según las horas vecinas)
+200006,2026-11-18 03:00:00,E21,evolucion,1,"la nubosidad pasó de N 8 a N 2 en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas",no,,
+200006,2026-11-18 03:00:00,Sffkmh,sensor,2,"viento anotado 9 kt y la estación automática marcó entre 4 y 6 kt: 9 km/h son 5 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 5 kt)",no,ff 9 kt,ff 11 kt (según las horas vecinas)
+290004,2026-11-21 12:00:00,SXRH,sensor,0,Tmax AM 18.3 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+330007,2026-11-15 15:00:00,Sffkmh,sensor,2,"viento anotado 12 kt y la estación automática marcó entre 6 y 8 kt: 12 km/h son 6 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 6 kt)",no,ff 12 kt,ff 14 kt (según las horas vecinas)
+410005,2026-11-22 15:00:00,E10,evolucion,2,"tiempo pasado: en el período de 3 h hubo chubascos (-SHRA en el METAR de las 13 UTC) y lluvia (-RA en el METAR de las 14 UTC), pero W2 es 2. W2 debe ser la segunda categoría más alta. Debería ir: W1 8, W2 6",no,,
+410005,2026-11-22 15:00:00,SPRE,sensor,1,"se informó precipitación (ww 80, METAR RA) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo)",no,ww 80,
+430009,2026-11-24 16:00:00,2112,sistema,1,"ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",no,,
+430009,2026-11-24 16:00:00,C41H,codificacion,1,"HR 55 %: con Ts 13.5 °C y Td 3.6 °C corresponde 51 %. Si la HR es correcta, el Td sería 4.6 °C; si el Td es correcto, debería ir HR 51 %",no,Ts 13.5 · Td 3.6 · HR 55,Td 4.8 °C
+290004,2026-11-28 10:00:00,SPRE,sensor,1,se informó precipitación (METAR DZ) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo),no,,
+320041,2026-11-19 16:00:00,Sffkmh,sensor,2,"viento anotado 13 kt y la estación automática marcó entre 8 y 9 kt: 13 km/h son 7 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 7 kt)",no,ff 13 kt,ff 8 kt (lo que marcó el sensor)
+330020,2026-11-20 06:00:00,C38,codificacion,1,St con base a 1100 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 335 m,no,,
+410005,2026-11-27 15:00:00,E14,evolucion,1,"ppp 0.4 hPa, pero el QFE anotado cambió +1.3 hPa en 3 horas",no,,
+330163,2026-11-13 00:00:00,SXRH,sensor,0,Tmin PM 22.2 °C a las 09:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+360019,2026-11-19 00:00:00,E07,evolucion,1,ww 01 (las nubes se disuelven) pero N subió de 6 a 7,no,,
+330030,2026-11-20 18:00:00,E08,evolucion,1,ww 03 (las nubes se forman) pero N bajó de 6 a 5,no,,
+510005,2026-11-20 12:00:00,SRRR6,sensor,2,RRR6 anotado 7.2 mm y el pluviómetro automático sumó 0.3 mm en las 6 h cerradas a las 12:00 (diferencia 6.9 mm; la precipitación debe calzar exacta),no,RRR6 7.2 mm,"RRR6 0.3 mm (pluviómetro automático, 6 h)"
+200006,2026-11-19 07:00:00,E21,evolucion,1,"la nubosidad pasó de N 8 a N 2 en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas",no,,
+330007,2026-11-15 14:00:00,Sffkmh,sensor,2,"viento anotado 14 kt y la estación automática marcó entre 8 y 9 kt: 14 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",no,ff 14 kt,ff 8 kt (lo que marcó el sensor)
+290004,2026-11-20 00:00:00,SXRV,sensor,0,Tmin PM 17.6 °C: mismo valor que el día anterior (2 días seguidos); la hora cambia (20:52). Puede ser el tiempo; confirmar con la automática,no,,
+180005,2026-11-20 00:00:00,SBQFE,sensor,0,QFE del observador difiere en forma constante +1.4 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+410005,2026-11-12 00:00:00,SBQFE,sensor,0,QFE del observador difiere en forma constante +0.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+290004,2026-11-17 00:00:00,SXRH,sensor,0,Tmin PM 17.2 °C a las 09:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+450001,2026-11-19 03:00:00,1676,sistema,1,"para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",no,,
+330020,2026-11-17 22:00:00,E19,evolucion,1,QFE 935.2: pasó de 952.6 a 935.2 en una hora,no,QFE 935.2 hPa,QFE 953.2 hPa (lo que marcó el sensor)
+330020,2026-11-17 22:00:00,E09,evolucion,1,QFE cambió -17.4 hPa en una hora,no,QFE 935.2 hPa,QFE 953.2 hPa (lo que marcó el sensor)
+330020,2026-11-17 22:00:00,SQFE,sensor,2,QFE anotado 935.2 hPa y la estación automática marcó entre 953.2 y 953.3 hPa de 21:45 a 22:00 (diferencia 18.0 hPa); el valor no aparece en ningún minuto de la hora previa.,no,QFE 935.2 hPa,QFE 953.2 hPa (lo que marcó el sensor)
+330030,2026-11-27 12:00:00,SXRA,sensor,1,Tmax AM 17.5 °C a las 21:01: mismo valor y misma hora que el día anterior (2 días seguidos). Revisar si se copió la extrema del día anterior,no,,
+200006,2026-11-14 15:00:00,3072,sistema,1,"para Capa de Nubes Altas ( Ci,Cc o Cs ),  Descripción de Nubosidad Alta ( Ch )  debe ser Mayor que  Cero (0)",no,,
+450004,2026-11-20 12:00:00,E14,evolucion,1,"ppp 0.8 hPa, pero el QFE anotado cambió -0.2 hPa en 3 horas",no,,
+450004,2026-11-20 12:00:00,SXRH,sensor,0,Tmax AM 14.4 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+230001,2026-11-17 00:00:00,SXRV,sensor,0,Tmax PM 23.8 °C: mismo valor que el día anterior (2 días seguidos); la hora cambia (15:19). Puede ser el tiempo; confirmar con la automática,no,,
+220002,2026-11-18 12:00:00,SXRH,sensor,0,Tmax AM 19.4 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+520006,2026-11-27 08:00:00,Sffkmh,sensor,2,"viento anotado 14 kt y la estación automática marcó 6 kt: 14 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",no,ff 14 kt,
+950001,2026-11-24 18:00:00,C02,codificacion,1,el METAR informa BR (neblina) con visibilidad de 10000 m: la neblina se informa hasta 5000 m,no,,
+410005,2026-11-22 23:00:00,C58,codificacion,2,"el METAR informa RESHRA (tiempo reciente) y además -SHRA en el tiempo presente: lo reciente ya terminó; si sigue ocurriendo va solo en el tiempo presente. Debería ir: -SHRA sin RESHRA, o RESHRA sin -SHRA si ya terminó",no,,
+520006,2026-11-22 09:00:00,E10,evolucion,2,"tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 08 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",no,,
+520006,2026-11-22 09:00:00,E14,evolucion,1,"ppp 0.2 hPa, pero el QFE anotado cambió -1.0 hPa en 3 horas",no,,
+950001,2026-11-28 21:00:00,3117,sistema,1,"Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",no,,
+950001,2026-11-28 21:00:00,E10,evolucion,2,"tiempo pasado: en las 3 h anteriores hubo llovizna (-DZ en el METAR de las 19 UTC), que corresponde a W 5, pero W1 es 4. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 5, W2 4",no,,
+270001,2026-11-16 00:00:00,SBQFE,sensor,0,QFE del observador difiere en forma constante +3.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+270001,2026-11-16 00:00:00,SEXF,sensor,1,"Se dio una mínima PM (14.7 °C a las 07:25), más baja que la de la mañana (16.1 °C), y no se ingresó. Debería ir: Tmin PM 14.7 °C a las 07:25",no,,
+520006,2026-11-17 10:00:00,E22,evolucion,1,N 5 a las 09 UTC entre N 0 y N 0: la hora anterior parece un valor aislado de nubosidad,no,,
+410005,2026-11-21 12:00:00,E18,evolucion,1,la base de Cu pasó de 300 m a 1050 m (×3.5): parece anotada en pies (en metros serían 320 m),no,,
+410005,2026-11-21 12:00:00,E10,evolucion,2,"tiempo pasado: en las 6 h anteriores hubo chubascos (ww 80 a las 09 UTC), que corresponde a W 8, pero W1 es 6. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 6",no,,
+950001,2026-11-14 15:00:00,E19,evolucion,1,QFE 975.8: pasó de 972.4 a 975.8 en una hora,no,QFE 975.8 hPa,QFE 972.5 hPa (lo que marcó el sensor)
+950001,2026-11-14 15:00:00,E09,evolucion,1,QFE cambió +3.4 hPa en una hora,no,QFE 975.8 hPa,QFE 972.5 hPa (lo que marcó el sensor)
+950001,2026-11-14 15:00:00,E15,evolucion,2,característica a 6 (presión que baja) con QFE que subió +1.6 hPa,no,,
+950001,2026-11-14 15:00:00,SQFE,sensor,1,"QFE anotado 975.8 hPa y la estación automática marcó entre 972.4 y 972.5 hPa de 14:45 a 15:00 (diferencia 3.3 hPa, descontada la diferencia propia de la estación +0.4); el valor no aparece en ningún minuto de la hora previa.",no,QFE 975.8 hPa,QFE 972.5 hPa (lo que marcó el sensor)
+450004,2026-11-25 13:00:00,Sracha,sensor,1,"racha informada 17 kt, pero en ninguna ventana de 10 min que termina entre 12:40–13:00 la racha superó al medio en 10 kt (lo más cerca: 18 kt sobre 8 kt): no correspondía informar racha",no,,
+510005,2026-11-24 00:00:00,SRRR6,sensor,1,RRR6 anotado 2.4 mm y el pluviómetro automático sumó 2.1 mm en las 6 h cerradas a las 00:00 (diferencia 0.3 mm; la precipitación debe calzar exacta),no,RRR6 2.4 mm,"RRR6 2.1 mm (pluviómetro automático, 6 h)"
+510005,2026-11-24 00:00:00,SXRV,sensor,0,Tmax PM 13.9 °C: mismo valor que el día anterior (2 días seguidos); la hora cambia (13:13). Puede ser el tiempo; confirmar con la automática,no,,
+270008,2026-11-17 00:00:00,SEXH,sensor,2,Tmax PM 24.8 °C a las 17:22: a esa hora la estación automática marcaba 22.2 °C. El valor 24.8 °C se registró a las 14:22. Debería ir: 14:22,no,,
+330021,2026-11-15 13:00:00,SPRE,sensor,1,se informó precipitación (METAR DZ) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo),no,,
+290004,2026-11-13 09:00:00,SPRE,sensor,1,"se informó precipitación (ww 50, METAR DZ) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo)",no,ww 50,
+950001,2026-11-29 09:00:00,3117,sistema,1,"Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",no,,
+950001,2026-11-29 09:00:00,C05,codificacion,1,visibilidad de 200 m sin un fenómeno que la explique (ww 28),no,,
+360011,2026-11-24 06:00:00,1828,sistema,1,"Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",no,,
+390006,2026-11-17 12:00:00,E11,evolucion,1,W1 8 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde,no,,
+450001,2026-11-18 12:00:00,E11,evolucion,1,W1 8 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde,no,,
+550001,2026-11-28 06:00:00,1828,sistema,1,"Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",no,,
+390006,2026-11-19 20:00:00,1955,sistema,1,"ALERTA : Rango de Altura (hshshs) de Nubes Medias As, Ac :  2000 metros <= hshshs <= 5500 metros",no,,
+290004,2026-11-13 14:00:00,SPRE,sensor,1,se informó precipitación (METAR DZ) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo),no,,
+410005,2026-11-29 12:00:00,SXRH,sensor,0,Tmax AM 16.2 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+390006,2026-11-20 18:00:00,E11,evolucion,1,W1 8 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde,no,,
+550001,2026-11-16 12:00:00,E14,evolucion,2,"ppp 1.1 hPa, pero el QFE anotado cambió +2.6 hPa en 3 horas",no,,
+950001,2026-11-16 12:00:00,E14,evolucion,1,"ppp 2.2 hPa, pero el QFE anotado cambió -1.6 hPa en 3 horas",no,,
+220002,2026-11-15 00:00:00,3170,sistema,1,"ALERTA : Si  informa visibilidad Sinóptica, debe ingresar  tiempo presente y pasado Sinóptico.",no,,
+220002,2026-11-15 00:00:00,E14,evolucion,2,"ppp 0.5 hPa, pero el QFE anotado cambió +2.3 hPa en 3 horas",no,,
+220002,2026-11-15 00:00:00,SXRH,sensor,0,Tmin PM 19.8 °C a las 09:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+550001,2026-11-15 00:00:00,SBQFE,sensor,0,QFE del observador difiere en forma constante +1.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+360011,2026-11-13 18:00:00,E14,evolucion,2,"ppp 0 hPa, pero el QFE anotado cambió -1.4 hPa en 3 horas",no,,
+360011,2026-11-13 18:00:00,E16,evolucion,2,característica a 0 (presión que sube) con QFE que bajó -1.4 hPa,no,,
+330021,2026-11-27 06:00:00,E07,evolucion,1,ww 01 (las nubes se disuelven) pero N subió de 0 a 2,no,,
+330020,2026-11-15 12:00:00,E11,evolucion,1,W1 5 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde,no,,
+330020,2026-11-15 12:00:00,SXRH,sensor,0,Tmax AM 17.5 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+390006,2026-11-24 12:00:00,SXRH,sensor,0,Tmax AM 13.4 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+530005,2026-11-18 12:00:00,E14,evolucion,1,"ppp 0 hPa, pero el QFE anotado cambió +0.9 hPa en 3 horas",no,,
+450004,2026-11-20 16:00:00,Sracha,sensor,1,"racha informada 20 kt, pero en ninguna ventana de 10 min que termina entre 15:40–16:00 la racha superó al medio en 10 kt (lo más cerca: 15 kt sobre 6 kt): no correspondía informar racha",no,,
+550001,2026-11-25 16:00:00,STd,sensor,1,Td anotado 0.8 °C y la estación automática marcó -2.4 °C de 15:45 a 16:00 (diferencia 3.2 °C); el valor no aparece en ningún minuto de la hora previa.,no,Td 0.8 °C,Td -2.9 °C (según las horas vecinas)
+430009,2026-11-17 13:00:00,SPRE,sensor,1,"el pluviómetro automático marcó 0.2 mm a las 12:34 y paró antes de la observación, pero se informó METAR sin fenómenos sin tiempo reciente. Debería ir: RERA o REDZ en el METAR",no,,
+380029,2026-11-21 21:00:00,E07,evolucion,1,ww 01 (las nubes se disuelven) pero N subió de 1 a 2,no,,
+430009,2026-11-19 18:00:00,2112,sistema,1,"ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",no,,
+430009,2026-11-19 18:00:00,C41H,codificacion,1,"HR 66 %: con Ts 15.8 °C y Td 10.2 °C corresponde 69 %. Si la HR es correcta, el Td sería 9.5 °C; si el Td es correcto, debería ir HR 69 %",no,Ts 15.8 · Td 10.2 · HR 66,HR 69 % (o Td 9.5 °C)
+550001,2026-11-20 21:00:00,E08,evolucion,1,ww 03 (las nubes se forman) pero N bajó de 6 a 5,no,,
+270001,2026-11-29 22:00:00,E19,evolucion,1,QFE 1011.7: pasó de 1008.5 a 1011.7 en una hora,no,QFE 1011.7 hPa,QFE 1011.6 hPa (lo que marcó el sensor)
+270001,2026-11-29 22:00:00,E09,evolucion,1,QFE cambió +3.2 hPa en una hora,no,QFE 1011.7 hPa,QFE 1011.6 hPa (lo que marcó el sensor)
+270001,2026-11-29 22:00:00,Sffkmh,sensor,2,"viento anotado 16 kt y la estación automática marcó entre 10 y 11 kt: 16 km/h son 9 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 9 kt)",no,ff 16 kt,ff 18 kt (según las horas vecinas)
+950001,2026-11-13 06:00:00,3117,sistema,1,"Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",no,,
+450001,2026-11-20 13:00:00,SPRE,sensor,1,se informó precipitación (METAR RA) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo),no,,
+330019,2026-11-27 15:00:00,E21,evolucion,1,"la nubosidad pasó de N 8 a N 0 en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas",no,,
+180005,2026-11-12 00:00:00,SBQFE,sensor,0,QFE del observador difiere en forma constante +1.4 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+360011,2026-11-12 06:00:00,1828,sistema,1,"Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",no,,
+270008,2026-11-17 11:00:00,2043,sistema,2,"Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",no,,
+950001,2026-11-15 09:00:00,E11,evolucion,1,W1 8 (precipitación o tormenta en el período de 3 h) sin ningún ww ni METAR horario que lo respalde,no,,
+390006,2026-11-21 00:00:00,SXRH,sensor,0,Tmin PM 13.3 °C a las 09:02: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+430001,2026-11-23 14:00:00,SPRE,sensor,1,"el pluviómetro automático marcó 0.2 mm a las 13:01 y paró antes de la observación, pero se informó METAR sin fenómenos sin tiempo reciente. Debería ir: RERA o REDZ en el METAR",no,,
+550001,2026-11-12 12:00:00,E14,evolucion,2,"ppp 1.1 hPa, pero el QFE anotado cambió +2.7 hPa en 3 horas",no,,
+270001,2026-11-18 15:00:00,E18,evolucion,1,la base de Cu pasó de 600 m a 1650 m (×2.8): parece anotada en pies (en metros serían 503 m),no,,
+550001,2026-11-15 12:00:00,1828,sistema,1,"Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",no,,
+550001,2026-11-15 12:00:00,SPRE,sensor,1,"el pluviómetro automático marcó 0.4 mm a las 11:05–11:34 y paró antes de la observación, pero se informó METAR sin fenómenos sin tiempo reciente. Debería ir: RERA o REDZ en el METAR",no,,
+410005,2026-11-17 23:00:00,C58,codificacion,2,"el METAR informa RESHRA (tiempo reciente) y además -SHRA en el tiempo presente: lo reciente ya terminó; si sigue ocurriendo va solo en el tiempo presente. Debería ir: -SHRA sin RESHRA, o RESHRA sin -SHRA si ya terminó",no,,
+220002,2026-11-24 00:00:00,SXRH,sensor,0,Tmin PM 18.4 °C a las 09:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+390006,2026-11-17 17:00:00,1956,sistema,1,"ALERTA : Rango de Altura (hshshs) de Nubes Medias As, Ac :  2000 metros <= hshshs <= 5500 metros",no,,
+330163,2026-11-18 12:00:00,C38,codificacion,1,St con base a 1200 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 366 m,no,,
+330163,2026-11-18 12:00:00,SXRH,sensor,0,Tmax AM 17.9 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+410005,2026-11-22 13:00:00,SPRE,sensor,1,se informó precipitación (METAR RA) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo),no,,
+950001,2026-11-22 18:00:00,3117,sistema,1,"Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",no,,
+340031,2026-11-16 00:00:00,SBQFE,sensor,0,QFE del observador difiere en forma constante +0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+340031,2026-11-16 00:00:00,SXRH,sensor,0,Tmin PM 16.9 °C a las 09:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+340031,2026-11-16 00:00:00,SXRH,sensor,0,Tmax PM 24.8 °C a las 15:27: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+330020,2026-11-15 15:00:00,E18,evolucion,1,la base de Sc pasó de 420 m a 1200 m (×2.9): parece anotada en pies (en metros serían 366 m),no,,
+330020,2026-11-15 15:00:00,E10,evolucion,2,"tiempo pasado: en las 3 h anteriores hubo llovizna (ww 50 a las 13 UTC), que corresponde a W 5, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 5, W2 2",no,,
+360011,2026-11-15 18:00:00,E10,evolucion,2,"tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 15 UTC, ww 25 a las 15 UTC), que corresponde a W 8, pero W1 es 5. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 6",no,,
+360011,2026-11-17 12:00:00,1681,sistema,1,SIN DATO TempMínAM  y  FechaHora Local  o  TempMínAM  (SIN DATO )  y  FechaHora Local (con Valor),no,,
+360011,2026-11-17 12:00:00,C03,codificacion,1,"humo, calima o polvo (ww 05) con visibilidad de 9000 m: se informa con 5000 m o menos",no,,
+270001,2026-11-27 00:00:00,SBQFE,sensor,0,QFE del observador difiere en forma constante +3.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+270001,2026-11-18 20:00:00,C41H,codificacion,1,"HR 61 %: con Ts 21.2 °C y Td 14.2 °C corresponde 64 %. Si la HR es correcta, el Td sería 13.4 °C; si el Td es correcto, debería ir HR 64 %",no,Ts 21.2 · Td 14.2 · HR 61,HR 66 %
+410005,2026-11-26 12:00:00,E08,evolucion,1,ww 03 (las nubes se forman) pero N bajó de 7 a 6,no,,
+550001,2026-11-14 18:00:00,E12,evolucion,2,en las últimas 6 h se informó precipitación y RRR6 es 0 sin traza,no,RRR6 0 mm,"RRR6 0.0 mm (pluviómetro automático, 6 h)"
+520006,2026-11-17 09:00:00,E19,evolucion,1,QFE 1009: pasó de 1004.2 a 1009 en una hora,no,QFE 1009 hPa,QFE 1004.2 hPa (según las horas vecinas)
+520006,2026-11-17 09:00:00,E09,evolucion,1,QFE cambió +4.8 hPa en una hora,no,QFE 1009 hPa,QFE 1004.2 hPa (según las horas vecinas)
+520006,2026-11-17 09:00:00,E16,evolucion,2,característica a 2 (presión que sube) con QFE que bajó -0.6 hPa,no,,
+340031,2026-11-13 12:00:00,SXRH,sensor,0,Tmax AM 25.7 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+380029,2026-11-17 01:00:00,E18,evolucion,1,la base de Cu pasó de 300 m a 870 m (×2.9): parece anotada en pies (en metros serían 265 m),no,,
+520006,2026-11-24 03:00:00,C21,codificacion,1,CL 3 (cumulonimbo) sin una capa de Cb,no,,
+370033,2026-11-16 12:00:00,C08,codificacion,1,calima (ww 05) con humedad de 98 %: con aire tan húmedo es neblina,no,,
+370033,2026-11-16 12:00:00,E11,evolucion,1,W1 8 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde,no,,
+370033,2026-11-16 12:00:00,SRRR6,sensor,2,RRR6 anotado 11 mm y el pluviómetro automático sumó 0.8 mm en las 6 h cerradas a las 12:00 (diferencia 10.2 mm; la precipitación debe calzar exacta),no,RRR6 11 mm,"RRR6 0.8 mm (pluviómetro automático, 6 h)"
+330031,2026-11-25 09:00:00,1828,sistema,1,"Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",no,,
+330007,2026-11-24 21:00:00,Sffkmh,sensor,2,"viento anotado 14 kt y la estación automática marcó entre 8 y 9 kt: 14 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",no,ff 14 kt,ff 9 kt (lo que marcó el sensor)
+450005,2026-11-20 00:00:00,SBQFE,sensor,0,QFE del observador difiere en forma constante +1.8 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+370033,2026-11-22 12:00:00,E11,evolucion,1,W1 8 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde,no,,
+370033,2026-11-22 12:00:00,SRRR6,sensor,2,RRR6 anotado 3.6 mm y el pluviómetro automático sumó 0.0 mm en las 6 h cerradas a las 12:00 (diferencia 3.6 mm; la precipitación debe calzar exacta),no,RRR6 3.6 mm,"RRR6 0.0 mm (pluviómetro automático, 6 h)"
+370033,2026-11-22 12:00:00,SXRH,sensor,0,Tmax AM 14.4 °C a las 21:01: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática,no,,
+370033,2026-11-21 12:00:00,C08,codificacion,1,calima (ww 05) con humedad de 100 %: con aire tan húmedo es neblina,no,,
+370033,2026-11-21 12:00:00,E11,evolucion,1,W1 6 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde,no,,
+370033,2026-11-21 12:00:00,SPRE,sensor,1,"el pluviómetro automático marcó 2.4 mm a las 11:02–11:30 y paró antes de la observación, pero se informó ww 5, METAR HZ sin tiempo reciente. Debería ir: tiempo reciente (ww 20 llovizna, 21 lluvia, 25 chubasco; RERA o REDZ en el METAR)",no,ww 5,
+370033,2026-11-18 18:00:00,E10,evolucion,2,"tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 15 UTC, -SHRA en el METAR de las 16 UTC, -SHRA en el METAR de las 17 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 5",no,,
+370033,2026-11-18 18:00:00,SRRR6,sensor,1,RRR6 anotado 1 mm y el pluviómetro automático sumó 1.2 mm en las 6 h cerradas a las 18:00 (diferencia 0.2 mm; la precipitación debe calzar exacta),no,RRR6 1 mm,"RRR6 1.2 mm (pluviómetro automático, 6 h)"
+370033,2026-11-18 18:00:00,SPRE,sensor,2,"el pluviómetro automático marcó 0.2 mm a las 17:58 (en los 20 min previos a la observación) y se informó ww 25, METAR sin fenómenos: llovía al observar. Debería ir: tiempo presente de precipitación (ww 50–69 u 80–82; RA, DZ o SHRA en el METAR)",no,ww 25,
+360011,2026-11-23 06:00:00,1828,sistema,1,"Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",no,,
+320041,2026-11-21 08:00:00,SAT1,satelite,1,cielo despejado (N 0) y el satélite ve nubes sobre la estación (≥ 90 % a 10 km),no,,
+330007,2026-11-13 00:00:00,SBQFE,sensor,0,QFE del observador difiere en forma constante -0.7 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+330007,2026-11-13 00:00:00,SBQFF,sensor,0,QFF del observador difiere en forma constante -0.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar),no,,
+450005,2026-11-24 16:00:00,Sracha,sensor,1,"racha informada 37 kt y la racha de la estación automática en las ventanas posibles (15:40–16:00) fue de 43 kt: no calza con ningún momento posible. Esa racha se dio a las 15:27, fuera de la ventana de 10 min de la observación: probable lectura a otra hora",no,,
+510005,2026-11-18 13:00:00,Sffkmh,sensor,2,"viento anotado 8 kt y la estación automática marcó 5 kt: 8 km/h son 4 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 4 kt)",no,ff 8 kt,ff 5 kt (lo que marcó el sensor)
+520006,2026-11-19 16:00:00,C60,codificacion,1,"QFE y QFF iguales (1000 hPa): salvo en una estación a nivel del mar, la QFF queda sobre la QFE (≈ 1,2 hPa cada 10 m de altura). Probable copia de casilla",no,QFE 1000 hPa,QFE 1000.8 hPa (según las horas vecinas)
+520006,2026-11-24 00:00:00,E19,evolucion,1,QFF 987.9: pasó de 991.6 a 987.9 en una hora,no,QFF 987.9 hPa,QFF 991.6 hPa (según las horas vecinas)
+520006,2026-11-24 00:00:00,SRRR6,sensor,1,RRR6 anotado 0.6 mm y el pluviómetro automático sumó 0.0 mm en las 6 h cerradas a las 00:00 (diferencia 0.6 mm; la precipitación debe calzar exacta),no,RRR6 0.6 mm,"RRR6 0.0 mm (pluviómetro automático, 6 h)"
+520006,2026-11-24 00:00:00,SEXT,sensor,2,"Tmin PM 4.9 °C: la estación automática nunca bajó a ese valor en el período (09:00–21:00 local); la mínima real fue 6.0 °C (según el minutario), cerca de las 19:00. Debería ir: 6.0 °C a las 19:00",no,,
+270008,2026-11-12 18:00:00,SRRR6,sensor,1,RRR6 anotado 0 mm y el pluviómetro automático sumó 0.1 mm en las 6 h cerradas a las 18:00 (diferencia 0.1 mm; la precipitación debe calzar exacta),no,RRR6 0 mm,"RRR6 traza (pluviómetro automático, 6 h)"
+550001,2026-11-14 06:00:00,1828,sistema,1,"Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",no,,
+380029,2026-11-17 19:00:00,SPRE,sensor,1,se informó precipitación (METAR RA) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo),no,,
+430009,2026-11-12 18:00:00,2112,sistema,1,"ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",no,,
+430009,2026-11-12 18:00:00,C41H,codificacion,1,"HR 72 %: con Ts 15.3 °C y Td 11.1 °C corresponde 76 %. Si la HR es correcta, el Td sería 10.3 °C; si el Td es correcto, debería ir HR 76 %",no,Ts 15.3 · Td 11.1 · HR 72,HR 76 % (o Td 10.3 °C)
+950001,2026-11-22 21:00:00,C02,codificacion,1,el METAR informa BR (neblina) con visibilidad de 10000 m: la neblina se informa hasta 5000 m,no,,
+550001,2026-11-21 15:00:00,E07,evolucion,1,ww 01 (las nubes se disuelven) pero N subió de 5 a 6,no,,
+200006,2026-11-16 13:00:00,E19,evolucion,1,QFF 1011.3: pasó de 1016.8 a 1011.3 en una hora,no,QFF 1011.3 hPa,QFF 1016.8 hPa (según las horas vecinas)
+200006,2026-11-16 13:00:00,SQFF,sensor,2,QFF anotado 1011.3 hPa y la estación automática marcó 1016.6 hPa de 12:45 a 13:00 (diferencia 5.3 hPa); el valor no aparece en ningún minuto de la hora previa.,no,QFF 1011.3 hPa,QFF 1016.8 hPa (según las horas vecinas)
+380029,2026-11-28 07:00:00,2600,sistema,1,"para  Visibilidad Vertical >= 0, Visibilidad Reinante debe ser < 1000 metros",no,,
+380029,2026-11-28 07:00:00,2602,sistema,1,"para  N = 9  (Cielo Oscurecido o Invisible),  Visibilidad Reinante debe ser < 1000 metros",no,,
+380029,2026-11-28 07:00:00,3117,sistema,1,"Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",no,,
