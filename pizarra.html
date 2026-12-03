@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>METOTEC · Pizarra de trabajo</title><link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap">
+<script src="js/vendor/chart.umd.js"></script><script src="js/vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<style>
+:root{--fondo:#0F1215;--panel:#171C21;--panel2:#13171B;--bd:#2A3238;--tx:#ECEFF1;--mu:#8E99A2;--oro:#E8783A;--ok:#3FB97A}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--tx);font:14px Inter,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--bd);background:var(--panel2);position:sticky;top:0;z-index:5}
+header h1{font:600 18px 'Space Grotesk';margin:0}header h1 b{color:var(--oro)}header .mu{color:var(--mu);font-size:12.5px}
+button,select,input{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--bd);border-radius:8px;padding:5px 10px}
+button{cursor:pointer}button:hover{border-color:var(--oro);color:var(--oro)}button.pri{background:var(--oro);border-color:var(--oro);color:#1A0D05;font-weight:600}button.on{border-color:var(--ok);color:var(--ok)}
+#tablero{display:grid;grid-template-columns:repeat(auto-fill,minmax(620px,1fr));gap:14px;padding:14px}
+.ven{background:var(--panel);border:1px solid var(--bd);border-radius:12px;display:flex;flex-direction:column;min-height:420px;resize:vertical;overflow:hidden}
+.ven.ancha{grid-column:1/-1}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--bd)}
+.vbar .nom{font:600 15px 'Space Grotesk';margin-right:4px}.vbar .sp{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:6px 10px}
+.chip{border:1px solid var(--bd);border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}.chip.off{opacity:.4}.chip .x{color:var(--mu);margin-left:2px}
+.vars{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 6px}
+.vars label{font-size:12px;color:var(--mu);display:inline-flex;gap:4px;align-items:center;border:1px solid var(--bd);border-radius:6px;padding:1px 7px;cursor:pointer}
+.vars input{padding:0}
+.graf{flex:1;display:flex;flex-direction:column;gap:6px;padding:6px 10px 10px;overflow:auto}
+.g{position:relative;height:190px}
+.est{color:var(--mu);font-size:12px;padding:0 10px 8px}
+.vacio{color:var(--mu);text-align:center;padding:60px 20px}
+datalist{display:none}.cur{font-family:monospace;color:var(--mu);font-size:12px}
+.tabla{max-height:320px;overflow:auto;font:12px monospace}.tabla table{border-collapse:collapse;width:100%}.tabla td,.tabla th{padding:2px 6px;border-bottom:1px solid var(--bd);text-align:right}.tabla th{position:sticky;top:0;background:var(--panel)}
+</style></head><body>
+<header><h1>METOTEC · <b>Pizarra</b></h1><span class="mu">Elige estaciones, fechas y variables; compara, fija en vivo y arma tu escritorio</span><span style="flex:1"></span>
+<button class="pri" id="nueva">+ Ventana</button><button id="limpiar" title="Cerrar todas las ventanas">Limpiar</button><a href="qc.html" style="color:var(--mu);font-size:13px">← Control de calidad</a></header>
+<datalist id="lest"></datalist>
+<div id="tablero"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), RAW="/api/datosraw?p=";
+const VARS=[["T","Temperatura","°C"],["Td","Punto de rocío","°C"],["HR","Humedad relativa","%"],["P_est","Presión estación (QFE)","hPa"],["P_mar","Presión nivel del mar (QFF)","hPa"],["ff10","Viento medio 10 min","kt"],["fx10","Racha","kt"],["dd10","Dirección","°"],["rr","Lluvia (suma por paso)","mm"],["Rad","Radiación","W/m²"]];
+const COL=["#E8783A","#5DADE2","#58D68D","#BB8FCE","#F4D03F","#EC7063","#48C9B0","#AAB7B8","#F5B041","#85C1E9"];
+let EST=[], NOMB={}, W=[], nid=1;
+const iso=t=>new Date(t).toISOString().slice(0,13);
+const loc=t=>new Date(t-3*3600e3).toISOString().slice(0,16).replace("T"," ");
+function km(a,b,c,d){const p=Math.PI/180;return 6371*Math.acos(Math.min(1,Math.sin(a*p)*Math.sin(c*p)+Math.cos(a*p)*Math.cos(c*p)*Math.cos((b-d)*p)))}
+function vecinas(cod,n=4){const e=EST.find(x=>x.codigo==cod);if(!e)return[];return EST.filter(x=>x.codigo!=cod&&x.lat!=null&&Math.abs((x.alt||0)-(e.alt||0))<=500).map(x=>[x,km(e.lat,e.lon,x.lat,x.lon)]).filter(([,d])=>d<=120).sort((a,b)=>a[1]-b[1]).slice(0,n).map(([x])=>x.codigo)}
+async function gunzipTxt(r){const ds=new DecompressionStream("gzip");return await new Response(r.body.pipeThrough(ds)).text()}
+const CACHE={};
+async function datos(cod,a,b){ // devuelve [{t, T, Td, ...}]
+  const k=cod+"|"+a+"|"+b; if(CACHE[k]&&Date.now()-CACHE[k].ts<240e3) return CACHE[k].v;
+  let F=[];const MIN0=Date.parse("2026-11-08T00:00Z");
+  const leerMin=async(x,y,paso)=>{const r=await fetch(`/api/minutarios?cod=${cod}&desde=${iso(x)}&hasta=${iso(y)}${paso>1?"&paso="+paso:""}`,{cache:"no-store"});if(!r.ok)return[];const j=await r.json();if(!j.cab)return[];const c=j.cab.split(",");
+    return j.filas.map(l=>{const v=l.split(","),o={t:Date.parse(v[1].replace(" ","T")+"Z")};c.forEach((h,i)=>{if(i>1)o[h]=v[i]===""?null:+v[i]});o.rr=o.rr1m;return o})};
+  if(b>=MIN0){   // minutario de METOTEC (desde el 8-nov-2026): tramos de 48 h; en rangos largos, una hora de cada 3
+    const x0=Math.max(a,MIN0),paso=b-x0>8*864e5?3:1,tr=[];for(let x=x0;x<b;x+=48*3600e3*paso)tr.push([x,Math.min(b,x+48*3600e3*paso-3600e3)]);
+    (await Promise.all(tr.map(([x,y])=>leerMin(x,y,paso).catch(()=>[])))).forEach(L=>F.push(...L));
+  }
+  if(!F.length){ // archivo de 15 minutos (meses)
+    const ms=[];for(let d=new Date(a);d<=b;d.setUTCMonth(d.getUTCMonth()+1,1))ms.push(d.toISOString().slice(0,7));
+    for(const m of [...new Set(ms)]){try{const r=await fetch(RAW+`ema15/${cod}/${m.slice(0,4)}/${m.slice(5,7)}.csv.gz`);if(!r.ok)continue;
+      const tx=(await gunzipTxt(r)).trim().split("\n"),c=tx[0].split(";");tx.slice(1).forEach(l=>{const v=l.split(";"),t=Date.parse(v[0].replace(" ","T")+"Z");if(t<a||t>b)return;const o={t};c.forEach((h,i)=>{if(i>0)o[h]=v[i]===""?null:+v[i]});F.push(o)})}catch(e){}}
+  }
+  if(!F.length){ // SACLIM horario (estaciones con observador)
+    const M={};const arch=[["Temperatura","Ts","T"],["PuntoRocio","Td","Td"],["PresionQFE","QFE","P_est"],["PresionQFF","QFF","P_mar"],["Viento","ff","ff10"],["Viento","dd","dd10"]];
+    for(let y=new Date(a).getUTCFullYear();y<=new Date(b).getUTCFullYear();y++)for(const [f,col,v] of arch){try{const r=await fetch(RAW+`saclim/${cod}/${y}/${f}.csv.gz`);if(!r.ok)continue;
+      const tx=(await gunzipTxt(r)).trim().split("\n"),c=tx[0].split(";"),j=c.indexOf(col);tx.slice(1).forEach(l=>{const q=l.split(";"),t=Date.parse(q[1].replace(" ","T")+":00Z");if(t<a||t>b||q[j]==="")return;(M[t]=M[t]||{t})[v]=+q[j]})}catch(e){}}
+    F=Object.values(M);
+  }
+  F=F.filter(o=>o.t>=a&&o.t<=b).sort((p,q)=>p.t-q.t);
+  if(F.length>4000){const s=Math.ceil(F.length/4000);F=F.filter((_,i)=>i%s==0)}
+  CACHE[k]={ts:Date.now(),v:F};return F;
+}
+function guardar(){try{localStorage.setItem("pizarra",JSON.stringify(W.map(w=>({cods:w.cods,off:w.off,vars:w.vars,desde:w.desde,hasta:w.hasta,vivo:w.vivo,horas:w.horas,ancha:w.ancha}))))}catch(e){}}
+function nueva(cfg={}){
+  const w={id:nid++,cods:cfg.cods||[],off:cfg.off||[],vars:cfg.vars||["T","Td","HR"],vivo:cfg.vivo??true,horas:cfg.horas||24,desde:cfg.desde||null,hasta:cfg.hasta||null,ancha:!!cfg.ancha,charts:[],timer:null,tabla:false};
+  const el=document.createElement("div");el.className="ven"+(w.ancha?" ancha":"");el.innerHTML=`
+  <div class="vbar"><span class="nom">Ventana ${w.id}</span><input list="lest" placeholder="Estación (nombre o código)" class="buscar" style="width:210px">
+   <button class="vec" title="Agregar las vecinas sugeridas (≤120 km, ±500 m)">+ vecinas</button>
+   <select class="rango"><option value="6">6 h</option><option value="24">24 h</option><option value="48">48 h</option><option value="168">7 días</option><option value="720">30 días</option><option value="0">Fechas…</option></select>
+   <span class="fechas" hidden><input type="datetime-local" class="d0"> → <input type="datetime-local" class="d1"> <small class="mu">hora local</small></span>
+   <button class="vivo" title="Se actualiza sola cada 5 minutos">● en vivo</button><span class="sp"></span>
+   <button class="tab" title="Ver los datos en tabla">Tabla</button><button class="anc" title="Ancho completo">⇔</button><button class="cer" title="Cerrar ventana">✕</button></div>
+  <div class="chips"></div><div class="vars">${VARS.map(([k,n])=>`<label><input type="checkbox" value="${k}" ${w.vars.includes(k)?"checked":""}>${n}</label>`).join("")}</div>
+  <div class="graf"><div class="vacio">Escribe una estación arriba para empezar.</div></div><div class="est"></div>`;
+  $("#tablero").appendChild(el);w.el=el;W.push(w);
+  const sel=$(".rango",el);sel.value=w.desde?"0":String(w.horas);$(".fechas",el).hidden=!w.desde;
+  if(w.desde){$(".d0",el).value=w.desde;$(".d1",el).value=w.hasta}
+  $(".buscar",el).addEventListener("change",ev=>{const v=ev.target.value.trim(),c=(v.match(/\((\d{4,7})\)$/)||v.match(/^(\d{4,7})$/)||[])[1];if(c&&!w.cods.includes(c)){w.cods.push(c);ev.target.value="";pintar(w)}});
+  $(".vec",el).onclick=()=>{if(!w.cods.length)return;vecinas(w.cods[0]).forEach(c=>{if(!w.cods.includes(c))w.cods.push(c)});pintar(w)};
+  sel.onchange=()=>{const v=+sel.value;$(".fechas",el).hidden=v!==0;if(v){w.horas=v;w.desde=w.hasta=null;w.vivo=true;pintar(w)}else{const n=Date.now()-3*3600e3;$(".d1",el).value=new Date(n).toISOString().slice(0,16);$(".d0",el).value=new Date(n-24*3600e3).toISOString().slice(0,16)}};
+  el.querySelectorAll(".d0,.d1").forEach(i=>i.onchange=()=>{w.desde=$(".d0",el).value;w.hasta=$(".d1",el).value;if(w.desde&&w.hasta){w.vivo=false;pintar(w)}});
+  $(".vivo",el).onclick=()=>{w.vivo=!w.vivo;if(w.vivo){w.desde=w.hasta=null;sel.value=String(w.horas);$(".fechas",el).hidden=true}pintar(w)};
+  $(".tab",el).onclick=()=>{w.tabla=!w.tabla;pintar(w)};
+  $(".anc",el).onclick=()=>{w.ancha=!w.ancha;el.classList.toggle("ancha",w.ancha);guardar();w.charts.forEach(c=>c.resize())};
+  $(".cer",el).onclick=()=>{clearInterval(w.timer);w.charts.forEach(c=>c.destroy());el.remove();W=W.filter(x=>x!==w);guardar()};
+  el.querySelectorAll(".vars input").forEach(i=>i.onchange=()=>{w.vars=[...el.querySelectorAll(".vars input:checked")].map(x=>x.value);pintar(w)});
+  w.timer=setInterval(()=>w.vivo&&pintar(w,true),300e3);
+  if(w.cods.length)pintar(w);guardar();return w;
+}
+async function pintar(w,silencio){
+  const el=w.el;guardar();
+  $(".vivo",el).classList.toggle("on",w.vivo);
+  $(".nom",el).textContent=w.cods.length?(NOMB[w.cods[0]]||w.cods[0]):"Ventana "+w.id;
+  $(".chips",el).innerHTML=w.cods.map((c,i)=>`<span class="chip ${w.off.includes(c)?"off":""}" data-c="${c}"><i style="background:${COL[i%COL.length]}"></i>${NOMB[c]||c} <small class="mu">${c}</small><span class="x" data-x="${c}">✕</span></span>`).join("");
+  $(".chips",el).querySelectorAll(".chip").forEach(ch=>ch.onclick=ev=>{const c=ch.dataset.c;if(ev.target.dataset.x){w.cods=w.cods.filter(x=>x!==c);w.off=w.off.filter(x=>x!==c)}else w.off=w.off.includes(c)?w.off.filter(x=>x!==c):[...w.off,c];pintar(w)});
+  if(!w.cods.length){$(".graf",el).innerHTML='<div class="vacio">Escribe una estación arriba para empezar.</div>';return}
+  let a,b;if(w.vivo||!w.desde){b=Date.now();a=b-w.horas*3600e3}else{a=Date.parse(w.desde+":00Z")+3*3600e3;b=Date.parse(w.hasta+":00Z")+3*3600e3}
+  if(!silencio)$(".est",el).textContent="Cargando…";
+  const vis=w.cods.filter(c=>!w.off.includes(c));
+  const D=await Promise.all(vis.map(c=>datos(c,a,b).catch(()=>[])));
+  w.charts.forEach(c=>c.destroy());w.charts=[];const g=$(".graf",el);g.innerHTML="";
+  if(w.tabla){const c0=vis[0],F=D[0]||[];g.innerHTML=`<div class="tabla"><table><tr><th>Hora local</th>${w.vars.map(v=>`<th>${v}</th>`).join("")}</tr>${F.slice().reverse().map(o=>`<tr><td>${loc(o.t)}</td>${w.vars.map(v=>`<td>${o[v]??""}</td>`).join("")}</tr>`).join("")}</table></div>`}
+  else for(const v of w.vars){const meta=VARS.find(x=>x[0]==v);const box=document.createElement("div");box.className="g";box.innerHTML="<canvas></canvas>";g.appendChild(box);
+    const ds=vis.map((c,i)=>({label:NOMB[c]||c,data:(D[i]||[]).filter(o=>o[v]!=null).map(o=>({x:o.t-3*3600e3,y:o[v]})),borderColor:COL[w.cods.indexOf(c)%COL.length],borderWidth:i?1.5:2.4,pointRadius:v=="dd10"?1.5:0,showLine:v!="dd10",spanGaps:15*60e3}));
+    const ch=new Chart($("canvas",box),{type:v=="rr"?"bar":"line",data:{datasets:ds.map(d=>v=="rr"?{...d,backgroundColor:d.borderColor}:d)},options:{animation:false,maintainAspectRatio:false,parsing:false,normalized:true,interaction:{mode:"nearest",axis:"x",intersect:false},
+      plugins:{legend:{display:false},title:{display:true,text:`${meta[1]} (${meta[2]})`,color:"#ECEFF1",align:"start",font:{size:12}},tooltip:{callbacks:{title:it=>it.length?loc(it[0].parsed.x+3*3600e3)+" local":""}}},
+      scales:{x:{type:"time",time:{tooltipFormat:"dd/MM HH:mm",displayFormats:{minute:"HH:mm",hour:"dd/MM HH:mm",day:"dd/MM"}},ticks:{color:"#8E99A2",maxTicksLimit:8},grid:{color:"#232a30"}},y:{ticks:{color:"#8E99A2"},grid:{color:"#232a30"}}}}});
+    w.charts.push(ch)}
+  const n=D.map(x=>x.length);
+  $(".est",el).textContent=`${loc(a)} → ${loc(b)} (hora local) · ${vis.map((c,i)=>`${NOMB[c]||c}: ${n[i]} datos`).join(" · ")}${w.vivo?" · en vivo, se actualiza cada 5 min":""}${n.some(x=>!x)?" · sin datos en ese período para alguna estación":""}`;
+}
+(async()=>{try{const r=await fetch(RAW+"estaciones.json");EST=await r.json();EST=EST.estaciones||EST}catch(e){EST=[]}
+  EST.forEach(e=>{e.codigo=String(e.codigo);NOMB[e.codigo]=e.nombre});
+  $("#lest").innerHTML=EST.map(e=>`<option value="${e.nombre} (${e.codigo})">`).join("");
+  let G=[];try{G=JSON.parse(localStorage.getItem("pizarra")||"[]")}catch(e){}
+  const q=new URLSearchParams(location.search).get("cod");
+  if(q)G=[{cods:[q,...vecinas(q,3)],vars:["T","Td","HR","P_mar","ff10"],ancha:true}];
+  (G.length?G:[{}]).forEach(nueva);
+})();
+$("#nueva").onclick=()=>nueva();$("#limpiar").onclick=()=>{[...W].forEach(w=>$(".cer",w.el).click());nueva()};
+</script></body></html>
