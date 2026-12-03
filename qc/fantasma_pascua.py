@@ -43,7 +43,7 @@ def wilson(k, n, z=1.96):
     p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); r = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return round(100 * (c - r) / d, 1), round(100 * (c + r) / d, 1)
 
 T = obs(); NOR = normal(); res = {}
-for nom, url, extra in (("pronostico_historico", "https://historical-forecast-api.open-meteo.com/v1/forecast", {}), ("reanalisis_era5", "https://archive-api.open-meteo.com/v1/archive", {"models": "era5"})):
+for nom, url, extra in (("pronostico_historico", "https://historical-forecast-api.open-meteo.com/v1/forecast", {}), ):
     M = modelo(url, extra); Tp = T[(T.index >= D0) & (T.index <= D1 + " 23:00")]
     F = X(T, M, NOR).reindex(Tp.index)
     dia = Tp.index.normalize(); P = pd.Series(np.nan, index=Tp.index)
@@ -76,5 +76,6 @@ for nom, url, extra in (("pronostico_historico", "https://historical-forecast-ap
         if len(W) < 30: continue
         fl = detecta(W)[W.index >= t0]; nf += 1; fa += bool(np.nan_to_num(fl).any())
     r["deteccion"] = det; r["falsas_alarmas_por_100"] = round(100 * fa / nf, 1); r["ventanas_sanas"] = nf
+    r["coef"] = [round(float(x), 5) for x in b_all]; r["variables"] = ["1"] + list(F.columns)
     res[nom] = r; print(nom, json.dumps(r, ensure_ascii=False), flush=True)
 (out / "fantasma_pascua.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
