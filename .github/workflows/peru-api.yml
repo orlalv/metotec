@@ -1,0 +1,8 @@
+name: Peru API sondeo
+on: { push: { branches: [peru-express], paths: [qc/peru_api.py, .github/workflows/peru-api.yml] } }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python qc/peru_api.py
