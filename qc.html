@@ -645,7 +645,9 @@ function obsBarra(){
   el.innerHTML = [["todas", "Todas"], ["sistema", "Reglas del sistema"], ["codificacion", "Codificación"], ["evolucion", "Evolución"], ["sensor", "Frente al sensor"], ["satelite", "Frente al satélite"]].map(([k, t]) => { const n = ((R && R.observaciones || {}).estaciones || []).filter(e => hObs(e).some(x => x.nivel > 0 && (k === "todas" || x.tipo === k))).length; return `<button data-ob="${k}" class="${modo === "obs" && gobs === k ? "on" : ""}">${t}<b>${n || ""}</b></button>`; }).join("")
     + `<button data-ob="espacial" class="${modo === "obs_esp" ? "on" : ""}" title="El sensor de las estaciones con observador contra todas las estaciones cercanas (DMC, INIA y otras)">Control espacial<b>${nEsp || ""}</b></button>`;
 }
-document.addEventListener("click", ev => { const b = ev.target.closest("#ppSub button[data-ob]"); if (b){ if (b.dataset.ob === "espacial") return cambiarModo("obs_esp");
+document.addEventListener("click", ev => { const b = ev.target.closest("#ppSub button[data-ob]"); if (b){
+  sel = null; $("#det").style.display = "none"; $("#supIzq").classList.remove("on"); if (typeof supIzqPos === "function") supIzqPos();   // al cambiar de pestaña se cierra el detalle y vuelve la tabla general
+  if (b.dataset.ob === "espacial") return cambiarModo("obs_esp");
   gobs = b.dataset.ob; $("#gobs").value = gobs; guardarVista(); if (modo !== "obs") return cambiarModo("obs"); obsBarra(); R && pintar(); } });
 function ppBarra(){
   const el = $("#ppSub"); if (!el) return;
