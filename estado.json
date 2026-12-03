@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T19:56:12+00:00",
+ "inicio": "2026-12-03T20:06:42+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 137,
- "con_datos": 126,
- "registros": 5361,
- "desde": "2026-12-03 18:56:00",
- "hasta": "2026-12-03 19:50:00",
+ "con_datos": 123,
+ "registros": 4796,
+ "desde": "2026-12-03 19:05:01",
+ "hasta": "2026-12-03 20:00:00",
  "horas_archivadas": 2,
  "modelo": 6576,
  "wrf": "sin corridas nuevas",
@@ -21,19 +21,19 @@
   "2026120300_gfs",
   "2026120312_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
-  "imagenes": 5,
-  "ultima": "2026-12-03T19:30Z"
+  "imagenes": 6,
+  "ultima": "2026-12-03T19:50Z"
  },
  "externas": {
   "estaciones": 266,
   "con_vecinas": 109,
   "desactivadas": 0,
   "generado": "2026-12-03T19:15:58Z",
-  "pp_archivadas": 8856,
+  "pp_archivadas": 8684,
   "ta_archivadas": 6709,
-  "desviadas": 31,
+  "desviadas": 26,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -42,17 +42,17 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 6,
+ "consenso_quitados": 7,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
  "ob_filas": 2644,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 533,
+  "observaciones": 535,
   "fallas": 0,
-  "hallazgos": 324,
+  "hallazgos": 319,
   "kv": "200",
-  "completitud": "sin cambios"
+  "completitud": "200"
  },
  "diario": [
   "2026-12-02",
@@ -60,7 +60,7 @@
  ],
  "super": {
   "estaciones": 105,
-  "hallazgos": 78,
+  "hallazgos": 83,
   "kv": "200"
  },
  "historial": {
@@ -84,21 +84,21 @@
    "cuarentena": 4,
    "en_revision": 27,
    "operativa": 106,
-   "verde": 103,
-   "amarillo": 8,
+   "verde": 104,
+   "amarillo": 7,
    "rojo": 26,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
- "marcas_archivadas": 1,
+ "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 39,
+ "alertas": 41,
  "resumen": {
-  "bien": 103,
-  "sospechoso": 13,
-  "erróneo": 11,
+  "bien": 101,
+  "sospechoso": 14,
+  "erróneo": 12,
   "sin datos": 10
  },
- "fin": "2026-12-03T20:00:13+00:00"
+ "fin": "2026-12-03T20:11:27+00:00"
 }
