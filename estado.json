@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T18:45:59+00:00",
+ "inicio": "2026-12-03T18:56:01+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 135,
- "con_datos": 121,
- "registros": 4836,
- "desde": "2026-12-03 17:46:00",
- "hasta": "2026-12-03 18:40:00",
+ "con_datos": 126,
+ "registros": 5343,
+ "desde": "2026-12-03 17:55:01",
+ "hasta": "2026-12-03 18:50:00",
  "horas_archivadas": 2,
  "modelo": 6480,
  "wrf": "sin corridas nuevas",
@@ -22,8 +22,8 @@
  ],
  "wrf_ref": 642,
  "satelite": {
-  "imagenes": 1,
-  "ultima": "2026-12-03T18:30Z"
+  "imagenes": 2,
+  "ultima": "2026-12-03T18:40Z"
  },
  "externas": {
   "estaciones": 266,
@@ -33,7 +33,7 @@
   "pp_archivadas": 8855,
   "ta_archivadas": 6534,
   "desviadas": 30,
-  "kv_desvio": "sin cambios"
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 26,
@@ -41,17 +41,17 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 2,
+ "consenso_quitados": 7,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2514,
+ "ob_filas": 2518,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 524,
+  "observaciones": 529,
   "fallas": 0,
   "hallazgos": 328,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-02",
@@ -59,7 +59,7 @@
  ],
  "super": {
   "estaciones": 103,
-  "hallazgos": 76,
+  "hallazgos": 77,
   "kv": "200"
  },
  "historial": {
@@ -93,12 +93,12 @@
  },
  "marcas_archivadas": 2,
  "kv": "200",
- "alertas": 26,
+ "alertas": 41,
  "resumen": {
-  "bien": 106,
-  "sospechoso": 11,
-  "erróneo": 10,
+  "bien": 102,
+  "sospechoso": 13,
+  "erróneo": 12,
   "sin datos": 8
  },
- "fin": "2026-12-03T18:49:50+00:00"
+ "fin": "2026-12-03T19:00:39+00:00"
 }
