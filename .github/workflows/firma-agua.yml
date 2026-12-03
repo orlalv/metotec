@@ -28,7 +28,7 @@ jobs:
         run: python qc/firma_agua_descarga.py --datos datos --plan qc/firma_agua_plan.json --minutos 160
       - name: Mostrar 520006
         if: always()
-        run: for f in datos/firma_agua/520006/*.csv.gz; do echo "== $f"; zcat "$f" | awk -F';' 'NR==1 || $2!="" && $2!="0"'; done
+        run: for f in datos/firma_agua/520006/*.csv.gz; do echo "== $f"; zcat "$f" | awk -F';' 'NR==1 || $1 ~ /2026-12-01 (1[4-9]|2[0-3])/ || $1 ~ /2026-12-02 0/'; done
       - name: Guardar
         if: always()
         run: |
