@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T21:25:59+00:00",
+ "inicio": "2026-12-03T21:36:13+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 134,
  "con_datos": 127,
- "registros": 5413,
- "desde": "2026-12-03 20:25:01",
- "hasta": "2026-12-03 21:20:00",
+ "registros": 4633,
+ "desde": "2026-12-03 20:36:00",
+ "hasta": "2026-12-03 21:30:00",
  "horas_archivadas": 2,
  "modelo": 6432,
  "wrf": "sin corridas nuevas",
@@ -34,7 +34,7 @@
   "pp_archivadas": 8837,
   "ta_archivadas": 7031,
   "desviadas": 29,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 26,
@@ -45,7 +45,7 @@
  "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2861,
+ "ob_filas": 2869,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 533,
@@ -60,7 +60,7 @@
  ],
  "super": {
   "estaciones": 102,
-  "hallazgos": 83,
+  "hallazgos": 84,
   "kv": "200"
  },
  "historial": {
@@ -100,5 +100,5 @@
   "erróneo": 9,
   "sin datos": 7
  },
- "fin": "2026-12-03T21:30:06+00:00"
+ "fin": "2026-12-03T21:41:04+00:00"
 }
