@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T17:26:02+00:00",
+ "inicio": "2026-12-03T17:36:18+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 135,
- "con_datos": 122,
- "registros": 5120,
- "desde": "2026-12-03 16:26:00",
- "hasta": "2026-12-03 17:20:00",
+ "con_datos": 125,
+ "registros": 4709,
+ "desde": "2026-12-03 16:35:01",
+ "hasta": "2026-12-03 17:30:00",
  "horas_archivadas": 2,
  "modelo": 6480,
  "wrf": "sin corridas nuevas",
@@ -33,7 +33,7 @@
   "pp_archivadas": 8854,
   "ta_archivadas": 6362,
   "desviadas": 32,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 26,
@@ -44,13 +44,13 @@
  "consenso_quitados": 3,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2344,
+ "ob_filas": 2371,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 521,
   "fallas": 0,
   "hallazgos": 332,
-  "kv": "200",
+  "kv": "sin cambios",
   "completitud": "sin cambios"
  },
  "diario": [
@@ -59,7 +59,7 @@
  ],
  "super": {
   "estaciones": 103,
-  "hallazgos": 75,
+  "hallazgos": 74,
   "kv": "200"
  },
  "historial": {
@@ -93,12 +93,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 26,
+ "alertas": 24,
  "resumen": {
-  "bien": 106,
+  "bien": 107,
   "sospechoso": 11,
-  "erróneo": 10,
+  "erróneo": 9,
   "sin datos": 8
  },
- "fin": "2026-12-03T17:31:06+00:00"
+ "fin": "2026-12-03T17:41:54+00:00"
 }
