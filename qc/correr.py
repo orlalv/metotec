@@ -427,6 +427,12 @@ def main():
             alertas += f()
         except Exception:
             estado["errores"].append(f"{nombre}: {traceback.format_exc(limit=2)}")
+    try:   # FANTASMA de Isla de Pascua (Mataveri 270001): modelo Open-Meteo + normal + anomalía 24 h; coeficientes ajustados con pronóstico histórico (simulacion/fantasma); informativa
+        import fantasma as FAN
+        al_f, info_f = FAN.evaluar(a.datos, leer_archivo(a.datos, fin, horas=30), M)
+        alertas += al_f; estado["fantasma"] = info_f
+    except Exception:
+        estado["errores"].append(f"fantasma: {traceback.format_exc(limit=2)}")
     vvirt = {}
     try:   # vecina virtual (WRF-DMC + valle) de las aisladas: solo informativa, no genera alertas; calibración semanal (vecina-virtual.yml)
         import vecina_virtual as VV
