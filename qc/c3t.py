@@ -99,11 +99,11 @@ def evaluar_series(T, HR=None, Td=None, normal=None, vec=None, hist=None, extrem
             desv = float(dd.iloc[2]) if len(dd) >= 3 else 0.0      # al menos 3 horas apartadas (una hora sola puede ser inversión o brisa)
             der = dif.iloc[-3:].mean() - dif.iloc[:3].mean()
             der_hist = (dif - ref).mean() if ref is not None and ref.notna().sum() >= 8 else 0.0
-            if desv > 3:
+            if desv > 5:
                 zb3, msg3 = "✕", f"se aparta {desv:.1f} °C de su diferencia habitual con las vecinas"
-            elif abs(der) > 3:
+            elif abs(der) > 4:
                 zb3, msg3 = "✕", f"deriva {der:+.1f} °C frente a las vecinas en 24 h"
-            elif abs(der_hist) > 2:
+            elif abs(der_hist) > 3:
                 zb3, msg3 = "✕", f"deriva {der_hist:+.1f} °C frente a la diferencia habitual de días previos"
             elif r3 >= 0.9:
                 zb3, msg3 = "✓", f"r = {r3:.2f} con {vec.shape[1]} vecinas"
