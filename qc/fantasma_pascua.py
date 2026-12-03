@@ -51,6 +51,8 @@ for nom, url, extra in (("pronostico_historico", "https://historical-forecast-ap
         m = dia == d; b = ajustar(Tp, F, excl=m); P[m] = pred(b, F[m].fillna(0)) if F[m].notna().all(axis=1).any() else np.nan
         P[m & ~F.notna().all(axis=1).to_numpy()] = np.nan
     e = (Tp - P).dropna(); sig = float(e.std()); thr = round(3.5 * sig, 2)
+    if "--serie" in sys.argv:
+        pd.DataFrame({"obs": Tp, "fantasma": P, "modelo": M.reindex(Tp.index)}).loc["2026-11-01":].to_csv(out / "fantasma_serie.csv"); print("serie guardada", flush=True); sys.exit(0)
     b_all = ajustar(Tp, F)
     r = dict(horas=int(len(e)), MAE=round(float(e.abs().mean()), 2), r=round(float(np.corrcoef(Tp[e.index], P[e.index])[0, 1]), 3), sigma=round(sig, 2), umbral=thr,
              MAE_solo_modelo=round(float((Tp - M.reindex(Tp.index)).sub((Tp - M.reindex(Tp.index)).mean()).abs().mean()), 2))

@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q pandas numpy scipy requests
       - run: git clone -q --depth 1 --filter=blob:none --sparse --branch datos https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} datos && cd datos && git sparse-checkout set saclim/270001 normal simulacion
-      - run: python qc/fantasma_pascua.py datos salida
+      - run: python qc/fantasma_pascua.py datos salida --serie
       - run: |
           mkdir -p datos/simulacion/fantasma && cp salida/* datos/simulacion/fantasma/ && cd datos && git config user.name qc-metotec && git config user.email contacto.metotec@gmail.com
-          git add -A simulacion/fantasma && git commit -qm "Fantasma Pascua: pronóstico histórico vs ERA5" && for i in 1 2 3 4 5; do git pull -q --rebase -X ours origin datos && git push -q origin datos && break; sleep 10; done
+          git add -A simulacion/fantasma && git commit -qm "Fantasma Pascua: serie de noviembre" && for i in 1 2 3 4 5; do git pull -q --rebase -X ours origin datos && git push -q origin datos && break; sleep 10; done
