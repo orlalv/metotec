@@ -1,26 +1,22 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T19:06:17+00:00",
+ "inicio": "2026-12-03T19:16:19+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
- "estaciones": 135,
- "con_datos": 124,
- "registros": 4750,
- "desde": "2026-12-03 18:06:00",
- "hasta": "2026-12-03 19:00:00",
+ "estaciones": 108,
+ "con_datos": 123,
+ "registros": 4872,
+ "desde": "2026-12-03 18:16:00",
+ "hasta": "2026-12-03 19:10:00",
  "horas_archivadas": 2,
  "modelo": 6480,
- "wrf": "sin corridas nuevas",
- "corridas": [
-  "2026120200_ecmwf",
-  "2026120200_gfs",
-  "2026120212_ecmwf",
-  "2026120212_gfs",
-  "2026120300_ecmwf",
-  "2026120300_gfs"
+ "wrf": "corridas nuevas",
+ "nuevas": [
+  "2026120312_gfs"
  ],
- "wrf_ref": 749,
+ "fallas": 27,
+ "wrf_ref": 642,
  "satelite": {
   "imagenes": 3,
   "ultima": "2026-12-03T18:50Z"
@@ -29,10 +25,10 @@
   "estaciones": 266,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-12-03T18:15:36Z",
-  "pp_archivadas": 8683,
-  "ta_archivadas": 6534,
-  "desviadas": 28,
+  "generado": "2026-12-03T19:15:58Z",
+  "pp_archivadas": 8856,
+  "ta_archivadas": 6709,
+  "desviadas": 31,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -41,17 +37,17 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 6,
+ "consenso_quitados": 12,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2519,
+ "ob_filas": 2523,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 529,
+  "observaciones": 533,
   "fallas": 0,
-  "hallazgos": 328,
+  "hallazgos": 326,
   "kv": "200",
-  "completitud": "sin cambios"
+  "completitud": "200"
  },
  "diario": [
   "2026-12-02",
@@ -90,14 +86,14 @@
   },
   "kv": "200"
  },
- "marcas_archivadas": 0,
+ "marcas_archivadas": 2,
  "kv": "200",
- "alertas": 45,
+ "alertas": 41,
  "resumen": {
-  "bien": 103,
-  "sospechoso": 13,
-  "erróneo": 11,
+  "bien": 102,
+  "sospechoso": 15,
+  "erróneo": 10,
   "sin datos": 8
  },
- "fin": "2026-12-03T19:12:08+00:00"
+ "fin": "2026-12-03T19:25:25+00:00"
 }
