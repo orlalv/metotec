@@ -1,0 +1,11 @@
+name: Incendio Renaico 25-11-2026
+on: { push: { branches: [incendio-hist], paths: [".github/workflows/renaico.yml"] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy netCDF4
+      - name: Renaico (EDF, -37.666 -72.586), Tmax 41,0 °C el 25-11-2026; contraste 24 y 26
+        run: |
+          for d in 2026-11-24 2026-11-25 2026-11-26; do echo "== $d"; python qc/incendios_hist.py -37.666 -72.586 ${d}T18:30 4 15 || true; done
