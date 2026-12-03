@@ -149,7 +149,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--pais", required=True); ap.add_argument("--n", type=int, default=1000); ap.add_argument("--salida", default="salida/internacional")
     a = ap.parse_args(); sal = Path(a.salida); sal.mkdir(parents=True, exist_ok=True)
     D, meta = {"CH": suiza, "DE": alemania, "BR": brasil}[a.pais]()
-    D = D.drop_duplicates(["codigo", "momento"]).sort_values(["codigo", "momento"]); for c in ("P_mar", "P_std", "Rad", "fx10", "dd2", "ff2", "rr1m", "rr6", "rr24", "Tn12", "Tx12"):     # las pruebas esperan todas las columnas de una EMA chilena
+    D = D.drop_duplicates(["codigo", "momento"]).sort_values(["codigo", "momento"])
+    for c in ("P_mar", "P_std", "Rad", "fx10", "dd2", "ff2", "rr1m", "rr6", "rr24", "Tn12", "Tx12"):     # las pruebas esperan todas las columnas de una EMA chilena
         if c not in D:
             D[c] = np.nan
     D.to_parquet(sal / f"{a.pais}_datos.parquet")
