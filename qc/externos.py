@@ -56,7 +56,7 @@ def suiza(n=8, centro=(46.81, 6.94), desde="2024-12-01"):
 def dwd_zip(url):
     z = zipfile.ZipFile(io.BytesIO(get(url)))
     f = [x for x in z.namelist() if x.startswith("produkt")][0]
-    D = pd.read_csv(z.open(f), sep=";", na_values=[-999, "-999"]); D.columns = [c.strip() for c in D.columns]
+    D = pd.read_csv(z.open(f), sep=";", na_values=[-999, "-999"], skipinitialspace=True); D.columns = [c.strip() for c in D.columns]
     D["momento"] = pd.to_datetime(D.MESS_DATUM.astype(str), format="%Y%m%d%H%M"); return D
 
 
