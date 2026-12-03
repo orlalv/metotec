@@ -1,12 +1,15 @@
-import re, urllib.request
-UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
-def g(u):
+import re, urllib.request, json
+UA={"User-Agent":"Mozilla/5.0"}
+def g(u,t=90):
+    return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t).read().decode("utf-8","replace")
+B="https://idesep.senamhi.gob.pe/geoserver/ows"
+h=g(B+"?service=WFS&request=GetCapabilities")
+ft=re.findall(r"<FeatureType[^>]*>\s*<Name>([^<]+)</Name>\s*<Title>([^<]*)</Title>",h)
+print("capas",len(ft))
+sel=[(n,t) for n,t in ft if re.search(r"esta|obs|temp|tiempo|meteo|hora|calidad|dato",n+t,re.I)]
+for n,t in sel: print("CAPA",n,"|",t)
+for n,t in sel[:12]:
     try:
-        b=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read().decode("utf-8","replace"); print("OK",u,len(b)); return b
-    except Exception as e: print("FALLA",u,repr(e)[:150]); return ""
-h=g("https://observatorio.senamhi.gob.pe/investigadores/interoperabilidad/servicios-espaciales")
-for u in sorted(set(re.findall(r"https?://[^\s\"'<>)]+",h)))[:80]: print("URL",u)
-for p in sorted(set(re.findall(r"/[a-z0-9\-]+(?:/[a-z0-9\-{}]+)+",h)))[:80]: print("RUTA",p)
-for u in ["https://observatorio.senamhi.gob.pe/","https://observatorio.senamhi.gob.pe/api/docs","https://observatorio.senamhi.gob.pe/investigadores/interoperabilidad/api","https://idesep.senamhi.gob.pe/geoserver/ows?service=WFS&request=GetCapabilities"]:
-    b=g(u)
-    for x in sorted(set(re.findall(r"https?://[^\s\"'<>)]+",b)))[:40]: print("  ->",x)
+        j=json.loads(g(B+f"?service=WFS&version=2.0.0&request=GetFeature&typeNames={n}&count=2&outputFormat=application/json"))
+        f=j.get("features",[]); print("== ",n,"n",j.get("totalFeatures"),"props",json.dumps(f[0]["properties"],ensure_ascii=False)[:600] if f else None)
+    except Exception as e: print("ERR",n,repr(e)[:120])
