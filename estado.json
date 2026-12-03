@@ -1,16 +1,16 @@
 {
  "version": "0.1",
- "inicio": "2026-12-03T20:56:01+00:00",
+ "inicio": "2026-12-03T21:05:52+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
- "estaciones": 137,
- "con_datos": 127,
- "registros": 5378,
- "desde": "2026-12-03 19:55:01",
- "hasta": "2026-12-03 20:50:00",
+ "estaciones": 134,
+ "con_datos": 125,
+ "registros": 4680,
+ "desde": "2026-12-03 20:06:00",
+ "hasta": "2026-12-03 21:00:00",
  "horas_archivadas": 2,
- "modelo": 6576,
+ "modelo": 6432,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026120200_ecmwf",
@@ -21,19 +21,19 @@
   "2026120300_gfs",
   "2026120312_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
-  "imagenes": 10,
-  "ultima": "2026-12-03T20:40Z"
+  "imagenes": 11,
+  "ultima": "2026-12-03T20:50Z"
  },
  "externas": {
   "estaciones": 266,
   "con_vecinas": 109,
   "desactivadas": 0,
   "generado": "2026-12-03T20:15:45Z",
-  "pp_archivadas": 8854,
+  "pp_archivadas": 8686,
   "ta_archivadas": 6881,
-  "desviadas": 29,
+  "desviadas": 28,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -42,25 +42,25 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 7,
+ "consenso_quitados": 10,
  "incendios_cerca": 1,
  "kv_incendios": "200",
- "ob_filas": 2772,
+ "ob_filas": 2773,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 539,
+  "observaciones": 540,
   "fallas": 0,
-  "hallazgos": 321,
+  "hallazgos": 322,
   "kv": "200",
-  "completitud": "sin cambios"
+  "completitud": "200"
  },
  "diario": [
   "2026-12-02",
   "2026-12-03"
  ],
  "super": {
-  "estaciones": 105,
-  "hallazgos": 85,
+  "estaciones": 102,
+  "hallazgos": 84,
   "kv": "200"
  },
  "historial": {
@@ -82,23 +82,23 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
-   "en_revision": 27,
+   "en_revision": 24,
    "operativa": 106,
-   "verde": 105,
-   "amarillo": 6,
-   "rojo": 26,
+   "verde": 106,
+   "amarillo": 5,
+   "rojo": 23,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 43,
+ "alertas": 40,
  "resumen": {
-  "bien": 98,
-  "sospechoso": 19,
-  "erróneo": 10,
-  "sin datos": 10
+  "bien": 102,
+  "sospechoso": 14,
+  "erróneo": 11,
+  "sin datos": 7
  },
- "fin": "2026-12-03T21:00:18+00:00"
+ "fin": "2026-12-03T21:09:26+00:00"
 }
