@@ -697,15 +697,30 @@ def _six_sigma(raiz, A, E, V, fin, leer=None, malos=None):
                 if (z is None or abs(z) < SIX_SOSP) and (cod, v) not in malos:          # lo raro y lo ya marcado como error no entran a la estadística
                     a = 1 / min(n + 1, SIX_VENT); dm = d - m
                     st[k] = [n + 1, round(m + a * dm, 4), round((1 - a) * (var + a * dm * dm), 5)]
-    for k, L in zs.items():
-        cod, v = k.split("|"); nom, un, _, _ = SIX_VARS[v]
-        p = zprev.get(k)        # cada corrida ve casi siempre una sola hora nueva: se suma la última hora de la corrida anterior si es la inmediatamente previa
-        if p and pd.Timestamp(p[0]) == L[0][0] - pd.Timedelta(hours=1):
-            L = [(pd.Timestamp(p[0]), p[1], None, None, None)] + L
-        zprev[k] = [f"{L[-1][0]:%Y-%m-%dT%H:%M}", round(float(L[-1][1]), 2)]
+    lim_vivo = hora_fin - pd.Timedelta(hours=3)      # una alerta sigue visible aunque la estación no haya mandado una hora nueva en esta corrida (datos atrasados)
+    for k in set(zs) | set(zprev):
+        cod, v = k.split("|")
+        if v not in SIX_VARS:
+            continue
+        nom, un, _, _ = SIX_VARS[v]
+        p = zprev.get(k) or []
+        hist = [(pd.Timestamp(p[0]), p[1], *(p[4:7] if len(p) >= 7 else (None, None, None)))] if p else []
+        if len(p) >= 4 and p[2]:
+            hist = [(pd.Timestamp(p[2]), p[3], None, None, None)] + hist
+        L = [x for x in hist if not zs.get(k) or x[0] < zs[k][0][0]] + zs.get(k, [])
+        if not L:
+            continue
         L = L[-2:]
-        if len(L) == 2 and all(abs(x[1]) >= SIX_SOSP for x in L) and np.sign(L[0][1]) == np.sign(L[1][1]):
-            t, z, d, m, sd = L[-1]
+        u = L[-1]; ant = L[-2] if len(L) == 2 else None
+        zprev[k] = [f"{u[0]:%Y-%m-%dT%H:%M}", round(float(u[1]), 2), f"{ant[0]:%Y-%m-%dT%H:%M}" if ant else None, round(float(ant[1]), 2) if ant else None,
+                    *( [round(float(u[2]), 2), round(float(u[3]), 2), round(float(u[4]), 2)] if u[2] is not None else (p[4:7] if len(p) >= 7 else []) )]
+        if ant is None or u[0] - ant[0] != pd.Timedelta(hours=1) or u[0] < lim_vivo:
+            continue
+        if abs(u[1]) >= SIX_SOSP and abs(ant[1]) >= SIX_SOSP and np.sign(u[1]) == np.sign(ant[1]):
+            d, m, sd = (u[2], u[3], u[4]) if u[2] is not None else (tuple(p[4:7]) if len(p) >= 7 else (None, None, None))
+            if d is None:
+                continue
+            t, z = u[0], u[1]
             out.setdefault(cod, []).append(dict(_hc(cod, "ZK01", 2 if abs(z) >= SIX_ERR else 1, SIX_TIPO[v], t,
                 f"{nom} {d:+.1f} {un} contra la mediana de sus vecinas; lo habitual en esta estación es {m:+.1f} ± {sd:.1f} {un} → {abs(z):.1f}σ ({'muy' if abs(z) >= SIX_ERR else ''} poco probable, sostenido 2 h).".replace("( ", "("),
                 ingresado=f"{d:+.1f} {un} vs vecinas", deberia=f"{m:+.1f} ± {sd:.1f} {un}"), sigma=round(abs(z), 1), var=v))
