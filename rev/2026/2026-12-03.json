@@ -65,6 +65,31 @@
 "t": "2026-12-03T17:53:33",
 "v": "resuelto"
 },
+"o|270001|2026-12-03 21:00|SQFE": {
+"msg": "QFE anotado 1007 hPa y la estación automática marcó entre 1010 y 1011 hPa de 20:45 a 21:00 (diferencia 3.0 hPa, descontada la diferencia propia de la estación +3.5); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-04T15:18:57",
+"v": "omitir"
+},
+"o|270001|2026-12-03 21:00|Sffkmh": {
+"msg": "viento anotado 10 kt y la estación automática marcó entre 5 y 6 kt: 10 km/h son 5 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 5 kt)",
+"t": "2026-12-04T15:16:57",
+"v": "resuelto"
+},
+"o|270001|2026-12-03 22:00|SQFE": {
+"msg": "QFE anotado 1006.9 hPa y la estación automática marcó entre 1010.3 y 1010.5 hPa de 21:45 a 22:00 (diferencia 3.4 hPa, descontada la diferencia propia de la estación +3.5); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-04T15:15:56",
+"v": "omitir"
+},
+"o|270001|2026-12-03 22:00|Sffkmh": {
+"msg": "viento anotado 12 kt y la estación automática marcó entre 6 y 7 kt: 12 km/h son 6 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 6 kt)",
+"t": "2026-12-04T15:14:09",
+"v": "resuelto"
+},
+"o|270001|2026-12-03 23:00|SQFE": {
+"msg": "QFE anotado 1006.6 hPa y la estación automática marcó entre 1010.1 y 1010.2 hPa de 22:45 a 23:00 (diferencia 3.5 hPa, descontada la diferencia propia de la estación +3.5); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-04T15:12:57",
+"v": "omitir"
+},
 "o|290004|2026-12-03 12:00|E14": {
 "msg": "ppp 1.7 hPa, pero el QFE anotado cambió +3.4 hPa en 3 horas",
 "t": "2026-12-03T13:02:13",
