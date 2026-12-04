@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-04T03:26:39+00:00",
+ "inicio": "2026-12-04T03:46:37+00:00",
  "errores": [
   "modelo_parcial: 1 lotes sin respuesta (lote 1: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=60))"
  ],
  "estaciones": 136,
- "con_datos": 127,
- "registros": 5352,
- "desde": "2026-12-04 02:25:01",
- "hasta": "2026-12-04 03:20:00",
+ "con_datos": 122,
+ "registros": 4846,
+ "desde": "2026-12-04 02:46:00",
+ "hasta": "2026-12-04 03:40:00",
  "horas_archivadas": 2,
  "modelo": 5328,
  "wrf": "sin corridas nuevas",
@@ -20,8 +20,8 @@
  ],
  "wrf_ref": 642,
  "satelite": {
-  "imagenes": 43,
-  "ultima": "2026-12-04T03:10Z"
+  "imagenes": 45,
+  "ultima": "2026-12-04T03:30Z"
  },
  "externas": {
   "estaciones": 265,
@@ -31,7 +31,7 @@
   "pp_archivadas": 8915,
   "ta_archivadas": 8122,
   "desviadas": 27,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 26,
@@ -45,7 +45,7 @@
  "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3618,
+ "ob_filas": 3654,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 492,
@@ -85,8 +85,8 @@
    "cuarentena": 5,
    "en_revision": 25,
    "operativa": 106,
-   "verde": 105,
-   "amarillo": 6,
+   "verde": 104,
+   "amarillo": 7,
    "rojo": 25,
    "listas_para_aprobar": 0
   },
@@ -94,12 +94,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 23,
+ "alertas": 18,
  "resumen": {
-  "bien": 110,
-  "sospechoso": 8,
+  "bien": 111,
+  "sospechoso": 7,
   "erróneo": 10,
   "sin datos": 8
  },
- "fin": "2026-12-04T03:34:35+00:00"
+ "fin": "2026-12-04T03:54:47+00:00"
 }
