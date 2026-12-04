@@ -1,13 +1,13 @@
 {
  "version": "0.1",
- "inicio": "2026-12-04T05:56:11+00:00",
+ "inicio": "2026-12-04T06:06:09+00:00",
  "errores": [],
  "estaciones": 137,
- "con_datos": 126,
- "registros": 5334,
- "desde": "2026-12-04 04:56:00",
- "hasta": "2026-12-04 05:50:00",
- "horas_archivadas": 2,
+ "con_datos": 123,
+ "registros": 4254,
+ "desde": "2026-12-04 05:05:01",
+ "hasta": "2026-12-04 05:55:00",
+ "horas_archivadas": 1,
  "modelo": 6576,
  "wrf": "sin corridas nuevas",
  "corridas": [
@@ -18,8 +18,8 @@
  ],
  "wrf_ref": 642,
  "satelite": {
-  "imagenes": 58,
-  "ultima": "2026-12-04T05:40Z"
+  "imagenes": 59,
+  "ultima": "2026-12-04T05:50Z"
  },
  "externas": {
   "estaciones": 265,
@@ -50,7 +50,7 @@
  "ob_filas": 3911,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 480,
+  "observaciones": 498,
   "fallas": 0,
   "hallazgos": 336,
   "kv": "200",
@@ -82,24 +82,6 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 5,
-   "revisar": 23,
-   "sin_dato_con_lluvia": 6,
-   "ok": 94
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 326,
-   "imerg_pasos_nuevos": 12,
-   "externas": 332
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 6,
@@ -121,5 +103,5 @@
   "erróneo": 10,
   "sin datos": 10
  },
- "fin": "2026-12-04T06:00:31+00:00"
+ "fin": "2026-12-04T06:10:02+00:00"
 }
