@@ -84,6 +84,31 @@
 "t": "2026-12-04T13:54:52",
 "v": "resuelto"
 },
+"o|330007|2026-12-04 16:00|Sffkmh": {
+"msg": "viento anotado 12 kt y la estación automática marcó entre 6 y 8 kt: 12 km/h son 6 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 6 kt)",
+"t": "2026-12-04T17:53:06",
+"v": "resuelto"
+},
+"o|350007|2026-12-04 00:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-04T18:01:01",
+"v": "resuelto"
+},
+"o|350007|2026-12-04 12:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-04T18:00:59",
+"v": "resuelto"
+},
+"o|350007|2026-12-04 15:00|E14": {
+"msg": "ppp 0.9 hPa, pero el QFE anotado cambió +1.8 hPa en 3 horas",
+"t": "2026-12-04T18:00:13",
+"v": "resuelto"
+},
+"o|350007|2026-12-04 15:00|E15": {
+"msg": "característica a 7 (presión que baja) con QFE que subió +1.8 hPa",
+"t": "2026-12-04T17:59:57",
+"v": "resuelto"
+},
 "o|410932|2026-12-04 00:00|E20": {
 "msg": "HR 52 %: la secuencia de las horas vecinas esperaba ~77 %. Parece un dígito cambiado (52 en vez de 82). Debería ir: 82 %",
 "t": "2026-12-04T17:28:14",
@@ -97,6 +122,11 @@
 "o|450005|2026-12-04 12:00|E15": {
 "msg": "característica a 8 (presión que baja) con QFE que subió +1.5 hPa",
 "t": "2026-12-04T16:20:17",
+"v": "resuelto"
+},
+"o|450005|2026-12-04 15:00|E14": {
+"msg": "ppp 1.7 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
+"t": "2026-12-04T17:51:39",
 "v": "resuelto"
 },
 "o|550001|2026-12-04 12:00|E14": {
