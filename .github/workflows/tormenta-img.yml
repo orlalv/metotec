@@ -10,6 +10,8 @@ jobs:
       - run: pip install -q numpy pandas xarray h5netcdf matplotlib
       - run: python qc/tormenta_img.py
       - uses: actions/upload-artifact@v4
-        with: { name: tormenta, path: |
+        with:
+          name: tormenta
+          path: |
             tormenta_frames.png
-            tope.csv }
+            tope.csv
