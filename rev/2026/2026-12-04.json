@@ -4,10 +4,25 @@
 "t": "2026-12-04T13:10:29",
 "v": "resuelto"
 },
+"o|270001|2026-12-04 01:00|SQFE": {
+"msg": "QFE anotado 1006.7 hPa y la estación automática marcó 1010.3 hPa de 00:45 a 01:00 (diferencia 3.6 hPa, descontada la diferencia propia de la estación +3.5); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-04T15:10:56",
+"v": "resuelto"
+},
+"o|270001|2026-12-04 02:00|E09": {
+"msg": "QFE cambió +4.0 hPa en una hora",
+"t": "2026-12-04T15:09:03",
+"v": "omitir"
+},
 "o|270001|2026-12-04 03:00|C38": {
 "msg": "St con base a 1200 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 366 m",
 "t": "2026-12-04T14:51:02",
 "v": "resuelto"
+},
+"o|270001|2026-12-04 03:00|SQFE": {
+"msg": "QFE anotado 1008.4 hPa y la estación automática marcó entre 1011.8 y 1011.9 hPa de 02:45 a 03:00 (diferencia 3.4 hPa, descontada la diferencia propia de la estación +3.5); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-04T15:08:46",
+"v": "omitir"
 },
 "o|270001|2026-12-04 03:00|Sffkmh": {
 "msg": "viento anotado 9 kt y la estación automática marcó entre 3 y 5 kt: 9 km/h son 5 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 5 kt)",
@@ -19,6 +34,11 @@
 "t": "2026-12-04T15:00:46",
 "v": "resuelto"
 },
+"o|270001|2026-12-04 04:00|E09": {
+"msg": "QFE cambió +3.5 hPa en una hora",
+"t": "2026-12-04T15:05:27",
+"v": "resuelto"
+},
 "o|270001|2026-12-04 05:00|C38": {
 "msg": "St con base a 1500 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 457 m",
 "t": "2026-12-04T14:34:41",
@@ -27,6 +47,11 @@
 "o|270001|2026-12-04 06:00|E10": {
 "msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 01 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
 "t": "2026-12-04T14:30:14",
+"v": "resuelto"
+},
+"o|270001|2026-12-04 06:00|E14": {
+"msg": "ppp 0.7 hPa, pero el QFE anotado cambió +4.1 hPa en 3 horas",
+"t": "2026-12-04T15:05:35",
 "v": "resuelto"
 },
 "o|270001|2026-12-04 10:00|C38": {
