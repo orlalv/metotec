@@ -463,6 +463,14 @@ def _tol_altura(cod, alt, aisladas):
     return FACTOR_ALTURA if z is not None and z >= ALT_AISLADA and cod in aisladas else 1.0
 
 
+SESGO_MAX = {"T": 4.0, "Td": 5.0, "HR": 20.0, "P_mar": 4.0, "P_est": 4.0, "ff10": 8.0}   # un «sesgo habitual» más grande que esto no es del modelo: es un sensor malo que el calibrado aprendió como normal (ej. HR en 0 % semanas)
+
+
+def _cal(u, v):
+    """Descarta el calibrado cuando el sesgo aprendido es imposible para un modelo bien corregido."""
+    return u if u and abs(u[0]) <= SESGO_MAX.get(v, 1e9) else None
+
+
 def modelo(H, M, aisladas=(), cal=None, E=None):
     import calibrar as CAL
     out = []
@@ -478,7 +486,7 @@ def modelo(H, M, aisladas=(), cal=None, E=None):
                 continue
             if v == "P_mar" and (alt.get(r.codigo) or 0) > ALT_PMAR:
                 continue
-            u = CAL.umbral(cal, r.codigo, v, "om", r.momento.hour, PISOS.get(v, (s1 / 2, s2 / 2)))
+            u = _cal(CAL.umbral(cal, r.codigo, v, "om", r.momento.hour, PISOS.get(v, (s1 / 2, s2 / 2))), v)
             b, t1, t2, cal_txt = (u[0], u[1], u[2], f" (calibrado: sesgo habitual {u[0]:+.1f})") if u else (0, s1, s2, "")
             f_ = _tol_altura(r.codigo, alt, aisladas)
             t1, t2 = t1 * f_, t2 * f_
@@ -586,7 +594,7 @@ def modelo_dmc(H, W, aisladas=(), cal=None, E=None):
                 continue
             s1, s2 = (max(b1, k * sd), max(b2, (k + 2) * sd)) if k else (b1, b2)
             import calibrar as CAL
-            u = CAL.umbral(cal, r["codigo"], v, "wrf", r["momento"].hour, PISOS[v])
+            u = _cal(CAL.umbral(cal, r["codigo"], v, "wrf", r["momento"].hour, PISOS[v]), v)
             b, cal_txt = (u[0], f", calibrado: sesgo habitual {u[0]:+.1f}") if u else (0, "")
             if u:
                 s1, s2 = max(u[1], k * sd), max(u[2], (k + 2) * sd)
