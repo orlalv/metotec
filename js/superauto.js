@@ -156,7 +156,7 @@ async function mapaEsp(el, tit, e, V2, h, hora){
   if (ext) tit.innerHTML = `<b>${ext === "min" ? "Ts mínima" : ext === "max" ? "Ts máxima" : "Amplitud de Ts"}</b> de las 24 h hasta las ${esc(hora.slice(11, 16))} UTC del ${esc(hora.slice(8, 10) + "/" + hora.slice(5, 7))}`;
   const valor = async c => { if (ext) try { const F = (await SG.minuto(c, t0 - 24 * 3600e3, t0 + 60e3)).filter(o => o.T != null); if (F.length < 600) return null;
       const mn = Math.min(...F.map(o => o.T)), mx = Math.max(...F.map(o => o.T)); return ext === "min" ? mn : ext === "max" ? mx : mx - mn; } catch (z) { return null; }
-    try { const a = v === "rr1m" ? t0 - 3 * 3600e3 : t0 - 15 * 60e3, b = t0 + (v === "rr1m" ? 0 : 15 * 60e3), F = await SG.minuto(c, a, b + 60e3);
+    try { const a = v === "rr1m" ? t0 - 3 * 3600e3 : t0 - 60 * 60e3, b = t0 + (v === "rr1m" ? 0 : 15 * 60e3), F = await SG.minuto(c, a, b + 60e3);
     if (v === "rr1m"){ const x = F.filter(o => o.rr1m != null); return x.length >= 120 ? x.reduce((s, o) => s + o.rr1m, 0) : null; }
     const x = F.filter(o => o[v] != null).sort((p, q) => Math.abs(p.t - t0) - Math.abs(q.t - t0)); return x.length ? x[0][v] : null; } catch (z) { return null; } };
   const pts = [[e.lat, e.lon]], m0 = L.marker([e.lat, e.lon], {icon: et(e.nombre, null, "#f85149"), zIndexOffset: 1000}).addTo(mp);
