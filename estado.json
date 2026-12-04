@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-04T00:06:09+00:00",
+ "inicio": "2026-12-04T00:15:54+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 135,
- "con_datos": 124,
- "registros": 4582,
- "desde": "2026-12-03 23:05:01",
- "hasta": "2026-12-04 00:00:00",
+ "con_datos": 123,
+ "registros": 4903,
+ "desde": "2026-12-03 23:15:01",
+ "hasta": "2026-12-04 00:10:00",
  "horas_archivadas": 2,
  "modelo": 6480,
  "wrf": "sin corridas nuevas",
@@ -18,19 +18,19 @@
   "2026120312_ecmwf",
   "2026120312_gfs"
  ],
- "wrf_ref": 749,
+ "wrf_ref": 642,
  "satelite": {
-  "imagenes": 24,
-  "ultima": "2026-12-03T23:50Z"
+  "imagenes": 25,
+  "ultima": "2026-12-04T00:00Z"
  },
  "externas": {
   "estaciones": 265,
   "con_vecinas": 110,
   "desactivadas": 0,
-  "generado": "2026-12-03T23:25:53Z",
-  "pp_archivadas": 8771,
-  "ta_archivadas": 7464,
-  "desviadas": 25,
+  "generado": "2026-12-04T00:15:37Z",
+  "pp_archivadas": 8933,
+  "ta_archivadas": 7624,
+  "desviadas": 28,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -39,15 +39,15 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 6,
+ "consenso_quitados": 7,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3152,
+ "ob_filas": 3156,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 544,
+  "observaciones": 511,
   "fallas": 0,
-  "hallazgos": 320,
+  "hallazgos": 322,
   "kv": "200",
   "completitud": "200"
  },
@@ -57,7 +57,7 @@
  ],
  "super": {
   "estaciones": 103,
-  "hallazgos": 80,
+  "hallazgos": 75,
   "kv": "200"
  },
  "historial": {
@@ -77,24 +77,6 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 5,
-   "revisar": 23,
-   "sin_dato_con_lluvia": 6,
-   "ok": 94
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 320,
-   "imerg_pasos_nuevos": 12,
-   "externas": 332
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 5,
@@ -109,12 +91,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 62,
+ "alertas": 61,
  "resumen": {
   "bien": 98,
-  "sospechoso": 19,
-  "erróneo": 11,
+  "sospechoso": 18,
+  "erróneo": 12,
   "sin datos": 7
  },
- "fin": "2026-12-04T00:11:20+00:00"
+ "fin": "2026-12-04T00:21:45+00:00"
 }
