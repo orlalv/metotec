@@ -79,6 +79,21 @@
 "t": "2026-12-04T14:28:30",
 "v": "resuelto"
 },
+"o|290004|2026-12-04 18:00|E14": {
+"msg": "ppp 0.6 hPa, pero el QFE anotado cambió -2.3 hPa en 3 horas",
+"t": "2026-12-04T18:29:12",
+"v": "resuelto"
+},
+"o|290005|2026-12-04 18:00|E14": {
+"msg": "ppp 3.1 hPa, pero el QFE anotado cambió -0.5 hPa en 3 horas",
+"t": "2026-12-04T18:26:27",
+"v": "resuelto"
+},
+"o|290005|2026-12-04 18:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -0.5 hPa",
+"t": "2026-12-04T18:26:45",
+"v": "resuelto"
+},
 "o|330007|2026-12-04 13:00|Sffkmh": {
 "msg": "viento anotado 7 kt y la estación automática marcó entre 2 y 3 kt: 7 km/h son 4 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 4 kt)",
 "t": "2026-12-04T13:54:52",
@@ -87,6 +102,11 @@
 "o|330007|2026-12-04 16:00|Sffkmh": {
 "msg": "viento anotado 12 kt y la estación automática marcó entre 6 y 8 kt: 12 km/h son 6 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 6 kt)",
 "t": "2026-12-04T17:53:06",
+"v": "resuelto"
+},
+"o|330020|2026-12-04 04:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-04T18:21:39",
 "v": "resuelto"
 },
 "o|350007|2026-12-04 00:00|C06": {
@@ -124,6 +144,16 @@
 "t": "2026-12-04T17:28:14",
 "v": "omitir"
 },
+"o|430003|2026-12-04 12:00|E20": {
+"msg": "ff 11 kt: la secuencia de las horas vecinas esperaba ~23 kt. Parece un dígito cambiado (11 en vez de 21). Debería ir: 21 kt",
+"t": "2026-12-04T18:25:12",
+"v": "resuelto"
+},
+"o|430004|2026-12-04 06:00|E20": {
+"msg": "HR 80 %: la secuencia de las horas vecinas esperaba ~51 %. Parece un dígito cambiado (80 en vez de 50). Debería ir: 50 %",
+"t": "2026-12-04T18:22:57",
+"v": "resuelto"
+},
 "o|450005|2026-12-04 12:00|E14": {
 "msg": "ppp 0.2 hPa, pero el QFE anotado cambió +1.5 hPa en 3 horas",
 "t": "2026-12-04T16:14:25",
@@ -139,9 +169,24 @@
 "t": "2026-12-04T17:51:39",
 "v": "resuelto"
 },
+"o|470001|2026-12-04 14:00|E20": {
+"msg": "HR 12.3 %: la secuencia de las horas vecinas esperaba ~28 %. Parece un dígito cambiado (12 en vez de 32). Debería ir: 32 %",
+"t": "2026-12-04T18:27:10",
+"v": "resuelto"
+},
+"o|470001|2026-12-04 18:00|E14": {
+"msg": "ppp 2.8 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
+"t": "2026-12-04T18:26:29",
+"v": "resuelto"
+},
 "o|550001|2026-12-04 12:00|E14": {
 "msg": "ppp 2.5 hPa, pero el QFE anotado cambió +4.4 hPa en 3 horas",
 "t": "2026-12-04T16:28:23",
+"v": "resuelto"
+},
+"o|550002|2026-12-04 18:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió +2.0 hPa en 3 horas",
+"t": "2026-12-04T18:24:34",
 "v": "resuelto"
 }
 }
