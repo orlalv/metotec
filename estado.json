@@ -1,14 +1,14 @@
 {
  "version": "0.1",
- "inicio": "2026-12-04T02:46:18+00:00",
+ "inicio": "2026-12-04T02:56:09+00:00",
  "errores": [
   "fantasma: Traceback (most recent call last):\n  File \"/home/runner/work/metotec/metotec/qc/correr.py\", line 431, in main\n    import fantasma as FAN\n  File \"/home/runner/work/metotec/metotec/qc/fantasma.py\", line 8, in <module>\n    from scipy.interpolate import CubicSpline\nModuleNotFoundError: No module named 'scipy'\n"
  ],
  "estaciones": 137,
- "con_datos": 121,
- "registros": 4852,
- "desde": "2026-12-04 01:46:00",
- "hasta": "2026-12-04 02:40:00",
+ "con_datos": 126,
+ "registros": 5363,
+ "desde": "2026-12-04 01:56:00",
+ "hasta": "2026-12-04 02:50:00",
  "horas_archivadas": 2,
  "modelo": 6576,
  "wrf": "sin corridas nuevas",
@@ -20,8 +20,8 @@
  ],
  "wrf_ref": 642,
  "satelite": {
-  "imagenes": 39,
-  "ultima": "2026-12-04T02:30Z"
+  "imagenes": 40,
+  "ultima": "2026-12-04T02:40Z"
  },
  "externas": {
   "estaciones": 265,
@@ -30,8 +30,8 @@
   "generado": "2026-12-04T02:25:41Z",
   "pp_archivadas": 8945,
   "ta_archivadas": 7981,
-  "desviadas": 28,
-  "kv_desvio": "sin cambios"
+  "desviadas": 29,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 26,
@@ -39,17 +39,17 @@
   "activa": true
  },
  "vecina_virtual": 24,
- "consenso_quitados": 0,
+ "consenso_quitados": 7,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3527,
+ "ob_filas": 3531,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 505,
+  "observaciones": 511,
   "fallas": 0,
   "hallazgos": 328,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-03",
@@ -82,8 +82,8 @@
    "cuarentena": 5,
    "en_revision": 26,
    "operativa": 106,
-   "verde": 103,
-   "amarillo": 8,
+   "verde": 104,
+   "amarillo": 7,
    "rojo": 26,
    "listas_para_aprobar": 0
   },
@@ -91,12 +91,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 23,
+ "alertas": 41,
  "resumen": {
-  "bien": 106,
-  "sospechoso": 12,
-  "erróneo": 10,
+  "bien": 103,
+  "sospechoso": 14,
+  "erróneo": 11,
   "sin datos": 9
  },
- "fin": "2026-12-04T02:50:04+00:00"
+ "fin": "2026-12-04T03:00:51+00:00"
 }
