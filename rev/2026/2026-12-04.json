@@ -109,6 +109,11 @@
 "t": "2026-12-04T18:21:39",
 "v": "resuelto"
 },
+"o|330031|2026-12-04 00:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-04T18:31:46",
+"v": "resuelto"
+},
 "o|350007|2026-12-04 00:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-04T18:01:01",
@@ -154,6 +159,11 @@
 "t": "2026-12-04T18:22:57",
 "v": "resuelto"
 },
+"o|450004|2026-12-04 12:00|E14": {
+"msg": "ppp 0.2 hPa, pero el QFE anotado cambió -1.4 hPa en 3 horas",
+"t": "2026-12-04T18:37:59",
+"v": "resuelto"
+},
 "o|450005|2026-12-04 12:00|E14": {
 "msg": "ppp 0.2 hPa, pero el QFE anotado cambió +1.5 hPa en 3 horas",
 "t": "2026-12-04T16:14:25",
@@ -169,6 +179,11 @@
 "t": "2026-12-04T17:51:39",
 "v": "resuelto"
 },
+"o|460002|2026-12-04 12:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -0.7 hPa",
+"t": "2026-12-04T18:31:09",
+"v": "omitir"
+},
 "o|470001|2026-12-04 14:00|E20": {
 "msg": "HR 12.3 %: la secuencia de las horas vecinas esperaba ~28 %. Parece un dígito cambiado (12 en vez de 32). Debería ir: 32 %",
 "t": "2026-12-04T18:27:10",
@@ -179,6 +194,16 @@
 "t": "2026-12-04T18:26:29",
 "v": "resuelto"
 },
+"o|520002|2026-12-04 09:00|E14": {
+"msg": "ppp 3 hPa, pero el QFE anotado cambió +0.4 hPa en 3 horas",
+"t": "2026-12-04T18:40:40",
+"v": "resuelto"
+},
+"o|520002|2026-12-04 12:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió -1.3 hPa en 3 horas",
+"t": "2026-12-04T18:39:29",
+"v": "resuelto"
+},
 "o|550001|2026-12-04 12:00|E14": {
 "msg": "ppp 2.5 hPa, pero el QFE anotado cambió +4.4 hPa en 3 horas",
 "t": "2026-12-04T16:28:23",
@@ -187,6 +212,16 @@
 "o|550002|2026-12-04 18:00|E14": {
 "msg": "ppp 0 hPa, pero el QFE anotado cambió +2.0 hPa en 3 horas",
 "t": "2026-12-04T18:24:34",
+"v": "resuelto"
+},
+"o|950001|2026-12-04 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo nieve o lluvia y nieve (-RASN en el METAR de las 15 UTC, -SN en el METAR de las 13 UTC, -SN en el METAR de las 14 UTC), que corresponde a W 7, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 7, W2 6",
+"t": "2026-12-04T18:36:04",
+"v": "resuelto"
+},
+"o|950006|2026-12-04 18:00|C01": {
+"msg": "niebla en la estación (ww 42) con visibilidad de 4000 m: la niebla exige menos de 1000 m",
+"t": "2026-12-04T18:34:10",
 "v": "resuelto"
 }
 }
