@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-04T11:56:18+00:00",
+ "inicio": "2026-12-04T12:06:09+00:00",
  "errores": [],
  "estaciones": 132,
- "con_datos": 127,
- "registros": 5403,
- "desde": "2026-12-04 10:56:00",
- "hasta": "2026-12-04 11:50:00",
+ "con_datos": 124,
+ "registros": 4320,
+ "desde": "2026-12-04 11:06:00",
+ "hasta": "2026-12-04 12:00:00",
  "horas_archivadas": 2,
  "modelo": 6336,
  "wrf": "sin corridas nuevas",
@@ -17,19 +17,19 @@
   "2026120312_gfs",
   "2026120400_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-04T11:40Z"
+  "ultima": "2026-12-04T11:50Z"
  },
  "externas": {
   "estaciones": 265,
   "con_vecinas": 111,
   "desactivadas": 0,
   "generado": "2026-12-04T11:15:40Z",
-  "pp_archivadas": 9105,
-  "ta_archivadas": 9157,
-  "desviadas": 23,
+  "pp_archivadas": 8930,
+  "ta_archivadas": 8981,
+  "desviadas": 22,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -45,13 +45,13 @@
   "umbral": 4.09
  },
  "vecina_virtual": 24,
- "consenso_quitados": 9,
+ "consenso_quitados": 8,
  "incendios_cerca": 0,
  "kv_incendios": "200",
  "ob_filas": 1642,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 480,
+  "observaciones": 485,
   "fallas": 0,
   "hallazgos": 343,
   "kv": "200",
@@ -63,7 +63,7 @@
  ],
  "super": {
   "estaciones": 100,
-  "hallazgos": 76,
+  "hallazgos": 78,
   "kv": "200"
  },
  "historial": {
@@ -81,39 +81,21 @@
  "boletin": {
   "dia": "2026-12-04",
   "estaciones": 26,
-  "hallazgos": 7,
-  "cambios": 0,
+  "hallazgos": 25,
+  "cambios": 4,
   "kv": "200"
  },
  "productos": {
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 5,
-   "revisar": 23,
-   "sin_dato_con_lluvia": 7,
-   "ok": 94
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 332,
-   "imerg_pasos_nuevos": 12,
-   "externas": 332
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
    "en_revision": 22,
    "operativa": 106,
-   "verde": 103,
-   "amarillo": 8,
+   "verde": 102,
+   "amarillo": 9,
    "rojo": 21,
    "listas_para_aprobar": 0
   },
@@ -123,10 +105,10 @@
  "kv": "200",
  "alertas": 39,
  "resumen": {
-  "bien": 102,
-  "sospechoso": 17,
+  "bien": 101,
+  "sospechoso": 18,
   "erróneo": 10,
   "sin datos": 3
  },
- "fin": "2026-12-04T12:00:59+00:00"
+ "fin": "2026-12-04T12:11:13+00:00"
 }
