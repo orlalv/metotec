@@ -2,6 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>METOTEC · Pizarra de trabajo</title><link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="js/vendor/chart.umd.js"></script><script src="js/vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <style>
 :root{--fondo:#0F1215;--panel:#171C21;--panel2:#13171B;--bd:#2A3238;--tx:#ECEFF1;--mu:#8E99A2;--oro:#E8783A;--ok:#3FB97A}
@@ -27,9 +28,22 @@ button{cursor:pointer}button:hover{border-color:var(--oro);color:var(--oro)}butt
 .vacio{color:var(--mu);text-align:center;padding:60px 20px}
 datalist{display:none}.cur{font-family:monospace;color:var(--mu);font-size:12px}
 .tabla{max-height:320px;overflow:auto;font:12px monospace}.tabla table{border-collapse:collapse;width:100%}.tabla td,.tabla th{padding:2px 6px;border-bottom:1px solid var(--bd);text-align:right}.tabla th{position:sticky;top:0;background:var(--panel)}
+.est{flex-shrink:0}.tipo{font-size:11px;color:var(--mu);border:1px solid var(--bd);border-radius:5px;padding:0 6px}
+.mapa{flex:1;min-height:360px}.leaflet-container{background:#0b0e11}
+.etq{background:#171C21;border:1px solid #2A3238;border-radius:6px;padding:1px 5px;font:600 11.5px Inter;color:#ECEFF1;white-space:nowrap;box-shadow:0 1px 3px #0008}.etq.pri{border-color:#E8783A;color:#E8783A}.etq small{color:#8E99A2;font-weight:400}
+.satc{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}.satc canvas{width:100%;max-width:560px;aspect-ratio:1;image-rendering:pixelated;border-radius:8px;border:1px solid var(--bd)}
+.satbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:12px}
+.res{padding:8px 10px;overflow:auto}.res table{border-collapse:collapse;width:100%;font-size:12.5px}.res td,.res th{padding:4px 6px;border-bottom:1px solid var(--bd);text-align:right}.res th{color:var(--mu);font-weight:500}.res td:first-child,.res th:first-child{text-align:left}.res tr.pri td{color:var(--oro);font-weight:600}
+.menu{position:relative}.menu .op{display:none;position:absolute;right:0;top:110%;background:var(--panel);border:1px solid var(--bd);border-radius:8px;padding:4px;z-index:20;min-width:230px}.menu.ab .op{display:block}.menu .op button{display:block;width:100%;text-align:left;border:0;margin:1px 0}
+.menu .op small{color:var(--mu);display:block;font-size:11px}
 </style></head><body>
 <header><h1>METOTEC · <b>Pizarra</b></h1><span class="mu">Elige estaciones, fechas y variables; compara, fija en vivo y arma tu escritorio</span><span style="flex:1"></span>
-<button class="pri" id="nueva">+ Ventana</button><button id="limpiar" title="Cerrar todas las ventanas">Limpiar</button><a href="qc.html" style="color:var(--mu);font-size:13px">← Control de calidad</a></header>
+<button id="igualar" title="Pone la misma escala vertical en los gráficos de la misma variable, en todas las ventanas">Igualar ejes</button><button id="compartir" title="Copia un enlace que abre esta misma pizarra">Compartir</button>
+<span class="menu" id="menu"><button class="pri" id="nueva">+ Ventana ▾</button><div class="op">
+<button data-t="serie">📈 Gráficos<small>estaciones y variables en el tiempo</small></button>
+<button data-t="sat">🛰 Satélite<small>GOES-19 sobre la estación, animado</small></button>
+<button data-t="mapa">🗺 Mapa de vecinas<small>valor de cada vecina, en vivo</small></button>
+<button data-t="resumen">📋 Resumen del día<small>extremas, racha y agua caída vs vecinas</small></button></div></span><button id="limpiar" title="Cerrar todas las ventanas">Limpiar</button><a href="qc.html" style="color:var(--mu);font-size:13px">← Control de calidad</a></header>
 <datalist id="lest"></datalist>
 <div id="tablero"></div>
 <script>
@@ -37,6 +51,14 @@ const $=(s,r=document)=>r.querySelector(s), RAW="/api/datosraw?p=";
 const VARS=[["T","Temperatura","°C"],["Td","Punto de rocío","°C"],["HR","Humedad relativa","%"],["P_est","Presión estación (QFE)","hPa"],["P_mar","Presión nivel del mar (QFF)","hPa"],["ff10","Viento medio 10 min","kt"],["fx10","Racha","kt"],["dd10","Dirección","°"],["rr","Lluvia (suma por paso)","mm"],["Rad","Radiación","W/m²"]];
 const COL=["#E8783A","#5DADE2","#58D68D","#BB8FCE","#F4D03F","#EC7063","#48C9B0","#AAB7B8","#F5B041","#85C1E9"];
 let EST=[], NOMB={}, W=[], nid=1;
+// cada estación conserva su color en todas las ventanas (se recuerda entre visitas)
+let CMAP={};try{CMAP=JSON.parse(localStorage.getItem("pizcol")||"{}")}catch(e){}
+function colorDe(c){if(!CMAP[c]){const usados=Object.values(CMAP);CMAP[c]=COL.find(x=>!usados.includes(x))||COL[Object.keys(CMAP).length%COL.length];try{localStorage.setItem("pizcol",JSON.stringify(CMAP))}catch(e){}}return CMAP[c]}
+// media móvil centrada por tiempo (min): quita el «pelo» de los datos minutarios sin correr los extremos de hora
+function suavizar(P,min){if(!min||P.length<3)return P;const h=min*30e3,out=[];let i0=0,i1=0,s=0,n=0;
+  for(const p of P){while(i1<P.length&&P[i1].x<=p.x+h){s+=P[i1].y;n++;i1++}while(P[i0].x<p.x-h){s-=P[i0].y;n--;i0++}out.push({x:p.x,y:Math.round(s/n*100)/100})}return out}
+// diferencia contra la serie principal (dato más cercano dentro de ±5 min)
+function restar(P,B){if(!B.length)return[];let j=0;const out=[];for(const p of P){while(j<B.length-1&&Math.abs(B[j+1].x-p.x)<=Math.abs(B[j].x-p.x))j++;if(Math.abs(B[j].x-p.x)<=5*60e3)out.push({x:p.x,y:Math.round((p.y-B[j].y)*100)/100})}return out}
 const iso=t=>new Date(t).toISOString().slice(0,13);
 const loc=t=>new Date(t-3*3600e3).toISOString().slice(0,16).replace("T"," ");
 function km(a,b,c,d){const p=Math.PI/180;return 6371*Math.acos(Math.min(1,Math.sin(a*p)*Math.sin(c*p)+Math.cos(a*p)*Math.cos(c*p)*Math.cos((b-d)*p)))}
@@ -67,15 +89,19 @@ async function datos(cod,a,b){ // devuelve [{t, T, Td, ...}]
   if(F.length>4000){const s=Math.ceil(F.length/4000);F=F.filter((_,i)=>i%s==0)}
   CACHE[k]={ts:Date.now(),v:F};return F;
 }
-function guardar(){try{localStorage.setItem("pizarra",JSON.stringify(W.map(w=>({cods:w.cods,off:w.off,vars:w.vars,desde:w.desde,hasta:w.hasta,vivo:w.vivo,horas:w.horas,ancha:w.ancha}))))}catch(e){}}
+const estado=()=>W.map(w=>({tipo:w.tipo,cods:w.cods,off:w.off,vars:w.vars,desde:w.desde,hasta:w.hasta,vivo:w.vivo,horas:w.horas,ancha:w.ancha,suav:w.suav,delta:w.delta,var:w.var,prod:w.prod}));
+function guardar(){try{localStorage.setItem("pizarra",JSON.stringify(estado()))}catch(e){}}
 function nueva(cfg={}){
-  const w={id:nid++,cods:cfg.cods||[],off:cfg.off||[],vars:cfg.vars||["T","Td","HR"],vivo:cfg.vivo??true,horas:cfg.horas||24,desde:cfg.desde||null,hasta:cfg.hasta||null,ancha:!!cfg.ancha,charts:[],timer:null,tabla:false};
+  if(cfg.tipo&&cfg.tipo!="serie")return nuevaEsp(cfg);
+  const w={tipo:"serie",suav:cfg.suav||0,delta:!!cfg.delta,id:nid++,cods:cfg.cods||[],off:cfg.off||[],vars:cfg.vars||["T","Td","HR"],vivo:cfg.vivo??true,horas:cfg.horas||24,desde:cfg.desde||null,hasta:cfg.hasta||null,ancha:!!cfg.ancha,charts:[],timer:null,tabla:false};
   const el=document.createElement("div");el.className="ven"+(w.ancha?" ancha":"");el.innerHTML=`
   <div class="vbar"><span class="nom">Ventana ${w.id}</span><input list="lest" placeholder="Estación (nombre o código)" class="buscar" style="width:210px">
    <button class="vec" title="Agregar las vecinas sugeridas (≤120 km, ±500 m)">+ vecinas</button>
    <select class="rango"><option value="6">6 h</option><option value="24">24 h</option><option value="48">48 h</option><option value="168">7 días</option><option value="720">30 días</option><option value="0">Fechas…</option></select>
    <span class="fechas" hidden><input type="datetime-local" class="d0"> → <input type="datetime-local" class="d1"> <small class="mu">hora local</small></span>
-   <button class="vivo" title="Se actualiza sola cada 5 minutos">● en vivo</button><span class="sp"></span>
+   <button class="vivo" title="Se actualiza sola cada 5 minutos">● en vivo</button>
+   <select class="suav" title="Suavizado: promedio móvil centrado (quita el ruido del dato minutario)"><option value="0">sin suavizar</option><option value="10">suave 10 min</option><option value="60">suave 1 h</option></select>
+   <button class="dif" title="Muestra cada vecina como diferencia contra la primera estación (vecina − principal)">Δ vs principal</button><span class="sp"></span>
    <button class="tab" title="Ver los datos en tabla">Tabla</button><button class="anc" title="Ancho completo">⇔</button><button class="cer" title="Cerrar ventana">✕</button></div>
   <div class="chips"></div><div class="vars">${VARS.map(([k,n])=>`<label><input type="checkbox" value="${k}" ${w.vars.includes(k)?"checked":""}>${n}</label>`).join("")}</div>
   <div class="graf"><div class="vacio">Escribe una estación arriba para empezar.</div></div><div class="est"></div>`;
@@ -87,6 +113,8 @@ function nueva(cfg={}){
   sel.onchange=()=>{const v=+sel.value;$(".fechas",el).hidden=v!==0;if(v){w.horas=v;w.desde=w.hasta=null;w.vivo=true;pintar(w)}else{const n=Date.now()-3*3600e3;$(".d1",el).value=new Date(n).toISOString().slice(0,16);$(".d0",el).value=new Date(n-24*3600e3).toISOString().slice(0,16)}};
   el.querySelectorAll(".d0,.d1").forEach(i=>i.onchange=()=>{w.desde=$(".d0",el).value;w.hasta=$(".d1",el).value;if(w.desde&&w.hasta){w.vivo=false;pintar(w)}});
   $(".vivo",el).onclick=()=>{w.vivo=!w.vivo;if(w.vivo){w.desde=w.hasta=null;sel.value=String(w.horas);$(".fechas",el).hidden=true}pintar(w)};
+  $(".suav",el).value=String(w.suav);$(".suav",el).onchange=ev=>{w.suav=+ev.target.value;pintar(w)};
+  $(".dif",el).onclick=()=>{w.delta=!w.delta;pintar(w)};
   $(".tab",el).onclick=()=>{w.tabla=!w.tabla;pintar(w)};
   $(".anc",el).onclick=()=>{w.ancha=!w.ancha;el.classList.toggle("ancha",w.ancha);guardar();w.charts.forEach(c=>c.resize())};
   $(".cer",el).onclick=()=>{clearInterval(w.timer);w.charts.forEach(c=>c.destroy());el.remove();W=W.filter(x=>x!==w);guardar()};
@@ -96,9 +124,9 @@ function nueva(cfg={}){
 }
 async function pintar(w,silencio){
   const el=w.el;guardar();
-  $(".vivo",el).classList.toggle("on",w.vivo);
+  $(".vivo",el).classList.toggle("on",w.vivo);$(".dif",el).classList.toggle("on",w.delta);
   $(".nom",el).textContent=w.cods.length?(NOMB[w.cods[0]]||w.cods[0]):"Ventana "+w.id;
-  $(".chips",el).innerHTML=w.cods.map((c,i)=>`<span class="chip ${w.off.includes(c)?"off":""}" data-c="${c}"><i style="background:${COL[i%COL.length]}"></i>${NOMB[c]||c} <small class="mu">${c}</small><span class="x" data-x="${c}">✕</span></span>`).join("");
+  $(".chips",el).innerHTML=w.cods.map((c,i)=>`<span class="chip ${w.off.includes(c)?"off":""}" data-c="${c}"><i style="background:${colorDe(c)}"></i>${NOMB[c]||c} <small class="mu">${c}</small><span class="x" data-x="${c}">✕</span></span>`).join("");
   $(".chips",el).querySelectorAll(".chip").forEach(ch=>ch.onclick=ev=>{const c=ch.dataset.c;if(ev.target.dataset.x){w.cods=w.cods.filter(x=>x!==c);w.off=w.off.filter(x=>x!==c)}else w.off=w.off.includes(c)?w.off.filter(x=>x!==c):[...w.off,c];pintar(w)});
   if(!w.cods.length){$(".graf",el).innerHTML='<div class="vacio">Escribe una estación arriba para empezar.</div>';return}
   let a,b;if(w.vivo||!w.desde){b=Date.now();a=b-w.horas*3600e3}else{a=Date.parse(w.desde+":00Z")+3*3600e3;b=Date.parse(w.hasta+":00Z")+3*3600e3}
@@ -108,21 +136,125 @@ async function pintar(w,silencio){
   w.charts.forEach(c=>c.destroy());w.charts=[];const g=$(".graf",el);g.innerHTML="";
   if(w.tabla){const c0=vis[0],F=D[0]||[];g.innerHTML=`<div class="tabla"><table><tr><th>Hora local</th>${w.vars.map(v=>`<th>${v}</th>`).join("")}</tr>${F.slice().reverse().map(o=>`<tr><td>${loc(o.t)}</td>${w.vars.map(v=>`<td>${o[v]??""}</td>`).join("")}</tr>`).join("")}</table></div>`}
   else for(const v of w.vars){const meta=VARS.find(x=>x[0]==v);const box=document.createElement("div");box.className="g";box.innerHTML="<canvas></canvas>";g.appendChild(box);
-    const ds=vis.map((c,i)=>({label:NOMB[c]||c,data:(D[i]||[]).filter(o=>o[v]!=null).map(o=>({x:o.t-3*3600e3,y:o[v]})),borderColor:COL[w.cods.indexOf(c)%COL.length],borderWidth:i?1.5:2.4,pointRadius:v=="dd10"?1.5:0,showLine:v!="dd10",spanGaps:15*60e3}));
+    let S=vis.map((c,i)=>(D[i]||[]).filter(o=>o[v]!=null).map(o=>({x:o.t-3*3600e3,y:o[v]})));
+    if(w.suav&&v!="dd10"&&v!="rr")S=S.map(P=>suavizar(P,w.suav));
+    const dlt=w.delta&&vis.length>1&&v!="dd10"&&v!="rr";if(dlt){const B=S[0];S=S.map((P,i)=>i?restar(P,B):[])}
+    const ds=vis.map((c,i)=>({label:NOMB[c]||c,data:S[i],borderColor:colorDe(c),borderWidth:i?1.5:2.4,pointRadius:v=="dd10"?1.5:0,showLine:v!="dd10",spanGaps:15*60e3}));
     const ch=new Chart($("canvas",box),{type:v=="rr"?"bar":"line",data:{datasets:ds.map(d=>v=="rr"?{...d,backgroundColor:d.borderColor}:d)},options:{animation:false,maintainAspectRatio:false,parsing:false,normalized:true,interaction:{mode:"nearest",axis:"x",intersect:false},
-      plugins:{legend:{display:false},title:{display:true,text:`${meta[1]} (${meta[2]})`,color:"#ECEFF1",align:"start",font:{size:12}},tooltip:{callbacks:{title:it=>it.length?loc(it[0].parsed.x+3*3600e3)+" local":""}}},
+      plugins:{legend:{display:false},title:{display:true,text:dlt?`${meta[1]}: diferencia vecina − ${NOMB[vis[0]]||vis[0]} (${meta[2]})`:`${meta[1]} (${meta[2]})`,color:"#ECEFF1",align:"start",font:{size:12}},tooltip:{callbacks:{title:it=>it.length?loc(it[0].parsed.x+3*3600e3)+" local":""}}},
       scales:{x:{type:"time",time:{tooltipFormat:"dd/MM HH:mm",displayFormats:{minute:"HH:mm",hour:"dd/MM HH:mm",day:"dd/MM"}},ticks:{color:"#8E99A2",maxTicksLimit:8},grid:{color:"#232a30"}},y:{ticks:{color:"#8E99A2"},grid:{color:"#232a30"}}}}});
-    w.charts.push(ch)}
+    ch.$v=v;ch.$dlt=dlt;w.charts.push(ch)}
+  if(IGUAL)igualar();
   const n=D.map(x=>x.length);
-  $(".est",el).textContent=`${loc(a)} → ${loc(b)} (hora local) · ${vis.map((c,i)=>`${NOMB[c]||c}: ${n[i]} datos`).join(" · ")}${w.vivo?" · en vivo, se actualiza cada 5 min":""}${n.some(x=>!x)?" · sin datos en ese período para alguna estación":""}`;
+  $(".est",el).textContent=`${loc(a)} → ${loc(b)} (hora local) · ${vis.map((c,i)=>`${NOMB[c]||c}: ${n[i]} datos`).join(" · ")}${w.vivo?" · en vivo, se actualiza cada 5 min":""}${w.suav?` · suavizado ${w.suav} min`:""}${n.some(x=>!x)?" · sin datos en ese período para alguna estación":""}`;
 }
+/* ===== Ventanas especiales: satélite, mapa de vecinas y resumen del día (todas de una estación) ===== */
+const TIT={sat:"🛰 Satélite",mapa:"🗺 Mapa de vecinas",resumen:"📋 Resumen del día"};
+function nuevaEsp(cfg){
+  const w={tipo:cfg.tipo,id:nid++,cods:(cfg.cods||[]).slice(0,1),var:cfg.var||"T",prod:cfg.prod||"band_13",vivo:true,ancha:!!cfg.ancha,charts:[],timer:null,anim:null};
+  const el=document.createElement("div");el.className="ven"+(w.ancha?" ancha":"");
+  const extra=w.tipo=="mapa"?`<select class="vmap">${[["T","Temperatura"],["Td","Punto de rocío"],["HR","Humedad"],["P_mar","QFF"],["ff10","Viento"],["fx10","Racha"],["rr1h","Lluvia 1 h"],["rr24","Lluvia 24 h"],["Tx24","Máx 24 h"],["Tn24","Mín 24 h"]].map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select>`
+    :w.tipo=="sat"?`<select class="prod"><option value="band_13">Infrarrojo (banda 13)</option><option value="geocolor">GeoColor (visible de día)</option><option value="cloud_layers_cira_clavr-x">Capas de nubes</option></select>`:"";
+  el.innerHTML=`<div class="vbar"><span class="tipo">${TIT[w.tipo]}</span><span class="nom">—</span><input list="lest" placeholder="Estación (nombre o código)" class="buscar" style="width:200px">${extra}<span class="sp"></span>
+   <button class="anc" title="Ancho completo">⇔</button><button class="cer" title="Cerrar ventana">✕</button></div>
+   <div class="cuerpo" style="flex:1;display:flex;flex-direction:column"><div class="vacio">Escribe una estación arriba.</div></div><div class="est"></div>`;
+  $("#tablero").appendChild(el);w.el=el;W.push(w);
+  $(".buscar",el).addEventListener("change",ev=>{const v=ev.target.value.trim(),c=(v.match(/\((\d{4,7})\)$/)||v.match(/^(\d{4,7})$/)||[])[1];if(c){w.cods=[c];ev.target.value="";pintarEsp(w)}});
+  if($(".vmap",el)){$(".vmap",el).value=w.var;$(".vmap",el).onchange=ev=>{w.var=ev.target.value;pintarEsp(w)}}
+  if($(".prod",el)){$(".prod",el).value=w.prod;$(".prod",el).onchange=ev=>{w.prod=ev.target.value;pintarEsp(w)}}
+  $(".anc",el).onclick=()=>{w.ancha=!w.ancha;el.classList.toggle("ancha",w.ancha);guardar();if(w.mapa)setTimeout(()=>w.mapa.invalidateSize(),50);w.charts.forEach(c=>c.resize())};
+  $(".cer",el).onclick=()=>{clearInterval(w.timer);clearInterval(w.anim);w.charts.forEach(c=>c.destroy());if(w.mapa)w.mapa.remove();el.remove();W=W.filter(x=>x!==w);guardar()};
+  w.timer=setInterval(()=>pintarEsp(w,true),(w.tipo=="sat"?600:300)*1e3);
+  if(w.cods.length)pintarEsp(w);guardar();return w;
+}
+function pintarEsp(w,silencio){guardar();const c=w.cods[0],e=EST.find(x=>x.codigo==c);$(".nom",w.el).textContent=c?(NOMB[c]||c):"—";
+  if(!e){return}if(!silencio)$(".est",w.el).textContent="Cargando…";
+  return ({sat:pSat,mapa:pMapa,resumen:pRes})[w.tipo](w,e).catch(err=>{$(".est",w.el).textContent="No se pudo cargar: "+err.message})}
+
+/* --- Satélite: SLIDER (NOAA/CIRA), disco completo GOES-19; la estación se ubica con la fórmula del satélite (GOES-R PUG) --- */
+const G19={lon0:-75.2*Math.PI/180,H:42164160,req:6378137,rpol:6356752.31414,e:0.0818191910435,ext:0.151872};
+function escaneo(lat,lon){const g=G19,la=lat*Math.PI/180,lo=lon*Math.PI/180,pc=Math.atan(g.rpol**2/g.req**2*Math.tan(la)),rc=g.rpol/Math.sqrt(1-g.e**2*Math.cos(pc)**2);
+  const sx=g.H-rc*Math.cos(pc)*Math.cos(lo-g.lon0),sy=-rc*Math.cos(pc)*Math.sin(lo-g.lon0),sz=rc*Math.sin(pc);
+  return[(Math.asin(-sy/Math.hypot(sx,sy,sz))+g.ext)/(2*g.ext),(g.ext-Math.atan(sz/sx))/(2*g.ext)]}
+const SL=p=>"/api/slider?p="+encodeURIComponent(p);
+async function tiempos(prod){for(const f of["latest_times_5760.json","latest_times.json"]){try{const r=await fetch(SL(`json/goes-19/full_disk/${prod}/${f}`),{cache:"no-store"});if(!r.ok)continue;const L=((await r.text()).match(/\d{14}/g)||[]).map(Number);if(L.length)return L.sort((a,b)=>a-b)}catch(e){}}return[]}
+async function cuadro(e,n,prod,z,R){const T=678,W_=T*2**z,[cx,cy]=escaneo(e.lat,e.lon),px=cx*W_,py=cy*W_,K=Math.max(1,Math.round(540/(2*R))),S=2*R*K,C0=S/2;
+  const cv=document.createElement("canvas");cv.width=cv.height=S;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;g.fillStyle="#000";g.fillRect(0,0,S,S);
+  const x0=px-R,y0=py-R,P=[],ns=String(n);
+  for(let ty=Math.floor(y0/T);ty<=Math.floor((py+R)/T);ty++)for(let tx=Math.floor(x0/T);tx<=Math.floor((px+R)/T);tx++){
+    const p=`imagery/${ns.slice(0,4)}/${ns.slice(4,6)}/${ns.slice(6,8)}/goes-19---full_disk/${prod}/${ns}/${String(z).padStart(2,"0")}/${String(ty).padStart(3,"0")}_${String(tx).padStart(3,"0")}.png`;
+    P.push(new Promise(ok=>{const im=new Image();im.onload=()=>{g.drawImage(im,(tx*T-x0)*K,(ty*T-y0)*K,T*K,T*K);ok(1)};im.onerror=()=>ok(0);im.src=SL(p)}))}
+  const bien=(await Promise.all(P)).filter(Boolean).length;
+  const kmPx=r=>{const[ax,ay]=escaneo(e.lat+r/111.2,e.lon);return Math.hypot((ax-cx)*W_,(ay-cy)*W_)*K};
+  const an=(r,d,w)=>{g.setLineDash(d);g.beginPath();g.arc(C0,C0,r,0,7);g.lineWidth=w+2.5;g.strokeStyle="rgba(0,0,0,.85)";g.stroke();g.beginPath();g.arc(C0,C0,r,0,7);g.lineWidth=w;g.strokeStyle="#ff3b30";g.stroke()};
+  an(kmPx(30),[10,7],2.5);an(kmPx(10),[],2.5);g.setLineDash([]);g.beginPath();g.arc(C0,C0,3.5,0,7);g.fillStyle="#ff3b30";g.fill();g.lineWidth=2;g.strokeStyle="#fff";g.stroke();
+  const loc_=new Date(Date.UTC(+ns.slice(0,4),+ns.slice(4,6)-1,+ns.slice(6,8),+ns.slice(8,10),+ns.slice(10,12))-3*3600e3).toISOString().slice(11,16);
+  const fs=Math.round(S/30);g.font=`bold ${fs}px Inter`;g.fillStyle="rgba(0,0,0,.6)";g.fillRect(6,6,g.measureText(loc_+" local").width+12,fs*1.5);g.fillStyle="#fff";g.fillText(loc_+" local",12,6+fs*1.1);
+  return bien?cv:null}
+async function pSat(w,e){clearInterval(w.anim);const ESC=[[3,90,"≈ 360 km"],[3,170,"≈ 700 km"],[2,150,"≈ 1.200 km"]];w.esc=w.esc||0;const[z,R,ancho]=ESC[w.esc];
+  const LT=await tiempos(w.prod);if(!LT.length)throw new Error("SLIDER no responde");
+  const ult=LT.slice(-12);const cuerpo=$(".cuerpo",w.el);
+  const C=(await Promise.all(ult.map(n=>cuadro(e,n,w.prod,z,R).catch(()=>null)))).filter(Boolean);if(!C.length)throw new Error("sin imágenes");
+  cuerpo.innerHTML=`<div class="satc"><div class="satbar"><button class="mz" data-z="-1" ${w.esc==0?"disabled":""}>＋</button><span>Ancho ${ancho}</span><button class="mz" data-z="1" ${w.esc==ESC.length-1?"disabled":""}>－</button>
+    <button class="pp">⏸ pausa</button><input type="range" class="rg" min="0" max="${C.length-1}" value="${C.length-1}" style="width:180px"></div><div class="lien"></div></div>`;
+  const lien=$(".lien",cuerpo);lien.style.cssText="width:100%;max-width:560px";let i=C.length-1,play=true;const ver=k=>{lien.innerHTML="";C[k].style.cssText="width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:8px;border:1px solid var(--bd)";lien.appendChild(C[k]);$(".rg",cuerpo).value=k};
+  ver(i);w.anim=setInterval(()=>{if(!play)return;i=(i+1)%C.length;ver(i)},i==C.length-1?700:500);
+  $(".pp",cuerpo).onclick=ev=>{play=!play;ev.target.textContent=play?"⏸ pausa":"▶ animar"};$(".rg",cuerpo).oninput=ev=>{play=false;$(".pp",cuerpo).textContent="▶ animar";i=+ev.target.value;ver(i)};
+  cuerpo.querySelectorAll(".mz").forEach(b=>b.onclick=()=>{w.esc+=+b.dataset.z;pintarEsp(w)});
+  $(".est",w.el).innerHTML=`GOES-19 · últimas ${C.length} imágenes (10 min) · círculos de 10 y 30 km · vista del satélite, norte arriba aproximado · fuente NOAA/CIRA RAMMB SLIDER · se actualiza cada 10 min`}
+
+/* --- Mapa de vecinas: último dato de /api/mapa (archivo horario de METOTEC) --- */
+let MAPA=null;async function mapaDatos(){if(MAPA&&Date.now()-MAPA.ts<240e3)return MAPA.v;const r=await fetch("/api/mapa",{cache:"no-store"});if(!r.ok)throw new Error("mapa "+r.status);const v=await r.json();MAPA={ts:Date.now(),v};return v}
+const UNI={T:"°",Td:"°",HR:"%",P_mar:"",ff10:"kt",fx10:"kt",rr1h:"mm",rr24:"mm",Tx24:"°",Tn24:"°"};
+async function pMapa(w,e){const M=await mapaDatos(),cuerpo=$(".cuerpo",w.el);
+  if(!w.mapa){cuerpo.innerHTML='<div class="mapa"></div>';w.mapa=L.map($(".mapa",cuerpo),{zoomControl:true}).setView([e.lat,e.lon],9);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:13,attribution:"© OpenStreetMap © CARTO"}).addTo(w.mapa);w.capa=L.layerGroup().addTo(w.mapa);setTimeout(()=>w.mapa.invalidateSize(),60)}
+  if(w.cen!==e.codigo){w.mapa.setView([e.lat,e.lon],9);w.cen=e.codigo}
+  w.capa.clearLayers();const v=w.var,vec=new Set(vecinas(e.codigo,8)),vals=[];
+  const cerca=EST.filter(x=>x.lat!=null&&km(e.lat,e.lon,x.lat,x.lon)<=150);
+  cerca.forEach(x=>{const d=M.estaciones[x.codigo],y=d?d[v]:null,pri=x.codigo==e.codigo,esv=vec.has(x.codigo);if(esv&&y!=null)vals.push(y);
+    const txt=y==null?"s/d":(Math.round(y*10)/10)+(UNI[v]||"");
+    const ic=L.divIcon({className:"",html:`<div class="etq${pri?" pri":""}" style="opacity:${pri||esv?1:.55}">${txt}</div>`,iconSize:null,iconAnchor:[18,-4]});
+    L.circleMarker([x.lat,x.lon],{radius:pri?6:4,color:pri?"#E8783A":esv?"#5DADE2":"#8E99A2",weight:2,fillOpacity:.9}).bindTooltip(`${x.nombre} (${x.codigo})${d?` · ${d.hora.slice(11,16)} UTC`:""}`).addTo(w.capa);
+    L.marker([x.lat,x.lon],{icon:ic,interactive:false}).addTo(w.capa)});
+  [[30],[60]].forEach(([r])=>L.circle([e.lat,e.lon],{radius:r*1000,color:"#E8783A",weight:1,dashArray:"4 6",fill:false,interactive:false}).addTo(w.capa));
+  const yo=M.estaciones[e.codigo]?.[v];vals.sort((a,b)=>a-b);const med=vals.length?vals[Math.floor(vals.length/2)]:null;
+  $(".est",w.el).innerHTML=`Dato de las ${M.hasta.slice(11,16)} UTC · <b style="color:var(--oro)">naranja</b> = estación, <b style="color:#5DADE2">azul</b> = vecinas sugeridas (≤120 km, ±500 m), gris = otras a ≤150 km · círculos de 30 y 60 km`+
+    (yo!=null&&med!=null?` · estación ${Math.round(yo*10)/10}${UNI[v]} vs mediana de vecinas ${Math.round(med*10)/10}${UNI[v]} (diferencia ${(yo-med>0?"+":"")+Math.round((yo-med)*10)/10})`:"")+" · en vivo, cada 5 min"}
+
+/* --- Resumen del día: últimas 24 h del minutario, estación y vecinas lado a lado --- */
+const hl=t=>loc(t).slice(11,16);
+function ext(F,k,f){let b=null;for(const o of F)if(o[k]!=null&&(b==null||f(o[k],b[k])))b=o;return b}
+async function pRes(w,e){const b=Date.now(),a=b-24*3600e3,cods=[e.codigo,...vecinas(e.codigo,4)];
+  const D=await Promise.all(cods.map(c=>datos(c,a,b).catch(()=>[])));const cuerpo=$(".cuerpo",w.el);
+  const fila=(c,F,i)=>{const tx=ext(F,"T",(x,y)=>x>y),tn=ext(F,"T",(x,y)=>x<y),fx=ext(F,"fx10",(x,y)=>x>y),hr=ext(F,"HR",(x,y)=>x<y);
+    const rr=F.reduce((s,o)=>s+(o.rr||0),0);const f=(o,k,u)=>o?`${Math.round(o[k]*10)/10}${u} <small class="mu">${hl(o.t)}</small>`:"—";
+    return`<tr class="${i?"":"pri"}"><td><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${colorDe(c)}"></i> ${NOMB[c]||c}</td><td>${f(tx,"T","°")}</td><td>${f(tn,"T","°")}</td><td>${f(hr,"HR","%")}</td><td>${f(fx,"fx10"," kt")}</td><td>${F.length?Math.round(rr*10)/10+" mm":"—"}</td><td class="mu">${F.length}</td></tr>`};
+  cuerpo.innerHTML=`<div class="res"><table><tr><th>Estación</th><th>Máxima</th><th>Mínima</th><th>HR mínima</th><th>Racha máx.</th><th>Agua caída</th><th>datos</th></tr>${cods.map((c,i)=>fila(c,D[i],i)).join("")}</table>
+    <div class="g" style="height:170px;margin-top:10px"><canvas></canvas></div></div>`;
+  // agua caída hora por hora de la estación (barras) con sus vecinas en línea
+  const hor=F=>{const H={};F.forEach(o=>{if(o.rr==null)return;const h=Math.floor((o.t-3*3600e3)/3600e3)*3600e3;H[h]=(H[h]||0)+o.rr});return Object.entries(H).map(([x,y])=>({x:+x,y:Math.round(y*10)/10})).sort((p,q)=>p.x-q.x)};
+  w.charts.forEach(c=>c.destroy());w.charts=[new Chart($("canvas",cuerpo),{type:"bar",data:{datasets:cods.map((c,i)=>({label:NOMB[c]||c,data:hor(D[i]),backgroundColor:colorDe(c),borderColor:colorDe(c),type:i?"line":"bar",borderWidth:i?1.5:0,pointRadius:i?2:0}))},
+    options:{animation:false,maintainAspectRatio:false,parsing:false,plugins:{legend:{display:false},title:{display:true,text:"Agua caída por hora (mm) · barras = estación, líneas = vecinas",color:"#ECEFF1",align:"start",font:{size:12}}},
+      scales:{x:{type:"time",time:{unit:"hour",displayFormats:{hour:"HH:mm"}},ticks:{color:"#8E99A2",maxTicksLimit:12},grid:{color:"#232a30"}},y:{beginAtZero:true,ticks:{color:"#8E99A2"},grid:{color:"#232a30"}}}}})];
+  $(".est",w.el).innerHTML=`Últimas 24 h (${loc(a).slice(5)} → ${loc(b).slice(5)} hora local) · extremas del dato minutario con su hora · en naranja la estación, abajo sus 4 vecinas sugeridas · en vivo, cada 5 min`}
+
 (async()=>{try{const r=await fetch(RAW+"estaciones.json");EST=await r.json();EST=EST.estaciones||EST}catch(e){EST=[]}
   EST.forEach(e=>{e.codigo=String(e.codigo);NOMB[e.codigo]=e.nombre});
   $("#lest").innerHTML=EST.map(e=>`<option value="${e.nombre} (${e.codigo})">`).join("");
   let G=[];try{G=JSON.parse(localStorage.getItem("pizarra")||"[]")}catch(e){}
+  const wq=new URLSearchParams(location.search).get("w");
+  if(wq){try{G=JSON.parse(decodeURIComponent(escape(atob(wq.replace(/-/g,"+").replace(/_/g,"/")))));history.replaceState(null,"",location.pathname)}catch(e){}}
   const q=new URLSearchParams(location.search).get("cod");
   if(q)G=[{cods:[q,...vecinas(q,3)],vars:["T","Td","HR","P_mar","ff10"],ancha:true}];
   (G.length?G:[{}]).forEach(nueva);
 })();
-$("#nueva").onclick=()=>nueva();$("#limpiar").onclick=()=>{[...W].forEach(w=>$(".cer",w.el).click());nueva()};
+$("#nueva").onclick=ev=>{ev.stopPropagation();$("#menu").classList.toggle("ab")};document.addEventListener("click",()=>$("#menu").classList.remove("ab"));
+$("#menu").querySelectorAll(".op button").forEach(b=>b.onclick=()=>{$("#menu").classList.remove("ab");const ult=W.find(w=>w.cods&&w.cods.length);const c=ult?[ult.cods[0]]:[];nueva(b.dataset.t=="serie"?{}:{tipo:b.dataset.t,cods:c})});
+let IGUAL=false;
+function igualar(){const R={};W.forEach(w=>(w.charts||[]).forEach(c=>{if(!c.$v||c.$dlt)return;const k=c.$v;c.data.datasets.forEach(d=>d.data.forEach(p=>{const r=R[k]||(R[k]=[1e9,-1e9]);if(p.y<r[0])r[0]=p.y;if(p.y>r[1])r[1]=p.y}))}));
+  W.forEach(w=>(w.charts||[]).forEach(c=>{const r=R[c.$v];if(!r||c.$dlt||r[0]>r[1])return;const m=(r[1]-r[0])*0.05||1;c.options.scales.y.min=Math.floor(r[0]-m);c.options.scales.y.max=Math.ceil(r[1]+m);c.update("none")}))}
+$("#igualar").onclick=()=>{IGUAL=!IGUAL;$("#igualar").classList.toggle("on",IGUAL);if(IGUAL)igualar();else W.forEach(w=>(w.charts||[]).forEach(c=>{delete c.options.scales.y.min;delete c.options.scales.y.max;c.update("none")}))};
+$("#compartir").onclick=async()=>{const b64=btoa(unescape(encodeURIComponent(JSON.stringify(estado())))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");const u=location.origin+location.pathname+"?w="+b64;
+  try{await navigator.clipboard.writeText(u);$("#compartir").textContent="✓ Enlace copiado";setTimeout(()=>$("#compartir").textContent="Compartir",2500)}catch(e){prompt("Copie este enlace:",u)}};$("#limpiar").onclick=()=>{[...W].forEach(w=>$(".cer",w.el).click());nueva()};
 </script></body></html>
