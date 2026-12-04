@@ -1,0 +1,18 @@
+name: Diag sigma
+on: { push: { branches: [diag-sigma] } }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { T: "${{ secrets.CLOUDFLARE_API_TOKEN }}", A: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
+        run: |
+          curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces/0d6aa4b37a834b5983ac9c7f638e2dbb/values/qc/super" > x.json
+          python3 -c "
+          import json;d=json.load(open('x.json'));print('generado',d['generado'])
+          for e in d['estaciones']:
+              for h in e['hallazgos']:
+                  if h['regla']=='ZK01': print('EST',e['codigo'],h.get('var'),h.get('sigma'),h['hora'])
+          for o in d.get('obs_esp',[]):
+              for h in (o.get('hallazgos') or [o]):
+                  if h.get('regla')=='ZK01': print('OBS',o.get('codigo'),h.get('var'),h.get('sigma'))
+          print('errores',d.get('errores'))"
