@@ -41,7 +41,7 @@ sel = [t for t in sorted(frames) if t.minute in (0, 20, 40)][::1]
 sel = [t for t in sel if pd.Timestamp("2026-11-17 16:20") <= t <= pd.Timestamp("2026-11-17 18:00")][:6]
 fig, axs = plt.subplots(1, len(sel), figsize=(3.0 * len(sel), 3.4), facecolor="white")
 for ax, t in zip(axs, sel):
-    im = ax.pcolormesh(LO, LA, frames[t], cmap=cm, vmin=20, vmax=-75, shading="auto")
+    im = ax.pcolormesh(LO, LA, frames[t], cmap=cm.reversed(), vmin=-75, vmax=20, shading="auto")
     ax.plot(LON, LAT, "o", color="white", mec="black", ms=7); th = np.linspace(0, 2 * np.pi, 80)
     ax.plot(LON + 10 / (111 * math.cos(math.radians(LAT))) * np.cos(th), LAT + 10 / 111 * np.sin(th), "--", color="black", lw=1)
     tl = t - pd.Timedelta(hours=3); mn = dict(serie)[t]
