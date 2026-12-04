@@ -667,15 +667,14 @@ def _six_sigma(raiz, A, E, V, fin, leer=None, malos=None):
             pass
     ult = ult if ult is not None and ult > fin - pd.Timedelta(hours=100) else fin - pd.Timedelta(hours=6)
     H = P.horario(A[A["momento"] > ult - pd.Timedelta(hours=1)])
-    if H.empty:
-        return out
     hora_fin = fin.floor("h")
-    H = H[(H["momento"] > ult) & (H["momento"] <= hora_fin)]
+    if not H.empty:           # sin horas nuevas igual se evalúan las alertas guardadas (antes se salía aquí y 5 de cada 6 corridas no mostraban ninguna)
+        H = H[(H["momento"] > ult) & (H["momento"] <= hora_fin)]
     alt = {c: (None if pd.isna(z) else float(z)) for c, z in E.set_index("codigo")["alt"].items()}
     for cod, v in malos:          # lo aprendido mientras el sensor ya estaba malo se descarta: se vuelve a aprender cuando se corrija
         st.pop(f"{cod}|{v}", None)
     zs = {}
-    for t, G in H.groupby("momento"):
+    for t, G in (H.groupby("momento") if len(H) else []):
         G = G.set_index("codigo")
         for cod in G.index:
             vs = [c for c in (V or {}).get(cod, []) if c in G.index]
