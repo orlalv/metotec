@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-05T11:46:24+00:00",
+ "inicio": "2026-12-05T11:56:33+00:00",
  "errores": [],
  "estaciones": 130,
  "con_datos": 122,
- "registros": 4862,
- "desde": "2026-12-05 10:46:00",
- "hasta": "2026-12-05 11:40:00",
+ "registros": 5203,
+ "desde": "2026-12-05 10:55:01",
+ "hasta": "2026-12-05 11:45:01",
  "horas_archivadas": 2,
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -30,7 +30,7 @@
   "pp_archivadas": 8854,
   "ta_archivadas": 8905,
   "desviadas": 8,
-  "kv_desvio": "sin cambios"
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 28,
@@ -45,17 +45,17 @@
   "umbral": 4.09
  },
  "vecina_virtual": 24,
- "consenso_quitados": 0,
+ "consenso_quitados": 4,
  "incendios_cerca": 0,
  "kv_incendios": "200",
  "ob_filas": 1615,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 442,
+  "observaciones": 472,
   "fallas": 0,
   "hallazgos": 367,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-04",
@@ -63,7 +63,7 @@
  ],
  "super": {
   "estaciones": 99,
-  "hallazgos": 46,
+  "hallazgos": 45,
   "kv": "200"
  },
  "historial": {
@@ -81,13 +81,31 @@
  "boletin": {
   "dia": "2026-12-05",
   "estaciones": 26,
-  "hallazgos": 4,
+  "hallazgos": 18,
   "cambios": 0,
   "kv": "200"
  },
  "productos": {
   "extremas": "200",
   "lluvia_obs": "sin cambios"
+ },
+ "pluviometros": {
+  "resumen": {
+   "sospecha_obstruccion": 6,
+   "revisar": 24,
+   "sin_dato_con_lluvia": 5,
+   "ok": 91
+  },
+  "fuentes": {
+   "vecinas": true,
+   "modelo": true,
+   "satelite": true,
+   "imerg": true,
+   "satelite_horas": 350,
+   "imerg_pasos_nuevos": 12,
+   "externas": 332
+  },
+  "kv": "200"
  },
  "reputacion": {
   "resumen": {
@@ -103,12 +121,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 16,
+ "alertas": 24,
  "resumen": {
-  "bien": 110,
-  "sospechoso": 6,
+  "bien": 109,
+  "sospechoso": 7,
   "erróneo": 10,
   "sin datos": 4
  },
- "fin": "2026-12-05T11:50:50+00:00"
+ "fin": "2026-12-05T12:02:23+00:00"
 }
