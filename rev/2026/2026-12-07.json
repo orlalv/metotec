@@ -102,5 +102,20 @@
 "msg": "Hora de la mínima 08:17: a esa hora la automática marcaba 13.9 °C; su mínimo (13.9 °C) fue a las 08:11 según el resumen diario de la estación (con todos sus decimales). Debería ir: 08:11 (13.9 °C, según la estación automática).",
 "t": "2026-12-07T17:05:54",
 "v": "resuelto"
+},
+"o|290005|2026-12-07 06:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -1.3 hPa",
+"t": "2026-12-07T17:58:36",
+"v": "resuelto"
+},
+"o|290005|2026-12-07 09:00|E14": {
+"msg": "ppp 1.3 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
+"t": "2026-12-07T17:58:15",
+"v": "resuelto"
+},
+"o|380004|2026-12-07 03:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-07T17:56:18",
+"v": "resuelto"
 }
 }
