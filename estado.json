@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-07T13:56:26+00:00",
+ "inicio": "2026-12-07T14:06:18+00:00",
  "errores": [],
  "estaciones": 139,
- "con_datos": 127,
- "registros": 5369,
- "desde": "2026-12-07 12:56:00",
- "hasta": "2026-12-07 13:50:00",
+ "con_datos": 124,
+ "registros": 4399,
+ "desde": "2026-12-07 13:06:00",
+ "hasta": "2026-12-07 14:00:00",
  "horas_archivadas": 2,
  "modelo": 6672,
  "wrf": "sin corridas nuevas",
@@ -18,7 +18,7 @@
   "2026120700_ecmwf",
   "2026120700_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
   "imagenes": 53,
   "ultima": "2026-12-07T09:30Z"
@@ -28,10 +28,10 @@
   "con_vecinas": 111,
   "desactivadas": 0,
   "generado": "2026-12-07T13:16:04Z",
-  "pp_archivadas": 8980,
-  "ta_archivadas": 9033,
-  "desviadas": 7,
-  "kv_desvio": "sin cambios"
+  "pp_archivadas": 8807,
+  "ta_archivadas": 8859,
+  "desviadas": 5,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 30,
@@ -54,9 +54,9 @@
   "estaciones": 63,
   "observaciones": 492,
   "fallas": 0,
-  "hallazgos": 409,
+  "hallazgos": 408,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-06",
@@ -64,7 +64,7 @@
  ],
  "super": {
   "estaciones": 107,
-  "hallazgos": 45,
+  "hallazgos": 44,
   "kv": "200"
  },
  "historial": {
@@ -88,7 +88,7 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "200"
+  "lluvia_obs": "sin cambios"
  },
  "reputacion": {
   "resumen": {
@@ -104,12 +104,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 23,
+ "alertas": 26,
  "resumen": {
   "bien": 117,
-  "sospechoso": 4,
-  "erróneo": 8,
+  "sospechoso": 5,
+  "erróneo": 7,
   "sin datos": 10
  },
- "fin": "2026-12-07T14:00:59+00:00"
+ "fin": "2026-12-07T14:10:51+00:00"
 }
