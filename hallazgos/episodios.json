@@ -11,10 +11,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-07 07:30",
-"visto": "2026-12-07 07:47",
+"fin": "2026-12-07 07:45",
+"visto": "2026-12-07 07:56",
 "detalle": [
-"HR · rango: 391 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 406 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -32,7 +32,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-07 03:42",
-"visto": "2026-12-07 07:47",
+"visto": "2026-12-07 07:56",
 "detalle": [
 "QFF · rango: 8 valores fuera de rango físico [900, 1080] (valor 522.0)",
 "QFE · rango: 8 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.1)",
@@ -51,9 +51,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-07 01:59",
-"visto": "2026-12-07 07:47",
+"visto": "2026-12-07 07:56",
 "detalle": [
-"radiación · rango: 301 valores fuera de rango físico [0, 1600] (valor 3448.79)"
+"radiación · rango: 314 valores fuera de rango físico [0, 1600] (valor 3448.79)"
 ]
 },
 "390029|barómetro": {
@@ -70,7 +70,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-07 01:55",
-"visto": "2026-12-07 07:47",
+"visto": "2026-12-07 07:56",
 "detalle": [
 "QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 517.0)",
 "QFE · rango: 6 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.2)",
@@ -92,10 +92,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-07 07:30",
-"visto": "2026-12-07 07:47",
+"fin": "2026-12-07 07:45",
+"visto": "2026-12-07 07:56",
 "detalle": [
-"HR · rango: 391 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 406 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -113,7 +113,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-07 02:20",
-"visto": "2026-12-07 07:47",
+"visto": "2026-12-07 07:56",
 "detalle": [
 "QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 549.4)",
 "QFE · rango: 6 valores fuera de lo habitual para la zona centro [886, 966] (valor 503.9)",
@@ -134,10 +134,10 @@
 ],
 "nivel": 2,
 "fin": "2026-12-07 01:59",
-"visto": "2026-12-07 07:47",
+"visto": "2026-12-07 07:56",
 "detalle": [
-"QFF · rango: 340 valores fuera de rango físico [900, 1080] (valor 503.8)",
-"QFE · rango: 340 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.6)"
+"QFF · rango: 355 valores fuera de rango físico [900, 1080] (valor 503.8)",
+"QFE · rango: 355 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.6)"
 ]
 },
 "550001|piranómetro (radiación)": {
@@ -152,9 +152,26 @@
 ],
 "nivel": 2,
 "fin": "2026-12-07 01:59",
-"visto": "2026-12-07 07:47",
+"visto": "2026-12-07 07:56",
 "detalle": [
-"radiación · rango: 387 valores fuera de rango físico [0, 1600] (valor -1.4)"
+"radiación · rango: 395 valores fuera de rango físico [0, 1600] (valor -1.4)"
+]
+},
+"280010|barómetro": {
+"codigo": "280010",
+"sensor": "barómetro",
+"inicio": "2026-12-07 04:40",
+"vars": [
+"P_est"
+],
+"pruebas": [
+"pegado"
+],
+"nivel": 1,
+"fin": "2026-12-07 07:40",
+"visto": "2026-12-07 07:56",
+"detalle": [
+"QFE · pegado: sin cambio durante 3 h (valor 993.0)"
 ]
 }
 }
