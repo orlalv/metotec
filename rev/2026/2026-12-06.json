@@ -94,6 +94,11 @@
 "t": "2026-12-07T18:11:53",
 "v": "resuelto"
 },
+"o|380004|2026-12-06 09:00|E11": {
+"msg": "W1 8 (precipitación o tormenta en el período de 3 h) sin ningún ww ni METAR horario que lo respalde",
+"t": "2026-12-07T19:03:31",
+"v": "resuelto"
+},
 "o|380004|2026-12-06 15:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-07T17:56:28",
@@ -113,6 +118,16 @@
 "msg": "HR 70 %: la secuencia de las horas vecinas esperaba ~95 %. Parece un dígito cambiado (70 en vez de 90). Debería ir: 90 %",
 "t": "2026-12-07T18:13:15",
 "v": "resuelto"
+},
+"o|520002|2026-12-06 12:00|E14": {
+"msg": "ppp 3 hPa, pero el QFE anotado cambió -7.0 hPa en 3 horas",
+"t": "2026-12-07T19:06:11",
+"v": "resuelto"
+},
+"o|520002|2026-12-06 12:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -7.0 hPa",
+"t": "2026-12-07T19:06:33",
+"v": "falsa"
 },
 "o|520002|2026-12-06 12:00|E20": {
 "msg": "QFE 988 hPa: la secuencia de las horas vecinas esperaba ~997.2 hPa. Parece un dígito cambiado (988.0 en vez de 998.0). Debería ir: 998.0 hPa",
