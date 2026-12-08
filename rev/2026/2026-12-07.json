@@ -103,6 +103,16 @@
 "t": "2026-12-07T17:05:54",
 "v": "resuelto"
 },
+"o|260007|2026-12-07 09:00|E14": {
+"msg": "ppp 1 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
+"t": "2026-12-07T19:29:52",
+"v": "resuelto"
+},
+"o|290004|2026-12-07 00:00|E14": {
+"msg": "ppp 0.1 hPa, pero el QFE anotado cambió -1.9 hPa en 3 horas",
+"t": "2026-12-07T19:38:25",
+"v": "resuelto"
+},
 "o|290005|2026-12-07 06:00|E16": {
 "msg": "característica a 2 (presión que sube) con QFE que bajó -1.3 hPa",
 "t": "2026-12-07T17:58:36",
@@ -113,6 +123,16 @@
 "t": "2026-12-07T17:58:15",
 "v": "resuelto"
 },
+"o|360019|2026-12-07 06:00|E14": {
+"msg": "ppp 0.9 hPa, pero el QFE anotado cambió -1.5 hPa en 3 horas",
+"t": "2026-12-07T19:26:27",
+"v": "resuelto"
+},
+"o|370033|2026-12-07 18:00|E08": {
+"msg": "ww 03 (las nubes se forman) pero N bajó de 7 a 6",
+"t": "2026-12-07T19:16:07",
+"v": "resuelto"
+},
 "o|380004|2026-12-07 03:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-07T17:56:18",
@@ -120,8 +140,8 @@
 },
 "o|430001|2026-12-07 18:00|C38": {
 "msg": "St con base a 1800 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 549 m",
-"t": "2026-12-07T19:13:21",
-"v": "resuelto"
+"t": "2026-12-07T19:13:34",
+"v": "falsa"
 },
 "o|430003|2026-12-07 00:00|3117": {
 "msg": "Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",
@@ -158,6 +178,11 @@
 "t": "2026-12-07T18:08:54",
 "v": "resuelto"
 },
+"o|450005|2026-12-07 12:00|E14": {
+"msg": "ppp 1.1 hPa, pero el QFE anotado cambió +3.1 hPa en 3 horas",
+"t": "2026-12-07T19:43:59",
+"v": "resuelto"
+},
 "o|520002|2026-12-07 00:00|E14": {
 "msg": "ppp 2 hPa, pero el QFE anotado cambió +1.4 hPa en 3 horas",
 "t": "2026-12-07T18:54:06",
@@ -171,6 +196,11 @@
 "o|520002|2026-12-07 09:00|E14": {
 "msg": "ppp 1 hPa, pero el QFE anotado cambió +0.4 hPa en 3 horas",
 "t": "2026-12-07T18:52:35",
+"v": "resuelto"
+},
+"o|530005|2026-12-07 18:00|E16": {
+"msg": "característica a 3 (presión que sube) con QFE que bajó -1.5 hPa",
+"t": "2026-12-07T19:32:27",
 "v": "resuelto"
 }
 }
