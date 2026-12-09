@@ -113,6 +113,7 @@ jobs:
             fi
             sleep 30
           done
-          n=$(gh run list -R "$GITHUB_REPOSITORY" -w qc.yml --json status -q '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting")] | length')
+          # solo cuentan las de la última hora: una ejecución «fantasma» que GitHub dejó en cola el 7-dic nunca sale de ahí y cortaba la cadena
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w qc.yml --json status,createdAt -q '[.[] | select((.status=="queued" or .status=="pending" or .status=="waiting") and ((now - (.createdAt|fromdateiso8601)) < 3600))] | length')
           if [ "$n" != "0" ]; then echo "Ya hay una en cola."; exit 0; fi
           gh workflow run qc.yml -R "$GITHUB_REPOSITORY" --ref main
