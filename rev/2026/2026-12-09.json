@@ -156,7 +156,17 @@
 },
 "o|450001|2026-12-09 17:00|E20": {
 "msg": "QFF 1006.4 hPa: la secuencia de las horas vecinas esperaba ~1008.9 hPa. Parece un dígito cambiado (1006.4 en vez de 1008.4). Debería ir: 1008.4 hPa",
-"t": "2026-12-09T18:56:57",
+"t": "2026-12-09T18:58:13",
+"v": "omitir"
+},
+"o|450001|2026-12-09 17:00|SQFF": {
+"msg": "QFF anotado 1006.4 hPa y la estación automática marcó entre 1008.9 y 1009.1 hPa de 16:45 a 17:00 (diferencia 2.5 hPa, descontada la diferencia propia de la estación -1.3); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-09T18:57:18",
+"v": "resuelto"
+},
+"o|450001|2026-12-09 18:00|E09": {
+"msg": "QFE cambió +2.7 hPa en una hora",
+"t": "2026-12-09T18:59:37",
 "v": "resuelto"
 },
 "o|450004|2026-12-09 12:00|E16": {
@@ -208,6 +218,11 @@
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
 "t": "2026-12-09T18:07:11",
 "v": "resuelto"
+},
+"o|550001|2026-12-09 12:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo llovizna (-DZ en el METAR de las 11 UTC), que corresponde a W 5, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 5, W2 2",
+"t": "2026-12-09T19:05:11",
+"v": "falsa"
 },
 "o|550001|2026-12-09 12:00|E14": {
 "msg": "ppp 0.6 hPa, pero el QFE anotado cambió +2.4 hPa en 3 horas",
