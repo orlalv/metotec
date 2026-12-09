@@ -69,6 +69,16 @@
 "t": "2026-12-09T14:58:39",
 "v": "resuelto"
 },
+"o|290004|2026-12-09 15:00|E14": {
+"msg": "ppp 0.2 hPa, pero el QFE anotado cambió +1.8 hPa en 3 horas",
+"t": "2026-12-09T15:36:30",
+"v": "resuelto"
+},
+"o|290004|2026-12-09 15:00|E15": {
+"msg": "característica a 5 (presión que baja) con QFE que subió +1.8 hPa",
+"t": "2026-12-09T15:36:38",
+"v": "resuelto"
+},
 "o|290005|2026-12-09 03:00|E15": {
 "msg": "característica a 7 (presión que baja) con QFE que subió +0.5 hPa",
 "t": "2026-12-09T15:06:26",
@@ -107,6 +117,21 @@
 "o|330031|2026-12-09 09:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-09T13:49:50",
+"v": "resuelto"
+},
+"o|380029|2026-12-09 12:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo niebla (FG en el METAR de las 10 UTC), que corresponde a W 4, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 4, W2 2",
+"t": "2026-12-09T15:40:29",
+"v": "resuelto"
+},
+"o|410005|2026-12-09 00:00|E14": {
+"msg": "ppp 1.2 hPa, pero el QFE anotado cambió +2.2 hPa en 3 horas",
+"t": "2026-12-09T15:41:50",
+"v": "resuelto"
+},
+"o|410005|2026-12-09 15:00|E14": {
+"msg": "ppp 0.3 hPa, pero el QFE anotado cambió -1.1 hPa en 3 horas",
+"t": "2026-12-09T15:42:13",
 "v": "resuelto"
 },
 "o|470002|2026-12-09 09:00|E14": {
