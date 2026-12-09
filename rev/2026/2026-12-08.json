@@ -129,5 +129,25 @@
 "msg": "HR 60 %: la secuencia de las horas vecinas esperaba ~87 %. Parece un dígito cambiado (60 en vez de 90). Debería ir: 90 %",
 "t": "2026-12-09T18:02:37",
 "v": "omitir"
+},
+"o|950003|2026-12-08 03:00|E16": {
+"msg": "característica a 0 (presión que sube) con QFE que bajó -0.6 hPa",
+"t": "2026-12-09T18:18:32",
+"v": "resuelto"
+},
+"o|950003|2026-12-08 09:00|E14": {
+"msg": "ppp 1.9 hPa, pero el QFE anotado cambió -0.6 hPa en 3 horas",
+"t": "2026-12-09T18:19:39",
+"v": "resuelto"
+},
+"o|950003|2026-12-08 21:00|E14": {
+"msg": "ppp 1.8 hPa, pero el QFE anotado cambió +1.2 hPa en 3 horas",
+"t": "2026-12-09T18:20:33",
+"v": "resuelto"
+},
+"o|950003|2026-12-08 21:00|E15": {
+"msg": "característica a 7 (presión que baja) con QFE que subió +1.2 hPa",
+"t": "2026-12-09T18:21:08",
+"v": "resuelto"
 }
 }
