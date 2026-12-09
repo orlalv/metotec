@@ -15,7 +15,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: qc
+  group: qc-vivo
   cancel-in-progress: false
 jobs:
   qc:
