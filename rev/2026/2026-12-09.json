@@ -1,4 +1,9 @@
 {
+"o|180005|2026-12-09 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.4 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-09T14:43:26",
+"v": "falsa"
+},
 "o|180005|2026-12-09 08:00|Sffkmh": {
 "msg": "viento anotado 8 kt y la estación automática marcó 5 kt: 8 km/h son 4 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 4 kt)",
 "t": "2026-12-09T14:42:13",
@@ -7,6 +12,26 @@
 "o|180005|2026-12-09 12:00|E14": {
 "msg": "ppp 0.7 hPa, pero el QFE anotado cambió +2.1 hPa en 3 horas",
 "t": "2026-12-09T14:39:36",
+"v": "resuelto"
+},
+"o|200006|2026-12-09 03:00|E07": {
+"msg": "ww 01 (las nubes se disuelven) pero N subió de 2 a 5",
+"t": "2026-12-09T14:48:42",
+"v": "resuelto"
+},
+"o|200006|2026-12-09 05:00|E20": {
+"msg": "ff 20 kt: la secuencia de las horas vecinas esperaba ~8 kt. Parece un dígito cambiado (20 en vez de 10). Debería ir: 10 kt",
+"t": "2026-12-09T14:45:23",
+"v": "resuelto"
+},
+"o|230001|2026-12-09 00:00|E07": {
+"msg": "ww 01 (las nubes se disuelven) pero N subió de 3 a 6",
+"t": "2026-12-09T14:53:12",
+"v": "resuelto"
+},
+"o|230001|2026-12-09 06:00|E16": {
+"msg": "característica a 0 (presión que sube) con QFE que bajó -0.8 hPa",
+"t": "2026-12-09T14:50:44",
 "v": "resuelto"
 },
 "o|270001|2026-12-09 00:00|E10": {
