@@ -109,6 +109,16 @@
 "t": "2026-12-09T15:05:26",
 "v": "resuelto"
 },
+"o|290005|2026-12-09 18:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -0.6 hPa",
+"t": "2026-12-09T18:43:56",
+"v": "resuelto"
+},
+"o|330007|2026-12-09 18:00|Sffkmh": {
+"msg": "viento anotado 12 kt y la estación automática marcó entre 7 y 9 kt: 12 km/h son 6 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 6 kt)",
+"t": "2026-12-09T18:45:37",
+"v": "resuelto"
+},
 "o|330021|2026-12-09 00:00|E15": {
 "msg": "característica a 6 (presión que baja) con QFE que subió +0.5 hPa",
 "t": "2026-12-09T13:37:40",
@@ -137,6 +147,16 @@
 "o|410005|2026-12-09 15:00|E14": {
 "msg": "ppp 0.3 hPa, pero el QFE anotado cambió -1.1 hPa en 3 horas",
 "t": "2026-12-09T15:42:13",
+"v": "resuelto"
+},
+"o|450001|2026-12-09 11:00|1676": {
+"msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
+"t": "2026-12-09T18:51:59",
+"v": "resuelto"
+},
+"o|450001|2026-12-09 17:00|E20": {
+"msg": "QFF 1006.4 hPa: la secuencia de las horas vecinas esperaba ~1008.9 hPa. Parece un dígito cambiado (1006.4 en vez de 1008.4). Debería ir: 1008.4 hPa",
+"t": "2026-12-09T18:56:57",
 "v": "resuelto"
 },
 "o|450004|2026-12-09 12:00|E16": {
