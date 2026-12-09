@@ -5,6 +5,31 @@
 "v": "resuelto",
 "valor": "1320.8"
 },
+"o|270001|2026-12-08 13:00|C58": {
+"msg": "el METAR informa RERA (tiempo reciente) y además -RA en el tiempo presente: lo reciente ya terminó; si sigue ocurriendo va solo en el tiempo presente. Debería ir: -RA sin RERA, o RERA sin -RA si ya terminó",
+"t": "2026-12-09T13:11:51",
+"v": "resuelto"
+},
+"o|270001|2026-12-08 15:00|E10": {
+"msg": "tiempo pasado: en el período de 3 h hubo chubascos (+SHRA en el METAR de las 14 UTC) y lluvia (-RA en el METAR de las 13 UTC), pero W2 es 2. W2 debe ser la segunda categoría más alta. Debería ir: W1 8, W2 6",
+"t": "2026-12-09T13:03:25",
+"v": "resuelto"
+},
+"o|270001|2026-12-08 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (+SHRA en el METAR de las 14 UTC, SHRA en el METAR de las 15 UTC, ww 81 a las 15 UTC), que corresponde a W 8, pero W1 es 6. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 6",
+"t": "2026-12-09T13:03:43",
+"v": "resuelto"
+},
+"o|270001|2026-12-08 21:00|E10": {
+"msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (+SHRA en el METAR de las 19 UTC), que corresponde a W 8, pero W1 es 6. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 6",
+"t": "2026-12-09T13:03:52",
+"v": "resuelto"
+},
+"o|270001|2026-12-08 21:00|E14": {
+"msg": "ppp 1.8 hPa, pero el QFE anotado cambió -5.4 hPa en 3 horas",
+"t": "2026-12-09T13:08:18",
+"v": "resuelto"
+},
 "o|330030|2026-12-08 18:00|1671": {
 "msg": "Presión Nivel Estación (QFE)  Mayor o Igual  que  Presión Nivel Mar (QNH)",
 "t": "2026-12-09T12:35:48",
