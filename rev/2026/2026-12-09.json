@@ -249,6 +249,21 @@
 "t": "2026-12-09T18:33:53",
 "v": "resuelto"
 },
+"o|950001|2026-12-09 00:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRASN en el METAR de las 20 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-09T19:11:35",
+"v": "falsa"
+},
+"o|950001|2026-12-09 03:00|E14": {
+"msg": "ppp 0.6 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
+"t": "2026-12-09T19:12:37",
+"v": "resuelto"
+},
+"o|950001|2026-12-09 11:00|Sracha": {
+"msg": "racha informada 31 kt, pero en ninguna ventana de 10 min que termina entre 10:51–11:00 la racha superó al medio en 10 kt (lo más cerca: 31 kt sobre 21 kt): no correspondía informar racha",
+"t": "2026-12-09T19:13:23",
+"v": "resuelto"
+},
 "o|950003|2026-12-09 00:00|E14": {
 "msg": "ppp 1.8 hPa, pero el QFE anotado cambió +0.8 hPa en 3 horas",
 "t": "2026-12-09T18:22:08",
