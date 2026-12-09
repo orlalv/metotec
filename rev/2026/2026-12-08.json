@@ -95,6 +95,21 @@
 "t": "2026-12-09T15:57:55",
 "v": "resuelto"
 },
+"o|450005|2026-12-08 18:00|C42": {
+"msg": "RRR6 0.3 mm marcado además como traza: la traza va con RRR6 0.0. Debería ir: RRR6 0.3 sin traza, o 0.0 con traza",
+"t": "2026-12-09T17:15:29",
+"v": "resuelto"
+},
+"o|450005|2026-12-08 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo lluvia (-RA en el METAR de las 16 UTC), que corresponde a W 6, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 6, W2 2",
+"t": "2026-12-09T17:14:12",
+"v": "resuelto"
+},
+"o|460002|2026-12-08 18:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-09T17:17:24",
+"v": "resuelto"
+},
 "o|470002|2026-12-08 21:00|E14": {
 "msg": "ppp 0 hPa, pero el QFE anotado cambió +0.7 hPa en 3 horas",
 "t": "2026-12-09T13:22:04",
