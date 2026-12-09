@@ -49,6 +49,16 @@
 "t": "2026-12-09T12:55:51",
 "v": "resuelto"
 },
+"o|270001|2026-12-09 15:00|C58": {
+"msg": "el METAR informa RESHRA (tiempo reciente) y además -SHRA en el tiempo presente: lo reciente ya terminó; si sigue ocurriendo va solo en el tiempo presente. Debería ir: -SHRA sin RESHRA, o RESHRA sin -SHRA si ya terminó",
+"t": "2026-12-09T15:32:29",
+"v": "resuelto"
+},
+"o|270001|2026-12-09 15:00|C59": {
+"msg": "el METAR informa RESHRA (tiempo reciente) pero el SYNOP tiene ww 80, que es ese mismo fenómeno en el tiempo presente: lo reciente ya terminó. Debería ir: o el ww de tiempo presente, o el RESHRA, pero no los dos",
+"t": "2026-12-09T15:32:22",
+"v": "resuelto"
+},
 "o|290004|2026-12-09 00:00|E14": {
 "msg": "ppp 0.1 hPa, pero el QFE anotado cambió +1.9 hPa en 3 horas",
 "t": "2026-12-09T14:58:28",
