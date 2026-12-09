@@ -178,5 +178,15 @@
 "msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 19 UTC, -SHRA en el METAR de las 20 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
 "t": "2026-12-09T17:52:06",
 "v": "resuelto"
+},
+"o|550001|2026-12-09 06:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-09T18:07:11",
+"v": "resuelto"
+},
+"o|550001|2026-12-09 12:00|E14": {
+"msg": "ppp 0.6 hPa, pero el QFE anotado cambió +2.4 hPa en 3 horas",
+"t": "2026-12-09T18:08:17",
+"v": "resuelto"
 }
 }
