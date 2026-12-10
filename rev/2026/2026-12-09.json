@@ -124,6 +124,31 @@
 "t": "2026-12-09T18:45:37",
 "v": "resuelto"
 },
+"o|330007|2026-12-09 19:00|Sffkmh": {
+"msg": "viento anotado 17 kt y la estación automática marcó 10 kt: 17 km/h son 9 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 9 kt)",
+"t": "2026-12-10T11:36:03",
+"v": "resuelto"
+},
+"o|330007|2026-12-09 20:00|Sffkmh": {
+"msg": "viento anotado 12 kt y la estación automática marcó 8 kt: 12 km/h son 6 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 6 kt)",
+"t": "2026-12-10T11:35:56",
+"v": "resuelto"
+},
+"o|330007|2026-12-09 21:00|Sffkmh": {
+"msg": "viento anotado 12 kt y la estación automática marcó entre 6 y 7 kt: 12 km/h son 6 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 6 kt)",
+"t": "2026-12-10T11:35:55",
+"v": "resuelto"
+},
+"o|330007|2026-12-09 22:00|Sffkmh": {
+"msg": "viento anotado 10 kt y la estación automática marcó entre 4 y 7 kt: 10 km/h son 5 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 5 kt)",
+"t": "2026-12-10T11:35:42",
+"v": "resuelto"
+},
+"o|330007|2026-12-09 23:00|Sffkmh": {
+"msg": "viento anotado 10 kt y la estación automática marcó entre 5 y 6 kt: 10 km/h son 5 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 5 kt)",
+"t": "2026-12-10T11:35:42",
+"v": "resuelto"
+},
 "o|330021|2026-12-09 00:00|E15": {
 "msg": "característica a 6 (presión que baja) con QFE que subió +0.5 hPa",
 "t": "2026-12-09T13:37:40",
@@ -139,9 +164,24 @@
 "t": "2026-12-09T13:49:50",
 "v": "resuelto"
 },
+"o|360019|2026-12-09 18:00|Sracha": {
+"msg": "racha informada 18 kt, pero en ninguna ventana de 10 min que termina entre 17:40–18:00 la racha superó al medio en 10 kt (lo más cerca: 18 kt sobre 8 kt): no correspondía informar racha",
+"t": "2026-12-10T11:39:27",
+"v": "resuelto"
+},
 "o|380029|2026-12-09 12:00|E10": {
 "msg": "tiempo pasado: en las 6 h anteriores hubo niebla (FG en el METAR de las 10 UTC), que corresponde a W 4, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 4, W2 2",
 "t": "2026-12-09T15:40:29",
+"v": "resuelto"
+},
+"o|400009|2026-12-09 06:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-10T11:41:59",
+"v": "falsa"
+},
+"o|400009|2026-12-09 21:00|E10": {
+"msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 20 UTC), que corresponde a W 8, pero W1 es 1. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 1",
+"t": "2026-12-10T11:41:17",
 "v": "resuelto"
 },
 "o|410005|2026-12-09 00:00|E14": {

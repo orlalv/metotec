@@ -4,5 +4,60 @@
 "t": "2026-12-10T11:02:06",
 "v": "resuelto",
 "valor": "23.7"
+},
+"o|180005|2026-12-10 11:00|Sffkmh": {
+"msg": "viento anotado 5 kt y la estación automática marcó entre 0 y 2 kt: 5 km/h son 3 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 3 kt)",
+"t": "2026-12-10T11:33:17",
+"v": "resuelto"
+},
+"o|290004|2026-12-10 00:00|E14": {
+"msg": "ppp 0.6 hPa, pero el QFE anotado cambió -2.0 hPa en 3 horas",
+"t": "2026-12-10T11:28:01",
+"v": "resuelto"
+},
+"o|290004|2026-12-10 06:00|E14": {
+"msg": "ppp 1.1 hPa, pero el QFE anotado cambió +0.6 hPa en 3 horas",
+"t": "2026-12-10T11:27:26",
+"v": "resuelto"
+},
+"o|290004|2026-12-10 06:00|E15": {
+"msg": "característica a 8 (presión que baja) con QFE que subió +0.6 hPa",
+"t": "2026-12-10T11:27:13",
+"v": "resuelto"
+},
+"o|290004|2026-12-10 09:00|E14": {
+"msg": "ppp 1.6 hPa, pero el QFE anotado cambió -3.4 hPa en 3 horas",
+"t": "2026-12-10T11:26:48",
+"v": "resuelto"
+},
+"o|290005|2026-12-10 00:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -0.6 hPa",
+"t": "2026-12-10T11:33:12",
+"v": "resuelto"
+},
+"o|290005|2026-12-10 09:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -2.2 hPa",
+"t": "2026-12-10T11:32:58",
+"v": "resuelto"
+},
+"o|330007|2026-12-10 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-10T11:37:01",
+"v": "falsa"
+},
+"o|330007|2026-12-10 00:00|SBQNH": {
+"msg": "QNH del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-10T11:37:02",
+"v": "falsa"
+},
+"o|360019|2026-12-10 08:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-10T11:38:30",
+"v": "resuelto"
+},
+"o|360019|2026-12-10 09:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-10T11:38:14",
+"v": "resuelto"
 }
 }
