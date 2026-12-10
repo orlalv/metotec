@@ -69,6 +69,11 @@
 "t": "2026-12-09T15:32:22",
 "v": "resuelto"
 },
+"o|270001|2026-12-09 21:00|E11": {
+"msg": "W1 8 (precipitación o tormenta en el período de 3 h) sin ningún ww ni METAR horario que lo respalde",
+"t": "2026-12-10T12:16:01",
+"v": "falsa"
+},
 "o|290004|2026-12-09 00:00|E14": {
 "msg": "ppp 0.1 hPa, pero el QFE anotado cambió +1.9 hPa en 3 horas",
 "t": "2026-12-09T14:58:28",
@@ -159,6 +164,21 @@
 "t": "2026-12-09T13:38:40",
 "v": "resuelto"
 },
+"o|330030|2026-12-09 21:00|1671": {
+"msg": "Presión Nivel Estación (QFE)  Mayor o Igual  que  Presión Nivel Mar (QNH)",
+"t": "2026-12-10T12:18:53",
+"v": "resuelto"
+},
+"o|330030|2026-12-09 21:00|E20": {
+"msg": "QNH 1004.7 hPa: la secuencia de las horas vecinas esperaba ~1013.9 hPa. Parece un dígito cambiado (1004.7 en vez de 1014.7). Debería ir: 1014.7 hPa",
+"t": "2026-12-10T12:18:46",
+"v": "resuelto"
+},
+"o|330030|2026-12-09 21:00|SQNH": {
+"msg": "QNH anotado 1004.7 hPa y la estación automática marcó entre 1013.8 y 1014 hPa de 20:45 a 21:00 (diferencia 9.1 hPa); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-10T12:18:47",
+"v": "resuelto"
+},
 "o|330031|2026-12-09 09:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-09T13:49:50",
@@ -203,6 +223,16 @@
 "msg": "ppp 0.3 hPa, pero el QFE anotado cambió -1.1 hPa en 3 horas",
 "t": "2026-12-09T15:42:13",
 "v": "resuelto"
+},
+"o|430004|2026-12-09 17:00|2065": {
+"msg": "Inconsistencia entre : Cl  ( Con nubes bajas )   y   Capa de Nubes  ( NsChshshs - Sin nubes bajas )",
+"t": "2026-12-10T12:21:35",
+"v": "falsa"
+},
+"o|430004|2026-12-09 17:00|2092": {
+"msg": "Suma de ( Ns ) Octas de todas las Capas debe ser Mayor o Igual que  Octas de Cielo Cubierto ( N )",
+"t": "2026-12-10T12:22:00",
+"v": "falsa"
 },
 "o|450001|2026-12-09 11:00|1676": {
 "msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
@@ -261,8 +291,8 @@
 },
 "o|510005|2026-12-09 19:00|C32": {
 "msg": "capa de TCu con CL 5: el Cu congestus es CL 2 (o 3/9 si hay Cb)",
-"t": "2026-12-10T12:03:16",
-"v": "falsa"
+"t": "2026-12-10T12:04:43",
+"v": "resuelto"
 },
 "o|510005|2026-12-09 21:00|E09": {
 "msg": "QFE cambió -4.6 hPa en una hora",
@@ -278,6 +308,11 @@
 "msg": "QFE anotado 993.3 hPa y la estación automática marcó entre 998.2 y 998.6 hPa de 20:45 a 21:00 (diferencia 4.9 hPa); el valor no aparece en ningún minuto de la hora previa.",
 "t": "2026-12-10T12:03:13",
 "v": "resuelto"
+},
+"o|510005|2026-12-09 22:00|E09": {
+"msg": "QFE cambió +5.1 hPa en una hora",
+"t": "2026-12-10T12:05:08",
+"v": "falsa"
 },
 "o|520003|2026-12-09 00:00|E14": {
 "msg": "ppp 1 hPa, pero el QFE anotado cambió +7.0 hPa en 3 horas",
@@ -323,6 +358,11 @@
 "msg": "ppp 0.8 hPa, pero el QFE anotado cambió +3.8 hPa en 3 horas",
 "t": "2026-12-09T18:34:07",
 "v": "resuelto"
+},
+"o|560002|2026-12-09 15:00|E20": {
+"msg": "QFE 1007.8 hPa: la secuencia de las horas vecinas esperaba ~1004.7 hPa. Parece un dígito cambiado (1007.8 en vez de 1004.8). Debería ir: 1004.8 hPa",
+"t": "2026-12-10T12:06:44",
+"v": "falsa"
 },
 "o|560002|2026-12-09 18:00|E14": {
 "msg": "ppp 0.6 hPa, pero el QFE anotado cambió -2.4 hPa en 3 horas",

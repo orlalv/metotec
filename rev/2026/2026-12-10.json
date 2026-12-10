@@ -10,6 +10,26 @@
 "t": "2026-12-10T11:33:17",
 "v": "resuelto"
 },
+"o|270001|2026-12-10 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +3.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-10T12:15:57",
+"v": "falsa"
+},
+"o|270001|2026-12-10 03:00|E10": {
+"msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 02 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-10T12:15:54",
+"v": "resuelto"
+},
+"o|270001|2026-12-10 06:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 02 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-10T12:15:30",
+"v": "resuelto"
+},
+"o|270001|2026-12-10 09:00|E10": {
+"msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 07 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-10T12:15:06",
+"v": "resuelto"
+},
 "o|290004|2026-12-10 00:00|E14": {
 "msg": "ppp 0.6 hPa, pero el QFE anotado cambió -2.0 hPa en 3 horas",
 "t": "2026-12-10T11:28:01",
@@ -49,6 +69,11 @@
 "msg": "QNH del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-10T11:37:02",
 "v": "falsa"
+},
+"o|330031|2026-12-10 09:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-10T12:10:20",
+"v": "resuelto"
 },
 "o|360019|2026-12-10 08:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
@@ -93,6 +118,56 @@
 "o|450001|2026-12-10 06:00|1676": {
 "msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
 "t": "2026-12-10T11:57:49",
+"v": "resuelto"
+},
+"o|510005|2026-12-10 02:00|1676": {
+"msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
+"t": "2026-12-10T12:04:59",
+"v": "resuelto"
+},
+"o|510005|2026-12-10 06:00|1676": {
+"msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
+"t": "2026-12-10T12:04:55",
+"v": "resuelto"
+},
+"o|510005|2026-12-10 08:00|1676": {
+"msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
+"t": "2026-12-10T12:04:54",
+"v": "resuelto"
+},
+"o|510005|2026-12-10 09:00|1676": {
+"msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
+"t": "2026-12-10T12:04:52",
+"v": "resuelto"
+},
+"o|950003|2026-12-10 00:00|E14": {
+"msg": "ppp 1.2 hPa, pero el QFE anotado cambió -0.6 hPa en 3 horas",
+"t": "2026-12-10T12:08:59",
+"v": "resuelto"
+},
+"o|950003|2026-12-10 00:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -0.6 hPa",
+"t": "2026-12-10T12:08:51",
+"v": "resuelto"
+},
+"o|950003|2026-12-10 03:00|E14": {
+"msg": "ppp 1.8 hPa, pero el QFE anotado cambió -0.3 hPa en 3 horas",
+"t": "2026-12-10T12:08:29",
+"v": "resuelto"
+},
+"o|950003|2026-12-10 06:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -2.2 hPa",
+"t": "2026-12-10T12:07:59",
+"v": "resuelto"
+},
+"o|950003|2026-12-10 09:00|E14": {
+"msg": "ppp 4.3 hPa, pero el QFE anotado cambió -1.1 hPa en 3 horas",
+"t": "2026-12-10T12:07:28",
+"v": "resuelto"
+},
+"o|950003|2026-12-10 09:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -1.1 hPa",
+"t": "2026-12-10T12:07:31",
 "v": "resuelto"
 }
 }
