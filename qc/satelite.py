@@ -156,3 +156,130 @@ def sensorial(t, o, S):
     if ww is not None and 42 <= ww <= 49 and _todos(F, "nub30", lambda x: x <= 5):
         add("SAT8", 1, f"niebla (ww {ww}) y el satélite ve despejado en 30 km")
     return out
+
+
+# ------------------------------------------------------------------ SAT-TR · caída brusca de temperatura contrastada con el satélite
+# Busca en el minutario una caída de ≥ CAIDA_MIN °C en ≤ 30 min (en las últimas VENTANA_H horas) y la contrasta con GOES-19:
+#   tope de nube que se enfría o muy frío, rayos GLM o lluvia estimada en la hora previa  → fenómeno real (tormenta), nivel 0
+#   sin señales en la estación y cielo despejado a 30 km                                → sospecha de sensor, nivel 1
+#   el resto (nubes sin convección, señales parciales)                                   → no se informa (lo ven las otras pruebas)
+# Señales en la estación que acompañan una corriente descendente: HR sube, racha sube, cae agua, la presión sube.
+# Además mira si la temperatura se recupera después (evento pasajero) y si las vecinas también caen (frente).
+# Devuelve (alertas, eventos); los eventos «real» sirven para bajar a informativo los saltos/escalones de esa estación y hora.
+CAIDA_MIN = 4.0
+VENTANA_MIN = 30
+VENTANA_H = 3
+TOPE_FRIO = -35.0
+ENFRIA_TOPE = 20.0
+
+
+def _caida(g):
+    """Mayor caída de T en ≤ VENTANA_MIN minutos: (momento inicio, momento fin, T inicio, T fin) o None."""
+    s = g[["momento", "T"]].dropna().set_index("momento")["T"]
+    if len(s) < 20:
+        return None
+    mx = s.rolling(f"{VENTANA_MIN}min").max()
+    d = mx - s
+    i = d.idxmax()
+    if not d.loc[i] >= CAIDA_MIN:
+        return None
+    w = s[(s.index >= i - pd.Timedelta(minutes=VENTANA_MIN)) & (s.index <= i)]
+    t0 = w.idxmax()
+    return t0, i, float(s.loc[t0]), float(s.loc[i])
+
+
+def _cambio(g, var, t0, t1, despues=10):
+    s = g[["momento", var]].dropna() if var in g else pd.DataFrame()
+    if s.empty:
+        return None
+    a = s[(s["momento"] >= t0 - pd.Timedelta(minutes=10)) & (s["momento"] <= t0)][var]
+    b = s[(s["momento"] >= t0) & (s["momento"] <= t1 + pd.Timedelta(minutes=despues))][var]
+    if a.empty or b.empty:
+        return None
+    return float(b.max() - a.mean()) if var != "P_est" else float(b.max() - a.mean())
+
+
+def tormentas(A, E, js, V=None):
+    from pruebas import alerta
+    out, ev = [], []
+    S = series(js)
+    if A is None or A.empty or not S or "T" not in A:
+        return out, ev
+    fin = A["momento"].max()
+    A = A[A["momento"] > fin - pd.Timedelta(hours=VENTANA_H)]
+    caidas = {}
+    for cod, g in A.groupby("codigo"):
+        g = g.sort_values("momento").drop_duplicates("momento")
+        c = _caida(g)
+        if c:
+            caidas[str(cod)] = (g, c)
+    for cod, (g, (t0, t1, x0, x1)) in caidas.items():
+        dT = x0 - x1
+        dur = (t1 - t0).total_seconds() / 60
+        # señales en la estación
+        sen = []
+        dhr = _cambio(g, "HR", t0, t1)
+        if dhr is not None and dhr >= 15: sen.append(f"HR +{dhr:.0f} %")
+        dfx = _cambio(g, "fx10", t0, t1)
+        if dfx is not None and dfx >= 8: sen.append(f"racha +{dfx:.0f} kt")
+        dp = _cambio(g, "P_est", t0, t1, despues=20)
+        if dp is not None and dp >= 1: sen.append(f"presión +{dp:.1f} hPa")
+        if "rr1m" in g:
+            rr = g[(g["momento"] >= t0 - pd.Timedelta(minutes=10)) & (g["momento"] <= t1 + pd.Timedelta(minutes=20))]["rr1m"].sum()
+            if rr > 0: sen.append(f"{rr:.1f} mm de agua")
+        # satélite: hora previa a la caída y hasta 10 min después
+        F = ventana(S.get(cod, []), t0 - pd.Timedelta(minutes=60), t1 + pd.Timedelta(minutes=10))
+        if len(F) < 3:
+            continue
+        topes = _vals(F, "t13n10")
+        tmin = min(topes) if topes else None
+        enfria = (max(topes) - min(topes)) if len(topes) >= 2 else 0
+        rayos = sum(f.get("ray30") or 0 for f in F)
+        lluvia = max(_vals(F, "rr10") or [0])
+        conv = []
+        if tmin is not None and tmin <= TOPE_FRIO: conv.append(f"tope {tmin:g} °C")
+        if enfria >= ENFRIA_TOPE: conv.append(f"el tope se enfrió {enfria:.0f} °C")
+        if rayos > 0: conv.append(f"{rayos} rayos a 30 km")
+        if lluvia >= 1: conv.append(f"lluvia estimada {lluvia:g} mm/h")
+        despejado = _todos(F, "nub30", lambda v: v <= 5, 3)
+        # recuperación (si ya hay datos después)
+        post = g[(g["momento"] > t1) & (g["momento"] <= t1 + pd.Timedelta(hours=3))]["T"].dropna()
+        rec = (float(post.max()) - x1) if len(post) >= 30 else None
+        txt_rec = f"; después se recupera {rec:.1f} °C" if rec is not None and rec >= dT / 2 else ""
+        # ¿las vecinas también caen? (frente o masa de aire)
+        vec = []
+        if V is not None:
+            for vc in V.get(cod, [])[:6]:
+                if vc in caidas:
+                    vec.append(vc)
+        base = f"la temperatura cae {dT:.1f} °C en {dur:.0f} min ({x0:.1f} → {x1:.1f} °C, {t0:%H:%M}–{t1:%H:%M} UTC)"
+        if conv and (sen or len(conv) >= 2):
+            msg = f"SAT-TR · tormenta: {base} con convección encima ({', '.join(conv)})" + (f" y {', '.join(sen)} en la estación" if sen else "") + txt_rec + ": fenómeno real, no falla de sensor"
+            out.append(alerta(cod, "tormenta", "T", 0, t1, x1, x0, msg))
+            ev.append(dict(codigo=cod, tipo="real", ini=str(t0), fin=str(t1), caida=round(dT, 1), tope=tmin, enfria=round(enfria, 1), rayos=rayos, senales=sen))
+        elif vec and not despejado:
+            ev.append(dict(codigo=cod, tipo="frente", ini=str(t0), fin=str(t1), caida=round(dT, 1), vecinas=vec))
+        elif despejado and not sen and not vec:
+            msg = f"SAT-TR · sin tormenta: {base} con cielo despejado a 30 km, sin rayos y sin cambio de humedad, viento, presión ni lluvia, y sus vecinas no caen: revisar el sensor"
+            out.append(alerta(cod, "tormenta", "T", 1, t1, x1, x0, msg))
+            ev.append(dict(codigo=cod, tipo="sensor", ini=str(t0), fin=str(t1), caida=round(dT, 1)))
+    return out, ev
+
+
+def explicar_saltos(alertas, eventos):
+    """Baja a informativo (nivel 0) los saltos/escalones de T, Td y HR de una estación durante una tormenta confirmada por SAT-TR."""
+    reales = {}
+    for e in eventos:
+        if e["tipo"] in ("real", "frente"):
+            reales.setdefault(e["codigo"], []).append((pd.Timestamp(e["ini"]) - pd.Timedelta(minutes=15), pd.Timestamp(e["fin"]) + pd.Timedelta(minutes=60), e["tipo"]))
+    n = 0
+    for a in alertas:
+        if a.get("prueba") in ("salto", "escalon") and a.get("var") in ("T", "Td", "HR") and a["codigo"] in reales and a["nivel"] > 0:
+            t = pd.Timestamp(a["momento"]).tz_localize(None) if pd.Timestamp(a["momento"]).tzinfo else pd.Timestamp(a["momento"])
+            for i0, i1, tipo in reales[a["codigo"]]:
+                if i0 <= t <= i1:
+                    a["nivel"] = 0
+                    a["msg"] += " — explicado por " + ("tormenta sobre la estación (SAT-TR)" if tipo == "real" else "caída en varias vecinas a la vez (frente)")
+                    n += 1
+                    break
+    return n
