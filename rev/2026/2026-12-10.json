@@ -143,6 +143,11 @@
 "t": "2026-12-10T11:37:02",
 "v": "falsa"
 },
+"o|330007|2026-12-10 14:00|Sffkmh": {
+"msg": "viento anotado 7 kt y la estación automática marcó entre 2 y 3 kt: 7 km/h son 4 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 4 kt)",
+"t": "2026-12-10T14:37:57",
+"v": "resuelto"
+},
 "o|330031|2026-12-10 09:00|1828": {
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
 "t": "2026-12-10T13:16:02",
@@ -184,9 +189,24 @@
 "v": "resuelto"
 },
 "o|340031|2026-12-10 13:00|E09": {
-"msg": "QFE cambió +3.1 hPa en una hora",
-"t": "2026-12-10T13:23:07",
+"msg": "QFE cambió -2.8 hPa en una hora",
+"t": "2026-12-10T14:31:32",
 "v": "falsa"
+},
+"o|340031|2026-12-10 13:00|E20": {
+"msg": "QFE 983.1 hPa: la secuencia de las horas vecinas esperaba ~986.0 hPa. Parece un dígito cambiado (983.1 en vez de 986.1). Debería ir: 986.1 hPa",
+"t": "2026-12-10T14:31:31",
+"v": "resuelto"
+},
+"o|340031|2026-12-10 13:00|SQFE": {
+"msg": "QFE anotado 983.1 hPa y la estación automática marcó entre 986 y 986.2 hPa de 12:45 a 13:00 (diferencia 2.9 hPa, descontada la diferencia propia de la estación +0.5); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-10T14:35:55",
+"v": "resuelto"
+},
+"o|340031|2026-12-10 14:00|E09": {
+"msg": "QFE cambió +3.1 hPa en una hora",
+"t": "2026-12-10T14:31:11",
+"v": "omitir"
 },
 "o|360019|2026-12-10 08:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
@@ -197,6 +217,11 @@
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-10T11:38:14",
 "v": "resuelto"
+},
+"o|380029|2026-12-10 01:00|E21": {
+"msg": "la nubosidad pasó de N 6 a N 0 en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas",
+"t": "2026-12-10T14:36:49",
+"v": "falsa"
 },
 "o|380029|2026-12-10 09:00|1676": {
 "msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
