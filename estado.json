@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-10T12:46:25+00:00",
+ "inicio": "2026-12-10T12:56:27+00:00",
  "errores": [],
  "estaciones": 133,
- "con_datos": 118,
- "registros": 4730,
- "desde": "2026-12-10 11:46:00",
- "hasta": "2026-12-10 12:40:00",
+ "con_datos": 125,
+ "registros": 5273,
+ "desde": "2026-12-10 11:55:01",
+ "hasta": "2026-12-10 12:50:00",
  "horas_archivadas": 2,
  "modelo": 6384,
  "wrf": "sin corridas nuevas",
@@ -20,8 +20,8 @@
  ],
  "wrf_ref": 648,
  "satelite": {
-  "imagenes": 61,
-  "ultima": "2026-12-10T12:30Z"
+  "imagenes": 60,
+  "ultima": "2026-12-10T12:40Z"
  },
  "externas": {
   "estaciones": 268,
@@ -31,7 +31,7 @@
   "pp_archivadas": 9102,
   "ta_archivadas": 9153,
   "desviadas": 4,
-  "kv_desvio": "sin cambios"
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -47,21 +47,35 @@
  },
  "vecina_virtual": 24,
  "tormentas": {
-  "eventos": [],
+  "eventos": [
+   {
+    "codigo": "270022",
+    "tipo": "dudoso",
+    "ini": "2026-12-10 11:48:00",
+    "fin": "2026-12-10 12:13:00",
+    "caida": 4.3,
+    "tope": -44.8,
+    "enfria": 12.9,
+    "rayos": 0,
+    "senales": [
+     "HR +36 %"
+    ]
+   }
+  ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 1
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1704,
+ "ob_filas": 1711,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 482,
+  "observaciones": 484,
   "fallas": 0,
-  "hallazgos": 380,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "hallazgos": 378,
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-09",
@@ -69,7 +83,7 @@
  ],
  "super": {
   "estaciones": 101,
-  "hallazgos": 49,
+  "hallazgos": 53,
   "kv": "200"
  },
  "historial": {
@@ -85,13 +99,13 @@
  "boletin": {
   "dia": "2026-12-10",
   "estaciones": 26,
-  "hallazgos": 22,
-  "cambios": 3,
+  "hallazgos": 20,
+  "cambios": 7,
   "kv": "200"
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "sin cambios"
+  "lluvia_obs": "200"
  },
  "reputacion": {
   "resumen": {
@@ -105,14 +119,14 @@
   },
   "kv": "200"
  },
- "marcas_archivadas": 3,
+ "marcas_archivadas": 2,
  "kv": "200",
- "alertas": 50,
+ "alertas": 64,
  "resumen": {
-  "bien": 92,
-  "sospechoso": 5,
+  "bien": 89,
+  "sospechoso": 8,
   "erróneo": 30,
   "sin datos": 6
  },
- "fin": "2026-12-10T12:53:46+00:00"
+ "fin": "2026-12-10T13:03:10+00:00"
 }
