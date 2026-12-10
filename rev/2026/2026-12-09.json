@@ -174,10 +174,15 @@
 "t": "2026-12-09T15:40:29",
 "v": "resuelto"
 },
+"o|400009|2026-12-09 00:00|E14": {
+"msg": "ppp 0.1 hPa, pero el QFE anotado cambió +0.9 hPa en 3 horas",
+"t": "2026-12-10T11:42:48",
+"v": "resuelto"
+},
 "o|400009|2026-12-09 06:00|1828": {
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
-"t": "2026-12-10T11:41:59",
-"v": "falsa"
+"t": "2026-12-10T11:42:49",
+"v": "resuelto"
 },
 "o|400009|2026-12-09 21:00|E10": {
 "msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 20 UTC), que corresponde a W 8, pero W1 es 1. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 1",
@@ -187,6 +192,11 @@
 "o|410005|2026-12-09 00:00|E14": {
 "msg": "ppp 1.2 hPa, pero el QFE anotado cambió +2.2 hPa en 3 horas",
 "t": "2026-12-09T15:41:50",
+"v": "resuelto"
+},
+"o|410005|2026-12-09 12:00|E14": {
+"msg": "ppp 1.1 hPa, pero el QFE anotado cambió +0.1 hPa en 3 horas",
+"t": "2026-12-10T11:51:30",
 "v": "resuelto"
 },
 "o|410005|2026-12-09 15:00|E14": {

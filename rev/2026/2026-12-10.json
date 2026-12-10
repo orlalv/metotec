@@ -59,5 +59,20 @@
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-10T11:38:14",
 "v": "resuelto"
+},
+"o|410005|2026-12-10 03:00|E10": {
+"msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 01 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-10T11:50:31",
+"v": "resuelto"
+},
+"o|410005|2026-12-10 06:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 01 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-10T11:50:02",
+"v": "resuelto"
+},
+"o|410005|2026-12-10 07:00|C02": {
+"msg": "el METAR informa BR (neblina) con visibilidad de 10000 m: la neblina se informa hasta 5000 m",
+"t": "2026-12-10T11:47:58",
+"v": "resuelto"
 }
 }
