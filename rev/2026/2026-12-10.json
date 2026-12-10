@@ -163,10 +163,20 @@
 "t": "2026-12-10T12:26:32",
 "v": "resuelto"
 },
+"o|340031|2026-12-10 12:00|E20": {
+"msg": "QFE 983 hPa: la secuencia de las horas vecinas esperaba ~985.9 hPa. Parece un dígito cambiado (983.0 en vez de 986.0). Debería ir: 986.0 hPa",
+"t": "2026-12-10T13:28:26",
+"v": "resuelto"
+},
 "o|340031|2026-12-10 12:00|SQFE": {
 "msg": "QFE anotado 983 hPa y la estación automática marcó entre 986 y 987 hPa de 11:45 a 12:00 (diferencia 3.0 hPa, descontada la diferencia propia de la estación +0.5); el valor no aparece en ningún minuto de la hora previa.",
 "t": "2026-12-10T13:18:50",
 "v": "resuelto"
+},
+"o|340031|2026-12-10 13:00|E09": {
+"msg": "QFE cambió +3.1 hPa en una hora",
+"t": "2026-12-10T13:23:07",
+"v": "falsa"
 },
 "o|360019|2026-12-10 08:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
