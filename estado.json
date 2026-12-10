@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-10T15:56:07+00:00",
+ "inicio": "2026-12-10T16:06:30+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 103,
- "registros": 4298,
- "desde": "2026-12-10 14:56:00",
- "hasta": "2026-12-10 15:50:00",
+ "con_datos": 101,
+ "registros": 3654,
+ "desde": "2026-12-10 15:06:00",
+ "hasta": "2026-12-10 16:00:00",
  "horas_archivadas": 2,
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -18,7 +18,7 @@
   "2026121000_ecmwf",
   "2026121000_gfs"
  ],
- "wrf_ref": 648,
+ "wrf_ref": 756,
  "satelite": {
   "imagenes": 56,
   "ultima": "2026-12-10T15:40Z"
@@ -28,10 +28,10 @@
   "con_vecinas": 110,
   "desactivadas": 0,
   "generado": "2026-12-10T15:15:52Z",
-  "pp_archivadas": 9051,
-  "ta_archivadas": 9103,
-  "desviadas": 3,
-  "kv_desvio": "sin cambios"
+  "pp_archivadas": 8876,
+  "ta_archivadas": 8927,
+  "desviadas": 2,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -39,33 +39,19 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-10 15:00:00",
-  "obs": 21.5,
-  "fantasma": 21.4,
-  "dif": 0.1,
+  "momento": "2026-12-10 16:00:00",
+  "obs": 22.1,
+  "fantasma": 22.2,
+  "dif": -0.1,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
  "tormentas": {
-  "eventos": [
-   {
-    "codigo": "330193",
-    "tipo": "dudoso",
-    "ini": "2026-12-10 12:51:00",
-    "fin": "2026-12-10 13:15:00",
-    "caida": 4.3,
-    "tope": -53.5,
-    "enfria": 14.5,
-    "rayos": 0,
-    "senales": [
-     "HR +35 %"
-    ]
-   }
-  ],
+  "eventos": [],
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 2,
+ "consenso_quitados": 3,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
  "ob_filas": 2045,
@@ -73,9 +59,9 @@
   "estaciones": 63,
   "observaciones": 502,
   "fallas": 0,
-  "hallazgos": 336,
+  "hallazgos": 333,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-09",
@@ -83,7 +69,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 45,
+  "hallazgos": 44,
   "kv": "200"
  },
  "historial": {
@@ -99,7 +85,7 @@
  "boletin": "fuera de horario",
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "200"
+  "lluvia_obs": "sin cambios"
  },
  "reputacion": {
   "resumen": {
@@ -113,14 +99,14 @@
   },
   "kv": "200"
  },
- "marcas_archivadas": 2,
+ "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 74,
+ "alertas": 86,
  "resumen": {
-  "bien": 80,
-  "sospechoso": 16,
+  "bien": 69,
+  "sospechoso": 27,
   "erróneo": 30,
   "sin datos": 4
  },
- "fin": "2026-12-10T16:02:05+00:00"
+ "fin": "2026-12-10T16:13:28+00:00"
 }
