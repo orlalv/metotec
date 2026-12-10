@@ -1,13 +1,34 @@
 {
+"b|2026-12-10|Chacalluta, Arica Ap.|tn_h": {
+"msg": "Hora de la mínima 03:04: a esa hora la automática marcaba 23.2 °C; su mínimo (23.2 °C) fue a las 03:03 según el resumen diario de la estación (con todos sus decimales). Debería ir: 03:03 (23.2 °C, según la estación automática).",
+"t": "2026-12-10T12:46:44",
+"v": "resuelto"
+},
+"b|2026-12-10|Diego Aracena Iquique Ap.|tn_h": {
+"msg": "Hora de la mínima 05:27: a esa hora la automática marcaba 24.1 °C; su mínimo (24.1 °C) fue a las 03:29 según el resumen diario de la estación (con todos sus decimales). Debería ir: 03:29 (24.1 °C, según la estación automática).",
+"t": "2026-12-10T12:49:49",
+"v": "resuelto",
+"valor": "03:29"
+},
 "b|2026-12-10|Mataveri Isla de Pascua Ap.|tx": {
 "msg": "Máxima de ayer del boletín 23.8 °C a las 14:39; la automática registró 23.7 °C a las 14:39. Debería ir: 23.7 °C a las 14:39 (según la estación automática).",
 "t": "2026-12-10T11:02:06",
 "v": "resuelto",
 "valor": "23.7"
 },
+"o|180005|2026-12-10 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.4 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-10T12:43:23",
+"v": "falsa"
+},
 "o|180005|2026-12-10 11:00|Sffkmh": {
 "msg": "viento anotado 5 kt y la estación automática marcó entre 0 y 2 kt: 5 km/h son 3 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 3 kt)",
 "t": "2026-12-10T11:33:17",
+"v": "resuelto"
+},
+"o|220002|2026-12-10 12:00|3170": {
+"msg": "ALERTA : Si  informa visibilidad Sinóptica, debe ingresar  tiempo presente y pasado Sinóptico.",
+"t": "2026-12-10T12:46:58",
 "v": "resuelto"
 },
 "o|270001|2026-12-10 00:00|SBQFE": {
@@ -35,6 +56,11 @@
 "t": "2026-12-10T12:31:44",
 "v": "resuelto"
 },
+"o|270008|2026-12-10 12:00|E14": {
+"msg": "ppp 2.1 hPa, pero el QFE anotado cambió +1.4 hPa en 3 horas",
+"t": "2026-12-10T12:48:51",
+"v": "resuelto"
+},
 "o|290004|2026-12-10 00:00|E14": {
 "msg": "ppp 0.6 hPa, pero el QFE anotado cambió -2.0 hPa en 3 horas",
 "t": "2026-12-10T11:28:01",
@@ -53,6 +79,11 @@
 "o|290004|2026-12-10 09:00|E14": {
 "msg": "ppp 1.6 hPa, pero el QFE anotado cambió -3.4 hPa en 3 horas",
 "t": "2026-12-10T11:26:48",
+"v": "resuelto"
+},
+"o|290004|2026-12-10 12:00|1955": {
+"msg": "ALERTA : Rango de Altura (hshshs) de Nubes Medias As, Ac :  2000 metros <= hshshs <= 5500 metros",
+"t": "2026-12-10T12:50:02",
 "v": "resuelto"
 },
 "o|290005|2026-12-10 00:00|E16": {
