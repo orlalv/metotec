@@ -118,6 +118,11 @@
 "t": "2026-12-10T11:32:58",
 "v": "resuelto"
 },
+"o|290005|2026-12-10 12:00|E15": {
+"msg": "característica a 7 (presión que baja) con QFE que subió +1.6 hPa",
+"t": "2026-12-10T13:13:25",
+"v": "resuelto"
+},
 "o|330007|2026-12-10 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-10T11:37:01",
@@ -127,6 +132,11 @@
 "msg": "QNH del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-10T11:37:02",
 "v": "falsa"
+},
+"o|330031|2026-12-10 09:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-10T13:16:02",
+"v": "resuelto"
 },
 "o|330031|2026-12-10 09:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
@@ -139,13 +149,13 @@
 "v": "resuelto"
 },
 "o|340031|2026-12-10 12:00|E09": {
-"msg": "QFE cambió -3.4 hPa en una hora",
-"t": "2026-12-10T12:26:38",
+"msg": "QFE cambió -2.7 hPa en una hora",
+"t": "2026-12-10T13:14:19",
 "v": "resuelto"
 },
 "o|340031|2026-12-10 12:00|E14": {
-"msg": "ppp 0.4 hPa, pero el QFE anotado cambió -4.0 hPa en 3 horas",
-"t": "2026-12-10T12:25:28",
+"msg": "ppp 0.4 hPa, pero el QFE anotado cambió -3.3 hPa en 3 horas",
+"t": "2026-12-10T13:15:21",
 "v": "resuelto"
 },
 "o|340031|2026-12-10 12:00|E19": {
@@ -154,8 +164,8 @@
 "v": "resuelto"
 },
 "o|340031|2026-12-10 12:00|SQFE": {
-"msg": "QFE anotado 982.3 hPa y la estación automática marcó entre 986.2 y 986.4 hPa de 11:45 a 12:00 (diferencia 3.9 hPa, descontada la diferencia propia de la estación +0.5); el valor no aparece en ningún minuto de la hora previa.",
-"t": "2026-12-10T12:26:50",
+"msg": "QFE anotado 983 hPa y la estación automática marcó entre 986 y 987 hPa de 11:45 a 12:00 (diferencia 3.0 hPa, descontada la diferencia propia de la estación +0.5); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-10T13:18:50",
 "v": "resuelto"
 },
 "o|360019|2026-12-10 08:00|2043": {
