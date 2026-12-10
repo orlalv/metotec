@@ -233,6 +233,16 @@
 "t": "2026-12-10T14:31:11",
 "v": "omitir"
 },
+"o|340116|2026-12-10 00:00|1685": {
+"msg": "SIN DATO TempMáxPM  y  FechaHora Local  o  TempMáxPM  (SIN DATO )  y  FechaHora Local (con Valor)",
+"t": "2026-12-10T15:57:47",
+"v": "omitir"
+},
+"o|340116|2026-12-10 12:00|1681": {
+"msg": "SIN DATO TempMínAM  y  FechaHora Local  o  TempMínAM  (SIN DATO )  y  FechaHora Local (con Valor)",
+"t": "2026-12-10T15:57:46",
+"v": "omitir"
+},
 "o|360019|2026-12-10 08:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-10T11:38:30",
@@ -266,6 +276,11 @@
 "o|410005|2026-12-10 07:00|C02": {
 "msg": "el METAR informa BR (neblina) con visibilidad de 10000 m: la neblina se informa hasta 5000 m",
 "t": "2026-12-10T11:47:58",
+"v": "resuelto"
+},
+"o|430004|2026-12-10 06:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-10T15:58:47",
 "v": "resuelto"
 },
 "o|430004|2026-12-10 12:00|C02": {
@@ -323,6 +338,16 @@
 "t": "2026-12-10T12:34:58",
 "v": "resuelto"
 },
+"o|450005|2026-12-10 15:00|E07": {
+"msg": "ww 01 (las nubes se disuelven) pero N subió de 4 a 5",
+"t": "2026-12-10T15:53:33",
+"v": "resuelto"
+},
+"o|460001|2026-12-10 15:00|E07": {
+"msg": "ww 01 (las nubes se disuelven) pero N subió de 3 a 5",
+"t": "2026-12-10T15:53:51",
+"v": "resuelto"
+},
 "o|460002|2026-12-10 03:00|E11": {
 "msg": "W1 5 (precipitación o tormenta en el período de 3 h) sin ningún ww ni METAR horario que lo respalde",
 "t": "2026-12-10T12:37:01",
@@ -331,6 +356,11 @@
 "o|460002|2026-12-10 12:00|E14": {
 "msg": "ppp 1.3 hPa, pero el QFE anotado cambió +7.2 hPa en 3 horas",
 "t": "2026-12-10T12:35:57",
+"v": "resuelto"
+},
+"o|470001|2026-12-10 15:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-10T16:00:48",
 "v": "resuelto"
 },
 "o|470002|2026-12-10 12:00|2112": {
