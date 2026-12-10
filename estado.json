@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-10T04:56:36+00:00",
+ "inicio": "2026-12-10T05:06:22+00:00",
  "errores": [],
  "estaciones": 133,
- "con_datos": 114,
- "registros": 4962,
- "desde": "2026-12-10 03:56:00",
- "hasta": "2026-12-10 04:50:00",
+ "con_datos": 112,
+ "registros": 4349,
+ "desde": "2026-12-10 04:06:00",
+ "hasta": "2026-12-10 05:00:00",
  "horas_archivadas": 2,
  "modelo": 6384,
  "wrf": "sin corridas nuevas",
@@ -16,18 +16,18 @@
   "2026120912_ecmwf",
   "2026120912_gfs"
  ],
- "wrf_ref": 648,
+ "wrf_ref": 756,
  "satelite": {
-  "imagenes": 48,
-  "ultima": "2026-12-10T04:40Z"
+  "imagenes": 49,
+  "ultima": "2026-12-10T04:50Z"
  },
  "externas": {
-  "estaciones": 268,
+  "estaciones": 267,
   "con_vecinas": 111,
   "desactivadas": 0,
   "generado": "2026-12-10T04:16:01Z",
-  "pp_archivadas": 9138,
-  "ta_archivadas": 9190,
+  "pp_archivadas": 8964,
+  "ta_archivadas": 9015,
   "desviadas": 0,
   "kv_desvio": "sin cambios"
  },
@@ -37,24 +37,24 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-10 04:00:00",
-  "obs": 20.6,
-  "fantasma": 19.6,
-  "dif": 1.0,
+  "momento": "2026-12-10 05:00:00",
+  "obs": 20.8,
+  "fantasma": 19.4,
+  "dif": 1.4,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
- "consenso_quitados": 1,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2701,
+ "ob_filas": 2702,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 506,
   "fallas": 0,
   "hallazgos": 368,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-09",
@@ -62,7 +62,7 @@
  ],
  "super": {
   "estaciones": 101,
-  "hallazgos": 43,
+  "hallazgos": 44,
   "kv": "200"
  },
  "historial": {
@@ -94,12 +94,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 145,
+ "alertas": 84,
  "resumen": {
-  "bien": 21,
-  "sospechoso": 75,
+  "bien": 75,
+  "sospechoso": 19,
   "erróneo": 31,
-  "sin datos": 6
+  "sin datos": 8
  },
- "fin": "2026-12-10T05:03:13+00:00"
+ "fin": "2026-12-10T05:12:19+00:00"
 }
