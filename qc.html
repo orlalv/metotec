@@ -580,8 +580,35 @@ function tiraTormenta(cont, e, a){
           <img src="${url}" width="${PX}" height="${PX}" loading="lazy" alt="" style="display:block" onerror="this.style.opacity=.15">
           <svg width="${PX}" height="${PX}" style="position:absolute;inset:0">${elip(10)}${elip(30)}<circle cx="75" cy="75" r="3" fill="#ff3b30" stroke="#fff"/></svg></div>
         <figcaption>${hl(t)} local${tp ? `<br><b>${tp[1]} °C</b>${tp[2] ? ` · ⚡${tp[2]}` : ""}` : ""}${en ? "<br><span style='color:var(--err,#f85149)'>▲ caída</span>" : ""}</figcaption></figure>`; }).join("")}</div>
+    <div class="sttg" style="width:${pasos.length * 156}px;max-width:100%;overflow-x:auto"><p style="color:var(--mu);font-size:12px">Cargando la temperatura minuto a minuto…</p></div>
     <p style="color:var(--mu);font-size:12px;margin:4px 0">Círculos de 10 y 30 km. Debajo, la temperatura más fría del tope a 10 km (más fría = nube más alta) y los rayos GLM a 30 km. Una tormenta se ve como una mancha que crece y se enfría justo antes de la caída. Imágenes: NASA GIBS (GOES-East = GOES-19, ~90 días).</p>`;
   cont.appendChild(box);
+  graficoTormenta(box.querySelector(".sttg"), e.codigo, pasos, t0, t1).catch(er => { box.querySelector(".sttg").innerHTML = `<p style="color:var(--mu);font-size:12px">No se pudo cargar el minutario (${esc(String(er.message || er))}).</p>`; });
+}
+/* Temperatura y humedad minuto a minuto bajo las miniaturas: misma escala de tiempo (cada línea vertical cae bajo su imagen) */
+async function graficoTormenta(div, cod, pasos, t0, t1){
+  const a = pasos[0] - 6e5, b = pasos[pasos.length - 1] + 6e5, h = x => new Date(x).toISOString().slice(0, 13);
+  const j = await (await fetch(`/api/minutarios?cod=${encodeURIComponent(cod)}&desde=${h(a)}&hasta=${h(b + 36e5)}`)).json();
+  if (!j.cab) throw new Error("sin datos");
+  const cab = j.cab.split(","), im = cab.indexOf("momento"), iT = cab.indexOf("T"), iH = cab.indexOf("HR");
+  const tms = x => Date.parse(String(x).replace(" ", "T").slice(0, 16) + ":00Z");
+  const P = j.filas.map(l => l.split(",")).map(c => [tms(c[im]), parseFloat(c[iT]), iH >= 0 ? parseFloat(c[iH]) : NaN]).filter(p => p[0] >= a && p[0] <= b).sort((p, q) => p[0] - q[0]);
+  const T = P.filter(p => !isNaN(p[1])), H = P.filter(p => !isNaN(p[2]));
+  if (T.length < 5) throw new Error("pocos datos en ese rango");
+  const W = pasos.length * 156, Hh = 190, ml = 0, mr = 0, mt = 10, mb = 22;
+  const X = t => 75 + (t - pasos[0]) / 12e5 * 156;      // mismo paso que las miniaturas (150 px + 6 de separación): cada línea cae bajo el centro de su imagen
+  let lo = Math.min(...T.map(p => p[1])), hi = Math.max(...T.map(p => p[1])); if (hi - lo < 4){ const c = (hi + lo) / 2; lo = c - 2; hi = c + 2; } lo = Math.floor(lo - .5); hi = Math.ceil(hi + .5);
+  const Y = y => mt + (hi - y) / (hi - lo) * (Hh - mt - mb), YH = y => mt + (100 - y) / 100 * (Hh - mt - mb);
+  const linea = (L, f, col, w) => `<polyline fill="none" stroke="${col}" stroke-width="${w}" points="${L.map(p => X(p[0]).toFixed(1) + "," + f(p).toFixed(1)).join(" ")}"/>`;
+  const ticks = []; for (let y = lo; y <= hi; y += Math.max(1, Math.round((hi - lo) / 5))) ticks.push(y);
+  const hl = t => new Date(t - 3 * 36e5).toISOString().slice(11, 16);
+  div.innerHTML = `<svg width="${W}" height="${Hh}" style="display:block;font-size:11px;font-family:inherit">
+    <rect x="${X(t0)}" y="${mt}" width="${Math.max(2, X(t1) - X(t0))}" height="${Hh - mt - mb}" fill="rgba(248,81,73,.15)"/>
+    ${ticks.map(y => `<line x1="0" x2="${W}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--bd,#30363d)"/><text x="2" y="${Y(y) - 2}" fill="#e8783a">${y}°</text>`).join("")}
+    ${[0, 50, 100].map(y => `<text x="${W - 2}" y="${YH(y) + (y === 100 ? 10 : -2)}" text-anchor="end" fill="#58a6ff">${y}%</text>`).join("")}
+    ${pasos.map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${Hh - mb}" stroke="#8b949e" stroke-dasharray="3 3"/><text x="${X(t)}" y="${Hh - 6}" text-anchor="middle" fill="#8b949e">${hl(t)}</text>`).join("")}
+    ${H.length > 5 ? linea(H, p => YH(p[2]), "#58a6ff", 1.3) : ""}${linea(T, p => Y(p[1]), "#e8783a", 2)}
+  </svg><p style="color:var(--mu);font-size:12px;margin:2px 0"><b style="color:#e8783a">Temperatura</b> (eje izquierdo) y <b style="color:#58a6ff">humedad</b> (eje derecho) minuto a minuto; franja roja = caída; cada línea punteada es la hora de la imagen de arriba (hora local).</p>`;
 }
 // fallas de sensor agrupadas por episodio, con «Informar» (texto para copiar) y «Ver gráfico»
 function epHtml(e0){
