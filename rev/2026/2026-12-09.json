@@ -384,6 +384,11 @@
 "t": "2026-12-10T12:05:08",
 "v": "falsa"
 },
+"o|520002|2026-12-09 18:00|1762": {
+"msg": "ALERTA :  Tendencia Barométrica  =  4 (estacionaria)   y   Valor Mayor  a  0.2 hPa",
+"t": "2026-12-10T13:08:31",
+"v": "resuelto"
+},
 "o|520003|2026-12-09 00:00|E14": {
 "msg": "ppp 1 hPa, pero el QFE anotado cambió +7.0 hPa en 3 horas",
 "t": "2026-12-09T17:42:36",
@@ -414,6 +419,11 @@
 "t": "2026-12-10T12:41:19",
 "v": "resuelto"
 },
+"o|530907|2026-12-09 18:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-10T13:09:59",
+"v": "resuelto"
+},
 "o|550001|2026-12-09 06:00|1828": {
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
 "t": "2026-12-09T18:07:11",
@@ -427,6 +437,16 @@
 "o|550001|2026-12-09 12:00|E14": {
 "msg": "ppp 0.6 hPa, pero el QFE anotado cambió +2.4 hPa en 3 horas",
 "t": "2026-12-09T18:08:17",
+"v": "resuelto"
+},
+"o|550002|2026-12-09 15:00|2072": {
+"msg": "Suma de ( Ns ) Octas de todas las Capas debe ser Mayor o Igual que  Octas de Cielo Cubierto ( N )",
+"t": "2026-12-10T13:12:06",
+"v": "resuelto"
+},
+"o|550002|2026-12-09 15:00|C18": {
+"msg": "N 8 mayor que la suma de las capas (5 octas): falta una capa o la cantidad de alguna",
+"t": "2026-12-10T13:12:04",
 "v": "resuelto"
 },
 "o|560002|2026-12-09 12:00|2112": {
