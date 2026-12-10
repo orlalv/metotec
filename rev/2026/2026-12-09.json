@@ -249,6 +249,11 @@
 "t": "2026-12-09T15:40:29",
 "v": "resuelto"
 },
+"o|390006|2026-12-09 20:00|E20": {
+"msg": "dirección 70°: las horas vecinas tienen viento estable de ~290° y la estación automática no marcó ese giro",
+"t": "2026-12-10T15:46:28",
+"v": "resuelto"
+},
 "o|390006|2026-12-09 20:00|Sdd": {
 "msg": "dirección anotada 70° y la estación automática marca 287° (diferencia 143°)",
 "t": "2026-12-10T13:56:58",
@@ -389,6 +394,16 @@
 "t": "2026-12-09T13:22:03",
 "v": "resuelto"
 },
+"o|470002|2026-12-09 18:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-10T15:45:51",
+"v": "resuelto"
+},
+"o|470002|2026-12-09 21:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-10T15:45:48",
+"v": "resuelto"
+},
 "o|510005|2026-12-09 19:00|C32": {
 "msg": "capa de TCu con CL 5: el Cu congestus es CL 2 (o 3/9 si hay Cb)",
 "t": "2026-12-10T12:04:43",
@@ -450,9 +465,9 @@
 "v": "resuelto"
 },
 "o|530907|2026-12-09 06:00|E20": {
-"msg": "QFF 1010.5 hPa: se sale de la secuencia de las horas vecinas (esperado ~1005.8 hPa, 3 horas antes y 3 después); no lo explica un error de tecla simple",
-"t": "2026-12-10T13:53:44",
-"v": "resuelto"
+"msg": "QFE 1010 hPa: se sale de la secuencia de las horas vecinas (esperado ~1005.3 hPa, 3 horas antes y 3 después); no lo explica un error de tecla simple",
+"t": "2026-12-10T15:51:10",
+"v": "omitir"
 },
 "o|530907|2026-12-09 18:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
