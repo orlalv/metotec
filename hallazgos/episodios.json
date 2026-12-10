@@ -12,7 +12,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-10 14:30",
-"visto": "2026-12-10 14:48",
+"visto": "2026-12-10 14:56",
 "detalle": [
 "HR · rango: 391 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
@@ -34,7 +34,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-10 14:00",
-"visto": "2026-12-10 14:48",
+"visto": "2026-12-10 14:56",
 "detalle": [
 "HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)"
 ]
@@ -53,7 +53,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-10 08:59",
-"visto": "2026-12-10 14:48",
+"visto": "2026-12-10 14:56",
 "detalle": [
 "QFF · rango: 309 valores fuera de rango físico [900, 1080] (valor 504.0)",
 "QFE · rango: 309 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.8)"
@@ -71,7 +71,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-10 08:59",
-"visto": "2026-12-10 14:48",
+"visto": "2026-12-10 14:56",
 "detalle": [
 "radiación · rango: 391 valores fuera de rango físico [0, 1600] (valor 8357.74)"
 ]
@@ -90,7 +90,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-10 10:15",
-"visto": "2026-12-10 14:48",
+"visto": "2026-12-10 14:56",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 516.9)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 502.8)",
@@ -111,7 +111,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-10 09:05",
-"visto": "2026-12-10 14:48",
+"visto": "2026-12-10 14:56",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 549.7)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona centro [886, 966] (valor 503.4)",
@@ -133,6 +133,23 @@
 "visto": "2026-12-10 13:58",
 "detalle": [
 "radiación · rango: 34 valores fuera de rango físico [0, 1600] (valor -0.1)"
+]
+},
+"280010|barómetro": {
+"codigo": "280010",
+"sensor": "barómetro",
+"inicio": "2026-12-10 11:40",
+"vars": [
+"P_est"
+],
+"pruebas": [
+"pegado"
+],
+"nivel": 1,
+"fin": "2026-12-10 14:40",
+"visto": "2026-12-10 14:56",
+"detalle": [
+"QFE · pegado: sin cambio durante 3 h (valor 994.0)"
 ]
 }
 }
