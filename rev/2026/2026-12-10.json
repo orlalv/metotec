@@ -58,6 +58,11 @@
 "t": "2026-12-10T12:46:58",
 "v": "resuelto"
 },
+"o|260007|2026-12-10 15:00|E15": {
+"msg": "característica a 7 (presión que baja) con QFE que subió +1.0 hPa",
+"t": "2026-12-10T15:35:24",
+"v": "resuelto"
+},
 "o|270001|2026-12-10 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante +3.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-10T12:15:57",
@@ -151,6 +156,16 @@
 "o|330007|2026-12-10 14:00|Sffkmh": {
 "msg": "viento anotado 7 kt y la estación automática marcó entre 2 y 3 kt: 7 km/h son 4 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 4 kt)",
 "t": "2026-12-10T14:37:57",
+"v": "resuelto"
+},
+"o|330007|2026-12-10 15:00|Sdd": {
+"msg": "dirección anotada 250° y la estación automática marca 189° (diferencia 61°)",
+"t": "2026-12-10T15:39:18",
+"v": "omitir"
+},
+"o|330007|2026-12-10 15:00|Sffkmh": {
+"msg": "viento anotado 11 kt y la estación automática marcó entre 6 y 7 kt: 11 km/h son 6 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 6 kt)",
+"t": "2026-12-10T15:37:56",
 "v": "resuelto"
 },
 "o|330031|2026-12-10 09:00|1828": {
@@ -336,6 +351,16 @@
 "o|510005|2026-12-10 09:00|1676": {
 "msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
 "t": "2026-12-10T12:04:52",
+"v": "resuelto"
+},
+"o|520002|2026-12-10 03:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-10T15:41:39",
+"v": "resuelto"
+},
+"o|520002|2026-12-10 15:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-10T15:41:38",
 "v": "resuelto"
 },
 "o|520006|2026-12-10 00:00|SBQFE": {
