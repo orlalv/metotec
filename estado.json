@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-10T01:56:13+00:00",
+ "inicio": "2026-12-10T02:16:16+00:00",
  "errores": [],
  "estaciones": 132,
- "con_datos": 123,
- "registros": 5145,
- "desde": "2026-12-10 00:56:00",
- "hasta": "2026-12-10 01:50:00",
+ "con_datos": 121,
+ "registros": 4732,
+ "desde": "2026-12-10 01:16:00",
+ "hasta": "2026-12-10 02:10:00",
  "horas_archivadas": 2,
  "modelo": 6336,
  "wrf": "sin corridas nuevas",
@@ -18,17 +18,17 @@
  ],
  "wrf_ref": 648,
  "satelite": {
-  "imagenes": 30,
-  "ultima": "2026-12-10T01:40Z"
+  "imagenes": 32,
+  "ultima": "2026-12-10T02:00Z"
  },
  "externas": {
-  "estaciones": 267,
+  "estaciones": 268,
   "con_vecinas": 110,
   "desactivadas": 0,
-  "generado": "2026-12-10T01:15:55Z",
-  "pp_archivadas": 9131,
-  "ta_archivadas": 9184,
-  "desviadas": 1,
+  "generado": "2026-12-10T02:15:58Z",
+  "pp_archivadas": 9159,
+  "ta_archivadas": 9211,
+  "desviadas": 0,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -37,22 +37,22 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-10 01:00:00",
-  "obs": 21.3,
-  "fantasma": 21.4,
-  "dif": -0.1,
+  "momento": "2026-12-10 02:00:00",
+  "obs": 20.7,
+  "fantasma": 20.6,
+  "dif": 0.1,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
  "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2359,
+ "ob_filas": 2362,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 527,
+  "observaciones": 506,
   "fallas": 0,
-  "hallazgos": 359,
+  "hallazgos": 360,
   "kv": "200",
   "completitud": "200"
  },
@@ -80,24 +80,6 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 6,
-   "revisar": 27,
-   "sin_dato_con_lluvia": 7,
-   "ok": 86
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 395,
-   "imerg_pasos_nuevos": 13,
-   "externas": 333
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 5,
@@ -112,12 +94,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 67,
+ "alertas": 69,
  "resumen": {
-  "bien": 89,
-  "sospechoso": 7,
+  "bien": 90,
+  "sospechoso": 6,
   "erróneo": 30,
   "sin datos": 6
  },
- "fin": "2026-12-10T02:05:29+00:00"
+ "fin": "2026-12-10T02:22:30+00:00"
 }
