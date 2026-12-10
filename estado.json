@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-10T12:16:14+00:00",
+ "inicio": "2026-12-10T12:26:10+00:00",
  "errores": [],
  "estaciones": 133,
- "con_datos": 122,
- "registros": 4838,
- "desde": "2026-12-10 11:16:00",
- "hasta": "2026-12-10 12:10:00",
+ "con_datos": 125,
+ "registros": 5223,
+ "desde": "2026-12-10 11:26:00",
+ "hasta": "2026-12-10 12:20:00",
  "horas_archivadas": 2,
  "modelo": 6384,
  "wrf": "sin corridas nuevas",
@@ -21,7 +21,7 @@
  "wrf_ref": 648,
  "satelite": {
   "imagenes": 60,
-  "ultima": "2026-12-10T12:00Z"
+  "ultima": "2026-12-10T12:10Z"
  },
  "externas": {
   "estaciones": 268,
@@ -31,7 +31,7 @@
   "pp_archivadas": 9102,
   "ta_archivadas": 9153,
   "desviadas": 4,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -49,16 +49,29 @@
  "tormentas": {
   "eventos": [
    {
+    "codigo": "270022",
+    "tipo": "real",
+    "ini": "2026-12-10 11:48:00",
+    "fin": "2026-12-10 12:13:00",
+    "caida": 4.3,
+    "tope": -44.8,
+    "enfria": 12.9,
+    "rayos": 0,
+    "senales": [
+     "HR +36 %"
+    ]
+   },
+   {
     "codigo": "330193",
     "tipo": "real",
     "ini": "2026-12-10 11:40:00",
-    "fin": "2026-12-10 11:45:00",
-    "caida": 5.0,
+    "fin": "2026-12-10 11:49:00",
+    "caida": 5.8,
     "tope": -53.4,
     "enfria": 5.3,
     "rayos": 0,
     "senales": [
-     "HR +28 %"
+     "HR +33 %"
     ]
    }
   ],
@@ -67,14 +80,14 @@
  "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1589,
+ "ob_filas": 1672,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 482,
   "fallas": 0,
   "hallazgos": 380,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-09",
@@ -82,7 +95,7 @@
  ],
  "super": {
   "estaciones": 101,
-  "hallazgos": 52,
+  "hallazgos": 50,
   "kv": "200"
  },
  "historial": {
@@ -104,7 +117,7 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "sin cambios"
+  "lluvia_obs": "200"
  },
  "reputacion": {
   "resumen": {
@@ -120,12 +133,12 @@
  },
  "marcas_archivadas": 3,
  "kv": "200",
- "alertas": 72,
+ "alertas": 59,
  "resumen": {
-  "bien": 88,
-  "sospechoso": 9,
+  "bien": 90,
+  "sospechoso": 7,
   "erróneo": 30,
   "sin datos": 6
  },
- "fin": "2026-12-10T12:22:58+00:00"
+ "fin": "2026-12-10T12:33:09+00:00"
 }
