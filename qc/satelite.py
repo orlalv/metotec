@@ -167,6 +167,8 @@ def sensorial(t, o, S):
 # Además mira si la temperatura se recupera después (evento pasajero) y si las vecinas también caen (frente).
 # Devuelve (alertas, eventos); los eventos «real» sirven para bajar a informativo los saltos/escalones de esa estación y hora.
 CAIDA_MIN = 4.0
+SOSTENIDA_MIN = 15      # la caída debe mantenerse (una punta que vuelve es falla de sensor, no tormenta)
+ENFRIA_MIN = 10.0       # crecimiento de la nube: el tope se enfría al menos esto en la hora previa
 VENTANA_MIN = 30
 VENTANA_H = 3
 TOPE_FRIO = -35.0
@@ -216,6 +218,12 @@ def tormentas(A, E, js, V=None):
     for cod, (g, (t0, t1, x0, x1)) in caidas.items():
         dT = x0 - x1
         dur = (t1 - t0).total_seconds() / 60
+        # ¿se mantiene? los SOSTENIDA_MIN minutos siguientes deben seguir al menos a la mitad de la caída
+        sig = g[(g["momento"] > t1) & (g["momento"] <= t1 + pd.Timedelta(minutes=SOSTENIDA_MIN))]["T"].dropna()
+        if len(sig) < 5:
+            continue          # aún no hay datos suficientes después de la caída: se evalúa en la pasada siguiente
+        if float(sig.max()) > x1 + dT / 2:
+            continue          # vuelve enseguida: punta aislada (la ve la prueba de saltos como falla)
         # señales en la estación
         sen = []
         dhr = _cambio(g, "HR", t0, t1)
@@ -237,10 +245,12 @@ def tormentas(A, E, js, V=None):
         rayos = sum(f.get("ray30") or 0 for f in F)
         lluvia = max(_vals(F, "rr10") or [0])
         conv = []
-        if tmin is not None and tmin <= TOPE_FRIO: conv.append(f"tope {tmin:g} °C")
-        if enfria >= ENFRIA_TOPE: conv.append(f"el tope se enfrió {enfria:.0f} °C")
-        if rayos > 0: conv.append(f"{rayos} rayos a 30 km")
-        if lluvia >= 1: conv.append(f"lluvia estimada {lluvia:g} mm/h")
+        crece = []
+        if enfria >= ENFRIA_MIN: crece.append(f"el tope se enfrió {enfria:.0f} °C en la hora")
+        if rayos > 0: crece.append(f"{rayos} rayos a 30 km")
+        if lluvia >= 1: crece.append(f"lluvia estimada {lluvia:g} mm/h")
+        conv = ([f"tope {tmin:g} °C"] if tmin is not None and tmin <= TOPE_FRIO else []) + crece
+        tira = [[str(t_), f.get("t13n10"), f.get("ray30") or 0] for t_, f in S.get(cod, []) if t0 - pd.Timedelta(minutes=60) <= t_ <= t1 + pd.Timedelta(minutes=40)]
         despejado = _todos(F, "nub30", lambda v: v <= 5, 3)
         # recuperación (si ya hay datos después)
         post = g[(g["momento"] > t1) & (g["momento"] <= t1 + pd.Timedelta(hours=3))]["T"].dropna()
@@ -253,17 +263,37 @@ def tormentas(A, E, js, V=None):
                 if vc in caidas:
                     vec.append(vc)
         base = f"la temperatura cae {dT:.1f} °C en {dur:.0f} min ({x0:.1f} → {x1:.1f} °C, {t0:%H:%M}–{t1:%H:%M} UTC)"
-        if conv and (sen or len(conv) >= 2):
-            msg = f"SAT-TR · tormenta: {base} con convección encima ({', '.join(conv)})" + (f" y {', '.join(sen)} en la estación" if sen else "") + txt_rec + ": fenómeno real, no falla de sensor"
-            out.append(alerta(cod, "tormenta", "T", 0, t1, x1, x0, msg))
+        if crece and len(sen) >= 2:
+            msg = f"SAT-TR · tormenta: {base} con una nube creciendo encima ({', '.join(conv)}) y {', '.join(sen)} en la estación" + txt_rec + ": fenómeno real, no falla de sensor"
+            out.append(dict(alerta(cod, "tormenta", "T", 0, t1, x1, x0, msg), tira=tira, ini=str(t0)))
             ev.append(dict(codigo=cod, tipo="real", ini=str(t0), fin=str(t1), caida=round(dT, 1), tope=tmin, enfria=round(enfria, 1), rayos=rayos, senales=sen))
+        elif conv and sen:
+            msg = f"SAT-TR · dudoso: {base}; hay nube fría encima ({', '.join(conv)}) y {', '.join(sen)}, pero " + ("la nube no está creciendo" if not crece else "solo una señal en la estación") + txt_rec + ": puede ser tormenta o sensor, revisar el gráfico y las imágenes"
+            out.append(dict(alerta(cod, "tormenta", "T", 0, t1, x1, x0, msg), tira=tira, ini=str(t0)))
+            ev.append(dict(codigo=cod, tipo="dudoso", ini=str(t0), fin=str(t1), caida=round(dT, 1), tope=tmin, enfria=round(enfria, 1), rayos=rayos, senales=sen))
         elif vec and not despejado:
             ev.append(dict(codigo=cod, tipo="frente", ini=str(t0), fin=str(t1), caida=round(dT, 1), vecinas=vec))
         elif despejado and not sen and not vec:
             msg = f"SAT-TR · sin tormenta: {base} con cielo despejado a 30 km, sin rayos y sin cambio de humedad, viento, presión ni lluvia, y sus vecinas no caen: revisar el sensor"
-            out.append(alerta(cod, "tormenta", "T", 1, t1, x1, x0, msg))
+            out.append(dict(alerta(cod, "tormenta", "T", 1, t1, x1, x0, msg), tira=tira, ini=str(t0)))
             ev.append(dict(codigo=cod, tipo="sensor", ini=str(t0), fin=str(t1), caida=round(dT, 1)))
     return out, ev
+
+
+def catalogar(base, eventos):
+    """Guarda los eventos SAT-TR en el catálogo diario de la rama datos (tormentas/AAAA/MM/DD.json), sin repetir."""
+    import json, os
+    n = 0
+    for e in eventos:
+        d = pd.Timestamp(e["fin"])
+        f = os.path.join(base, "tormentas", f"{d:%Y}", f"{d:%m}", f"{d:%d}.json")
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        L = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else []
+        if any(x["codigo"] == e["codigo"] and x["fin"] == e["fin"] for x in L):
+            continue
+        L.append(e); n += 1
+        json.dump(L, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    return n
 
 
 def explicar_saltos(alertas, eventos):

@@ -558,6 +558,30 @@ function detalle(c, mover = true){
    ${epHtml(e0)}
    ${e.alertas.filter(a => !FALLAS.esFalla(a)).length ? `<table><tr><th>Prueba</th><th>Variable</th><th>Valor</th><th>Referencia</th><th>Detalle</th></tr>${e.alertas.filter(a => !FALLAS.esFalla(a)).map(a => `<tr><td style="color:${HEX[a.nivel]}">${PR[a.prueba] || a.prueba}</td><td>${nomVar(a.var)}</td><td>${a.valor ?? "—"}</td><td>${a.ref ?? "—"}</td><td>${esc(a.msg)}${a.detalle && a.detalle.length ? `<details><summary style="cursor:pointer;color:var(--mu)">detalle técnico</summary><small>${a.detalle.map(esc).join("<br>")}</small></details>` : ""}${botonFalsa(String(a.momento).slice(0, 10), idEma(a))}${botonOmitir(String(a.momento).slice(0, 10), idEma(a))}</td></tr>`).join("")}</table>` : `<p style="color:var(--mu)">Sin otras alertas.</p>`}
    <p style="color:var(--mu);font-size:12.5px;margin-top:10px">${e.aislada ? "Estación aislada: tiene menos de 3 vecinas comparables; la principal referencia es el modelo." : "Vecinas: " + esc(vec)}</p>`;
+  e.alertas.filter(a => a.prueba === "tormenta").forEach(a => tiraTormenta($("#det"), e, a));
+}
+/* SAT-TR: miniaturas GOES-19 (banda 13, NASA GIBS, guarda ~90 días) antes, durante y después de la caída, con la temperatura del tope a 10 km */
+function tiraTormenta(cont, e, a){
+  if (e.lat == null) return;
+  const t1 = Date.parse(String(a.momento).replace(" ", "T").slice(0, 19) + "Z"), t0 = a.ini ? Date.parse(String(a.ini).replace(" ", "T").slice(0, 19) + "Z") : t1 - 30 * 6e4;
+  const pasos = []; for (let t = Math.floor((t0 - 60 * 6e4) / 6e5) * 6e5; t <= t1 + 40 * 6e4 && pasos.length < 8; t += 12e5) pasos.push(t);
+  const tope = t => { const L = (a.tira || []).map(([x, v, r]) => [Date.parse(String(x).replace(" ", "T").slice(0, 19) + "Z"), v, r]).filter(x => x[1] != null);
+    const m = L.sort((p, q) => Math.abs(p[0] - t) - Math.abs(q[0] - t))[0]; return m && Math.abs(m[0] - t) <= 6e5 ? m : null; };
+  const D = 0.35, kmLat = 111.2, kmLon = 111.2 * Math.cos(e.lat * Math.PI / 180), PX = 150;
+  const bbox = [e.lat - D, e.lon - D, e.lat + D, e.lon + D].map(x => x.toFixed(4)).join(",");
+  const elip = r => `<ellipse cx="75" cy="75" rx="${(r / kmLon / (2 * D) * PX).toFixed(1)}" ry="${(r / kmLat / (2 * D) * PX).toFixed(1)}" fill="none" stroke="#ff3b30" stroke-width="1.6"${r > 15 ? ' stroke-dasharray="5 4"' : ""}/>`;
+  const hl = t => new Date(t - 3 * 36e5).toISOString().slice(11, 16);
+  const box = document.createElement("div");
+  box.innerHTML = `<h4 style="margin:14px 0 4px">SAT-TR · la nube sobre la estación, cada 20 min (GOES-19 infrarrojo)</h4>
+    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">${pasos.map(t => { const tp = tope(t), en = t >= t0 - 6e5 && t <= t1 + 6e5;
+      const url = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=GOES-East_ABI_Band13_Clean_Infrared&CRS=EPSG:4326&STYLES=&FORMAT=image/png&WIDTH=" + PX + "&HEIGHT=" + PX + "&BBOX=" + bbox + "&TIME=" + new Date(t).toISOString().slice(0, 19) + "Z";
+      return `<figure style="margin:0;flex:0 0 auto;text-align:center;font-size:11.5px">
+        <div style="position:relative;width:${PX}px;height:${PX}px;border-radius:6px;overflow:hidden;background:#111;outline:${en ? "2px solid var(--err,#f85149)" : "1px solid var(--bd)"}">
+          <img src="${url}" width="${PX}" height="${PX}" loading="lazy" alt="" style="display:block" onerror="this.style.opacity=.15">
+          <svg width="${PX}" height="${PX}" style="position:absolute;inset:0">${elip(10)}${elip(30)}<circle cx="75" cy="75" r="3" fill="#ff3b30" stroke="#fff"/></svg></div>
+        <figcaption>${hl(t)} local${tp ? `<br><b>${tp[1]} °C</b>${tp[2] ? ` · ⚡${tp[2]}` : ""}` : ""}${en ? "<br><span style='color:var(--err,#f85149)'>▲ caída</span>" : ""}</figcaption></figure>`; }).join("")}</div>
+    <p style="color:var(--mu);font-size:12px;margin:4px 0">Círculos de 10 y 30 km. Debajo, la temperatura más fría del tope a 10 km (más fría = nube más alta) y los rayos GLM a 30 km. Una tormenta se ve como una mancha que crece y se enfría justo antes de la caída. Imágenes: NASA GIBS (GOES-East = GOES-19, ~90 días).</p>`;
+  cont.appendChild(box);
 }
 // fallas de sensor agrupadas por episodio, con «Informar» (texto para copiar) y «Ver gráfico»
 function epHtml(e0){

@@ -443,7 +443,7 @@ def main():
     try:   # SAT-TR: caída brusca de temperatura contrastada con GOES-19 (tormenta real o sensor); baja a informativo los saltos explicados
         al_t, ev_t = SAT.tormentas(A, E, sat, V)
         alertas += al_t
-        estado["tormentas"] = dict(eventos=ev_t, saltos_explicados=SAT.explicar_saltos(alertas, ev_t))
+        estado["tormentas"] = dict(eventos=ev_t, saltos_explicados=SAT.explicar_saltos(alertas, ev_t), catalogados=SAT.catalogar(a.datos, ev_t))
     except Exception:
         estado["errores"].append(f"tormentas: {traceback.format_exc(limit=2)}")
     comp_al, comp = P.completitud(A, E)
