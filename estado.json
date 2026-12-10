@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-10T07:56:17+00:00",
+ "inicio": "2026-12-10T08:06:20+00:00",
  "errores": [],
  "estaciones": 136,
- "con_datos": 125,
- "registros": 5243,
- "desde": "2026-12-10 06:55:01",
- "hasta": "2026-12-10 07:50:00",
+ "con_datos": 122,
+ "registros": 4336,
+ "desde": "2026-12-10 07:05:01",
+ "hasta": "2026-12-10 08:00:00",
  "horas_archivadas": 2,
  "modelo": 6528,
  "wrf": "sin corridas nuevas",
@@ -17,7 +17,7 @@
   "2026120912_gfs",
   "2026121000_gfs"
  ],
- "wrf_ref": 648,
+ "wrf_ref": 756,
  "satelite": {
   "imagenes": 59,
   "ultima": "2026-12-10T06:40Z"
@@ -27,10 +27,10 @@
   "con_vecinas": 111,
   "desactivadas": 0,
   "generado": "2026-12-10T07:16:16Z",
-  "pp_archivadas": 9100,
-  "ta_archivadas": 9151,
+  "pp_archivadas": 8927,
+  "ta_archivadas": 8977,
   "desviadas": 2,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -45,13 +45,13 @@
   "umbral": 4.09
  },
  "vecina_virtual": 24,
- "consenso_quitados": 1,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
  "ob_filas": 1084,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 470,
+  "observaciones": 472,
   "fallas": 0,
   "hallazgos": 379,
   "kv": "200",
@@ -81,24 +81,6 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 6,
-   "revisar": 27,
-   "sin_dato_con_lluvia": 7,
-   "ok": 87
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 400,
-   "imerg_pasos_nuevos": 11,
-   "externas": 333
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 7,
@@ -113,12 +95,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 71,
+ "alertas": 63,
  "resumen": {
-  "bien": 77,
-  "sospechoso": 16,
+  "bien": 90,
+  "sospechoso": 3,
   "erróneo": 32,
   "sin datos": 11
  },
- "fin": "2026-12-10T08:01:01+00:00"
+ "fin": "2026-12-10T08:13:24+00:00"
 }
