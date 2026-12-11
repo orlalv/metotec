@@ -85,6 +85,26 @@
 "t": "2026-12-11T12:45:29",
 "v": "resuelto"
 },
+"o|450004|2026-12-11 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante -1.0 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-11T13:31:52",
+"v": "falsa"
+},
+"o|450004|2026-12-11 12:00|E07": {
+"msg": "ww 01 (las nubes se disuelven) pero N subió de 1 a 2",
+"t": "2026-12-11T13:31:51",
+"v": "resuelto"
+},
+"o|450004|2026-12-11 12:00|E14": {
+"msg": "ppp 0.1 hPa, pero el QFE anotado cambió -1.2 hPa en 3 horas",
+"t": "2026-12-11T13:31:20",
+"v": "resuelto"
+},
+"o|450004|2026-12-11 12:00|E16": {
+"msg": "característica a 0 (presión que sube) con QFE que bajó -1.2 hPa",
+"t": "2026-12-11T13:31:20",
+"v": "resuelto"
+},
 "o|470002|2026-12-11 12:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-11T12:27:04",
