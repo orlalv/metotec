@@ -9,6 +9,11 @@
 "t": "2026-12-11T11:30:36",
 "v": "resuelto"
 },
+"o|290004|2026-12-11 12:00|E14": {
+"msg": "ppp 1.6 hPa, pero el QFE anotado cambió -0.3 hPa en 3 horas",
+"t": "2026-12-11T12:38:12",
+"v": "resuelto"
+},
 "o|320041|2026-12-11 09:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-11T11:52:14",
@@ -28,6 +33,16 @@
 "msg": "SIN DATO TempMáxPM  y  FechaHora Local  o  TempMáxPM  (SIN DATO )  y  FechaHora Local (con Valor)",
 "t": "2026-12-11T11:52:43",
 "v": "falsa"
+},
+"o|360011|2026-12-11 06:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-11T12:41:15",
+"v": "resuelto"
+},
+"o|390006|2026-12-11 12:00|C38": {
+"msg": "St con base a 1800 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 549 m",
+"t": "2026-12-11T12:42:11",
+"v": "resuelto"
 },
 "o|400009|2026-12-11 11:00|3117": {
 "msg": "Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",
@@ -78,6 +93,11 @@
 "o|530907|2026-12-11 06:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-11T12:30:01",
+"v": "resuelto"
+},
+"o|950003|2026-12-11 00:00|E14": {
+"msg": "ppp 1.5 hPa, pero el QFE anotado cambió +0.8 hPa en 3 horas",
+"t": "2026-12-11T12:33:05",
 "v": "resuelto"
 },
 "o|950006|2026-12-11 00:00|C01": {
