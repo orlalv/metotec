@@ -113,7 +113,6 @@ jobs:
             fi
             sleep 30
           done
-          # solo cuentan las de la última hora: una ejecución «fantasma» que GitHub dejó en cola el 7-dic nunca sale de ahí y cortaba la cadena
-          n=$(gh run list -R "$GITHUB_REPOSITORY" -w qc.yml --json status,createdAt -q '[.[] | select((.status=="queued" or .status=="pending" or .status=="waiting") and ((now - (.createdAt|fromdateiso8601)) < 3600))] | length')
-          if [ "$n" != "0" ]; then echo "Ya hay una en cola."; exit 0; fi
+          # siempre se lanza la siguiente: el grupo de concurrencia (qc-vivo) impide que corran dos a la vez y deja solo la más nueva en espera.
+          # (antes se revisaba si ya había una en cola, pero GitHub a veces muestra en cola ejecuciones que nunca corren y la cadena se cortaba: 7-dic y 10-dic)
           gh workflow run qc.yml -R "$GITHUB_REPOSITORY" --ref main
