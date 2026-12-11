@@ -359,6 +359,11 @@ def main():
     Path(a.datos).mkdir(parents=True, exist_ok=True)
     E.to_json(Path(a.datos) / "estaciones.json", orient="records", force_ascii=False, indent=0)
     estado["horas_archivadas"] = archivar(D, a.datos) if len(D) else 0
+    try:   # rellena huecos del archivo con los respaldos del Worker de Cloudflare (si el control estuvo detenido)
+        import respaldo
+        estado["respaldo"] = respaldo.aplicar(a.datos, archivar)
+    except Exception:
+        estado["errores"].append(f"respaldo: {traceback.format_exc(limit=2)}")
 
     fin = D["momento"].max() if len(D) else pd.Timestamp.utcnow().tz_localize(None)
     A = leer_archivo(a.datos, fin, horas=6)

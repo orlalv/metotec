@@ -31,7 +31,8 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_FROM: ${{ secrets.RESEND_FROM }}
+          GH_DISPARO: ${{ secrets.GH_DISPARO }}
         run: |
-          python3 -c "import os,json; print(json.dumps({k: os.environ[k] for k in ['DMC_USUARIO','DMC_TOKEN','TELEGRAM_TOKEN','RESEND_API_KEY','RESEND_FROM'] if os.environ.get(k)}))" > "$RUNNER_TEMP/secretos.json"
+          python3 -c "import os,json; print(json.dumps({k: os.environ[k] for k in ['DMC_USUARIO','DMC_TOKEN','TELEGRAM_TOKEN','RESEND_API_KEY','RESEND_FROM','GH_DISPARO'] if os.environ.get(k)}))" > "$RUNNER_TEMP/secretos.json"
           npx -y wrangler@3 secret:bulk "$RUNNER_TEMP/secretos.json"
           rm -f "$RUNNER_TEMP/secretos.json"
