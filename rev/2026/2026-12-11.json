@@ -9,6 +9,16 @@
 "t": "2026-12-11T13:52:12",
 "v": "omitir"
 },
+"o|270001|2026-12-11 00:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo llovizna (-DZ en el METAR de las 23 UTC), que corresponde a W 5, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 5, W2 2",
+"t": "2026-12-11T14:34:09",
+"v": "resuelto"
+},
+"o|270001|2026-12-11 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +3.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-11T14:34:15",
+"v": "falsa"
+},
 "o|290004|2026-12-11 00:00|E14": {
 "msg": "ppp 0.6 hPa, pero el QFE anotado cambió +2.3 hPa en 3 horas",
 "t": "2026-12-11T11:31:34",
@@ -33,6 +43,11 @@
 "msg": "QNH del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-11T11:33:19",
 "v": "falsa"
+},
+"o|330007|2026-12-11 14:00|Sffkmh": {
+"msg": "viento anotado 12 kt y la estación automática marcó 7 kt: 12 km/h son 6 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 6 kt)",
+"t": "2026-12-11T14:35:00",
+"v": "resuelto"
 },
 "o|330031|2026-12-11 09:00|1828": {
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
@@ -90,6 +105,11 @@
 "t": "2026-12-11T13:35:41",
 "v": "resuelto"
 },
+"o|430004|2026-12-11 06:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-11T14:36:27",
+"v": "resuelto"
+},
 "o|450001|2026-12-11 00:00|SBQFF": {
 "msg": "QFF del observador difiere en forma constante -1.2 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-11T12:45:31",
@@ -129,6 +149,11 @@
 "msg": "característica a 0 (presión que sube) con QFE que bajó -1.2 hPa",
 "t": "2026-12-11T13:31:20",
 "v": "resuelto"
+},
+"o|450005|2026-12-11 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.8 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-11T14:41:49",
+"v": "falsa"
 },
 "o|450005|2026-12-11 11:00|1895": {
 "msg": "Visibilidad  Vertical  debe  ser  SIN DATO,  para   Cielo Cubierto  No Oscurecido ( N < 9 )",
@@ -183,6 +208,26 @@
 "o|950003|2026-12-11 00:00|E14": {
 "msg": "ppp 1.5 hPa, pero el QFE anotado cambió +0.8 hPa en 3 horas",
 "t": "2026-12-11T12:33:05",
+"v": "resuelto"
+},
+"o|950003|2026-12-11 03:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-11T14:39:19",
+"v": "resuelto"
+},
+"o|950003|2026-12-11 03:00|2045": {
+"msg": "Inconsistencia entre : Cl  ( Con nubes bajas )   y   Capa de Nubes  ( NsChshshs - Sin nubes bajas )",
+"t": "2026-12-11T14:39:20",
+"v": "resuelto"
+},
+"o|950003|2026-12-11 03:00|3019": {
+"msg": "para Cielo Cubierto (N) distinto de SIN DATO, Dirección Nubes Altas ( Dh ): debe ser 0 <= Dh <= 9",
+"t": "2026-12-11T14:39:21",
+"v": "resuelto"
+},
+"o|950003|2026-12-11 03:00|3053": {
+"msg": "para Capa de Nubes Medias (Ac,As o Ns),  Descripción de Nubosidad Media  ( Cm ) debe ser Mayor que  Cero ( 0 )",
+"t": "2026-12-11T14:39:18",
 "v": "resuelto"
 },
 "o|950006|2026-12-11 00:00|C01": {
