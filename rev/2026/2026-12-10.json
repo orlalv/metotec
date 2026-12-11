@@ -153,6 +153,16 @@
 "t": "2026-12-10T15:35:24",
 "v": "resuelto"
 },
+"o|260007|2026-12-10 21:00|E14": {
+"msg": "ppp 1 hPa, pero el QFE anotado cambió -2.0 hPa en 3 horas",
+"t": "2026-12-11T11:27:41",
+"v": "resuelto"
+},
+"o|260007|2026-12-10 21:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -2.0 hPa",
+"t": "2026-12-11T11:27:40",
+"v": "resuelto"
+},
 "o|270001|2026-12-10 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante +3.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-10T12:15:57",
@@ -278,6 +288,11 @@
 "t": "2026-12-10T15:37:56",
 "v": "resuelto"
 },
+"o|330007|2026-12-10 16:00|E20": {
+"msg": "ff 20 kt: la secuencia de las horas vecinas esperaba ~6 kt. Parece dígitos invertidos (20 en vez de 2). Debería ir: 2 kt",
+"t": "2026-12-11T11:32:41",
+"v": "resuelto"
+},
 "o|330007|2026-12-10 16:00|Sff": {
 "msg": "viento anotado 20 kt y la estación automática marcó entre 3 y 5 kt en los 15 min previos",
 "t": "2026-12-10T17:06:20",
@@ -362,6 +377,11 @@
 "msg": "QFE cambió +3.1 hPa en una hora",
 "t": "2026-12-10T14:31:11",
 "v": "omitir"
+},
+"o|340031|2026-12-10 21:00|E10": {
+"msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 19 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-11T11:34:31",
+"v": "resuelto"
 },
 "o|340116|2026-12-10 00:00|1685": {
 "msg": "SIN DATO TempMáxPM  y  FechaHora Local  o  TempMáxPM  (SIN DATO )  y  FechaHora Local (con Valor)",
@@ -556,6 +576,11 @@
 "o|520002|2026-12-10 15:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-10T15:47:29",
+"v": "resuelto"
+},
+"o|520002|2026-12-10 21:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -0.8 hPa",
+"t": "2026-12-11T11:38:30",
 "v": "resuelto"
 },
 "o|520006|2026-12-10 00:00|SBQFE": {
