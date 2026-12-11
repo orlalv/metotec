@@ -11,11 +11,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-10 16:45",
-"visto": "2026-12-10 17:08",
+"fin": "2026-12-11 03:59",
+"visto": "2026-12-11 04:36",
 "detalle": [
-"HR · rango: 346 valores fuera de rango físico [1, 100] (valor 0.0)",
-"HR · pegado: sin cambio durante 10 h (valor 0.0)"
+"HR · rango: 45 valores fuera de rango físico [1, 100] (valor 0.0)"
 ]
 },
 "400061|termohigrómetro": {
@@ -33,10 +32,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-10 14:00",
-"visto": "2026-12-10 17:08",
+"fin": "2026-12-11 03:59",
+"visto": "2026-12-11 04:36",
 "detalle": [
-"HR · rango: 181 valores fuera de rango físico [1, 100] (valor 0.0)"
+"HR · rango: 30 valores fuera de rango físico [1, 100] (valor 0.0)"
 ]
 },
 "400013|barómetro": {
@@ -52,11 +51,11 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-10 11:59",
-"visto": "2026-12-10 17:08",
+"fin": "2026-12-11 03:59",
+"visto": "2026-12-11 04:36",
 "detalle": [
-"QFF · rango: 279 valores fuera de rango físico [900, 1080] (valor 503.8)",
-"QFE · rango: 279 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.7)"
+"QFF · rango: 44 valores fuera de rango físico [900, 1080] (valor 503.9)",
+"QFE · rango: 44 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.8)"
 ]
 },
 "370036|piranómetro (radiación)": {
@@ -70,10 +69,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-10 11:59",
-"visto": "2026-12-10 17:08",
+"fin": "2026-12-11 03:59",
+"visto": "2026-12-11 04:36",
 "detalle": [
-"radiación · rango: 345 valores fuera de rango físico [0, 1600] (valor 7059.48)"
+"radiación · rango: 23 valores fuera de rango físico [0, 1600] (valor 7764.55)"
 ]
 },
 "390029|barómetro": {
@@ -89,12 +88,12 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-10 11:29",
-"visto": "2026-12-10 17:08",
+"fin": "2026-12-11 03:51",
+"visto": "2026-12-11 04:36",
 "detalle": [
-"QFF · rango: 4 valores fuera de rango físico [900, 1080] (valor 517.4)",
-"QFE · rango: 4 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.5)",
-"QFE · salto: meseta: de 11:29 a 12:41 (73 min) quedó desplazada +483.3 y volvió a 504.0; valor esperado ≈ 503.5 (valor 986.7)"
+"QFF · rango: 1 valores fuera de rango físico [900, 1080] (valor 516.9)",
+"QFE · rango: 1 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.0)",
+"QFE · salto: valor aislado: 986.5 → 503.0 → 986.5 (se aleja 483.5 y vuelve); valor esperado ≈ 986.5 (valor 503.0)"
 ]
 },
 "330162|barómetro": {
@@ -110,46 +109,29 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-10 15:15",
-"visto": "2026-12-10 17:08",
+"fin": "2026-12-11 03:55",
+"visto": "2026-12-11 04:36",
 "detalle": [
-"QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 549.8)",
-"QFE · rango: 5 valores fuera de lo habitual para la zona centro [886, 966] (valor 503.7)",
-"QFE · salto: meseta: de 15:15 a 16:27 (73 min) quedó desplazada +422.8 y volvió a 504.3; valor esperado ≈ 504.5 (valor 927.0)"
+"QFF · rango: 1 valores fuera de rango físico [900, 1080] (valor 549.4)",
+"QFE · rango: 1 valores fuera de lo habitual para la zona centro [886, 966] (valor 503.4)",
+"QFE · salto: valor aislado: 926.4 → 503.4 → 926.2 (se aleja 423.0 y vuelve); valor esperado ≈ 926.3 (valor 503.4)"
 ]
 },
-"200007|piranómetro (radiación)": {
-"codigo": "200007",
+"550001|piranómetro (radiación)": {
+"codigo": "550001",
 "sensor": "piranómetro (radiación)",
-"inicio": "2026-12-10 14:59",
+"inicio": "2026-12-11 03:59",
 "vars": [
 "Rad"
 ],
 "pruebas": [
 "rango"
 ],
-"nivel": 1,
-"fin": "2026-12-10 14:59",
-"visto": "2026-12-10 17:08",
+"nivel": 2,
+"fin": "2026-12-11 03:59",
+"visto": "2026-12-11 04:36",
 "detalle": [
-"radiación · rango: 137 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1436.9)"
-]
-},
-"260010|barómetro": {
-"codigo": "260010",
-"sensor": "barómetro",
-"inicio": "2026-12-10 12:40",
-"vars": [
-"P_est"
-],
-"pruebas": [
-"pegado"
-],
-"nivel": 1,
-"fin": "2026-12-10 15:40",
-"visto": "2026-12-10 16:09",
-"detalle": [
-"QFE · pegado: sin cambio durante 3 h (valor 840.0)"
+"radiación · rango: 45 valores fuera de rango físico [0, 1600] (valor -0.8)"
 ]
 }
 }

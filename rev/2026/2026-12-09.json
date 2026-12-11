@@ -294,10 +294,20 @@
 "t": "2026-12-09T15:42:13",
 "v": "resuelto"
 },
+"o|410007|2026-12-09 03:00|E11": {
+"msg": "W1 8 (precipitación o tormenta en el período de 3 h) sin ningún ww ni METAR horario que lo respalde",
+"t": "2026-12-10T17:25:01",
+"v": "falsa"
+},
 "o|410932|2026-12-09 15:00|C10": {
 "msg": "chubasco (ww 80) sin nubes que lo den: CL 7 y ninguna capa de Cu, TCu, Cb ni Sc",
 "t": "2026-12-10T14:49:27",
 "v": "resuelto"
+},
+"o|430003|2026-12-09 03:00|E11": {
+"msg": "W1 6 (precipitación o tormenta en el período de 3 h) sin ningún ww ni METAR horario que lo respalde",
+"t": "2026-12-10T17:30:00",
+"v": "falsa"
 },
 "o|430004|2026-12-09 06:00|1828": {
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
@@ -332,6 +342,11 @@
 "o|430009|2026-12-09 19:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-10T15:56:55",
+"v": "resuelto"
+},
+"o|430009|2026-12-09 19:00|C41H": {
+"msg": "HR 58 %: con Ts 17.1 °C y Td 10.2 °C corresponde 64 %. Si la HR es correcta, el Td sería 8.8 °C; si el Td es correcto, debería ir HR 64 %",
+"t": "2026-12-10T19:38:55",
 "v": "resuelto"
 },
 "o|450001|2026-12-09 11:00|1676": {
@@ -414,9 +429,19 @@
 "t": "2026-12-10T15:45:51",
 "v": "resuelto"
 },
+"o|470002|2026-12-09 18:00|C41H": {
+"msg": "HR 92 %: con Ts 15 °C y Td 13 °C corresponde 88 %. Si la HR es correcta, el Td sería 13.7 °C; si el Td es correcto, debería ir HR 88 %",
+"t": "2026-12-10T19:40:52",
+"v": "falsa"
+},
 "o|470002|2026-12-09 21:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-10T15:45:48",
+"v": "resuelto"
+},
+"o|470002|2026-12-09 21:00|C41H": {
+"msg": "HR 91 %: con Ts 14.2 °C y Td 13.4 °C corresponde 95 %. Si la HR es correcta, el Td sería 12.8 °C; si el Td es correcto, debería ir HR 95 %",
+"t": "2026-12-10T19:37:20",
 "v": "resuelto"
 },
 "o|510005|2026-12-09 19:00|C32": {
@@ -487,6 +512,11 @@
 "o|530907|2026-12-09 18:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-10T13:09:59",
+"v": "resuelto"
+},
+"o|530907|2026-12-09 18:00|C41H": {
+"msg": "HR 83 %: con Ts 13.8 °C y Td 10.4 °C corresponde 80 %. Si la HR es correcta, el Td sería 11.0 °C; si el Td es correcto, debería ir HR 80 %",
+"t": "2026-12-10T19:39:40",
 "v": "resuelto"
 },
 "o|550001|2026-12-09 06:00|1828": {
