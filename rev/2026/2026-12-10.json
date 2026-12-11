@@ -423,6 +423,16 @@
 "t": "2026-12-11T11:55:44",
 "v": "resuelto"
 },
+"o|370033|2026-12-10 21:00|1955": {
+"msg": "ALERTA : Rango de Altura (hshshs) de Nubes Medias As, Ac :  2000 metros <= hshshs <= 5500 metros",
+"t": "2026-12-11T12:15:29",
+"v": "resuelto"
+},
+"o|370033|2026-12-10 22:00|1955": {
+"msg": "ALERTA : Rango de Altura (hshshs) de Nubes Medias As, Ac :  2000 metros <= hshshs <= 5500 metros",
+"t": "2026-12-11T12:15:10",
+"v": "resuelto"
+},
 "o|380029|2026-12-10 01:00|E21": {
 "msg": "la nubosidad pasó de N 6 a N 0 en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas",
 "t": "2026-12-10T14:36:49",
@@ -432,6 +442,11 @@
 "msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
 "t": "2026-12-10T13:00:16",
 "v": "resuelto"
+},
+"o|390006|2026-12-10 18:00|3009": {
+"msg": "Cielo Cubierto de Nubes Bajas (Nh = 8  y  Cl > 0),  Revisar Nube Media debe ser Cm = SIN DATO",
+"t": "2026-12-11T12:16:28",
+"v": "falsa"
 },
 "o|410005|2026-12-10 03:00|E10": {
 "msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 01 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
@@ -466,6 +481,11 @@
 "o|430004|2026-12-10 12:00|C02": {
 "msg": "el METAR informa BR (neblina) con visibilidad de 10000 m: la neblina se informa hasta 5000 m",
 "t": "2026-12-10T12:30:10",
+"v": "resuelto"
+},
+"o|430009|2026-12-10 21:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-11T12:18:50",
 "v": "resuelto"
 },
 "o|450001|2026-12-10 00:00|SBQFF": {
