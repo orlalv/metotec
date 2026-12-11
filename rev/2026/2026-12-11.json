@@ -64,6 +64,11 @@
 "t": "2026-12-11T11:52:43",
 "v": "falsa"
 },
+"o|340116|2026-12-11 12:00|1681": {
+"msg": "SIN DATO TempMínAM  y  FechaHora Local  o  TempMínAM  (SIN DATO )  y  FechaHora Local (con Valor)",
+"t": "2026-12-11T14:49:41",
+"v": "omitir"
+},
 "o|360011|2026-12-11 06:00|1828": {
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
 "t": "2026-12-11T12:41:15",
@@ -155,6 +160,16 @@
 "t": "2026-12-11T14:41:49",
 "v": "falsa"
 },
+"o|450005|2026-12-11 11:00|1707": {
+"msg": "Cielo Despejado (N = 0), Grupo de Nubes  NsChshshs deben ser SIN DATO",
+"t": "2026-12-11T14:43:16",
+"v": "resuelto"
+},
+"o|450005|2026-12-11 11:00|1708": {
+"msg": "Grupo de Nubes NsChshshs deben ser SIN DATO para Cielo Despejado (N = 0)",
+"t": "2026-12-11T14:43:17",
+"v": "resuelto"
+},
 "o|450005|2026-12-11 11:00|1895": {
 "msg": "Visibilidad  Vertical  debe  ser  SIN DATO,  para   Cielo Cubierto  No Oscurecido ( N < 9 )",
 "t": "2026-12-11T14:32:33",
@@ -163,6 +178,11 @@
 "o|450005|2026-12-11 11:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-11T13:38:38",
+"v": "resuelto"
+},
+"o|450005|2026-12-11 12:00|E07": {
+"msg": "ww 01 (las nubes se disuelven) pero N subió de 0 a 1",
+"t": "2026-12-11T14:44:00",
 "v": "resuelto"
 },
 "o|450005|2026-12-11 12:00|E14": {

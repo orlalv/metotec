@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-11T14:36:19+00:00",
+ "inicio": "2026-12-11T14:46:19+00:00",
  "errores": [],
  "estaciones": 132,
- "con_datos": 125,
- "registros": 4695,
- "desde": "2026-12-11 13:35:01",
- "hasta": "2026-12-11 14:30:00",
+ "con_datos": 120,
+ "registros": 4682,
+ "desde": "2026-12-11 13:46:00",
+ "hasta": "2026-12-11 14:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6336,
  "wrf": "sin corridas nuevas",
@@ -26,7 +26,7 @@
  "wrf_ref": 648,
  "satelite": {
   "imagenes": 64,
-  "ultima": "2026-12-11T14:20Z"
+  "ultima": "2026-12-11T14:30Z"
  },
  "externas": {
   "estaciones": 282,
@@ -54,20 +54,6 @@
  "tormentas": {
   "eventos": [
    {
-    "codigo": "310024",
-    "tipo": "real",
-    "ini": "2026-12-11 11:34:00",
-    "fin": "2026-12-11 11:53:00",
-    "caida": 4.1,
-    "tope": -32.5,
-    "enfria": 10.7,
-    "rayos": 0,
-    "senales": [
-     "HR +34 %",
-     "presión +1.0 hPa"
-    ]
-   },
-   {
     "codigo": "340093",
     "tipo": "dudoso",
     "ini": "2026-12-11 13:07:00",
@@ -87,7 +73,7 @@
  "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1476,
+ "ob_filas": 1494,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 498,
@@ -140,12 +126,12 @@
  },
  "marcas_archivadas": 1,
  "kv": "200",
- "alertas": 72,
+ "alertas": 69,
  "resumen": {
-  "bien": 78,
-  "sospechoso": 12,
-  "erróneo": 37,
+  "bien": 79,
+  "sospechoso": 10,
+  "erróneo": 38,
   "sin datos": 5
  },
- "fin": "2026-12-11T14:42:45+00:00"
+ "fin": "2026-12-11T14:51:52+00:00"
 }
