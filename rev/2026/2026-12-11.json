@@ -45,6 +45,41 @@
 "t": "2026-12-11T11:14:55",
 "v": "resuelto"
 },
+"o|450001|2026-12-11 00:00|SBQFF": {
+"msg": "QFF del observador difiere en forma constante -1.3 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-11T12:22:42",
+"v": "falsa"
+},
+"o|450001|2026-12-11 09:00|1676": {
+"msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
+"t": "2026-12-11T12:22:19",
+"v": "resuelto"
+},
+"o|450001|2026-12-11 11:00|1676": {
+"msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
+"t": "2026-12-11T12:22:41",
+"v": "resuelto"
+},
+"o|470002|2026-12-11 12:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-11T12:27:04",
+"v": "resuelto"
+},
+"o|520006|2026-12-11 04:00|C38": {
+"msg": "St con base a 1800 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 549 m",
+"t": "2026-12-11T12:28:59",
+"v": "resuelto"
+},
+"o|530005|2026-12-11 12:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió +0.8 hPa en 3 horas",
+"t": "2026-12-11T12:31:00",
+"v": "resuelto"
+},
+"o|530907|2026-12-11 06:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-11T12:30:01",
+"v": "resuelto"
+},
 "o|950006|2026-12-11 00:00|C01": {
 "msg": "niebla en la estación (ww 44) con visibilidad de 4000 m: la niebla exige menos de 1000 m",
 "t": "2026-12-11T11:45:03",
