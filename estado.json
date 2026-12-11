@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-11T10:46:37+00:00",
+ "inicio": "2026-12-11T11:06:05+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 119,
- "registros": 4651,
- "desde": "2026-12-11 09:46:00",
- "hasta": "2026-12-11 10:40:00",
+ "con_datos": 122,
+ "registros": 5368,
+ "desde": "2026-12-11 10:06:00",
+ "hasta": "2026-12-11 11:00:01",
  "horas_archivadas": 2,
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -27,10 +27,10 @@
   "con_vecinas": 108,
   "desactivadas": 0,
   "generado": "2026-12-11T10:16:09Z",
-  "pp_archivadas": 8895,
-  "ta_archivadas": 8946,
+  "pp_archivadas": 8719,
+  "ta_archivadas": 8769,
   "desviadas": 2,
-  "kv_desvio": "sin cambios"
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -38,37 +38,29 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-11 10:00:00",
-  "obs": 19.9,
-  "fantasma": 20.0,
-  "dif": -0.1,
+  "momento": "2026-12-11 11:00:00",
+  "obs": 20.0,
+  "fantasma": 19.9,
+  "dif": 0.1,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
  "tormentas": {
-  "eventos": [
-   {
-    "codigo": "210901",
-    "tipo": "sensor",
-    "ini": "2026-12-11 07:48:00",
-    "fin": "2026-12-11 08:10:00",
-    "caida": 4.9
-   }
-  ],
+  "eventos": [],
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 989,
+ "ob_filas": 997,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 447,
+  "observaciones": 467,
   "fallas": 0,
-  "hallazgos": 335,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "hallazgos": 334,
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-10",
@@ -76,7 +68,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 33,
+  "hallazgos": 35,
   "kv": "200"
  },
  "historial": {
@@ -114,12 +106,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 82,
+ "alertas": 100,
  "resumen": {
-  "bien": 82,
-  "sospechoso": 5,
+  "bien": 76,
+  "sospechoso": 11,
   "erróneo": 38,
   "sin datos": 5
  },
- "fin": "2026-12-11T10:55:46+00:00"
+ "fin": "2026-12-11T11:12:57+00:00"
 }
