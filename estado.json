@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-11T15:56:16+00:00",
+ "inicio": "2026-12-11T16:16:24+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 125,
- "registros": 5193,
- "desde": "2026-12-11 14:56:00",
- "hasta": "2026-12-11 15:50:00",
+ "con_datos": 123,
+ "registros": 4738,
+ "desde": "2026-12-11 15:16:00",
+ "hasta": "2026-12-11 16:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -26,16 +26,16 @@
  "wrf_ref": 648,
  "satelite": {
   "imagenes": 64,
-  "ultima": "2026-12-11T15:40Z"
+  "ultima": "2026-12-11T16:00Z"
  },
  "externas": {
   "estaciones": 284,
   "con_vecinas": 110,
   "desactivadas": 0,
-  "generado": "2026-12-11T15:16:03Z",
-  "pp_archivadas": 9214,
-  "ta_archivadas": 9267,
-  "desviadas": 2,
+  "generado": "2026-12-11T16:16:04Z",
+  "pp_archivadas": 9233,
+  "ta_archivadas": 9286,
+  "desviadas": 0,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -44,41 +44,27 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-11 15:00:00",
-  "obs": 21.2,
-  "fantasma": 22.1,
-  "dif": -0.9,
+  "momento": "2026-12-11 16:00:00",
+  "obs": 21.6,
+  "fantasma": 22.7,
+  "dif": -1.1,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
  "tormentas": {
-  "eventos": [
-   {
-    "codigo": "340093",
-    "tipo": "dudoso",
-    "ini": "2026-12-11 13:07:00",
-    "fin": "2026-12-11 13:30:00",
-    "caida": 4.2,
-    "tope": -34.8,
-    "enfria": 11.5,
-    "rayos": 0,
-    "senales": [
-     "HR +30 %"
-    ]
-   }
-  ],
+  "eventos": [],
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 3,
+ "consenso_quitados": 4,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1625,
+ "ob_filas": 1628,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 500,
+  "observaciones": 507,
   "fallas": 0,
-  "hallazgos": 300,
+  "hallazgos": 293,
   "kv": "200",
   "completitud": "200"
  },
@@ -106,24 +92,6 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 6,
-   "revisar": 27,
-   "sin_dato_con_lluvia": 7,
-   "ok": 87
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 425,
-   "imerg_pasos_nuevos": 12,
-   "externas": 340
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
@@ -138,12 +106,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 85,
+ "alertas": 88,
  "resumen": {
-  "bien": 79,
-  "sospechoso": 12,
+  "bien": 84,
+  "sospechoso": 7,
   "erróneo": 36,
   "sin datos": 3
  },
- "fin": "2026-12-11T16:05:27+00:00"
+ "fin": "2026-12-11T16:23:33+00:00"
 }
