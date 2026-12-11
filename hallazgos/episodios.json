@@ -12,7 +12,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-11 15:30",
-"visto": "2026-12-11 15:46",
+"visto": "2026-12-11 15:58",
 "detalle": [
 "HR · rango: 391 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
@@ -33,10 +33,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-11 15:30",
-"visto": "2026-12-11 15:46",
+"fin": "2026-12-11 15:45",
+"visto": "2026-12-11 15:58",
 "detalle": [
-"HR · rango: 376 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 391 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -54,10 +54,10 @@
 ],
 "nivel": 2,
 "fin": "2026-12-11 12:00",
-"visto": "2026-12-11 15:46",
+"visto": "2026-12-11 15:58",
 "detalle": [
-"QFF · rango: 370 valores fuera de rango físico [900, 1080] (valor 504.0)",
-"QFE · rango: 370 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.8)"
+"QFF · rango: 400 valores fuera de rango físico [900, 1080] (valor 504.0)",
+"QFE · rango: 400 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.8)"
 ]
 },
 "370036|piranómetro (radiación)": {
@@ -72,9 +72,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-11 09:59",
-"visto": "2026-12-11 15:46",
+"visto": "2026-12-11 15:58",
 "detalle": [
-"radiación · rango: 384 valores fuera de rango físico [0, 1600] (valor 9144.97)"
+"radiación · rango: 399 valores fuera de rango físico [0, 1600] (valor 9144.97)"
 ]
 },
 "390029|barómetro": {
@@ -91,7 +91,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-11 10:02",
-"visto": "2026-12-11 15:46",
+"visto": "2026-12-11 15:58",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.3)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.2)",
@@ -112,7 +112,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-11 13:48",
-"visto": "2026-12-11 15:46",
+"visto": "2026-12-11 15:58",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 549.6)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona centro [886, 966] (valor 503.6)",
@@ -131,9 +131,26 @@
 ],
 "nivel": 1,
 "fin": "2026-12-11 14:59",
-"visto": "2026-12-11 15:46",
+"visto": "2026-12-11 15:58",
 "detalle": [
-"radiación · rango: 60 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1442.1)"
+"radiación · rango: 75 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1442.1)"
+]
+},
+"260010|barómetro": {
+"codigo": "260010",
+"sensor": "barómetro",
+"inicio": "2026-12-11 12:40",
+"vars": [
+"P_est"
+],
+"pruebas": [
+"pegado"
+],
+"nivel": 1,
+"fin": "2026-12-11 15:40",
+"visto": "2026-12-11 15:58",
+"detalle": [
+"QFE · pegado: sin cambio durante 3 h (valor 840.0)"
 ]
 }
 }
