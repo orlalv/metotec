@@ -24,6 +24,11 @@
 "t": "2026-12-11T11:33:19",
 "v": "falsa"
 },
+"o|330031|2026-12-11 09:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-11T13:41:30",
+"v": "resuelto"
+},
 "o|340031|2026-12-11 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante +0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-11T11:34:40",
@@ -60,9 +65,19 @@
 "t": "2026-12-11T11:14:55",
 "v": "resuelto"
 },
+"o|410005|2026-12-11 12:00|E07": {
+"msg": "ww 01 (las nubes se disuelven) pero N subió de 0 a 2",
+"t": "2026-12-11T13:40:25",
+"v": "resuelto"
+},
 "o|410007|2026-12-11 12:00|1762": {
 "msg": "ALERTA :  Tendencia Barométrica  =  4 (estacionaria)   y   Valor Mayor  a  0.2 hPa",
 "t": "2026-12-11T12:43:30",
+"v": "resuelto"
+},
+"o|410007|2026-12-11 12:00|E14": {
+"msg": "ppp 2 hPa, pero el QFE anotado cambió -0.3 hPa en 3 horas",
+"t": "2026-12-11T13:35:41",
 "v": "resuelto"
 },
 "o|450001|2026-12-11 00:00|SBQFF": {
@@ -105,6 +120,26 @@
 "t": "2026-12-11T13:31:20",
 "v": "resuelto"
 },
+"o|450005|2026-12-11 11:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-11T13:38:38",
+"v": "resuelto"
+},
+"o|450005|2026-12-11 12:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió +1.9 hPa en 3 horas",
+"t": "2026-12-11T13:37:28",
+"v": "resuelto"
+},
+"o|460002|2026-12-11 12:00|E14": {
+"msg": "ppp 1 hPa, pero el QFE anotado cambió -2.5 hPa en 3 horas",
+"t": "2026-12-11T13:34:39",
+"v": "resuelto"
+},
+"o|460002|2026-12-11 12:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -2.5 hPa",
+"t": "2026-12-11T13:34:39",
+"v": "resuelto"
+},
 "o|470002|2026-12-11 12:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-11T12:27:04",
@@ -123,6 +158,11 @@
 "o|530907|2026-12-11 06:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-11T12:30:01",
+"v": "resuelto"
+},
+"o|550001|2026-12-11 12:00|E14": {
+"msg": "ppp 0.5 hPa, pero el QFE anotado cambió +2.2 hPa en 3 horas",
+"t": "2026-12-11T13:33:46",
 "v": "resuelto"
 },
 "o|950003|2026-12-11 00:00|E14": {
