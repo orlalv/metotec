@@ -488,6 +488,11 @@
 "t": "2026-12-10T17:23:50",
 "v": "falsa"
 },
+"o|430001|2026-12-10 17:00|STs": {
+"msg": "Ts anotado 14.2 °C y la estación automática marcó 15.8 °C de 16:45 a 17:00 (diferencia 1.6 °C); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-11T15:06:10",
+"v": "resuelto"
+},
 "o|430004|2026-12-10 06:00|1828": {
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
 "t": "2026-12-10T15:58:47",
@@ -501,6 +506,11 @@
 "o|430009|2026-12-10 21:00|2112": {
 "msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
 "t": "2026-12-11T12:18:50",
+"v": "resuelto"
+},
+"o|430009|2026-12-10 21:00|C41H": {
+"msg": "HR 71 %: con Ts 15.9 °C y Td 11.7 °C corresponde 76 %. Si la HR es correcta, el Td sería 10.6 °C; si el Td es correcto, debería ir HR 76 %",
+"t": "2026-12-11T15:04:20",
 "v": "resuelto"
 },
 "o|450001|2026-12-10 00:00|SBQFF": {
