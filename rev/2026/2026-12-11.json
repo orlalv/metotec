@@ -60,9 +60,14 @@
 "t": "2026-12-11T11:14:55",
 "v": "resuelto"
 },
+"o|410007|2026-12-11 12:00|1762": {
+"msg": "ALERTA :  Tendencia Barométrica  =  4 (estacionaria)   y   Valor Mayor  a  0.2 hPa",
+"t": "2026-12-11T12:43:30",
+"v": "resuelto"
+},
 "o|450001|2026-12-11 00:00|SBQFF": {
-"msg": "QFF del observador difiere en forma constante -1.3 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
-"t": "2026-12-11T12:22:42",
+"msg": "QFF del observador difiere en forma constante -1.2 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-11T12:45:31",
 "v": "falsa"
 },
 "o|450001|2026-12-11 09:00|1676": {
@@ -73,6 +78,11 @@
 "o|450001|2026-12-11 11:00|1676": {
 "msg": "para Temperatura Seco =  Temperatura Rocío,  Humedad Relativa debe ser 100%",
 "t": "2026-12-11T12:22:41",
+"v": "resuelto"
+},
+"o|450001|2026-12-11 12:00|C02": {
+"msg": "el METAR informa BR (neblina) con visibilidad de 9000 m: la neblina se informa hasta 5000 m",
+"t": "2026-12-11T12:45:29",
 "v": "resuelto"
 },
 "o|470002|2026-12-11 12:00|2112": {
