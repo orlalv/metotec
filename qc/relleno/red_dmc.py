@@ -51,6 +51,18 @@ def armar(datos, salida, desde=2020):
             for i, dias in json.load(gzip.open(f)).items():
                 if i in ag:
                     out[largo].setdefault(y, {})[i] = dias
+    # reanálisis en el punto de cada estación objetivo (pseudo-estación RA-<cod>; el motor solo la usa para su propia estación)
+    for f in sorted((datos / "relleno" / "reanalisis").glob("*.json")) if (datos / "relleno" / "reanalisis").exists() else []:
+        c = f.stem
+        if c not in objetivos:
+            continue
+        ra = json.loads(f.read_text()); i = "RA-" + c
+        coord[i] = dict(coord[c], id=i, nombre="Reanálisis " + ra["fuente"] + " en " + c, red="REANALISIS")
+        for corto, largo in VAR.items():
+            for d, x in ra["tmax" if corto == "tx" else "tmin"].items():
+                y = int(d[:4])
+                if y >= desde:
+                    out[largo].setdefault(y, {}).setdefault(i, {})[d] = [x, 100.0]
     for largo, años in out.items():
         (salida / largo).mkdir(parents=True, exist_ok=True)
         for y, est in años.items():
