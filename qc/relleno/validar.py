@@ -9,10 +9,12 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/..")
 from relleno.motor import Red, RANGO
 
 
-def validar(red, n=300, semilla=1, **kw):
+def validar(red, n=300, semilla=1, objetivos=None, **kw):
     rng = np.random.default_rng(semilla); filas = []
     for v in RANGO:
         for s, ident in enumerate(red.ids):
+            if objetivos is not None and ident not in objetivos:
+                continue
             ok = np.where(~np.isnan(red.X[v][s]))[0]
             nb = red.vecinas(v, s)
             f = dict(id=ident, nombre=red.meta[ident]["nombre"], red=red.meta[ident]["red"], variable=v, dias_con_dato=len(ok),
@@ -38,6 +40,8 @@ if __name__ == "__main__":
     desde = sys.argv[4] if len(sys.argv) > 4 else "2020-01-01"
     n = int(sys.argv[5]) if len(sys.argv) > 5 else 300
     red = Red(carpeta, coord, desde=desde, hasta=None)
-    df = validar(red, n=n)
+    import json
+    obj = set(json.load(open(sys.argv[6]))) if len(sys.argv) > 6 else None
+    df = validar(red, n=n, objetivos=obj)
     df.to_csv(salida, index=False)
     print(len(df), "filas;", df["mae"].notna().sum(), "con validación")
