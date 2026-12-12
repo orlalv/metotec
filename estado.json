@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T09:55:55+00:00",
+ "inicio": "2026-12-12T10:06:07+00:00",
  "errores": [],
  "estaciones": 65,
- "con_datos": 57,
- "registros": 2322,
- "desde": "2026-12-12 08:56:00",
- "hasta": "2026-12-12 09:45:01",
+ "con_datos": 55,
+ "registros": 2013,
+ "desde": "2026-12-12 09:06:00",
+ "hasta": "2026-12-12 10:00:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 1
  },
  "modelo": 3120,
  "wrf": "sin corridas nuevas",
@@ -22,18 +22,18 @@
   "2026121112_gfs",
   "2026121200_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2026-12-12T09:40Z"
+  "ultima": "2026-12-12T09:50Z"
  },
  "externas": {
   "estaciones": 289,
   "con_vecinas": 49,
   "desactivadas": 0,
   "generado": "2026-12-12T09:24:07Z",
-  "pp_archivadas": 5702,
-  "ta_archivadas": 5747,
+  "pp_archivadas": 5594,
+  "ta_archivadas": 5638,
   "desviadas": 1,
   "kv_desvio": "200"
  },
@@ -43,10 +43,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-12 09:00:00",
-  "obs": 21.7,
-  "fantasma": 19.9,
-  "dif": 1.8,
+  "momento": "2026-12-12 10:00:00",
+  "obs": 21.8,
+  "fantasma": 19.8,
+  "dif": 2.0,
   "umbral": 4.09
  },
  "vecina_virtual": 12,
@@ -61,7 +61,7 @@
  "ob_filas": 629,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 405,
+  "observaciones": 416,
   "fallas": 0,
   "hallazgos": 347,
   "kv": "200",
@@ -84,10 +84,34 @@
   "2026-12-11": "200",
   "2026-12-12": "200"
  },
- "boletin": "fuera de horario",
+ "boletin": {
+  "dia": "2026-12-12",
+  "estaciones": 26,
+  "hallazgos": 9,
+  "cambios": 0,
+  "kv": "200"
+ },
  "productos": {
   "extremas": "200",
   "lluvia_obs": "sin cambios"
+ },
+ "pluviometros": {
+  "resumen": {
+   "sospecha_obstruccion": 3,
+   "revisar": 10,
+   "sin_dato_con_lluvia": 6,
+   "ok": 41
+  },
+  "fuentes": {
+   "vecinas": true,
+   "modelo": true,
+   "satelite": true,
+   "imerg": true,
+   "satelite_horas": 444,
+   "imerg_pasos_nuevos": 12,
+   "externas": 343
+  },
+  "kv": "200"
  },
  "reputacion": {
   "resumen": {
@@ -105,10 +129,10 @@
  "kv": "200",
  "alertas": 34,
  "resumen": {
-  "bien": 46,
-  "sospechoso": 1,
-  "erróneo": 11,
-  "sin datos": 7
+  "bien": 45,
+  "sospechoso": 2,
+  "erróneo": 10,
+  "sin datos": 8
  },
- "fin": "2026-12-12T09:59:33+00:00"
+ "fin": "2026-12-12T10:09:58+00:00"
 }
