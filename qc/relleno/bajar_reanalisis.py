@@ -14,14 +14,17 @@ URL = "https://archive-api.open-meteo.com/v1/archive"
 
 
 def pedir(lat, lon, d0, d1, modelo):
-    for i in range(5):
-        r = requests.get(URL, params=dict(latitude=lat, longitude=lon, start_date=d0, end_date=d1, models=modelo,
-                                          daily="temperature_2m_max,temperature_2m_min", timezone="America/Santiago"), timeout=120)
-        if r.status_code == 429:
+    for i in range(6):
+        try:
+            r = requests.get(URL, params=dict(latitude=lat, longitude=lon, start_date=d0, end_date=d1, models=modelo,
+                                          daily="temperature_2m_max,temperature_2m_min", timezone="America/Santiago"), timeout=180)
+        except requests.RequestException:
+            time.sleep(30); continue
+        if r.status_code in (429, 500, 502, 503, 504):
             time.sleep(60); continue
         r.raise_for_status()
         return r.json()["daily"]
-    raise RuntimeError("Open-Meteo sin respuesta")
+    return None
 
 
 def main(datos, desde="2020-01-01"):
@@ -33,9 +36,13 @@ def main(datos, desde="2020-01-01"):
     cods = sorted({p.name for v in ("tx", "tn") for p in (datos / "series" / v).iterdir()} & set(coord))
     hasta = str(datetime.date.today() - datetime.timedelta(days=6))
     for c in cods:
+        if (sal / f"{c}.json").exists():
+            continue
         e = coord[c]; out = None
         for modelo in ("era5_land", "era5"):
             d = pedir(e["lat"], e["lon"], desde, hasta, modelo)
+            if d is None:
+                continue
             n = sum(x is not None for x in d["temperature_2m_max"])
             if n > 0.9 * len(d["time"]):
                 out = dict(fuente=modelo, lat=e["lat"], lon=e["lon"],
