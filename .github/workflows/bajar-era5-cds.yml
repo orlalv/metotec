@@ -1,0 +1,43 @@
+# ERA5-Land (Copernicus CDS) en las estaciones DMC del relleno. Reanudable: cada corrida sigue con los meses que faltan.
+name: Bajar ERA5-Land Copernicus
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Primer mes (AAAA-MM)"
+        default: "2020-01"
+  push:
+    branches: [relleno-series]
+    paths: [qc/relleno/bajar_era5_cds.py, .github/workflows/bajar-era5-cds.yml]
+permissions:
+  contents: write
+concurrency:
+  group: era5-cds
+  cancel-in-progress: false
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "cdsapi>=0.7.4" xarray netCDF4 numpy
+      - name: Rama de datos
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+          cd datos && git sparse-checkout set --no-cone /series /agromet/estaciones_dmc_servicio.json /estaciones.json /relleno
+      - name: Descargar
+        run: timeout 19800 python qc/relleno/bajar_era5_cds.py datos ${{ inputs.desde || '2020-01' }}
+      - name: Guardar
+        if: always()
+        run: |
+          cd datos
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add relleno
+          git commit -q -m "relleno: ERA5-Land Copernicus $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin datos && git push -q origin datos && exit 0; sleep 10; done
+          exit 1
