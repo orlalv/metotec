@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T18:56:07+00:00",
+ "inicio": "2026-12-12T19:06:20+00:00",
  "errores": [],
  "estaciones": 132,
- "con_datos": 125,
- "registros": 5188,
- "desde": "2026-12-12 17:56:00",
- "hasta": "2026-12-12 18:50:00",
- "horas_archivadas": 2,
+ "con_datos": 123,
+ "registros": 4153,
+ "desde": "2026-12-12 18:05:01",
+ "hasta": "2026-12-12 18:55:00",
+ "horas_archivadas": 1,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 1
  },
  "modelo": 6336,
  "wrf": "sin corridas nuevas",
@@ -36,7 +36,7 @@
   "pp_archivadas": 9345,
   "ta_archivadas": 9381,
   "desviadas": 2,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -46,28 +46,13 @@
  "fantasma": {
   "momento": "2026-12-12 18:00:00",
   "obs": 23.6,
-  "fantasma": 24.2,
-  "dif": -0.6,
+  "fantasma": 24.3,
+  "dif": -0.7,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
  "tormentas": {
   "eventos": [
-   {
-    "codigo": "330112",
-    "tipo": "real",
-    "ini": "2026-12-12 15:51:00",
-    "fin": "2026-12-12 16:18:00",
-    "caida": 4.7,
-    "tope": -32.3,
-    "enfria": 8.2,
-    "rayos": 29,
-    "senales": [
-     "HR +33 %",
-     "presión +1.5 hPa",
-     "1.5 mm de agua"
-    ]
-   },
    {
     "codigo": "370033",
     "tipo": "real",
@@ -144,15 +129,15 @@
    {
     "codigo": "400058",
     "tipo": "real",
-    "ini": "2026-12-12 15:52:00",
-    "fin": "2026-12-12 16:22:00",
-    "caida": 7.6,
+    "ini": "2026-12-12 16:03:00",
+    "fin": "2026-12-12 16:23:00",
+    "caida": 7.4,
     "tope": -45.5,
     "enfria": 27.2,
     "rayos": 66,
     "senales": [
-     "HR +32 %",
-     "presión +1.8 hPa",
+     "HR +31 %",
+     "presión +1.7 hPa",
      "5.3 mm de agua"
     ]
    },
@@ -231,9 +216,9 @@
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 4
+  "catalogados": 1
  },
- "consenso_quitados": 15,
+ "consenso_quitados": 11,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
  "ob_filas": 1353,
@@ -241,9 +226,9 @@
   "estaciones": 63,
   "observaciones": 488,
   "fallas": 0,
-  "hallazgos": 423,
+  "hallazgos": 422,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-11",
@@ -265,7 +250,7 @@
  "boletin": "fuera de horario",
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "200"
+  "lluvia_obs": "sin cambios"
  },
  "reputacion": {
   "resumen": {
@@ -281,12 +266,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 136,
+ "alertas": 131,
  "resumen": {
-  "bien": 59,
-  "sospechoso": 53,
-  "erróneo": 15,
+  "bien": 61,
+  "sospechoso": 50,
+  "erróneo": 16,
   "sin datos": 5
  },
- "fin": "2026-12-12T19:03:08+00:00"
+ "fin": "2026-12-12T19:12:28+00:00"
 }
