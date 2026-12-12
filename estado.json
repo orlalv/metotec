@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T03:56:09+00:00",
+ "inicio": "2026-12-12T04:16:28+00:00",
  "errores": [],
  "estaciones": 131,
- "con_datos": 58,
- "registros": 2310,
- "desde": "2026-12-12 02:56:00",
- "hasta": "2026-12-12 03:45:01",
+ "con_datos": 56,
+ "registros": 2097,
+ "desde": "2026-12-12 03:16:00",
+ "hasta": "2026-12-12 04:08:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 1
  },
  "modelo": 6288,
  "wrf": "sin corridas nuevas",
@@ -24,17 +24,17 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 62,
-  "ultima": "2026-12-12T03:40Z"
+  "ultima": "2026-12-12T04:00Z"
  },
  "externas": {
   "estaciones": 289,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-12-12T03:15:45Z",
-  "pp_archivadas": 9350,
-  "ta_archivadas": 9400,
+  "generado": "2026-12-12T04:15:59Z",
+  "pp_archivadas": 9178,
+  "ta_archivadas": 9227,
   "desviadas": 1,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -42,10 +42,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-12 03:00:00",
+  "momento": "2026-12-12 04:00:00",
   "obs": 21.6,
-  "fantasma": 20.8,
-  "dif": 0.8,
+  "fantasma": 20.5,
+  "dif": 1.1,
   "umbral": 4.09
  },
  "vecina_virtual": 12,
@@ -57,10 +57,10 @@
  "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2528,
+ "ob_filas": 2530,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 473,
+  "observaciones": 447,
   "fallas": 0,
   "hallazgos": 345,
   "kv": "200",
@@ -88,24 +88,6 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 6,
-   "revisar": 27,
-   "sin_dato_con_lluvia": 9,
-   "ok": 86
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 438,
-   "imerg_pasos_nuevos": 11,
-   "externas": 343
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
@@ -120,12 +102,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 61,
+ "alertas": 62,
  "resumen": {
-  "bien": 28,
-  "sospechoso": 10,
-  "erróneo": 22,
-  "sin datos": 71
+  "bien": 27,
+  "sospechoso": 12,
+  "erróneo": 20,
+  "sin datos": 72
  },
- "fin": "2026-12-12T04:04:19+00:00"
+ "fin": "2026-12-12T04:21:53+00:00"
 }
