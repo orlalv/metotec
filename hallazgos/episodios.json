@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-12 04:45",
-"visto": "2026-12-12 04:59",
+"fin": "2026-12-12 05:00",
+"visto": "2026-12-12 05:08",
 "detalle": [
-"HR · rango: 406 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -33,26 +33,9 @@
 ],
 "nivel": 1,
 "fin": "2026-12-12 04:40",
-"visto": "2026-12-12 04:59",
+"visto": "2026-12-12 05:08",
 "detalle": [
 "QFE · pegado: sin cambio durante 3 h (valor 839.0)"
-]
-},
-"190010|termohigrómetro": {
-"codigo": "190010",
-"sensor": "termohigrómetro",
-"inicio": "2026-12-11 21:40",
-"vars": [
-"Td"
-],
-"pruebas": [
-"salto"
-],
-"nivel": 1,
-"fin": "2026-12-11 21:40",
-"visto": "2026-12-12 03:58",
-"detalle": [
-"Td · salto: cambio de 6.5 en 10 min (falta el dato siguiente para saber si vuelve) (valor -8.5)"
 ]
 },
 "550001|piranómetro (radiación)": {
@@ -67,9 +50,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-12 00:59",
-"visto": "2026-12-12 04:59",
+"visto": "2026-12-12 05:08",
 "detalle": [
-"radiación · rango: 240 valores fuera de rango físico [0, 1600] (valor -1.5)"
+"radiación · rango: 255 valores fuera de rango físico [0, 1600] (valor -1.5)"
 ]
 },
 "280010|barómetro": {
@@ -102,7 +85,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-12 04:40",
-"visto": "2026-12-12 04:59",
+"visto": "2026-12-12 05:08",
 "detalle": [
 "Td · salto: cambio de 9.9 en 10 min (falta el dato siguiente para saber si vuelve) (valor 10.6)",
 "HR · salto: cambio de 46.0 en 10 min (falta el dato siguiente para saber si vuelve) (valor 78.0)"
