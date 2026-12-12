@@ -119,7 +119,7 @@ class Red:
     def _rango(self, valor, err):
         return dict(rango80=(valor - K80 * err, valor + K80 * err), rango95=(valor - K95 * err, valor + K95 * err))
 
-    def estimar(self, v, ident, fecha, k=3, rmin=0.90, imax=2, excl=None, clave=None):
+    def estimar(self, v, ident, fecha, k=3, rmin=0.80, imax=2, excl=None, clave=None):
         """Estima el valor de v ('tmax'|'tmin') en la estación `ident` el día `fecha` (aaaa-mm-dd), sin mirar el dato observado de ese día
         si `excl` lo marca. Devuelve dict(valor, error, metodo, vecinas) o None."""
         s = self.pos[ident]; d = int((np.datetime64(fecha) - self.d0).astype(int))
