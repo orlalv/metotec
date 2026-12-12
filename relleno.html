@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relleno de extremas · METOTEC</title>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 
 :root{--noche:#0A1F44;--marino:#082B5C;--azul:#1688D4;--oro:#C9A54C;--fondo:#F5F6F8;--tx:#16202E;--mu:#6B7686;--bd:#E3E7EC}
@@ -53,13 +54,18 @@ footer{margin-top:30px;background:var(--noche);color:#9fb0c8;font-size:13px;padd
 .n1{background:#e3f3e8;color:#1e6b3a}.n2{background:#eef5d9;color:#4d6113}.n3{background:#fbf0d6;color:#7a5a06}.n4{background:#e6eefc;color:#1d4d9c}.n5{background:#f1e8fb;color:#5b2f8c}.n6{background:#fbe6e3;color:#8c2a1c}.obs{background:#eceff3;color:#3b4758}
 .det{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
 .det h2{margin:0;font-size:20px;color:var(--marino)}
-.dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:3px;margin:12px 0}
+.dias{display:grid;grid-template-columns:repeat(45,minmax(0,1fr));gap:2px;margin:12px 0}
 .dias button{height:22px;padding:0;border:0;background:#dfe4ea;border-radius:3px;cursor:pointer}
 .dias button.x{background:#fff;outline:1px dashed #c5ccd6}.dias button.f.n1{background:#7cc49a}.dias button.f.n2{background:#b5cf6a}.dias button.f.n3{background:#e3b547}.dias button.f.n4{background:#6f9be0}.dias button.f.n5{background:#a983d6}.dias button.f.n6{background:#df7b6b}
 .dias button.on{outline:3px solid var(--marino);outline-offset:1px}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
 .kp div{background:#f3f6fb;border-radius:10px;padding:10px 12px}.kp small{color:var(--mu);font-size:12.5px;display:block}.kp b{font-size:26px;font-weight:600;color:var(--marino)}
-.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+#map{height:380px;border-radius:10px;border:1px solid var(--bd)}
+.lb{background:#fff;border:1px solid #c5ccd6;border-radius:6px;padding:1px 6px;font:600 13px Inter,system-ui,sans-serif;color:#16202E;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.lb.u{background:#082B5C;color:#fff;border-color:#082B5C}.lb.s{color:#9aa6b6;font-weight:400}
+.lb.c{background:#C9A54C;color:#fff;border-color:#a8862f;font-size:16px;padding:3px 9px}.lb.c.m{background:#1688D4;border-color:#1168a6}
+.fecha{display:inline-flex;align-items:center;gap:8px;margin-left:8px;font-size:14px;color:var(--mu)}.fecha input{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px}
 svg text{font-family:inherit}
 .vt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}.vt td,.vt th{padding:6px 8px;border-bottom:1px solid #eef1f5;text-align:left;background:none;color:inherit}
 @media (max-width:900px){.lay,.g{grid-template-columns:1fr}.lista{max-height:320px}.kp b{font-size:21px}}
@@ -75,7 +81,7 @@ svg text{font-family:inherit}
  <h1>Relleno de extremas</h1>
  <div class="mu" id="sub">Tmáx y Tmín diarias de las estaciones DMC: dato medido o, si falta, valor estimado con su rango, nivel de confianza y vecinas.</div>
  <div class="barra"><span class="seg" id="var"><button data-v="tmax" class="on">Máxima</button><button data-v="tmin">Mínima</button></span>
- <span class="seg" id="fil" style="margin-left:8px"><button data-f="f" class="on">Con días faltantes</button><button data-f="t">Todas</button></span></div>
+ <label class="fecha">Fecha <input type="date" id="fecha"></label><span class="seg" id="fil" style="margin-left:8px"><button data-f="f" class="on">Con días faltantes</button><button data-f="t">Todas</button></span></div>
  <div class="lay">
   <div class="lista"><input id="q" placeholder="Buscar estación o código"><div id="lis"></div></div>
   <div class="det" id="det"><p class="mu">Cargando…</p></div>
@@ -84,6 +90,7 @@ svg text{font-family:inherit}
  <p class="aviso">Los valores estimados son de apoyo para Control de Calidad y no reemplazan al dato oficial. Rango 80 % y 95 % calibrado escondiendo días reales (2020–2026). Fuentes: anuario DMC, agrometeorologia.cl, ERA5-Land.</p>
 </main>
 <footer><div class="w"><div><img src="img/isotipo.svg" alt="">© 2026 O. Álvarez B. · Herramientas educativas y de apoyo, no oficiales.</div><a href="index.html">Portada</a></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const NV={1:"alta",2:"media",3:"baja",4:"reanálisis",5:"hueco corto",6:"ciclo anual"};
@@ -91,7 +98,10 @@ const NVL={1:"vecinas muy parecidas (r ≥ 0,80)",2:"vecinas parecidas (r 0,60�
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f1=x=>x==null?"—":(+x).toFixed(1).replace(".",",");
 const fd=d=>d.slice(8,10)+"-"+d.slice(5,7);
-let D,V="tmax",F="f",sel=null,dia=null;
+let D,V="tmax",F="f",sel=null,dia=null;const FULL={},PEND={};
+const cur=()=>{const e=FULL[sel]||D.estaciones.find(x=>x.id==sel);if(!e)return null;const S=e[V];let i=S.findIndex(s=>s[0]==dia);if(i<0)i=S.length-1;const w0=Math.max(0,Math.min(i-30,S.length-45)),w1=w0+45;
+  return {...e,[V]:S.slice(w0,w1),cerca:{[V]:e.cerca[V].map(([id,r,v])=>[id,r,v.slice(w0,w1)])}}};
+function cargar(id){if(FULL[id]||PEND[id])return;PEND[id]=1;fetch("relleno/est/"+encodeURIComponent(id)+".json",{cache:"no-store"}).then(r=>r.json()).then(j=>{FULL[id]=j;if(sel==id)det()}).catch(()=>{}).finally(()=>delete PEND[id])}
 const $=id=>document.getElementById(id);
 $("leg").innerHTML='<span class="obs">medido</span>'+Object.entries(NV).map(([k,v])=>`<span class="n${k}">nivel ${k} · ${v}</span>`).join("");
 const falt=e=>e[V].filter(x=>x.length>2);
@@ -102,8 +112,12 @@ function lista(){
   $("lis").innerHTML=L.map(e=>{const f=falt(e),u=f[f.length-1];return `<div class="est${e.id==sel?" on":""}" data-id="${esc(e.id)}"><b>${esc(e.nombre)}</b><small>${esc(e.id)} · ${f.length?f.length+" día"+(f.length>1?"s":"")+" estimado"+(f.length>1?"s":""):"sin faltantes"}${u?` <span class="pill n${u[2]}">${fd(u[0])} ${f1(u[1])} °C</span>`:""}</small></div>`}).join("")||'<p class="mu">Sin estaciones.</p>';
 }
 function det(){
-  const e=D.estaciones.find(x=>x.id==sel); if(!e){$("det").innerHTML='<p class="mu">Elige una estación.</p>';return}
-  const S=e[V]; if(!dia||!S.find(x=>x[0]==dia)){const f=falt(e);dia=(f.length?f[f.length-1]:S[S.length-1])[0]}
+  if(!sel){$("det").innerHTML='<p class="mu">Elige una estación.</p>';return}
+  cargar(sel);
+  const base=FULL[sel]||D.estaciones.find(x=>x.id==sel);
+  if(!dia||!base[V].find(x=>x[0]==dia)){if(dia&&!FULL[sel]&&dia>=D.inicio&&dia<=D.hasta){$("det").innerHTML='<p class="mu">Buscando la fecha…</p>';return}const f=falt(base);dia=(f.length?f[f.length-1]:base[V][base[V].length-1])[0]}
+  $("fecha").value=dia;
+  const e=cur(),S=e[V];
   const x=S.find(x=>x[0]==dia), est=x.length>2;
   const k=est?`<div><small>Valor estimado</small><b>${f1(x[1])} °C</b></div><div><small>Rango 80 % · 95 %</small><b style="font-size:17px">${f1(x[3])} a ${f1(x[4])}<br><span style="font-size:14px;color:var(--mu)">${f1(x[5])} a ${f1(x[6])} °C</span></b></div><div><small>Confianza</small><b style="font-size:17px"><span class="pill n${x[2]}" style="margin:0;font-size:15px">nivel ${x[2]} · ${NV[x[2]]}</span></b><small style="margin-top:4px">${NVL[x[2]]}</small></div>`
    :`<div><small>Valor medido</small><b>${f1(x[1])} °C</b></div><div><small>Estado</small><b style="font-size:17px">${x[1]==null?"sin dato ni estimación":"dato del anuario"}</b></div><div><small>Día</small><b style="font-size:17px">${dia}</b></div>`;
@@ -111,30 +125,25 @@ function det(){
   <div class="mu">${V=="tmax"?"Temperatura máxima":"Temperatura mínima"} del ${dia}</div>
   <div class="dias">${S.map(s=>`<button data-d="${s[0]}" class="${s.length>2?"f n"+s[2]:s[1]==null?"x":""}${s[0]==dia?" on":""}" title="${s[0]} · ${s.length>2?"estimado, nivel "+s[2]:s[1]==null?"sin dato":"medido"}" aria-label="${s[0]}"></button>`).join("")}</div><div class="mu" style="font-size:12px;margin:-6px 0 10px">${fd(S[0][0])} → ${fd(S[S.length-1][0])} · cada cuadro es un día; color = estimado (según nivel), gris = medido</div>
   <div class="kp">${k}</div>
-  <div class="g"><svg id="map" width="100%" height="380"></svg><svg id="ser" width="100%" height="210"></svg></div><div id="tab"></div>`;
+  <div class="g"><div id="map"></div><div id="tab"></div></div><svg id="ser" width="100%" height="220" style="margin-top:14px"></svg>`;
   mapa(e,x); serie(e); tabla(e,x);
 }
 function vecinasDia(e,x){
   const i=e[V].findIndex(s=>s[0]==x[0]);
   const usadas=new Set(x.length>2?x[7].map(v=>v[0]):[]);
-  return e.cerca[V].map(([id,r,vals])=>({id,r,val:vals[i],usada:usadas.has(id),...D.vecinas[id]}));
+  return e.cerca[V].map(([id,r,vals])=>({id,r,val:vals[i],usada:usadas.has(id),...((e.vecinas&&e.vecinas[id])||D.vecinas[id])}));
 }
+let MAP,CAPA;
 function mapa(e,x){
-  const svg=$("map"),W=svg.clientWidth||420,H=Math.max(340,Math.min(440,W*0.85)),cx=W/2,cy=H/2;svg.setAttribute("height",H);
-  const kx=Math.cos(e.lat*Math.PI/180)*111;
-  let P=vecinasDia(e,x).map(v=>{const dx=(v.lon-e.lon)*kx,dy=(v.lat-e.lat)*111;return {...v,km:Math.hypot(dx,dy),a:Math.atan2(dy,dx)}});
-  P.sort((p,q)=>p.a-q.a);
-  const sep=Math.PI/180*Math.min(48,300/Math.max(1,P.length));
-  for(let k=0;k<30;k++)for(let i=0;i<P.length;i++){const q=P[(i+1)%P.length];if(P.length<2)break;let d=q.a-P[i].a;if(i==P.length-1)d+=2*Math.PI;if(d<sep){const m=(sep-d)/2;P[i].a-=m;q.a+=m}}
-  const Rmax=Math.min(W/2-95,H/2-46), sc=k=>26+(Rmax-26)*Math.sqrt(Math.min(k,200)/200);
-  const ring=[25,50,100,200].map(r=>`<circle cx="${cx}" cy="${cy}" r="${sc(r)}" fill="none" stroke="#dde3ea" stroke-dasharray="2 5"/>`).join("");
-  const est=x.length>2;
-  const ps=P.map(p=>{const r=sc(p.km),X=cx+r*Math.cos(p.a),Y=cy-r*Math.sin(p.a),lx=cx+(r+14)*Math.cos(p.a),ly=cy-(r+14)*Math.sin(p.a),an=Math.cos(p.a)>0.3?"start":Math.cos(p.a)<-0.3?"end":"middle",dy=Math.sin(p.a)>0.3?-6:Math.sin(p.a)<-0.3?14:4;
-    const c=p.usada?"#082B5C":p.val==null?"#c5ccd6":"#7c8ba1";
-    return `<line x1="${cx}" y1="${cy}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${p.usada?2.2:1}"/><circle cx="${X}" cy="${Y}" r="${p.usada?7:5}" fill="${c}"/>
-    <text x="${lx}" y="${ly+dy}" text-anchor="${an}" font-size="14" font-weight="600" fill="${p.val==null?"#9aa6b6":"#16202E"}">${p.val==null?"sin dato":f1(p.val)+"°"}</text>
-    <text x="${lx}" y="${ly+dy+14}" text-anchor="${an}" font-size="11" fill="#6B7686">${esc((p.nombre||p.id).replace(/,.*/,"").slice(0,16))} · ${Math.round(p.km)} km</text>`}).join("");
-  svg.innerHTML=`<rect width="${W}" height="${H}" rx="10" fill="#f7f9fc"/>${ring}${ps}<circle cx="${cx}" cy="${cy}" r="22" fill="${est?"#C9A54C":"#1688D4"}" stroke="#fff" stroke-width="3"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${f1(x[1])}</text><text x="10" y="${H-10}" font-size="11" fill="#6B7686">Norte arriba · anillos 25, 50, 100 y 200 km · oscuro: usadas</text>`;
+  if(MAP){MAP.remove();MAP=null}
+  MAP=L.map("map",{zoomControl:true,attributionControl:true,scrollWheelZoom:false});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,attribution:"© OpenStreetMap"}).addTo(MAP);
+  const est=x.length>2, P=vecinasDia(e,x), pts=[[e.lat,e.lon]];
+  P.forEach(p=>{pts.push([p.lat,p.lon]);
+    L.polyline([[e.lat,e.lon],[p.lat,p.lon]],{color:p.usada?"#082B5C":"#8a94a3",weight:p.usada?3:1.5,opacity:.8,dashArray:p.usada?null:"4 5"}).addTo(MAP);
+    L.marker([p.lat,p.lon],{icon:L.divIcon({className:"",html:`<span class="lb ${p.usada?"u":p.val==null?"s":""}">${p.val==null?"sin dato":f1(p.val)+"°"}</span>`,iconSize:null,iconAnchor:[22,12]})}).bindTooltip(`${esc(p.nombre||p.id)} (${esc(p.red||"")}) · r ${(+p.r).toFixed(2).replace(".",",")}`).addTo(MAP)});
+  L.marker([e.lat,e.lon],{zIndexOffset:1000,icon:L.divIcon({className:"",html:`<span class="lb c ${est?"":"m"}">${f1(x[1])}°</span>`,iconSize:null,iconAnchor:[26,14]})}).bindTooltip(esc(e.nombre)).addTo(MAP);
+  if(pts.length>1)MAP.fitBounds(pts,{padding:[40,40],maxZoom:11});else MAP.setView(pts[0],9);
 }
 function serie(e){
   const svg=$("ser"),W=svg.clientWidth||360,H=210,S=e[V],n=S.length,p=30;
@@ -154,10 +163,11 @@ function tabla(e,x){
 $("lis").addEventListener("click",ev=>{const d=ev.target.closest(".est");if(d){sel=d.dataset.id;dia=null;lista();det()}});
 $("det").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(b){dia=b.dataset.d;det()}});
 $("q").addEventListener("input",lista);
+$("fecha").addEventListener("change",ev=>{if(!ev.target.value)return;dia=ev.target.value;det()});
 $("var").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;V=b.dataset.v;[...$("var").children].forEach(x=>x.classList.toggle("on",x==b));dia=null;lista();det()});
 $("fil").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;F=b.dataset.f;[...$("fil").children].forEach(x=>x.classList.toggle("on",x==b));lista()});
-addEventListener("resize",()=>sel&&det());
-fetch("relleno/datos.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;$("sub").textContent=`Tmáx y Tmín de ${j.estaciones.length} estaciones DMC, del ${j.desde} al ${j.hasta}. Si falta el dato, valor estimado con rango, nivel y vecinas.`;const L=D.estaciones.slice().sort((a,b)=>falt(b).length-falt(a).length);sel=L[0].id;lista();det()}).catch(()=>{$("det").innerHTML='<p class="mu">No se pudieron cargar los datos.</p>'});
+addEventListener("resize",()=>{if(sel)serie(cur())});
+fetch("relleno/datos.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;$("fecha").min=j.inicio||j.desde;$("fecha").max=j.hasta;$("sub").textContent=`Tmáx y Tmín de ${j.estaciones.length} estaciones DMC, desde ${j.inicio||j.desde} hasta ${j.hasta} (busca cualquier fecha). Si falta el dato, valor estimado con rango, nivel y vecinas.`;const L=D.estaciones.slice().sort((a,b)=>falt(b).length-falt(a).length);sel=L[0].id;lista();det()}).catch(()=>{$("det").innerHTML='<p class="mu">No se pudieron cargar los datos.</p>'});
 }
 </script>
 </body>
