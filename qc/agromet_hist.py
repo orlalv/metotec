@@ -5,7 +5,7 @@ una variable por consulta (la tabla muestra solo la primera variable pedida) y P
 Uso:  python qc/agromet_hist.py --datos datos --anio 2024
 Salida: datos/agromet/<VAR>/<AAAA>.json.gz  = {id: {"AAAA-MM-DD": [valor, %datos]}}   y  datos/agromet/estaciones.json
 Las fechas son las del sitio (día en UTC−4 fijo)."""
-import argparse, gzip, json, re, time
+import datetime, argparse, gzip, json, re, time
 from pathlib import Path
 import requests
 
@@ -91,7 +91,9 @@ def main():
         for g in range(0, len(ids), GRUPO):
             G = ids[g:g + GRUPO]
             if all(D.get(i) for i in G) or all(i in D for i in G) and any(D.get(i) for i in G):   # reanudable: el grupo ya tiene datos
-                continue
+                # año en curso: el grupo se vuelve a pedir si sus datos no llegan hasta hace 3 días
+                if o.anio != datetime.date.today().year or max((max(D[i]) for i in G if D.get(i)), default="") >= str(datetime.date.today() - datetime.timedelta(days=3)):
+                    continue
             if not G:
                 continue
             R = {}
