@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relleno de extremas · METOTEC</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<style>
+
+:root{--noche:#0A1F44;--marino:#082B5C;--azul:#1688D4;--oro:#C9A54C;--fondo:#F5F6F8;--tx:#16202E;--mu:#6B7686;--bd:#E3E7EC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tx);font:16px/1.5 Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+header{background:radial-gradient(1100px 380px at 85% 0%,#163a73 0%,var(--noche) 62%);color:#fff;padding:22px 0}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header .logo img{display:block;height:40px;width:auto}
+header nav{display:flex;gap:26px;font-size:14.5px;font-weight:500}
+header nav a{color:#c8d2e2;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent}
+header nav a:hover,header nav a.on{color:#fff;border-bottom-color:var(--oro)}
+.rule{height:3px;background:linear-gradient(90deg,var(--oro),rgba(201,165,76,0) 70%)}
+main.w{padding-top:24px;padding-bottom:20px}
+h1{margin:0 0 2px;font-size:26px}
+.mu{color:var(--mu);font-size:14px}
+.err{color:#b23a3a}
+.seg{display:inline-flex;border:1px solid #c9d2dd;border-radius:9px;overflow:hidden;background:#fff;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;padding:7px 16px;border:0;background:#fff;cursor:pointer;color:var(--tx)}
+.seg button.on{background:var(--marino);color:#fff}
+.barra{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.barra input[type=date],.barra .bt{font:inherit;font-size:14px;padding:5px 10px;border:1px solid #c9d2dd;border-radius:8px;background:#fff}
+.sc{overflow-x:auto;background:#fff;border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#eef2f8;color:var(--marino);text-align:right;padding:8px 10px;font-size:12.5px;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+td{padding:7px 10px;border-top:1px solid #eef1f5;text-align:right;white-space:nowrap}
+td.n{white-space:normal}
+td small,.mu small{color:var(--mu)}
+.ok{color:#2a7d4f}.err2{background:#fbe3e3;color:#8f1d1d;font-weight:600}.warn2{background:#fff3cd;color:#7a5b00;font-weight:600}.inf2{color:#8a94a6}
+.sub{display:block;font-size:11px;font-weight:500}
+.g2{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;overflow:hidden}.card h3{margin:0;padding:12px 14px;font-size:15px;background:#eef2f8;color:var(--marino)}
+.card td{padding:6px 12px}.card td:nth-child(2){text-align:left;white-space:normal}.pos{color:var(--mu);width:28px;text-align:center}
+.lis{margin:14px 0 0;padding-left:18px;font-size:13.5px}.lis li{margin:4px 0}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mu);margin-top:10px}.leg span{padding:2px 8px;border-radius:6px}
+.aviso{font-size:13px;color:var(--mu);margin-top:14px}
+footer{margin-top:30px;background:var(--noche);color:#9fb0c8;font-size:13px;padding:22px 0}
+
+.lay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;margin-top:16px}
+.lista{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px;max-height:860px;overflow:auto}
+.lista input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;margin-bottom:8px}
+.est{padding:8px 10px;border-radius:8px;cursor:pointer;border-bottom:1px solid #f0f2f5}
+.est:hover{background:#f3f6fb}.est.on{background:#e6f1fb}
+.est b{font-weight:500}.est small{display:block;color:var(--mu);font-size:12.5px}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin-left:4px}
+.n1{background:#e3f3e8;color:#1e6b3a}.n2{background:#eef5d9;color:#4d6113}.n3{background:#fbf0d6;color:#7a5a06}.n4{background:#e6eefc;color:#1d4d9c}.n5{background:#f1e8fb;color:#5b2f8c}.n6{background:#fbe6e3;color:#8c2a1c}.obs{background:#eceff3;color:#3b4758}
+.det{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.det h2{margin:0;font-size:20px;color:var(--marino)}
+.dias{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}
+.dias button{font:inherit;font-size:12px;padding:4px 7px;border:1px solid var(--bd);background:#fff;border-radius:6px;cursor:pointer}
+.dias button.f{border-color:#c9a54c;background:#fff8e6}.dias button.on{background:var(--marino);color:#fff;border-color:var(--marino)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.kp div{background:#f3f6fb;border-radius:10px;padding:10px 12px}.kp small{color:var(--mu);font-size:12.5px;display:block}.kp b{font-size:26px;font-weight:600;color:var(--marino)}
+.g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+svg text{font-family:inherit}
+.vt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}.vt td,.vt th{padding:6px 8px;border-bottom:1px solid #eef1f5;text-align:left;background:none;color:inherit}
+@media (max-width:900px){.lay,.g{grid-template-columns:1fr}.lista{max-height:320px}.kp b{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a href="index.html" class="logo"><img src="img/logo_blanco.svg" alt="METOTEC"></a>
+ <nav><a href="index.html#datos">Datos</a><a href="mapas.html">Mapas</a><a href="productos.html" class="on">Productos</a><a href="qc.html">Control de calidad</a><a href="acerca.html">Acerca</a></nav>
+</div></header>
+<div class="rule"></div>
+<main class="w">
+ <h1>Relleno de extremas</h1>
+ <div class="mu" id="sub">Tmáx y Tmín diarias de las estaciones DMC: dato medido o, si falta, valor estimado con su rango, nivel de confianza y vecinas.</div>
+ <div class="barra"><span class="seg" id="var"><button data-v="tmax" class="on">Máxima</button><button data-v="tmin">Mínima</button></span>
+ <span class="seg" id="fil" style="margin-left:8px"><button data-f="f" class="on">Con días faltantes</button><button data-f="t">Todas</button></span></div>
+ <div class="lay">
+  <div class="lista"><input id="q" placeholder="Buscar estación o código"><div id="lis"></div></div>
+  <div class="det" id="det"><p class="mu">Cargando…</p></div>
+ </div>
+ <div class="leg" id="leg"></div>
+ <p class="aviso">Los valores estimados son de apoyo para Control de Calidad y no reemplazan al dato oficial. Rango 80 % y 95 % calibrado escondiendo días reales (2020–2026). Fuentes: anuario DMC, agrometeorologia.cl, ERA5-Land.</p>
+</main>
+<footer><div class="w"><div><img src="img/isotipo.svg" alt="">© 2026 O. Álvarez B. · Herramientas educativas y de apoyo, no oficiales.</div><a href="index.html">Portada</a></div></footer>
+<script>
+{
+const NV={1:"alta",2:"media",3:"baja",4:"reanálisis",5:"hueco corto",6:"ciclo anual"};
+const NVL={1:"vecinas muy parecidas (r ≥ 0,80)",2:"vecinas parecidas (r 0,60–0,80)",3:"vecinas lejanas (hasta 200 km)",4:"reanálisis ERA5-Land en el punto",5:"interpolación de 1–2 días",6:"valor típico del día del año"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f1=x=>x==null?"—":(+x).toFixed(1).replace(".",",");
+const fd=d=>d.slice(8,10)+"-"+d.slice(5,7);
+let D,V="tmax",F="f",sel=null,dia=null;
+const $=id=>document.getElementById(id);
+$("leg").innerHTML='<span class="obs">medido</span>'+Object.entries(NV).map(([k,v])=>`<span class="n${k}">nivel ${k} · ${v}</span>`).join("");
+const falt=e=>e[V].filter(x=>x.length>2);
+function lista(){
+  const q=$("q").value.trim().toLowerCase();
+  let L=D.estaciones.filter(e=>(F=="t"||falt(e).length)&&(!q||e.nombre.toLowerCase().includes(q)||e.id.includes(q)));
+  L.sort((a,b)=>falt(b).length-falt(a).length||a.id.localeCompare(b.id));
+  $("lis").innerHTML=L.map(e=>{const f=falt(e),u=f[f.length-1];return `<div class="est${e.id==sel?" on":""}" data-id="${esc(e.id)}"><b>${esc(e.nombre)}</b><small>${esc(e.id)} · ${f.length?f.length+" día"+(f.length>1?"s":"")+" estimado"+(f.length>1?"s":""):"sin faltantes"}${u?` <span class="pill n${u[2]}">${fd(u[0])} ${f1(u[1])} °C</span>`:""}</small></div>`}).join("")||'<p class="mu">Sin estaciones.</p>';
+}
+function det(){
+  const e=D.estaciones.find(x=>x.id==sel); if(!e){$("det").innerHTML='<p class="mu">Elige una estación.</p>';return}
+  const S=e[V]; if(!dia||!S.find(x=>x[0]==dia)){const f=falt(e);dia=(f.length?f[f.length-1]:S[S.length-1])[0]}
+  const x=S.find(x=>x[0]==dia), est=x.length>2;
+  const k=est?`<div><small>Valor estimado</small><b>${f1(x[1])} °C</b></div><div><small>Rango 80 % · 95 %</small><b style="font-size:17px">${f1(x[3])} a ${f1(x[4])}<br><span style="font-size:14px;color:var(--mu)">${f1(x[5])} a ${f1(x[6])} °C</span></b></div><div><small>Confianza</small><b style="font-size:17px"><span class="pill n${x[2]}" style="margin:0;font-size:15px">nivel ${x[2]} · ${NV[x[2]]}</span></b><small style="margin-top:4px">${NVL[x[2]]}</small></div>`
+   :`<div><small>Valor medido</small><b>${f1(x[1])} °C</b></div><div><small>Estado</small><b style="font-size:17px">${x[1]==null?"sin dato ni estimación":"dato del anuario"}</b></div><div><small>Día</small><b style="font-size:17px">${dia}</b></div>`;
+  $("det").innerHTML=`<h2>${esc(e.nombre)} <small style="font-size:14px;color:var(--mu);font-weight:400">${esc(e.id)} · ${e.alt!=null?Math.round(e.alt)+" m":""}</small></h2>
+  <div class="mu">${V=="tmax"?"Temperatura máxima":"Temperatura mínima"} del ${dia}</div>
+  <div class="dias">${S.map(s=>`<button data-d="${s[0]}" class="${s.length>2?"f":""}${s[0]==dia?" on":""}" title="${s[0]}">${fd(s[0])}</button>`).join("")}</div>
+  <div class="kp">${k}</div>
+  <div class="g"><div><svg id="map" width="100%" height="360"></svg></div><div><svg id="ser" width="100%" height="200"></svg><div id="tab"></div></div></div>`;
+  mapa(e,x); serie(e); tabla(e,x);
+}
+function vecinasDia(e,x){
+  const i=e[V].findIndex(s=>s[0]==x[0]);
+  const usadas=new Set(x.length>2?x[7].map(v=>v[0]):[]);
+  return e.cerca[V].map(([id,r,vals])=>({id,r,val:vals[i],usada:usadas.has(id),...D.vecinas[id]}));
+}
+function mapa(e,x){
+  const svg=$("map"),W=svg.clientWidth||400,H=360,cx=W/2,cy=H/2;
+  const L=vecinasDia(e,x),kx=Math.cos(e.lat*Math.PI/180)*111,ky=111;
+  const P=L.map(v=>({...v,dx:(v.lon-e.lon)*kx,dy:(v.lat-e.lat)*ky}));
+  const R=Math.max(20,...P.map(p=>Math.hypot(p.dx,p.dy)))*1.15, s=(Math.min(W,H)/2-34)/R;
+  const ring=[25,50,100,200].filter(r=>r<=R).map(r=>`<circle cx="${cx}" cy="${cy}" r="${r*s}" fill="none" stroke="#e3e7ec" stroke-dasharray="3 4"/><text x="${cx+r*s*0.71+3}" y="${cy-r*s*0.71}" font-size="11" fill="#8a94a3">${r} km</text>`).join("");
+  const col=v=>v.usada?"#082B5C":"#9aa6b6";
+  const ps=P.map(p=>{const X=cx+p.dx*s,Y=cy-p.dy*s;return `<line x1="${cx}" y1="${cy}" x2="${X}" y2="${Y}" stroke="${col(p)}" stroke-width="${p.usada?2:1}" opacity=".7"/><circle cx="${X}" cy="${Y}" r="${p.usada?7:5}" fill="${col(p)}"/><text x="${X}" y="${Y-11}" text-anchor="middle" font-size="13" font-weight="600" fill="#16202E">${f1(p.val)}°</text><text x="${X}" y="${Y+19}" text-anchor="middle" font-size="11" fill="#6B7686">${esc((p.nombre||p.id).slice(0,18))} · r ${(+p.r).toFixed(2).replace(".",",")}</text>`}).join("");
+  const est=x.length>2, c=est?"#C9A54C":"#1688D4";
+  svg.innerHTML=`<rect width="${W}" height="${H}" rx="10" fill="#f7f9fc"/>${ring}${ps}<circle cx="${cx}" cy="${cy}" r="11" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${cy-18}" text-anchor="middle" font-size="16" font-weight="700" fill="#082B5C">${f1(x[1])}°${est?"*":""}</text><text x="${cx}" y="${cy+28}" text-anchor="middle" font-size="12" fill="#16202E">${esc(e.nombre.slice(0,26))}</text><text x="10" y="${H-10}" font-size="11" fill="#6B7686">Norte arriba · azul oscuro: vecinas usadas · * estimado</text>`;
+}
+function serie(e){
+  const svg=$("ser"),W=svg.clientWidth||360,H=200,S=e[V],n=S.length,p=28;
+  const vs=S.flatMap(s=>s.length>2?[s[1],s[5],s[6]]:[s[1]]).filter(v=>v!=null); if(!vs.length){svg.innerHTML="";return}
+  const lo=Math.floor(Math.min(...vs)),hi=Math.ceil(Math.max(...vs)),X=i=>p+i*(W-p-8)/(n-1),Y=v=>H-22-(v-lo)/(hi-lo||1)*(H-36);
+  let path="",band="";S.forEach((s,i)=>{if(s[1]==null){path+=" ";return}path+=(path.endsWith(" ")||!path?"M":"L")+X(i).toFixed(1)+","+Y(s[1]).toFixed(1)});
+  S.forEach((s,i)=>{if(s.length>2)band+=`<rect x="${X(i)-3}" y="${Y(s[6])}" width="6" height="${Y(s[5])-Y(s[6])}" fill="#C9A54C" opacity=".25"/><rect x="${X(i)-3}" y="${Y(s[4])}" width="6" height="${Y(s[3])-Y(s[4])}" fill="#C9A54C" opacity=".45"/>`});
+  const pts=S.map((s,i)=>s[1]==null?"":`<circle cx="${X(i)}" cy="${Y(s[1])}" r="${s[0]==dia?5:s.length>2?3.5:2}" fill="${s.length>2?"#C9A54C":"#1688D4"}" ${s[0]==dia?'stroke="#082B5C" stroke-width="2"':""}/>`).join("");
+  svg.innerHTML=`<text x="0" y="12" font-size="12" fill="#6B7686">Últimos ${n} días · azul medido · dorado estimado con rango</text><text x="0" y="${Y(hi)+4}" font-size="11" fill="#8a94a3">${hi}°</text><text x="0" y="${Y(lo)+4}" font-size="11" fill="#8a94a3">${lo}°</text>${band}<path d="${path}" fill="none" stroke="#9fb6d6" stroke-width="1.2"/>${pts}<text x="${p}" y="${H-4}" font-size="11" fill="#8a94a3">${fd(S[0][0])}</text><text x="${W-8}" y="${H-4}" text-anchor="end" font-size="11" fill="#8a94a3">${fd(S[n-1][0])}</text>`;
+}
+function tabla(e,x){
+  const L=vecinasDia(e,x);
+  $("tab").innerHTML=`<table class="vt"><tr><th>Vecina</th><th>Red</th><th>r</th><th>Ese día</th></tr>${L.map(v=>`<tr${v.usada?' style="font-weight:600"':""}><td>${esc(v.nombre||v.id)}</td><td>${esc(v.red||"")}</td><td>${(+v.r).toFixed(2).replace(".",",")}</td><td>${f1(v.val)} °C</td></tr>`).join("")}</table>${x.length>2&&x[2]==4?'<p class="mu" style="font-size:13px">Este valor sale del reanálisis ERA5-Land en el punto de la estación, ajustado con su historia.</p>':""}`;
+}
+$("lis").addEventListener("click",ev=>{const d=ev.target.closest(".est");if(d){sel=d.dataset.id;dia=null;lista();det()}});
+$("det").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(b){dia=b.dataset.d;det()}});
+$("q").addEventListener("input",lista);
+$("var").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;V=b.dataset.v;[...$("var").children].forEach(x=>x.classList.toggle("on",x==b));dia=null;lista();det()});
+$("fil").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;F=b.dataset.f;[...$("fil").children].forEach(x=>x.classList.toggle("on",x==b));lista()});
+addEventListener("resize",()=>sel&&det());
+fetch("relleno/datos.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;$("sub").textContent=`Tmáx y Tmín de ${j.estaciones.length} estaciones DMC, del ${j.desde} al ${j.hasta}. Si falta el dato, valor estimado con rango, nivel y vecinas.`;const L=D.estaciones.slice().sort((a,b)=>falt(b).length-falt(a).length);sel=L[0].id;lista();det()}).catch(()=>{$("det").innerHTML='<p class="mu">No se pudieron cargar los datos.</p>'});
+}
+</script>
+</body>
+</html>
