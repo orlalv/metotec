@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T21:06:07+00:00",
+ "inicio": "2026-12-12T21:16:19+00:00",
  "errores": [],
  "estaciones": 133,
  "con_datos": 124,
- "registros": 4374,
- "desde": "2026-12-12 20:06:00",
- "hasta": "2026-12-12 21:00:00",
+ "registros": 4709,
+ "desde": "2026-12-12 20:16:00",
+ "hasta": "2026-12-12 21:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 1
+  "horas": 0
  },
  "modelo": 6384,
  "wrf": "sin corridas nuevas",
@@ -24,18 +24,18 @@
   "2026121200_gfs",
   "2026121212_gfs"
  ],
- "wrf_ref": 749,
+ "wrf_ref": 642,
  "satelite": {
   "imagenes": 67,
-  "ultima": "2026-12-12T20:50Z"
+  "ultima": "2026-12-12T21:00Z"
  },
  "externas": {
   "estaciones": 289,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-12-12T20:15:52Z",
-  "pp_archivadas": 9135,
-  "ta_archivadas": 9167,
+  "generado": "2026-12-12T21:15:59Z",
+  "pp_archivadas": 9301,
+  "ta_archivadas": 9334,
   "desviadas": 2,
   "kv_desvio": "200"
  },
@@ -55,46 +55,18 @@
  "tormentas": {
   "eventos": [
    {
-    "codigo": "320019",
-    "tipo": "dudoso",
-    "ini": "2026-12-12 18:01:00",
-    "fin": "2026-12-12 18:30:00",
-    "caida": 4.5,
-    "tope": -30.5,
-    "enfria": 26.2,
-    "rayos": 12,
-    "senales": [
-     "HR +27 %"
-    ]
-   },
-   {
     "codigo": "390028",
     "tipo": "real",
-    "ini": "2026-12-12 18:03:00",
-    "fin": "2026-12-12 18:33:00",
-    "caida": 5.6,
+    "ini": "2026-12-12 18:16:00",
+    "fin": "2026-12-12 18:46:00",
+    "caida": 5.2,
     "tope": -44.6,
     "enfria": 37.9,
-    "rayos": 48,
+    "rayos": 42,
     "senales": [
-     "HR +22 %",
-     "presión +1.6 hPa",
-     "2.9 mm de agua"
-    ]
-   },
-   {
-    "codigo": "390056",
-    "tipo": "real",
-    "ini": "2026-12-12 18:02:00",
-    "fin": "2026-12-12 18:32:00",
-    "caida": 4.5,
-    "tope": -41.3,
-    "enfria": 32.8,
-    "rayos": 8,
-    "senales": [
-     "HR +40 %",
-     "presión +1.2 hPa",
-     "0.8 mm de agua"
+     "HR +33 %",
+     "presión +1.1 hPa",
+     "3.3 mm de agua"
     ]
    },
    {
@@ -128,21 +100,6 @@
     ]
    },
    {
-    "codigo": "450004",
-    "tipo": "real",
-    "ini": "2026-12-12 18:04:00",
-    "fin": "2026-12-12 18:33:00",
-    "caida": 4.5,
-    "tope": -46.6,
-    "enfria": 15.0,
-    "rayos": 1,
-    "senales": [
-     "HR +34 %",
-     "racha +13 kt",
-     "2.0 mm de agua"
-    ]
-   },
-   {
     "codigo": "450005",
     "tipo": "real",
     "ini": "2026-12-12 18:54:00",
@@ -161,15 +118,15 @@
   "saltos_explicados": 0,
   "catalogados": 1
  },
- "consenso_quitados": 2,
+ "consenso_quitados": 7,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1604,
+ "ob_filas": 1607,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 498,
+  "observaciones": 493,
   "fallas": 0,
-  "hallazgos": 431,
+  "hallazgos": 441,
   "kv": "200",
   "completitud": "200"
  },
@@ -179,7 +136,7 @@
  ],
  "super": {
   "estaciones": 101,
-  "hallazgos": 94,
+  "hallazgos": 89,
   "kv": "200"
  },
  "historial": {
@@ -211,10 +168,10 @@
  "kv": "200",
  "alertas": 103,
  "resumen": {
-  "bien": 82,
-  "sospechoso": 28,
-  "erróneo": 17,
+  "bien": 80,
+  "sospechoso": 29,
+  "erróneo": 18,
   "sin datos": 6
  },
- "fin": "2026-12-12T21:12:58+00:00"
+ "fin": "2026-12-12T21:23:21+00:00"
 }
