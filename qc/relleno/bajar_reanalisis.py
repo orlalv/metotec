@@ -4,7 +4,7 @@ Guarda <datos>/relleno/reanalisis/{cod}.json = {"fuente": ..., "tmax": {"AAAA-MM
 
 Uso:  python qc/relleno/bajar_reanalisis.py <carpeta datos> [desde]
 """
-import datetime, json, sys, time
+import datetime, json, os, sys, time
 from pathlib import Path
 import requests
 sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/..")
@@ -14,7 +14,7 @@ URL = "https://archive-api.open-meteo.com/v1/archive"
 
 
 def pedir(lat, lon, d0, d1, modelo):
-    for i in range(6):
+    for i in range(3):
         try:
             r = requests.get(URL, params=dict(latitude=lat, longitude=lon, start_date=d0, end_date=d1, models=modelo,
                                           daily="temperature_2m_max,temperature_2m_min", timezone="America/Santiago"), timeout=180)
@@ -34,10 +34,17 @@ def main(datos, desde="2020-01-01"):
         if e.get("lat") is not None:
             coord.setdefault(str(e["codigo"]), e)
     cods = sorted({p.name for v in ("tx", "tn") for p in (datos / "series" / v).iterdir()} & set(coord))
+    # primero las estaciones que más dependen de niveles bajos (prioridad_reanalisis.txt); el cupo diario de Open-Meteo no alcanza para todas
+    pri = [l.strip() for l in open(Path(__file__).with_name("prioridad_reanalisis.txt")) if l.strip()]
+    cods = [c for c in pri if c in cods] + [c for c in cods if c not in pri]
+    maximo = int(os.environ.get("MAX_ESTACIONES", "35")); hechas = 0
     hasta = str(datetime.date.today() - datetime.timedelta(days=6))
     for c in cods:
         if (sal / f"{c}.json").exists():
             continue
+        if hechas >= maximo:
+            break
+        hechas += 1
         e = coord[c]; out = None
         for modelo in ("era5_land", "era5"):
             d = pedir(e["lat"], e["lon"], desde, hasta, modelo)

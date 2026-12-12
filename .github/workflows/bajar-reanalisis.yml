@@ -2,6 +2,8 @@
 name: Bajar reanálisis para relleno
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * *"   # diario: sigue con las estaciones que faltan (cupo de Open-Meteo)
   push:
     branches: [relleno-series]
     paths: [qc/relleno/bajar_reanalisis.py]
@@ -10,7 +12,7 @@ permissions:
 jobs:
   bajar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
