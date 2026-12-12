@@ -1,29 +1,32 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T11:16:28+00:00",
- "errores": [
-  "modelo: lote 1: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}; lote 2: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}; lote 3: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}"
- ],
- "estaciones": 49,
- "con_datos": 55,
- "registros": 2108,
- "desde": "2026-12-12 10:16:00",
- "hasta": "2026-12-12 11:03:00",
+ "inicio": "2026-12-12T11:36:06+00:00",
+ "errores": [],
+ "estaciones": 66,
+ "con_datos": 57,
+ "registros": 2034,
+ "desde": "2026-12-12 10:35:01",
+ "hasta": "2026-12-12 11:30:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
- "wrf": "corridas nuevas",
- "nuevas": [
-  "2026121200_ecmwf"
+ "modelo": 3168,
+ "wrf": "sin corridas nuevas",
+ "corridas": [
+  "2026121100_ecmwf",
+  "2026121100_gfs",
+  "2026121112_ecmwf",
+  "2026121112_gfs",
+  "2026121200_ecmwf",
+  "2026121200_gfs"
  ],
- "fallas": 17,
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-12T11:00Z"
+  "ultima": "2026-12-12T11:20Z"
  },
  "externas": {
   "estaciones": 289,
@@ -41,7 +44,11 @@
   "activa": true
  },
  "fantasma": {
-  "estado": "sin datos"
+  "momento": "2026-12-12 11:00:00",
+  "obs": 21.6,
+  "fantasma": 19.8,
+  "dif": 1.8,
+  "umbral": 4.09
  },
  "vecina_virtual": 12,
  "tormentas": {
@@ -52,14 +59,14 @@
  "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 688,
+ "ob_filas": 735,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 404,
   "fallas": 0,
   "hallazgos": 345,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-11",
@@ -67,7 +74,7 @@
  ],
  "super": {
   "estaciones": 39,
-  "hallazgos": 16,
+  "hallazgos": 22,
   "kv": "200"
  },
  "historial": {
@@ -103,12 +110,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 35,
+ "alertas": 20,
  "resumen": {
   "bien": 45,
-  "sospechoso": 3,
-  "erróneo": 9,
+  "sospechoso": 2,
+  "erróneo": 10,
   "sin datos": 9
  },
- "fin": "2026-12-12T11:24:26+00:00"
+ "fin": "2026-12-12T11:39:52+00:00"
 }
