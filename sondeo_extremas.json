@@ -1,0 +1,623 @@
+{
+ "claves": {
+  "raiz": [
+   "datos",
+   "datosEstacion",
+   "fechaCreacion",
+   "organismo",
+   "pais",
+   "producto",
+   "status",
+   "timezone"
+  ],
+  "datos": [
+   "aguaCada6HorasEstacion",
+   "aguaCada6HorasSumadas",
+   "aguaCaidaDiaria",
+   "aguaCaidaDiariaEstacion",
+   "aguaCaidaSumasParciales",
+   "atrazo",
+   "extremas6Horas",
+   "fuera",
+   "temperaturaExtremas",
+   "valoresMasRecientes",
+   "vientoMaxino"
+  ]
+ },
+ "estaciones": [
+  {
+   "codigo": "170001",
+   "nombre": "Visviri Tenencia",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "180005",
+   "nombre": "Chacalluta, Arica Ap.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "190010",
+   "nombre": "Colchane",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "200006",
+   "nombre": "Diego Aracena Iquique Ap.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "220002",
+   "nombre": "El Loa, Calama Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "220026",
+   "nombre": "Chorrillos, Calama",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "230001",
+   "nombre": "Cerro Moreno Antofagasta Ap.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "230021",
+   "nombre": "Llano de Chajnantor, observatorio APEX",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "240005",
+   "nombre": "Cerro Paranal, observatorio astronómico",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "260010",
+   "nombre": " Ad. Ricardo García Posada, El Salvador",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "270001",
+   "nombre": "Mataveri  Isla de Pascua Ap.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "270008",
+   "nombre": "Desierto de Atacama, Caldera  Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "270022",
+   "nombre": "Copiapo, Cerro Antenas",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "280010",
+   "nombre": "Freirina Nicolasa",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "290004",
+   "nombre": "La Florida, La Serena Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "290013",
+   "nombre": "Cerro la Silla, observatorio astronómico",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "300034",
+   "nombre": "El Tololo",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "320041",
+   "nombre": "Viña del Mar  Ad. (Torquemada)",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "320127",
+   "nombre": "Planta Transmisora Quintero, Armada",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330019",
+   "nombre": "Eulogio Sánchez, Tobalaba Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330020",
+   "nombre": "Quinta Normal, Santiago",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330021",
+   "nombre": "Pudahuel Santiago ",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330030",
+   "nombre": "Santo Domingo, Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330075",
+   "nombre": "Río Clarillo",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330077",
+   "nombre": "El Colorado",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330111",
+   "nombre": "Lo Prado Cerro San Francisco",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330112",
+   "nombre": "San José  Guayacán",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330113",
+   "nombre": "El Paico",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330114",
+   "nombre": "San Pablo - DASA",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330118",
+   "nombre": "Lo Pinto",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330163",
+   "nombre": "Peldehue Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "330193",
+   "nombre": "Llanos de Caleu - La Dormida",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "340031",
+   "nombre": "General Freire, Curicó Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "340045",
+   "nombre": "Rancagua",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "340093",
+   "nombre": "Portezuelo-Codelco",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "350901",
+   "nombre": "Escuela de Artillería Linares",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "360011",
+   "nombre": "General Bernardo O'Higgins, Chillán Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "360019",
+   "nombre": "Carriel Sur, Concepción Ap.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "360046",
+   "nombre": "Chillán Mayulermo",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "360047",
+   "nombre": "Retiro Copihue",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "370033",
+   "nombre": "María Dolores, Los Angeles Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "370077",
+   "nombre": "La Colcha, Arauco",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "380029",
+   "nombre": "La Araucanía Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "380032",
+   "nombre": "Rucamanque-UFRO",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "380033",
+   "nombre": "Maquehue-UFRO",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "390006",
+   "nombre": "Pichoy, Valdivia Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "400058",
+   "nombre": "La Unión, Agrotec",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "400060",
+   "nombre": "Fundo el Maitén, Paillaco",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "400061",
+   "nombre": "Purranque",
+   "dias": 4,
+   "n_max": 0,
+   "n_min": 0,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "410005",
+   "nombre": "El Tepual  Puerto Montt Ap.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "420015",
+   "nombre": "Nueva Chaitén",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "430001",
+   "nombre": "Quellón Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "430009",
+   "nombre": "Melinka Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "450004",
+   "nombre": "Teniente Vidal, Coyhaique Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "450005",
+   "nombre": "Balmaceda Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "450022",
+   "nombre": "Mirador Marchant, Coyhaique",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "510020",
+   "nombre": "Río Serrano, Torres del Paine",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "520006",
+   "nombre": "Carlos Ibañez, Punta Arenas Ap.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "550001",
+   "nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "950001",
+   "nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "950010",
+   "nombre": "Punta. Py - INACH",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "950013",
+   "nombre": "Base O\"Higgins - INACH",
+   "dias": 3,
+   "n_max": 3,
+   "n_min": 3,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "950014",
+   "nombre": "Base Prat - INACH",
+   "dias": 4,
+   "n_max": 4,
+   "n_min": 4,
+   "primero": "09-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "950015",
+   "nombre": "Punta Armonía",
+   "dias": 2,
+   "n_max": 0,
+   "n_min": 0,
+   "primero": "10-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "950018",
+   "nombre": "Peñón Escuela de Montaña",
+   "dias": 3,
+   "n_max": 3,
+   "n_min": 3,
+   "primero": "10-12-2026",
+   "ultimo": "12-12-2026"
+  },
+  {
+   "codigo": "950023",
+   "nombre": "Isla Livington",
+   "dias": 2,
+   "n_max": 2,
+   "n_min": 2,
+   "primero": "09-12-2026",
+   "ultimo": "11-12-2026"
+  }
+ ]
+}
