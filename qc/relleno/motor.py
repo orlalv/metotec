@@ -92,9 +92,10 @@ class Red:
             cov = sxy - sx * sx.T / n; vx = sxx - sx ** 2 / n; vy = vx.T
             R = cov / np.sqrt(vx * vy)
         self.coef[v], self.A[v], self.R[v], self.N[v], self.sdI[v] = C, A, R, n, sdI
+        self.sdA = getattr(self, "sdA", {}); self.sdA[v] = np.nanstd(A, axis=1)
 
-    def vecinas(self, v, s):
-        ok = (self.dist[s] <= RADIO_KM) & (np.abs(self.dalt[s]) <= DALT_M) & (self.N[v][s] >= MIN_COMUN) & ~np.isnan(self.R[v][s])
+    def vecinas(self, v, s, radio=RADIO_KM, dalt=DALT_M):
+        ok = (self.dist[s] <= radio) & (np.abs(self.dalt[s]) <= dalt) & (self.N[v][s] >= MIN_COMUN) & ~np.isnan(self.R[v][s])
         ok[s] = False
         idx = np.where(ok)[0]
         return idx[np.argsort(-self.R[v][s, idx])]
@@ -119,14 +120,34 @@ class Red:
     def _rango(self, valor, err):
         return dict(rango80=(valor - K80 * err, valor + K80 * err), rango95=(valor - K95 * err, valor + K95 * err))
 
-    def estimar(self, v, ident, fecha, k=3, rmin=0.80, imax=2, excl=None, clave=None):
+    def estimar(self, v, ident, fecha, excl=None, clave=None, niveles=(1, 2, 3, 5), **kw):
+        """Estimación por niveles de confianza; entre los niveles disponibles se queda con el de menor error.
+        1 alta: vecinas r >= 0,80 (100 km, ±500 m)
+        2 media: vecinas 0,60 <= r < 0,80 (100 km, ±500 m)
+        3 baja: vecinas r >= 0,50 hasta 200 km y ±1.000 m (la anomalía ya descuenta la diferencia de altura)
+        4 hueco corto: interpolación de la anomalía en huecos de 1–2 días (sirve a estaciones aisladas)
+        5 mínima: valor típico de la estación para ese día del año (ciclo anual); error = desviación de sus anomalías."""
+        s = self.pos[ident]; d = int((np.datetime64(fecha) - self.d0).astype(int))
+        if not 0 <= d < self.nd or np.isnan(self.coef[v][s, 0]):
+            return None
+        cand = []
+        for nv, extra in ((1, dict(rmin=0.80, imax=0)), (4, dict(rmin=9.0, imax=2)), (2, dict(rmin=0.60, imax=0)), (3, dict(rmin=0.50, imax=0, radio=200.0, dalt=1000.0))):
+            if nv in niveles:
+                r = self._estimar1(v, ident, fecha, excl=excl, clave=clave, **{**kw, **extra})
+                if r: cand.append(dict(r, nivel=nv))
+        if 5 in niveles and not np.isnan(self.sdA[v][s]):
+            clim = float(self.B[d] @ self.coef[v][s]); e = float(self.sdA[v][s])
+            cand.append(dict(valor=clim, error=e, **self._rango(clim, e), metodo="ciclo anual", vecinas=[], nivel=5))
+        return min(cand, key=lambda c: (c["error"], c["nivel"])) if cand else None
+
+    def _estimar1(self, v, ident, fecha, k=3, rmin=0.80, imax=2, excl=None, clave=None, radio=RADIO_KM, dalt=DALT_M):
         """Estima el valor de v ('tmax'|'tmin') en la estación `ident` el día `fecha` (aaaa-mm-dd), sin mirar el dato observado de ese día
         si `excl` lo marca. Devuelve dict(valor, error, metodo, vecinas) o None."""
         s = self.pos[ident]; d = int((np.datetime64(fecha) - self.d0).astype(int))
         if not 0 <= d < self.nd or np.isnan(self.coef[v][s, 0]):
             return None
         clim = float(self.B[d] @ self.coef[v][s])
-        disp = [j for j in self.vecinas(v, s) if self.R[v][s, j] >= rmin and not np.isnan(self.A[v][j, d])][:k]
+        disp = [j for j in self.vecinas(v, s, radio, dalt) if self.R[v][s, j] >= rmin and not np.isnan(self.A[v][j, d])][:k]
         while disp:
             aj = self._ajuste(v, s, tuple(disp), excl, clave)
             if aj:
@@ -135,6 +156,8 @@ class Red:
                 return dict(valor=clim + an, error=sg, **self._rango(clim + an, sg), metodo="vecinas", vecinas=[(self.ids[j], float(self.R[v][s, j]), float(self.X[v][j, d])) for j in disp])
             disp.pop()
         a = self.A[v][s]
+        if excl is not None:
+            a = np.where(excl, np.nan, a)
         l, r = d - 1, d + 1
         while l >= 0 and np.isnan(a[l]): l -= 1
         while r < self.nd and np.isnan(a[r]): r += 1
