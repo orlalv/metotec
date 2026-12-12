@@ -116,6 +116,12 @@ def main():
     E, _ = dmc.leer(js)
     print(f"servicio DMC: {len(E)} estaciones, {int(E['lat'].notna().sum()) if len(E) else 0} con coordenadas")
     DM = {r.codigo: dict(codigo=r.codigo, nombre=r.nombre, lat=r.lat, lon=r.lon, alt=r.alt) for r in E.itertuples() if r.lat is not None and r.lat == r.lat}
+    # copia de la lista completa del servicio (getDatosRecientesRedEma; solo código, nombre y coordenadas):
+    # el servicio a veces responde con menos estaciones
+    g = raiz / "agromet" / "estaciones_dmc_servicio.json"
+    if g.exists():
+        for e in json.loads(g.read_text(encoding="utf-8")):
+            DM.setdefault(str(e["codigo"]), e)
     f = raiz / "estaciones.json"
     if f.exists():
         for e in json.loads(f.read_text(encoding="utf-8")):
