@@ -1,20 +1,19 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T23:36:41+00:00",
- "errores": [
-  "modelo: lote 1: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}; lote 2: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}; lote 3: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}"
- ],
+ "inicio": "2026-12-12T23:46:14+00:00",
+ "errores": [],
  "estaciones": 134,
- "con_datos": 125,
- "registros": 4260,
- "desde": "2026-12-12 22:35:01",
- "hasta": "2026-12-12 23:30:00",
+ "con_datos": 120,
+ "registros": 4837,
+ "desde": "2026-12-12 22:46:00",
+ "hasta": "2026-12-12 23:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
+ "modelo": 6432,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026121100_ecmwf",
@@ -29,7 +28,7 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 65,
-  "ultima": "2026-12-12T23:20Z"
+  "ultima": "2026-12-12T23:30Z"
  },
  "externas": {
   "estaciones": 289,
@@ -47,7 +46,11 @@
   "activa": true
  },
  "fantasma": {
-  "estado": "sin datos"
+  "momento": "2026-12-12 23:00:00",
+  "obs": 23.3,
+  "fantasma": 24.2,
+  "dif": -0.9,
+  "umbral": 4.09
  },
  "vecina_virtual": 24,
  "tormentas": {
@@ -72,10 +75,10 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 4,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1947,
+ "ob_filas": 1975,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 493,
@@ -90,7 +93,7 @@
  ],
  "super": {
   "estaciones": 102,
-  "hallazgos": 55,
+  "hallazgos": 65,
   "kv": "200"
  },
  "historial": {
@@ -120,12 +123,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 47,
+ "alertas": 63,
  "resumen": {
-  "bien": 98,
-  "sospechoso": 13,
+  "bien": 82,
+  "sospechoso": 29,
   "erróneo": 15,
   "sin datos": 8
  },
- "fin": "2026-12-12T23:43:36+00:00"
+ "fin": "2026-12-12T23:52:11+00:00"
 }
