@@ -12,6 +12,9 @@ def main(raiz="datos", desde=1990, hasta=None):
     cods = [c for c in (Path(__file__).parent / "cods_anuario.txt").read_text().strip().split(",") if c]
     print(len(cods), "estaciones;", desde, "a", hasta or date.today().year, flush=True)
     print(SR.actualizar(raiz, cods, int(desde), int(hasta or date.today().year), solo_faltantes=True), flush=True)
+    # el año en curso siempre se vuelve a bajar: el archivo existe pero le faltan los días nuevos
+    a = date.today().year
+    print(SR.actualizar(raiz, cods, a - (1 if date.today().month == 1 else 0), a, solo_faltantes=False), flush=True)
 
 if __name__ == "__main__":
     main(*sys.argv[1:])
