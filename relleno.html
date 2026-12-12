@@ -53,12 +53,13 @@ footer{margin-top:30px;background:var(--noche);color:#9fb0c8;font-size:13px;padd
 .n1{background:#e3f3e8;color:#1e6b3a}.n2{background:#eef5d9;color:#4d6113}.n3{background:#fbf0d6;color:#7a5a06}.n4{background:#e6eefc;color:#1d4d9c}.n5{background:#f1e8fb;color:#5b2f8c}.n6{background:#fbe6e3;color:#8c2a1c}.obs{background:#eceff3;color:#3b4758}
 .det{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
 .det h2{margin:0;font-size:20px;color:var(--marino)}
-.dias{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}
-.dias button{font:inherit;font-size:12px;padding:4px 7px;border:1px solid var(--bd);background:#fff;border-radius:6px;cursor:pointer}
-.dias button.f{border-color:#c9a54c;background:#fff8e6}.dias button.on{background:var(--marino);color:#fff;border-color:var(--marino)}
+.dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:3px;margin:12px 0}
+.dias button{height:22px;padding:0;border:0;background:#dfe4ea;border-radius:3px;cursor:pointer}
+.dias button.x{background:#fff;outline:1px dashed #c5ccd6}.dias button.f.n1{background:#7cc49a}.dias button.f.n2{background:#b5cf6a}.dias button.f.n3{background:#e3b547}.dias button.f.n4{background:#6f9be0}.dias button.f.n5{background:#a983d6}.dias button.f.n6{background:#df7b6b}
+.dias button.on{outline:3px solid var(--marino);outline-offset:1px}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
 .kp div{background:#f3f6fb;border-radius:10px;padding:10px 12px}.kp small{color:var(--mu);font-size:12.5px;display:block}.kp b{font-size:26px;font-weight:600;color:var(--marino)}
-.g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 svg text{font-family:inherit}
 .vt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}.vt td,.vt th{padding:6px 8px;border-bottom:1px solid #eef1f5;text-align:left;background:none;color:inherit}
 @media (max-width:900px){.lay,.g{grid-template-columns:1fr}.lista{max-height:320px}.kp b{font-size:21px}}
@@ -108,9 +109,9 @@ function det(){
    :`<div><small>Valor medido</small><b>${f1(x[1])} °C</b></div><div><small>Estado</small><b style="font-size:17px">${x[1]==null?"sin dato ni estimación":"dato del anuario"}</b></div><div><small>Día</small><b style="font-size:17px">${dia}</b></div>`;
   $("det").innerHTML=`<h2>${esc(e.nombre)} <small style="font-size:14px;color:var(--mu);font-weight:400">${esc(e.id)} · ${e.alt!=null?Math.round(e.alt)+" m":""}</small></h2>
   <div class="mu">${V=="tmax"?"Temperatura máxima":"Temperatura mínima"} del ${dia}</div>
-  <div class="dias">${S.map(s=>`<button data-d="${s[0]}" class="${s.length>2?"f":""}${s[0]==dia?" on":""}" title="${s[0]}">${fd(s[0])}</button>`).join("")}</div>
+  <div class="dias">${S.map(s=>`<button data-d="${s[0]}" class="${s.length>2?"f n"+s[2]:s[1]==null?"x":""}${s[0]==dia?" on":""}" title="${s[0]} · ${s.length>2?"estimado, nivel "+s[2]:s[1]==null?"sin dato":"medido"}" aria-label="${s[0]}"></button>`).join("")}</div><div class="mu" style="font-size:12px;margin:-6px 0 10px">${fd(S[0][0])} → ${fd(S[S.length-1][0])} · cada cuadro es un día; color = estimado (según nivel), gris = medido</div>
   <div class="kp">${k}</div>
-  <div class="g"><div><svg id="map" width="100%" height="360"></svg></div><div><svg id="ser" width="100%" height="200"></svg><div id="tab"></div></div></div>`;
+  <div class="g"><svg id="map" width="100%" height="380"></svg><svg id="ser" width="100%" height="210"></svg></div><div id="tab"></div>`;
   mapa(e,x); serie(e); tabla(e,x);
 }
 function vecinasDia(e,x){
@@ -119,28 +120,36 @@ function vecinasDia(e,x){
   return e.cerca[V].map(([id,r,vals])=>({id,r,val:vals[i],usada:usadas.has(id),...D.vecinas[id]}));
 }
 function mapa(e,x){
-  const svg=$("map"),W=svg.clientWidth||400,H=360,cx=W/2,cy=H/2;
-  const L=vecinasDia(e,x),kx=Math.cos(e.lat*Math.PI/180)*111,ky=111;
-  const P=L.map(v=>({...v,dx:(v.lon-e.lon)*kx,dy:(v.lat-e.lat)*ky}));
-  const R=Math.max(20,...P.map(p=>Math.hypot(p.dx,p.dy)))*1.15, s=(Math.min(W,H)/2-34)/R;
-  const ring=[25,50,100,200].filter(r=>r<=R).map(r=>`<circle cx="${cx}" cy="${cy}" r="${r*s}" fill="none" stroke="#e3e7ec" stroke-dasharray="3 4"/><text x="${cx+r*s*0.71+3}" y="${cy-r*s*0.71}" font-size="11" fill="#8a94a3">${r} km</text>`).join("");
-  const col=v=>v.usada?"#082B5C":"#9aa6b6";
-  const ps=P.map(p=>{const X=cx+p.dx*s,Y=cy-p.dy*s;return `<line x1="${cx}" y1="${cy}" x2="${X}" y2="${Y}" stroke="${col(p)}" stroke-width="${p.usada?2:1}" opacity=".7"/><circle cx="${X}" cy="${Y}" r="${p.usada?7:5}" fill="${col(p)}"/><text x="${X}" y="${Y-11}" text-anchor="middle" font-size="13" font-weight="600" fill="#16202E">${f1(p.val)}°</text><text x="${X}" y="${Y+19}" text-anchor="middle" font-size="11" fill="#6B7686">${esc((p.nombre||p.id).slice(0,18))} · r ${(+p.r).toFixed(2).replace(".",",")}</text>`}).join("");
-  const est=x.length>2, c=est?"#C9A54C":"#1688D4";
-  svg.innerHTML=`<rect width="${W}" height="${H}" rx="10" fill="#f7f9fc"/>${ring}${ps}<circle cx="${cx}" cy="${cy}" r="11" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${cy-18}" text-anchor="middle" font-size="16" font-weight="700" fill="#082B5C">${f1(x[1])}°${est?"*":""}</text><text x="${cx}" y="${cy+28}" text-anchor="middle" font-size="12" fill="#16202E">${esc(e.nombre.slice(0,26))}</text><text x="10" y="${H-10}" font-size="11" fill="#6B7686">Norte arriba · azul oscuro: vecinas usadas · * estimado</text>`;
+  const svg=$("map"),W=svg.clientWidth||420,H=Math.max(340,Math.min(440,W*0.85)),cx=W/2,cy=H/2;svg.setAttribute("height",H);
+  const kx=Math.cos(e.lat*Math.PI/180)*111;
+  let P=vecinasDia(e,x).map(v=>{const dx=(v.lon-e.lon)*kx,dy=(v.lat-e.lat)*111;return {...v,km:Math.hypot(dx,dy),a:Math.atan2(dy,dx)}});
+  P.sort((p,q)=>p.a-q.a);
+  const sep=Math.PI/180*Math.min(48,300/Math.max(1,P.length));
+  for(let k=0;k<30;k++)for(let i=0;i<P.length;i++){const q=P[(i+1)%P.length];if(P.length<2)break;let d=q.a-P[i].a;if(i==P.length-1)d+=2*Math.PI;if(d<sep){const m=(sep-d)/2;P[i].a-=m;q.a+=m}}
+  const Rmax=Math.min(W/2-95,H/2-46), sc=k=>26+(Rmax-26)*Math.sqrt(Math.min(k,200)/200);
+  const ring=[25,50,100,200].map(r=>`<circle cx="${cx}" cy="${cy}" r="${sc(r)}" fill="none" stroke="#dde3ea" stroke-dasharray="2 5"/>`).join("");
+  const est=x.length>2;
+  const ps=P.map(p=>{const r=sc(p.km),X=cx+r*Math.cos(p.a),Y=cy-r*Math.sin(p.a),lx=cx+(r+14)*Math.cos(p.a),ly=cy-(r+14)*Math.sin(p.a),an=Math.cos(p.a)>0.3?"start":Math.cos(p.a)<-0.3?"end":"middle",dy=Math.sin(p.a)>0.3?-6:Math.sin(p.a)<-0.3?14:4;
+    const c=p.usada?"#082B5C":p.val==null?"#c5ccd6":"#7c8ba1";
+    return `<line x1="${cx}" y1="${cy}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${p.usada?2.2:1}"/><circle cx="${X}" cy="${Y}" r="${p.usada?7:5}" fill="${c}"/>
+    <text x="${lx}" y="${ly+dy}" text-anchor="${an}" font-size="14" font-weight="600" fill="${p.val==null?"#9aa6b6":"#16202E"}">${p.val==null?"sin dato":f1(p.val)+"°"}</text>
+    <text x="${lx}" y="${ly+dy+14}" text-anchor="${an}" font-size="11" fill="#6B7686">${esc((p.nombre||p.id).replace(/,.*/,"").slice(0,16))} · ${Math.round(p.km)} km</text>`}).join("");
+  svg.innerHTML=`<rect width="${W}" height="${H}" rx="10" fill="#f7f9fc"/>${ring}${ps}<circle cx="${cx}" cy="${cy}" r="22" fill="${est?"#C9A54C":"#1688D4"}" stroke="#fff" stroke-width="3"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${f1(x[1])}</text><text x="10" y="${H-10}" font-size="11" fill="#6B7686">Norte arriba · anillos 25, 50, 100 y 200 km · oscuro: usadas</text>`;
 }
 function serie(e){
-  const svg=$("ser"),W=svg.clientWidth||360,H=200,S=e[V],n=S.length,p=28;
-  const vs=S.flatMap(s=>s.length>2?[s[1],s[5],s[6]]:[s[1]]).filter(v=>v!=null); if(!vs.length){svg.innerHTML="";return}
-  const lo=Math.floor(Math.min(...vs)),hi=Math.ceil(Math.max(...vs)),X=i=>p+i*(W-p-8)/(n-1),Y=v=>H-22-(v-lo)/(hi-lo||1)*(H-36);
-  let path="",band="";S.forEach((s,i)=>{if(s[1]==null){path+=" ";return}path+=(path.endsWith(" ")||!path?"M":"L")+X(i).toFixed(1)+","+Y(s[1]).toFixed(1)});
-  S.forEach((s,i)=>{if(s.length>2)band+=`<rect x="${X(i)-3}" y="${Y(s[6])}" width="6" height="${Y(s[5])-Y(s[6])}" fill="#C9A54C" opacity=".25"/><rect x="${X(i)-3}" y="${Y(s[4])}" width="6" height="${Y(s[3])-Y(s[4])}" fill="#C9A54C" opacity=".45"/>`});
-  const pts=S.map((s,i)=>s[1]==null?"":`<circle cx="${X(i)}" cy="${Y(s[1])}" r="${s[0]==dia?5:s.length>2?3.5:2}" fill="${s.length>2?"#C9A54C":"#1688D4"}" ${s[0]==dia?'stroke="#082B5C" stroke-width="2"':""}/>`).join("");
-  svg.innerHTML=`<text x="0" y="12" font-size="12" fill="#6B7686">Últimos ${n} días · azul medido · dorado estimado con rango</text><text x="0" y="${Y(hi)+4}" font-size="11" fill="#8a94a3">${hi}°</text><text x="0" y="${Y(lo)+4}" font-size="11" fill="#8a94a3">${lo}°</text>${band}<path d="${path}" fill="none" stroke="#9fb6d6" stroke-width="1.2"/>${pts}<text x="${p}" y="${H-4}" font-size="11" fill="#8a94a3">${fd(S[0][0])}</text><text x="${W-8}" y="${H-4}" text-anchor="end" font-size="11" fill="#8a94a3">${fd(S[n-1][0])}</text>`;
+  const svg=$("ser"),W=svg.clientWidth||360,H=210,S=e[V],n=S.length,p=30;
+  const vs=S.flatMap(s=>s.length>2?[s[5],s[6]]:[s[1]]).filter(v=>v!=null); if(!vs.length){svg.innerHTML="";return}
+  const lo=Math.floor(Math.min(...vs)),hi=Math.ceil(Math.max(...vs)),X=i=>p+i*(W-p-10)/(n-1),Y=v=>H-24-(v-lo)/(hi-lo||1)*(H-44);
+  const seg=(f,g)=>{let out=[],cur=[];S.forEach((s,i)=>{if(f(s)){cur.push(i)}else if(cur.length){out.push(cur);cur=[]}});if(cur.length)out.push(cur);return out.map(g).join("")};
+  const area=(a,b,op)=>seg(s=>s.length>2,c=>{const c2=c.length==1?[c[0],c[0]]:c,dx=c.length==1?3:0;return `<path d="M${c2.map((i,k)=>`${X(i)+(k?dx:-dx)},${Y(S[i][b])}`).join("L")}L${c2.slice().reverse().map((i,k)=>`${X(i)+(k?-dx:dx)},${Y(S[i][a])}`).join("L")}Z" fill="#C9A54C" opacity="${op}"/>`});
+  let line="";S.forEach((s,i)=>{if(s[1]==null)return;const pv=i&&S[i-1][1]!=null;line+=(pv?"L":"M")+X(i).toFixed(1)+","+Y(s[1]).toFixed(1)});
+  const pts=S.map((s,i)=>s[1]==null?"":`<circle cx="${X(i)}" cy="${Y(s[1])}" r="${s[0]==dia?5.5:2.6}" fill="${s.length>2?"#b08a2e":"#1688D4"}" ${s[0]==dia?'stroke="#082B5C" stroke-width="2.5"':""}/>`).join("");
+  const grid=[lo,Math.round((lo+hi)/2),hi].map(v=>`<line x1="${p}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef1f5"/><text x="${p-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#8a94a3">${v}°</text>`).join("");
+  svg.innerHTML=`<text x="0" y="13" font-size="12" fill="#6B7686"><tspan fill="#1688D4">●</tspan> medido   <tspan fill="#b08a2e">●</tspan> estimado, banda: rango 80 % y 95 %</text>${grid}${area(5,6,.18)}${area(3,4,.32)}<path d="${line}" fill="none" stroke="#8aa3c4" stroke-width="1.3"/>${pts}<text x="${p}" y="${H-6}" font-size="11" fill="#8a94a3">${fd(S[0][0])}</text><text x="${W-10}" y="${H-6}" text-anchor="end" font-size="11" fill="#8a94a3">${fd(S[n-1][0])}</text>`;
 }
 function tabla(e,x){
   const L=vecinasDia(e,x);
-  $("tab").innerHTML=`<table class="vt"><tr><th>Vecina</th><th>Red</th><th>r</th><th>Ese día</th></tr>${L.map(v=>`<tr${v.usada?' style="font-weight:600"':""}><td>${esc(v.nombre||v.id)}</td><td>${esc(v.red||"")}</td><td>${(+v.r).toFixed(2).replace(".",",")}</td><td>${f1(v.val)} °C</td></tr>`).join("")}</table>${x.length>2&&x[2]==4?'<p class="mu" style="font-size:13px">Este valor sale del reanálisis ERA5-Land en el punto de la estación, ajustado con su historia.</p>':""}`;
+  $("tab").innerHTML=`<table class="vt"><tr><th>Vecina</th><th>Red</th><th>r</th><th>Ese día</th></tr>${L.map(v=>`<tr${v.usada?' style="font-weight:600"':""}><td>${esc(v.nombre||v.id)}</td><td>${esc(v.red||"")}</td><td>${(+v.r).toFixed(2).replace(".",",")}</td><td>${v.val==null?'<span style="color:#9aa6b6">sin dato</span>':f1(v.val)+" °C"}</td></tr>`).join("")}</table>${x.length>2&&x[2]==4?'<p class="mu" style="font-size:13px">Este valor sale del reanálisis ERA5-Land en el punto de la estación, ajustado con su historia.</p>':""}`;
 }
 $("lis").addEventListener("click",ev=>{const d=ev.target.closest(".est");if(d){sel=d.dataset.id;dia=null;lista();det()}});
 $("det").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(b){dia=b.dataset.d;det()}});
