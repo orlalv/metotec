@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T18:26:24+00:00",
+ "inicio": "2026-12-12T18:36:10+00:00",
  "errores": [],
  "estaciones": 132,
  "con_datos": 125,
- "registros": 5253,
- "desde": "2026-12-12 17:26:00",
- "hasta": "2026-12-12 18:18:00",
+ "registros": 4375,
+ "desde": "2026-12-12 17:36:00",
+ "hasta": "2026-12-12 18:30:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6336,
  "wrf": "sin corridas nuevas",
@@ -26,7 +26,7 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-12T18:10Z"
+  "ultima": "2026-12-12T18:20Z"
  },
  "externas": {
   "estaciones": 289,
@@ -100,44 +100,29 @@
    {
     "codigo": "380029",
     "tipo": "real",
-    "ini": "2026-12-12 15:29:00",
+    "ini": "2026-12-12 15:31:00",
     "fin": "2026-12-12 15:54:00",
-    "caida": 5.6,
+    "caida": 5.4,
     "tope": -35.2,
-    "enfria": 40.6,
+    "enfria": 40.1,
     "rayos": 0,
     "senales": [
-     "HR +29 %",
+     "HR +31 %",
      "0.4 mm de agua"
     ]
    },
    {
     "codigo": "380032",
     "tipo": "real",
-    "ini": "2026-12-12 15:30:00",
+    "ini": "2026-12-12 15:31:00",
     "fin": "2026-12-12 16:00:00",
     "caida": 4.9,
     "tope": -34.0,
     "enfria": 39.6,
     "rayos": 0,
     "senales": [
-     "HR +35 %",
+     "HR +36 %",
      "5.0 mm de agua"
-    ]
-   },
-   {
-    "codigo": "380033",
-    "tipo": "real",
-    "ini": "2026-12-12 15:24:00",
-    "fin": "2026-12-12 15:48:00",
-    "caida": 5.1,
-    "tope": -33.3,
-    "enfria": 30.1,
-    "rayos": 0,
-    "senales": [
-     "HR +30 %",
-     "presión +1.0 hPa",
-     "2.4 mm de agua"
     ]
    },
    {
@@ -229,18 +214,18 @@
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 1
+  "catalogados": 0
  },
  "consenso_quitados": 7,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1313,
+ "ob_filas": 1325,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 478,
   "fallas": 0,
   "hallazgos": 423,
-  "kv": "200",
+  "kv": "sin cambios",
   "completitud": "sin cambios"
  },
  "diario": [
@@ -249,7 +234,7 @@
  ],
  "super": {
   "estaciones": 100,
-  "hallazgos": 69,
+  "hallazgos": 67,
   "kv": "200"
  },
  "historial": {
@@ -279,12 +264,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 111,
+ "alertas": 103,
  "resumen": {
-  "bien": 63,
-  "sospechoso": 47,
+  "bien": 64,
+  "sospechoso": 46,
   "erróneo": 17,
   "sin datos": 5
  },
- "fin": "2026-12-12T18:32:51+00:00"
+ "fin": "2026-12-12T18:41:01+00:00"
 }
