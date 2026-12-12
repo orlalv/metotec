@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T20:36:15+00:00",
+ "inicio": "2026-12-12T20:46:23+00:00",
  "errores": [],
  "estaciones": 134,
- "con_datos": 125,
- "registros": 4098,
- "desde": "2026-12-12 19:35:01",
- "hasta": "2026-12-12 20:25:00",
+ "con_datos": 121,
+ "registros": 4702,
+ "desde": "2026-12-12 19:45:01",
+ "hasta": "2026-12-12 20:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6432,
  "wrf": "sin corridas nuevas",
@@ -27,7 +27,7 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 67,
-  "ultima": "2026-12-12T20:20Z"
+  "ultima": "2026-12-12T20:30Z"
  },
  "externas": {
   "estaciones": 289,
@@ -100,73 +100,44 @@
    {
     "codigo": "400013",
     "tipo": "real",
-    "ini": "2026-12-12 17:40:00",
+    "ini": "2026-12-12 17:41:00",
     "fin": "2026-12-12 18:05:00",
     "caida": 4.8,
     "tope": -39.7,
     "enfria": 19.0,
     "rayos": 29,
     "senales": [
-     "HR +20 %",
+     "HR +25 %",
      "2.8 mm de agua"
     ]
    },
    {
-    "codigo": "400058",
-    "tipo": "real",
-    "ini": "2026-12-12 17:36:00",
-    "fin": "2026-12-12 18:02:00",
-    "caida": 4.2,
-    "tope": -32.4,
-    "enfria": 22.7,
-    "rayos": 7,
-    "senales": [
-     "HR +20 %",
-     "0.4 mm de agua"
-    ]
-   },
-   {
-    "codigo": "410005",
-    "tipo": "real",
-    "ini": "2026-12-12 17:28:00",
-    "fin": "2026-12-12 17:39:00",
-    "caida": 9.4,
-    "tope": -45.3,
-    "enfria": 32.2,
-    "rayos": 148,
-    "senales": [
-     "HR +43 %",
-     "racha +27 kt",
-     "presión +1.9 hPa",
-     "5.2 mm de agua"
-    ]
-   },
-   {
     "codigo": "410027",
-    "tipo": "real",
-    "ini": "2026-12-12 17:26:00",
+    "tipo": "dudoso",
+    "ini": "2026-12-12 17:41:00",
     "fin": "2026-12-12 17:54:00",
-    "caida": 8.7,
+    "caida": 6.2,
     "tope": -44.2,
-    "enfria": 46.4,
+    "enfria": 16.2,
     "rayos": 116,
     "senales": [
-     "HR +41 %",
-     "presión +1.0 hPa"
+     "HR +37 %"
     ]
    },
    {
-    "codigo": "410040",
+    "codigo": "430001",
     "tipo": "real",
-    "ini": "2026-12-12 17:26:00",
-    "fin": "2026-12-12 17:40:00",
-    "caida": 4.0,
-    "tope": -44.8,
-    "enfria": 17.0,
-    "rayos": 122,
+    "ini": "2026-12-12 19:53:00",
+    "fin": "2026-12-12 20:17:00",
+    "caida": 5.8,
+    "tope": -48.1,
+    "enfria": 57.1,
+    "rayos": 23,
     "senales": [
-     "presión +1.2 hPa",
-     "2.1 mm de agua"
+     "HR +18 %",
+     "racha +10 kt",
+     "presión +2.4 hPa",
+     "6.2 mm de agua"
     ]
    },
    {
@@ -201,18 +172,18 @@
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 1
  },
- "consenso_quitados": 2,
+ "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1563,
+ "ob_filas": 1599,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 490,
   "fallas": 0,
   "hallazgos": 434,
-  "kv": "sin cambios",
+  "kv": "200",
   "completitud": "sin cambios"
  },
  "diario": [
@@ -251,12 +222,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 68,
+ "alertas": 52,
  "resumen": {
-  "bien": 90,
-  "sospechoso": 21,
-  "erróneo": 16,
+  "bien": 93,
+  "sospechoso": 19,
+  "erróneo": 15,
   "sin datos": 7
  },
- "fin": "2026-12-12T20:40:01+00:00"
+ "fin": "2026-12-12T20:53:08+00:00"
 }
