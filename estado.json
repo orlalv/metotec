@@ -1,19 +1,19 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T16:36:03+00:00",
+ "inicio": "2026-12-12T16:46:15+00:00",
  "errores": [],
- "estaciones": 63,
- "con_datos": 58,
- "registros": 1830,
- "desde": "2026-12-12 15:35:01",
- "hasta": "2026-12-12 16:18:00",
+ "estaciones": 64,
+ "con_datos": 52,
+ "registros": 2092,
+ "desde": "2026-12-12 15:45:01",
+ "hasta": "2026-12-12 16:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
- "modelo": 3024,
+ "modelo": 3072,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026121100_ecmwf",
@@ -26,11 +26,11 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2026-12-12T16:20Z"
+  "ultima": "2026-12-12T16:30Z"
  },
  "externas": {
   "estaciones": 289,
-  "con_vecinas": 49,
+  "con_vecinas": 50,
   "desactivadas": 0,
   "generado": "2026-12-12T16:16:24Z",
   "pp_archivadas": 5681,
@@ -65,6 +65,21 @@
     "senales": [
      "HR +16 %",
      "0.1 mm de agua"
+    ]
+   },
+   {
+    "codigo": "330112",
+    "tipo": "real",
+    "ini": "2026-12-12 15:47:00",
+    "fin": "2026-12-12 16:17:00",
+    "caida": 5.2,
+    "tope": -32.3,
+    "enfria": 8.2,
+    "rayos": 29,
+    "senales": [
+     "HR +32 %",
+     "presión +1.9 hPa",
+     "1.5 mm de agua"
     ]
    },
    {
@@ -106,7 +121,7 @@
     "rayos": 0,
     "senales": [
      "HR +35 %",
-     "4.6 mm de agua"
+     "5.0 mm de agua"
     ]
    },
    {
@@ -137,15 +152,30 @@
      "HR +32 %",
      "4.6 mm de agua"
     ]
+   },
+   {
+    "codigo": "400058",
+    "tipo": "real",
+    "ini": "2026-12-12 15:52:00",
+    "fin": "2026-12-12 16:22:00",
+    "caida": 7.6,
+    "tope": -45.5,
+    "enfria": 27.2,
+    "rayos": 66,
+    "senales": [
+     "HR +31 %",
+     "presión +1.7 hPa",
+     "5.3 mm de agua"
+    ]
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 2
  },
- "consenso_quitados": 2,
+ "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1023,
+ "ob_filas": 1030,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 448,
@@ -159,8 +189,8 @@
   "2026-12-12"
  ],
  "super": {
-  "estaciones": 36,
-  "hallazgos": 26,
+  "estaciones": 37,
+  "hallazgos": 27,
   "kv": "200"
  },
  "historial": {
@@ -179,11 +209,11 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
-   "en_revision": 57,
+   "en_revision": 58,
    "operativa": 2,
    "verde": 0,
    "amarillo": 2,
-   "rojo": 61,
+   "rojo": 62,
    "listas_para_aprobar": 0
   },
   "kv": "200"
@@ -192,10 +222,10 @@
  "kv": "200",
  "alertas": 30,
  "resumen": {
-  "bien": 42,
-  "sospechoso": 11,
+  "bien": 44,
+  "sospechoso": 9,
   "erróneo": 6,
-  "sin datos": 4
+  "sin datos": 5
  },
- "fin": "2026-12-12T16:39:30+00:00"
+ "fin": "2026-12-12T16:50:49+00:00"
 }
