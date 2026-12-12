@@ -1,0 +1,34 @@
+# Baja Tmáx/Tmín diarias de ERA5-Land (Open-Meteo) en el punto de cada estación DMC del relleno. Se lanza al cambiar el script o a mano.
+name: Bajar reanálisis para relleno
+on:
+  workflow_dispatch:
+  push:
+    branches: [relleno-series]
+    paths: [qc/relleno/bajar_reanalisis.py]
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Rama de datos
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+          cd datos && git sparse-checkout set --no-cone /series /agromet/estaciones_dmc_servicio.json /estaciones.json /relleno
+      - name: Descargar
+        run: python qc/relleno/bajar_reanalisis.py datos
+      - name: Guardar
+        if: always()
+        run: |
+          cd datos
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add relleno/reanalisis
+          git commit -q -m "relleno: reanálisis ERA5-Land en estaciones DMC $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin datos && git push -q origin datos && exit 0; sleep 10; done
+          exit 1
