@@ -114,7 +114,8 @@ def main():
     import dmc
     js = json.load(open(a.red_dmc, encoding="utf-8")) if a.red_dmc else dmc.descargar()
     E, _ = dmc.leer(js)
-    DM = {r.codigo: dict(codigo=r.codigo, nombre=r.nombre, lat=r.lat, lon=r.lon, alt=r.alt) for r in E.itertuples() if r.lat is not None}
+    print(f"servicio DMC: {len(E)} estaciones, {int(E['lat'].notna().sum()) if len(E) else 0} con coordenadas")
+    DM = {r.codigo: dict(codigo=r.codigo, nombre=r.nombre, lat=r.lat, lon=r.lon, alt=r.alt) for r in E.itertuples() if r.lat is not None and r.lat == r.lat}
     f = raiz / "estaciones.json"
     if f.exists():
         for e in json.loads(f.read_text(encoding="utf-8")):
