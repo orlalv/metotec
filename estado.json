@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-12T16:16:45+00:00",
+ "inicio": "2026-12-12T16:26:22+00:00",
  "errores": [],
  "estaciones": 62,
  "con_datos": 56,
- "registros": 2138,
- "desde": "2026-12-12 15:16:00",
- "hasta": "2026-12-12 16:05:00",
+ "registros": 2254,
+ "desde": "2026-12-12 15:26:00",
+ "hasta": "2026-12-12 16:15:01",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 0,
@@ -26,15 +26,15 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2026-12-12T16:00Z"
+  "ultima": "2026-12-12T16:10Z"
  },
  "externas": {
   "estaciones": 289,
   "con_vecinas": 49,
   "desactivadas": 0,
   "generado": "2026-12-12T16:16:24Z",
-  "pp_archivadas": 5583,
-  "ta_archivadas": 5622,
+  "pp_archivadas": 5681,
+  "ta_archivadas": 5718,
   "desviadas": 2,
   "kv_desvio": "sin cambios"
  },
@@ -96,6 +96,20 @@
     ]
    },
    {
+    "codigo": "380032",
+    "tipo": "real",
+    "ini": "2026-12-12 15:30:00",
+    "fin": "2026-12-12 16:00:00",
+    "caida": 4.9,
+    "tope": -34.0,
+    "enfria": 39.6,
+    "rayos": 0,
+    "senales": [
+     "HR +35 %",
+     "4.6 mm de agua"
+    ]
+   },
+   {
     "codigo": "380033",
     "tipo": "real",
     "ini": "2026-12-12 15:24:00",
@@ -126,19 +140,19 @@
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 3
+  "catalogados": 1
  },
- "consenso_quitados": 4,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 981,
+ "ob_filas": 1017,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 448,
   "fallas": 0,
-  "hallazgos": 407,
+  "hallazgos": 408,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-11",
@@ -146,7 +160,7 @@
  ],
  "super": {
   "estaciones": 35,
-  "hallazgos": 25,
+  "hallazgos": 26,
   "kv": "200"
  },
  "historial": {
@@ -176,12 +190,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 49,
+ "alertas": 29,
  "resumen": {
-  "bien": 39,
-  "sospechoso": 14,
+  "bien": 43,
+  "sospechoso": 10,
   "erróneo": 6,
   "sin datos": 3
  },
- "fin": "2026-12-12T16:21:17+00:00"
+ "fin": "2026-12-12T16:29:58+00:00"
 }
