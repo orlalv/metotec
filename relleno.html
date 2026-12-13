@@ -61,7 +61,7 @@ footer{margin-top:30px;background:var(--noche);color:#9fb0c8;font-size:13px;padd
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
 .kp div{background:#f3f6fb;border-radius:10px;padding:10px 12px}.kp small{color:var(--mu);font-size:12.5px;display:block}.kp b{font-size:26px;font-weight:600;color:var(--marino)}
 .g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
-#map{height:380px;border-radius:10px;border:1px solid var(--bd)}
+#map{height:460px;border-radius:10px;border:1px solid var(--bd)}
 .lb{background:#fff;border:1px solid #c5ccd6;border-radius:6px;padding:1px 6px;font:600 13px Inter,system-ui,sans-serif;color:#16202E;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .lb.u{background:#082B5C;color:#fff;border-color:#082B5C}.lb.s{color:#9aa6b6;font-weight:400}
 .lb.c{background:#E8590C;color:#fff;border-color:#b8460a;font-size:16px;padding:3px 9px}.lb.c.m{background:#1688D4;border-color:#1168a6}
@@ -69,6 +69,11 @@ footer{margin-top:30px;background:var(--noche);color:#9fb0c8;font-size:13px;padd
 svg text{font-family:inherit}
 .vt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}.vt td,.vt th{padding:6px 8px;border-bottom:1px solid #eef1f5;text-align:left;background:none;color:inherit}
 @media (max-width:900px){.lay,.g{grid-template-columns:1fr}.lista{max-height:320px}.kp b{font-size:21px}}
+main.w{max-width:1500px}
+.g2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start;margin-top:12px}
+.kp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kp2 div{background:#f3f6fb;border-radius:10px;padding:10px 12px}.kp2 small{color:var(--mu);font-size:12.5px;display:block}.kp2 b{font-size:24px;font-weight:600;color:var(--marino)}.kp2>div:nth-child(3){grid-column:1/-1}
+#ser{cursor:zoom-in}#ser.z{cursor:zoom-out}
+@media (max-width:900px){.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -121,8 +126,7 @@ function det(){
   $("det").innerHTML=`<h2>${esc(e.nombre)} <small style="font-size:14px;color:var(--mu);font-weight:400">${esc(e.id)} · ${e.alt!=null?Math.round(e.alt)+" m":""}</small></h2>
   <div class="mu">${V=="tmax"?"Temperatura máxima":"Temperatura mínima"} del ${dia}</div>
   <div class="dias">${S.map(s=>`<button data-d="${s[0]}" class="${s.length>2?"f n"+s[2]:s[1]==null?"x":""}${s[0]==dia?" on":""}" title="${s[0]} · ${s.length>2?"estimado, nivel "+s[2]:s[1]==null?"sin dato":"medido"}" aria-label="${s[0]}"></button>`).join("")}</div><div class="mu" style="font-size:12px;margin:-6px 0 10px">${fd(S[0][0])} → ${fd(S[S.length-1][0])} · cada cuadro es un día; color = estimado (según nivel), gris = medido</div>
-  <div class="kp">${k}</div>
-  <div class="g"><div id="map"></div><div id="tab"></div></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button id="zoom" style="font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:#fff;cursor:pointer">${Z?"Reducir gráfico":"Ampliar gráfico (120 días)"}</button></div><svg id="ser" width="100%" height="${Z?440:220}"></svg>`;
+  <div class="g2"><div id="map"></div><div><div class="kp2">${k}</div><div id="tab"></div></div></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button id="zoom" style="font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:#fff;cursor:pointer">${Z?"Reducir gráfico":"Ampliar gráfico (120 días) · o haz clic en él"}</button></div><svg id="ser" class="${Z?"z":""}" width="100%" height="${Z?520:300}"></svg>`;
   mapa(e,x); serie(e); tabla(e,x);
 }
 function vecinasDia(e,x){
@@ -143,7 +147,7 @@ function mapa(e,x){
   if(pts.length>1)MAP.fitBounds(pts,{padding:[40,40],maxZoom:11});else MAP.setView(pts[0],9);
 }
 function serie(e){
-  const svg=$("ser"),W=svg.clientWidth||360,H=Z?430:210,S=e[V],n=S.length,p=30;
+  const svg=$("ser"),W=svg.clientWidth||360,H=Z?510:290,S=e[V],n=S.length,p=30;
   const vs=S.flatMap(s=>s.length>2?[s[5],s[6]]:[s[1]]).filter(v=>v!=null); if(!vs.length){svg.innerHTML="";return}
   const lo=Math.floor(Math.min(...vs)),hi=Math.ceil(Math.max(...vs)),X=i=>p+i*(W-p-10)/(n-1),Y=v=>H-24-(v-lo)/(hi-lo||1)*(H-44);
   const seg=(f,g)=>{let out=[],cur=[];S.forEach((s,i)=>{if(f(s)){cur.push(i)}else if(cur.length){out.push(cur);cur=[]}});if(cur.length)out.push(cur);return out.map(g).join("")};
@@ -160,7 +164,7 @@ function tabla(e,x){
 $("sel").addEventListener("change",ev=>{sel=ev.target.value;dia=null;det()});
 $("det").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(b){dia=b.dataset.d;det()}});
 
-$("det").addEventListener("click",ev=>{if(ev.target.id=="zoom"){Z=!Z;det()}});
+$("det").addEventListener("click",ev=>{if(ev.target.id=="zoom"||ev.target.closest("#ser")){Z=!Z;det();if(Z)$("ser").scrollIntoView({block:"center"})}});
 $("fecha").addEventListener("change",ev=>{if(!ev.target.value)return;dia=ev.target.value;det()});
 $("var").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;V=b.dataset.v;[...$("var").children].forEach(x=>x.classList.toggle("on",x==b));dia=null;lista();det()});
 
