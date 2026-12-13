@@ -112,7 +112,7 @@ $("leg").innerHTML='<span class="obs">medido</span>'+Object.entries(NV).map(([k,
 const falt=e=>e[V].filter(x=>x.length>2);
 function lista(){
   const Fz=D.estaciones.filter(e=>falt(e).length).sort((a,b)=>falt(b).length-falt(a).length||a.id.localeCompare(b.id,"es",{numeric:true}));
-  $("fal").innerHTML=`<option value="">${Fz.length} estaciones con días estimados…</option>`+Fz.map(e=>`<option value="${esc(e.id)}"${e.id==sel?" selected":""}>${falt(e).length} días · ${esc(e.id)} · ${esc(e.nombre)}</option>`).join("");
+  $("fal").innerHTML=`<option value="">${Fz.length} estaciones con días estimados…</option>`+Fz.map(e=>`<option value="${esc(e.id)}"${e.id==sel?" selected":""}>${falt(e).length} día${falt(e).length>1?"s":""} · ${esc(e.id)} · ${esc(e.nombre)}</option>`).join("");
   const L=D.estaciones.slice().sort((a,b)=>a.id.localeCompare(b.id,"es",{numeric:true}));
   $("sel").innerHTML=L.map(e=>{const f=falt(e).length;return `<option value="${esc(e.id)}"${e.id==sel?" selected":""}>${esc(e.id)} · ${esc(e.nombre)}${f?" · "+f+" estimado"+(f>1?"s":""):""}</option>`}).join("");
 }
