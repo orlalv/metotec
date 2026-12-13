@@ -55,6 +55,9 @@ def main(carpeta, salida, dias=45):
     # último día con algún dato en la red
     # último día en que al menos la mitad de las estaciones ya tiene su extrema (los días más nuevos aún no llegan)
     ult = min(int(np.where((~np.isnan(red.X[v][[red.pos[c] for c in obj]])).mean(0) >= 0.5)[0].max()) for v in RANGO)
+    # nunca el día de hoy: la extrema aún no termina y las vecinas no la tienen (hora de Chile, UTC−4)
+    ayer = np.datetime64(datetime.datetime.utcnow() - datetime.timedelta(hours=4), "D") - np.timedelta64(1, "D")
+    ult = min(ult, int((ayer - red.d0).astype(int)))
     d0 = max(0, ult - int(dias) + 1)
     est, vec = [], {}
     for c in obj:
