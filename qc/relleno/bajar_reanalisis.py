@@ -41,6 +41,17 @@ def main(datos, desde="2020-01-01"):
     hasta = str(datetime.date.today() - datetime.timedelta(days=6))
     for c in cods:
         if (sal / f"{c}.json").exists():
+            viejo = json.loads((sal / f"{c}.json").read_text())
+            ult = max(viejo["tmax"]) if viejo.get("tmax") else desde
+            if viejo.get("fuente") == "era5_land_cds" or ult >= hasta:
+                continue
+            ini = str(datetime.date.fromisoformat(ult) - datetime.timedelta(days=5))     # actualización diaria: solo los días nuevos
+            d = pedir(viejo["lat"], viejo["lon"], ini, hasta, viejo["fuente"])
+            if d:
+                for t, a, b in zip(d["time"], d["temperature_2m_max"], d["temperature_2m_min"]):
+                    if a is not None: viejo["tmax"][t] = a
+                    if b is not None: viejo["tmin"][t] = b
+                (sal / f"{c}.json").write_text(json.dumps(viejo))
             continue
         if hechas >= maximo:
             break
