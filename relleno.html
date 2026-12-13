@@ -44,7 +44,7 @@ td small,.mu small{color:var(--mu)}
 .aviso{font-size:13px;color:var(--mu);margin-top:14px}
 footer{margin-top:30px;background:var(--noche);color:#9fb0c8;font-size:13px;padding:22px 0}
 
-.lay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;margin-top:16px}
+.lay{margin-top:16px}
 .lista{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px;max-height:860px;overflow:auto}
 .lista input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;margin-bottom:8px}
 .est{padding:8px 10px;border-radius:8px;cursor:pointer;border-bottom:1px solid #f0f2f5}
@@ -81,9 +81,8 @@ svg text{font-family:inherit}
  <h1>Relleno de extremas</h1>
  <div class="mu" id="sub">Tmáx y Tmín diarias de las estaciones DMC: dato medido o, si falta, valor estimado con su rango, nivel de confianza y vecinas.</div>
  <div class="barra"><span class="seg" id="var"><button data-v="tmax" class="on">Máxima</button><button data-v="tmin">Mínima</button></span>
- <label class="fecha">Fecha <input type="date" id="fecha"></label><span class="seg" id="fil" style="margin-left:8px"><button data-f="f" class="on">Con días faltantes</button><button data-f="t">Todas</button></span></div>
+ <label class="fecha">Fecha <input type="date" id="fecha"></label><label class="fecha">Estación <select id="sel" style="font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;max-width:340px"></select></label></div>
  <div class="lay">
-  <div class="lista"><input id="q" placeholder="Buscar estación o código"><div id="lis"></div></div>
   <div class="det" id="det"><p class="mu">Cargando…</p></div>
  </div>
  <div class="leg" id="leg"></div>
@@ -106,10 +105,8 @@ const $=id=>document.getElementById(id);
 $("leg").innerHTML='<span class="obs">medido</span>'+Object.entries(NV).map(([k,v])=>`<span class="n${k}">nivel ${k} · ${v}</span>`).join("");
 const falt=e=>e[V].filter(x=>x.length>2);
 function lista(){
-  const q=$("q").value.trim().toLowerCase();
-  let L=D.estaciones.filter(e=>(F=="t"||falt(e).length)&&(!q||e.nombre.toLowerCase().includes(q)||e.id.includes(q)));
-  L.sort((a,b)=>falt(b).length-falt(a).length||a.id.localeCompare(b.id));
-  $("lis").innerHTML=L.map(e=>{const f=falt(e),u=f[f.length-1];return `<div class="est${e.id==sel?" on":""}" data-id="${esc(e.id)}"><b>${esc(e.nombre)}</b><small>${esc(e.id)} · ${f.length?f.length+" día"+(f.length>1?"s":"")+" estimado"+(f.length>1?"s":""):"sin faltantes"}${u?` <span class="pill n${u[2]}">${fd(u[0])} ${f1(u[1])} °C</span>`:""}</small></div>`}).join("")||'<p class="mu">Sin estaciones.</p>';
+  const L=D.estaciones.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+  $("sel").innerHTML=L.map(e=>{const f=falt(e).length;return `<option value="${esc(e.id)}"${e.id==sel?" selected":""}>${esc(e.nombre)} (${esc(e.id)})${f?" · "+f+" estimado"+(f>1?"s":""):""}</option>`}).join("");
 }
 function det(){
   if(!sel){$("det").innerHTML='<p class="mu">Elige una estación.</p>';return}
@@ -160,13 +157,13 @@ function tabla(e,x){
   const L=vecinasDia(e,x);
   $("tab").innerHTML=`<table class="vt"><tr><th>Vecina</th><th>Red</th><th>r</th><th>Ese día</th></tr>${L.map(v=>`<tr${v.usada?' style="font-weight:600"':""}><td>${esc(v.nombre||v.id)}</td><td>${esc(v.red||"")}</td><td>${(+v.r).toFixed(2).replace(".",",")}</td><td>${v.val==null?'<span style="color:#9aa6b6">sin dato</span>':f1(v.val)+" °C"}</td></tr>`).join("")}</table>${x.length>2&&x[2]==4?'<p class="mu" style="font-size:13px">Este valor sale del reanálisis ERA5-Land en el punto de la estación, ajustado con su historia.</p>':""}`;
 }
-$("lis").addEventListener("click",ev=>{const d=ev.target.closest(".est");if(d){sel=d.dataset.id;dia=null;lista();det()}});
+$("sel").addEventListener("change",ev=>{sel=ev.target.value;dia=null;det()});
 $("det").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(b){dia=b.dataset.d;det()}});
-$("q").addEventListener("input",lista);
+
 $("det").addEventListener("click",ev=>{if(ev.target.id=="zoom"){Z=!Z;det()}});
 $("fecha").addEventListener("change",ev=>{if(!ev.target.value)return;dia=ev.target.value;det()});
 $("var").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;V=b.dataset.v;[...$("var").children].forEach(x=>x.classList.toggle("on",x==b));dia=null;lista();det()});
-$("fil").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;F=b.dataset.f;[...$("fil").children].forEach(x=>x.classList.toggle("on",x==b));lista()});
+
 addEventListener("resize",()=>{if(sel)serie(cur())});
 fetch("relleno/datos.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;$("fecha").min=j.inicio||j.desde;$("fecha").max=j.hasta;$("sub").textContent=`Tmáx y Tmín de ${j.estaciones.length} estaciones DMC, desde ${j.inicio||j.desde} hasta ${j.hasta} (busca cualquier fecha). Si falta el dato, valor estimado con rango, nivel y vecinas.`;const L=D.estaciones.slice().sort((a,b)=>falt(b).length-falt(a).length);sel=L[0].id;lista();det()}).catch(()=>{$("det").innerHTML='<p class="mu">No se pudieron cargar los datos.</p>'});
 }
