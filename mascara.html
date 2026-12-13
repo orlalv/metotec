@@ -65,7 +65,8 @@ svg text{font-family:inherit}
  <nav><a href="index.html#datos">Datos</a><a href="mapas.html">Mapas</a><a href="productos.html">Productos</a><a href="index.html#control" class="on">Control de calidad</a><a href="acerca.html">Acerca</a></nav>
 </div></header>
 <div class="rule"></div>
-<main class="w">
+<form id="puerta" class="w" style="max-width:420px;margin:60px auto;background:#fff;border:1px solid #E3E7EC;border-radius:12px;padding:20px"><b style="font-size:18px">Mesa de corrección</b><p style="color:#6B7686">Ingrese la clave del control de calidad.</p><input id="pclave" type="password" autocomplete="current-password" placeholder="Clave" style="width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #c9d2dd;border-radius:8px"><button style="margin-top:10px;font:inherit;padding:8px 16px;border:0;border-radius:8px;background:#082B5C;color:#fff;cursor:pointer">Entrar</button><p id="perr" style="color:#c0392b;margin:8px 0 0"></p></form>
+<main class="w" id="principal" hidden>
  <h1>Mesa de corrección</h1>
  <div class="mu">Datos minutarios de una estación y sus vecinas, con valor esperado, calculadora de HR y tabla · archivo de METOTEC desde el 8-11-2026</div>
  <div class="barra">
@@ -99,6 +100,21 @@ svg text{font-family:inherit}
  <p class="aviso">El valor esperado sale de las vecinas (inverso del cuadrado de la distancia, corregido por la diferencia típica de cada vecina en la ventana). No se calcula para precipitación ni dirección del viento. Una marca roja es una sospecha, no un error confirmado. Esta etapa solo mira datos: todavía no guarda correcciones.</p>
 </main>
 <footer><div class="w"><div><img src="img/logo_blanco.svg" alt="">Control de calidad · METOTEC</div><div><a href="index.html">Inicio</a></div></div></footer>
-<script src="js/mascara.js"></script>
+<script>
+{
+const get = () => { try { return sessionStorage.getItem("qcClave") || ""; } catch (e) { return window._qc || ""; } };
+const set = c => { try { sessionStorage.setItem("qcClave", c); } catch (e) { window._qc = c; } };
+async function probar(msg){
+  const c = get();
+  const r = c ? await fetch("/api/clave", {headers: {"x-clave": c}, cache: "no-store"}).catch(() => null) : null;
+  if (r && r.status === 204){
+    document.getElementById("puerta").hidden = true; document.getElementById("principal").hidden = false;
+    const s = document.createElement("script"); s.src = "js/mascara.js"; document.body.appendChild(s);
+  } else { document.getElementById("puerta").hidden = false; document.getElementById("perr").textContent = c && msg ? "Clave incorrecta." : ""; }
+}
+document.getElementById("puerta").addEventListener("submit", e => { e.preventDefault(); set(document.getElementById("pclave").value); probar(true); });
+probar(false);
+}
+</script>
 </body>
 </html>

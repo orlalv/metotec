@@ -496,7 +496,7 @@ const _hc = () => document.documentElement.style.setProperty("--hcab", document.
 
 async function cargar(){
   const r = await fetch("/api/qc", {headers: {"x-clave": clave()}, cache: "no-store"});
-  if (r.status === 401){ $("#login").style.display = "flex"; return; }
+  if (r.status === 401){ $("#login").style.display = "flex"; if (clave()) $("#lerr").textContent = "Clave incorrecta."; return; }
   if (!r.ok){ $("#hora").textContent = "Error " + r.status; return; }
   const primera = !R; R = await r.json(); $("#login").style.display = "none"; cerrarInformados(); FALSAS.clear(); Object.entries(R.marcas || {}).forEach(([k, m]) => m.v === "falsa" && k.startsWith("a|") && FALSAS.add(k)); pintar(); EQ.contador(); SERV.pintar(R);
   if (primera){ const V = visibles().filter(e => e.lat != null); if (V.length) mapa.fitBounds(V.map(e => [e.lat, e.lon]), {padding: [20, 20]}); }
@@ -952,7 +952,7 @@ function hInit(){
 async function hCargar(){
   $("#hTab").innerHTML = `<p style="color:var(--mu)">Cargando…</p>`;
   const r = await fetch(`/api/historial?desde=${$("#hDesde").value}&hasta=${$("#hHasta").value}`, {headers: {"x-clave": clave()}, cache: "no-store"});
-  if (r.status === 401){ $("#login").style.display = "flex"; return; }
+  if (r.status === 401){ $("#login").style.display = "flex"; if (clave()) $("#lerr").textContent = "Clave incorrecta."; return; }
   HI = r.ok ? await r.json() : {dias: {}}; hTipos(); hPintar();
 }
 function hFilas(){
