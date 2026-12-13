@@ -1,0 +1,41 @@
+# Extremas diarias (TMaxima/TMinima) de SACLIM para el relleno de extremas, todas las estaciones DMC con coordenadas, desde 2020.
+name: SACLIM extremas para relleno
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Primer año"
+        default: "2020"
+permissions:
+  contents: write
+concurrency:
+  group: saclim-extremas
+  cancel-in-progress: false
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      DMC_USUARIO: ${{ secrets.DMC_USUARIO }}
+      DMC_TOKEN: ${{ secrets.DMC_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas numpy requests
+      - name: Rama de datos
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+          cd datos && git sparse-checkout set --no-cone /saclim /agromet/estaciones_dmc_servicio.json /estaciones.json
+      - name: Descargar
+        run: python qc/relleno/saclim_extremas.py datos ${{ inputs.desde || '2020' }} 270
+      - name: Guardar
+        if: always()
+        run: |
+          cd datos
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add saclim
+          git commit -q -m "SACLIM extremas para relleno $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase -X ours origin datos && git push -q origin datos && exit 0; sleep 10; done
+          exit 1
