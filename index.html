@@ -84,48 +84,53 @@ a.m .ic{width:32px;height:32px;margin:0;font-size:13px}
 .lista{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 10px 24px rgba(10,31,68,.12);max-height:320px;overflow:auto;z-index:5}
 .lista a{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;color:inherit;text-decoration:none;font-size:14.5px;border-bottom:1px solid #f0f2f5}.lista a:hover{background:#eef2f8}.lista i{font-style:normal;color:var(--mu)}
 .rapidas{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.rapidas a{background:#eef2f8;border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--marino);text-decoration:none}.rapidas a:hover{background:#dfe7f3}
+.dest{margin:34px calc(50% - 50vw) 0;padding:26px calc(50vw - 50%) 34px;background:#1f3b8a}.dest h2{color:#fff;text-align:center;margin:0 0 18px;font-size:22px}
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.dc{background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.dc .ft{height:190px;border-bottom:1px solid #e3e7ec}.dc .tx{padding:12px 16px 16px}.dc .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.dc h3{margin:0;font-size:16px;color:#1f3b8a;font-weight:500}
+.dc .bt{background:#8a1538;color:#fff;border-radius:14px;padding:4px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}.dc p{margin:8px 0 0;font-size:13.5px;color:var(--mu);line-height:1.45}.dc:hover .bt{background:#6d0f2b}
+@media(max-width:860px){.dg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="w">
  <a href="index.html" class="logo"><img src="img/logo_blanco.svg" alt="METOTEC"></a>
- <nav><a href="#datos">Datos</a><a href="mapas.html">Mapas</a><a href="productos.html">Productos</a><a href="#control">Control de calidad</a><a href="#educacion">Educación</a><a href="acerca.html">Acerca</a></nav>
+ <nav><a href="#apps">Aplicaciones</a><a href="#datos">Datos</a><a href="mapas.html">Mapas</a><a href="productos.html">Productos</a><a href="#control">Control de calidad</a><a href="#educacion">Educación</a><a href="acerca.html">Acerca</a></nav>
 </div></header>
 <div class="rule"></div>
 <main class="w">
- <div class="g3">
-  <a class="area a1" href="#datos"><div class="k">Consulta de datos</div><h3>Estaciones automáticas</h3><p>Ficha de cada estación: últimos datos, gráficos de 24 horas, 7 y 30 días, descarga de series y glosario de cada dato.</p><span class="btn">Consultar</span></a>
-  <a class="area a2" href="#productos"><div class="k">Productos</div><h3>Boletines, mapas y satélite</h3><p>Satélite GOES-19 en vivo, convección y rayos, incendios y humo. Mapas de la red, boletín revisado y extremas del día.</p><span class="btn">Ver productos</span></a>
-  <a class="area a3" href="qc.html"><span class="lock">Con clave</span><div class="k">Control de calidad · VIGÍA</div><h3>Control de datos en vivo</h3><p>Estaciones automáticas y observaciones de toda la red cada 30 minutos: validez, vecinas, modelos, satélite y reglas de la observación.</p><span class="btn">Entrar al control</span></a>
- </div>
-
- <div class="st" id="datos" style="margin-top:40px"><h2>Consulta de datos</h2><span>Estaciones automáticas de la red · públicos</span></div>
- <div class="card2">
-  <p class="mu2">Busque una estación por nombre, código, OMM u OACI y abra su ficha.</p>
+ <div class="st" id="apps" style="margin-top:28px"><h2>Aplicaciones</h2><span>Todas las herramientas de METOTEC</span></div>
+ <div class="card2" id="datos">
+  <p class="mu2">Consulta de datos: busque una estación por nombre, código, OMM u OACI y abra su ficha.</p>
   <div class="buscar"><input id="q" type="search" placeholder="Ej.: Chacalluta, 180005, SCAR…" autocomplete="off"><div class="lista" id="lista" hidden></div></div>
   <div class="rapidas" id="rap"></div>
  </div>
-
- <div class="st" id="productos" style="margin-top:40px"><h2>Productos</h2><span>Mapas · satélite GOES-19 · públicos</span></div>
- <div class="g3">
-  <a class="m" href="relleno.html"><div class="ic" style="background:#C9A54C">≈</div><h4>Relleno de extremas por regresión lineal múltiple</h4><p>Tmáx y Tmín que faltan en las estaciones DMC, estimadas con sus vecinas y reanálisis, con rango y nivel de confianza.</p></a>
+ <div class="g3" style="margin-top:14px">
   <a class="m" href="mapas.html"><div class="ic" style="background:#1688D4">▦</div><h4>Mapas de la red</h4><p>Temperatura actual, máxima y mínima, precipitación de 1, 24 y 72 h, viento y rachas, humedad y presión de las estaciones automáticas.</p></a>
   <a class="m" href="productos.html"><div class="ic" style="background:#0f5a5f">≡</div><h4>Productos del día</h4><p>Boletín climatológico revisado, ranking de extremas de la red y lluvia de las estaciones con observador.</p></a>
-  <a class="m" href="https://satelite.metotec.cl/visor/"><div class="ic" style="background:#2A8FA0">◐</div><h4>Visor satelital en español</h4><p>Color real, nubes, niebla, fuego, polvo y masas de aire, con explicación y «¿Qué estoy viendo?».</p></a>
+  <a class="m" href="relleno.html"><div class="ic" style="background:#E8590C">≈</div><h4>Relleno de extremas por regresión lineal múltiple</h4><p>Tmáx y Tmín que faltan en las estaciones DMC, estimadas con sus vecinas y reanálisis, con rango y nivel de confianza.</p></a>
   <a class="m" href="https://satelite.metotec.cl"><div class="ic" style="background:#1d2744">☁</div><h4>Convección en vivo</h4><p>Nubes de tope frío, cumulonimbos y rayos cada 10 minutos, con seguimiento de cada núcleo.</p></a>
+  <a class="m" href="https://satelite.metotec.cl/visor/"><div class="ic" style="background:#2A8FA0">◐</div><h4>Visor satelital en español</h4><p>Color real, nubes, niebla, fuego, polvo y masas de aire, con explicación y «¿Qué estoy viendo?».</p></a>
   <a class="m" href="https://satelite.metotec.cl/incendios/"><div class="ic" style="background:#c0392b">▲</div><h4>Incendios y humo · zona central</h4><p>Focos, humo, viento y estado por comuna. Información de apoyo, no oficial.</p></a>
  </div>
- <p class="mu2" style="margin-top:14px">Próximamente: isobaras, tiempo presente, rayos, heladas y calor y monitor climático.</p>
-
- <div class="st" id="control" style="margin-top:40px"><h2>Control de calidad <span class="tag">VIGÍA</span></h2><span>Módulos · requieren clave</span></div>
+ <div class="st" id="control" style="margin-top:26px"><h2 style="font-size:17px">Control de calidad <span class="tag">VIGÍA</span></h2><span>Requieren clave</span></div>
  <div class="g5">
   <a class="m" href="qc.html"><div class="ic" style="background:#0f5a5f">◉</div><h4>En vivo</h4><p>Validez, consistencia y vecinas de las estaciones automáticas.</p></a>
   <a class="m" href="qc.html?vista=obs"><div class="ic" style="background:#14427e">O</div><h4>Observaciones</h4><p>Reglas del sistema, codificación, evolución y frente al sensor.</p></a>
   <a class="m" href="qc.html?vista=modelo"><div class="ic" style="background:#C9A54C;color:#0A1F44">O−B</div><h4>Contraste con modelos</h4><p>Estación frente a WRF-DMC y Open-Meteo.</p></a>
   <a class="m" href="qc.html?vista=hist"><div class="ic" style="background:#41464D">≡</div><h4>Historial</h4><p>Hallazgos abiertos y corregidos por día y estación.</p></a>
   <a class="m" href="precipitacion.html"><div class="ic" style="background:#2A8FA0">mm</div><h4>Precipitación histórica</h4><p>Completitud del agua caída diaria, vacíos contra ceros y trazas, y valores sospechosos frente a las vecinas.</p></a>
-  <a class="m" href="mascara.html"><div class="ic" style="background:#1688D4">✎</div><h4>Mesa de corrección</h4><p>Datos de una estación y sus vecinas, valor esperado, calculadora de HR y satélite (IMERG 30 min, GOES-19) a la hora del dato.</p></a>
+  <a class="m" href="mascara.html"><div class="ic" style="background:#1688D4">✎</div><h4>Mesa de corrección</h4><p>Datos de una estación y sus vecinas, valor esperado, calculadora de HR y satélite a la hora del dato.</p></a>
  </div>
+ <p class="mu2" style="margin-top:14px">Próximamente: isobaras, tiempo presente, rayos, heladas y calor y monitor climático.</p>
+
+ <section class="dest">
+  <h2>Destacados</h2>
+  <div class="dg">
+   <a class="dc" href="qc.html"><div class="ft" id="fotoqc" style="background:#0b1f3a url(img/apps/qc.jpg) center/cover"></div><div class="tx"><div class="hd"><h3>Control de calidad · VIGÍA</h3><span class="bt">Abrir</span></div><p>Estaciones automáticas y observaciones de toda la red cada 30 minutos: validez, vecinas, modelos y satélite. Con clave.</p></div></a>
+   <a class="dc" href="relleno.html"><div class="ft" style="background:url(img/apps/relleno.jpg) top/cover"></div><div class="tx"><div class="hd"><h3>Relleno de extremas</h3><span class="bt">Abrir</span></div><p>Regresión lineal múltiple con vecinas y reanálisis: valor, rango 80/95 % y nivel de confianza para cada día que falta.</p></div></a>
+   <a class="dc" href="https://satelite.metotec.cl"><div class="ft" style="background:url(img/apps/conveccion.jpg) center/cover"></div><div class="tx"><div class="hd"><h3>Convección en vivo</h3><span class="bt">Abrir</span></div><p>GOES-19 y rayos cada 10 minutos: cumulonimbos, sistemas convectivos y seguimiento de cada núcleo.</p></div></a>
+  </div>
+ </section>
 
  <div class="st" id="educacion" style="margin-top:40px"><h2>Educación</h2><span>Formación en observación</span></div>
  <div class="g4 c4">
