@@ -105,8 +105,8 @@ const $=id=>document.getElementById(id);
 $("leg").innerHTML='<span class="obs">medido</span>'+Object.entries(NV).map(([k,v])=>`<span class="n${k}">nivel ${k} · ${v}</span>`).join("");
 const falt=e=>e[V].filter(x=>x.length>2);
 function lista(){
-  const L=D.estaciones.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
-  $("sel").innerHTML=L.map(e=>{const f=falt(e).length;return `<option value="${esc(e.id)}"${e.id==sel?" selected":""}>${esc(e.nombre)} (${esc(e.id)})${f?" · "+f+" estimado"+(f>1?"s":""):""}</option>`}).join("");
+  const L=D.estaciones.slice().sort((a,b)=>a.id.localeCompare(b.id,"es",{numeric:true}));
+  $("sel").innerHTML=L.map(e=>{const f=falt(e).length;return `<option value="${esc(e.id)}"${e.id==sel?" selected":""}>${esc(e.id)} · ${esc(e.nombre)}${f?" · "+f+" estimado"+(f>1?"s":""):""}</option>`}).join("");
 }
 function det(){
   if(!sel){$("det").innerHTML='<p class="mu">Elige una estación.</p>';return}
