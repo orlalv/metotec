@@ -38,6 +38,35 @@ def armar(datos, salida, desde=2020):
                 if dias:
                     objetivos.add(d.name)
                     out[largo].setdefault(y, {})[d.name] = {f"{y}-{md}": [v, 100.0] for md, v in dias.items() if v is not None}
+    # SACLIM (TMaxima/TMinima): completa los días que el anuario aún no trae. Las antárticas y sinópticas
+    # registran extremas de 12 h (TxAM/TxPM, TnAM/TnPM): la diaria es la mayor (o menor) de las dos.
+    import csv, io
+    for corto, largo, arch, f_ in (("tx", "TA_MAX", "TMaxima", max), ("tn", "TA_MIN", "TMinima", min)):
+        for d in sorted((datos / "saclim").glob("*")) if (datos / "saclim").exists() else []:
+            c = d.name
+            if c not in coord:
+                continue
+            for g in sorted(d.glob(f"*/{arch}.csv.gz")):
+                y = int(g.parent.name)
+                if y < desde:
+                    continue
+                dia = {}
+                for r in csv.DictReader(io.StringIO(gzip.open(g, "rt", encoding="utf-8").read()), delimiter=";"):
+                    for k, v in r.items():
+                        if k and k[:2] in ("Tx", "Tn") and v not in (None, ""):
+                            try:
+                                x = float(v.replace(",", "."))
+                            except ValueError:
+                                continue
+                            dd, mm, aa = r["Fecha"].split("-")
+                            dia.setdefault(f"{aa}-{mm}-{dd}", []).append(x)
+                est = out[largo].setdefault(y, {}).setdefault(c, {})
+                n = 0
+                for f, L in dia.items():
+                    if f not in est:
+                        est[f] = [f_(L), 100.0]; n += 1
+                if n:
+                    objetivos.add(c)
     # no DMC de agrometeorologia.cl
     ag = {c["id"]: c for c in json.load(open(datos / "agromet/coordenadas.json", encoding="utf-8")) if c.get("lat") is not None}
     ag = {i: c for i, c in ag.items() if c.get("red") not in ("DMC", "MMA-DMC")}
