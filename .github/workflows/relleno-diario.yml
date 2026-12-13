@@ -23,10 +23,16 @@ jobs:
       - name: Rama de datos
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
-          cd datos && git sparse-checkout set --no-cone /series /agromet /estaciones.json /relleno
+          cd datos && git sparse-checkout set --no-cone /series /agromet /estaciones.json /relleno /saclim
       - name: Anuario del año en curso
         continue-on-error: true
         run: python qc/relleno/bajar_anuarios.py datos $(date -u +%Y)
+      - name: SACLIM de las estaciones con anuario atrasado
+        continue-on-error: true
+        env:
+          DMC_USUARIO: ${{ secrets.DMC_USUARIO }}
+          DMC_TOKEN: ${{ secrets.DMC_TOKEN }}
+        run: python qc/relleno/saclim_rezagadas.py datos
       - name: Vecinas de agrometeorologia.cl
         continue-on-error: true
         run: python qc/agromet_hist.py --datos datos --anio $(date -u +%Y)
@@ -37,7 +43,7 @@ jobs:
         run: |
           cd datos
           git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
-          git add series agromet relleno
+          git add series agromet relleno saclim
           git commit -q -m "relleno diario $(date -u +%F)" || exit 0
           for i in 1 2 3 4 5 6; do git pull -q --rebase -X ours origin datos && git push -q origin datos && exit 0; sleep 10; done
           exit 1
