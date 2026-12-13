@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-13T18:56:20+00:00",
+ "inicio": "2026-12-13T19:06:27+00:00",
  "errores": [],
  "estaciones": 134,
- "con_datos": 126,
- "registros": 5344,
- "desde": "2026-12-13 17:55:01",
- "hasta": "2026-12-13 18:50:00",
+ "con_datos": 123,
+ "registros": 4523,
+ "desde": "2026-12-13 18:06:00",
+ "hasta": "2026-12-13 19:00:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6432,
  "wrf": "sin corridas nuevas",
@@ -23,18 +23,18 @@
   "2026121300_ecmwf",
   "2026121300_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
   "imagenes": 68,
-  "ultima": "2026-12-13T18:40Z"
+  "ultima": "2026-12-13T18:50Z"
  },
  "externas": {
   "estaciones": 290,
   "con_vecinas": 109,
   "desactivadas": 0,
   "generado": "2026-12-13T18:26:26Z",
-  "pp_archivadas": 8811,
-  "ta_archivadas": 8840,
+  "pp_archivadas": 8623,
+  "ta_archivadas": 8651,
   "desviadas": 6,
   "kv_desvio": "200"
  },
@@ -44,10 +44,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-13 18:00:00",
-  "obs": 18.8,
+  "momento": "2026-12-13 19:00:00",
+  "obs": 18.9,
   "fantasma": 23.4,
-  "dif": -4.6,
+  "dif": -4.5,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
@@ -56,7 +56,7 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 9,
+ "consenso_quitados": 8,
  "incendios_cerca": 0,
  "kv_incendios": "200",
  "ob_filas": 2508,
@@ -64,9 +64,9 @@
   "estaciones": 63,
   "observaciones": 507,
   "fallas": 0,
-  "hallazgos": 512,
+  "hallazgos": 511,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-12",
@@ -104,12 +104,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 57,
+ "alertas": 61,
  "resumen": {
-  "bien": 95,
-  "sospechoso": 18,
+  "bien": 92,
+  "sospechoso": 21,
   "erróneo": 14,
   "sin datos": 7
  },
- "fin": "2026-12-13T19:03:10+00:00"
+ "fin": "2026-12-13T19:12:59+00:00"
 }
