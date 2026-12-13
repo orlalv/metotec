@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-13T11:36:28+00:00",
+ "inicio": "2026-12-13T11:46:53+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 126,
- "registros": 5223,
- "desde": "2026-12-13 10:35:01",
- "hasta": "2026-12-13 11:30:01",
+ "con_datos": 120,
+ "registros": 4740,
+ "desde": "2026-12-13 10:46:00",
+ "hasta": "2026-12-13 11:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -26,7 +26,7 @@
  "wrf_ref": 642,
  "satelite": {
   "imagenes": 71,
-  "ultima": "2026-12-13T11:20Z"
+  "ultima": "2026-12-13T11:30Z"
  },
  "externas": {
   "estaciones": 290,
@@ -36,7 +36,7 @@
   "pp_archivadas": 8962,
   "ta_archivadas": 8993,
   "desviadas": 3,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -59,13 +59,13 @@
  "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1614,
+ "ob_filas": 1620,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 454,
   "fallas": 0,
   "hallazgos": 466,
-  "kv": "200",
+  "kv": "sin cambios",
   "completitud": "sin cambios"
  },
  "diario": [
@@ -117,5 +117,5 @@
   "erróneo": 15,
   "sin datos": 3
  },
- "fin": "2026-12-13T11:43:12+00:00"
+ "fin": "2026-12-13T11:54:13+00:00"
 }
