@@ -31,6 +31,16 @@
 "t": "2026-12-14T14:43:26",
 "v": "resuelto"
 },
+"o|270008|2026-12-13 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo llovizna (-DZ en el METAR de las 15 UTC), que corresponde a W 5, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 5, W2 2",
+"t": "2026-12-14T17:29:27",
+"v": "resuelto"
+},
+"o|270008|2026-12-13 18:00|E16": {
+"msg": "característica a 0 (presión que sube) con QFE que bajó -0.5 hPa",
+"t": "2026-12-14T17:30:37",
+"v": "resuelto"
+},
 "o|360011|2026-12-13 16:00|C32": {
 "msg": "capa de TCu con CL 4: el Cu congestus es CL 2 (o 3/9 si hay Cb)",
 "t": "2026-12-14T15:47:31",
@@ -89,6 +99,21 @@
 "o|520006|2026-12-13 10:00|SPRE": {
 "msg": "el pluviómetro automático marcó 0.2 mm a las 09:56 (en los 20 min previos a la observación) y se informó METAR sin fenómenos: llovía al observar. Debería ir: precipitación en el METAR (RA, DZ o SHRA)",
 "t": "2026-12-14T15:41:45",
+"v": "resuelto"
+},
+"o|950003|2026-12-13 03:00|C22": {
+"msg": "capa de Cb con CL 5: con cumulonimbo CL es 3 o 9",
+"t": "2026-12-14T17:30:27",
+"v": "resuelto"
+},
+"o|950003|2026-12-13 15:00|C03": {
+"msg": "humo, calima o polvo (ww 05) con visibilidad de 10000 m: se informa con 5000 m o menos",
+"t": "2026-12-14T17:25:04",
+"v": "resuelto"
+},
+"o|950003|2026-12-13 15:00|C08": {
+"msg": "calima (ww 05) con humedad de 95 %: con aire tan húmedo es neblina",
+"t": "2026-12-14T17:27:29",
 "v": "resuelto"
 }
 }
