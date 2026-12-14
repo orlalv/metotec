@@ -133,7 +133,7 @@ function ampliar(box){
 }
 document.addEventListener("click", ev => { const z = ev.target.closest("[data-sgz]"), d = ev.target.closest("[data-sgd]"); if (!z && !d) return; ev.stopPropagation(); const box = (z || d).closest(".supch"); z ? ampliar(box) : descargar(box); }, true);
 const cercano = (F, t) => { let a = 0, b = F.length - 1; if (!F.length) return null; while (b - a > 1){ const m = (a + b) >> 1; (F[m].t < t ? a = m : b = m); } const r = Math.abs(F[a].t - t) <= Math.abs(F[b].t - t) ? F[a] : F[b]; return Math.abs(r.t - t) <= 36 * 3600e3 / 24 ? r : null; };
-const COLV = ["#8bd17c", "#c792ea", "#ff9f6b", "#59d0c9"];
+const COLV = ["#8bd17c", "#c792ea", "#ff9f6b", "#59d0c9", "#f2cc60", "#ff7b9c", "#79c0ff", "#d2a8ff", "#56d364", "#ffa657", "#a5d6ff", "#e3b341"];
 const grid = L => `<div class="supgrid">${L.join("")}</div>`;
 // al pasar el mouse: línea guía, puntos y recuadro con los valores de ese instante
 document.addEventListener("mousemove", ev => {
@@ -163,13 +163,17 @@ function tablaCmp(F, v, otros, sel){
 const tabla = (F, cols, sel, dia) => `<div style="max-height:260px;overflow:auto"><table class="xtab"><tr><th>${dia ? "Día" : "UTC"}</th>${cols.map(v => `<th>${esc(V[v][0])}${V[v][1] ? ` <small>(${V[v][1]})</small>` : ""}</th>`).join("")}</tr>${F.map(o => `<tr${sel && o.t === sel ? ' style="background:color-mix(in srgb,var(--oro) 18%,transparent)"' : ""}><td style="white-space:nowrap">${fecha(o.t, dia)}</td>${cols.map(v => `<td class="n">${f2(o[v])}</td>`).join("")}</tr>`).join("")}</table></div>`;
 
 // estaciones cercanas (con o sin observador) para comparar en los mismos gráficos
-const vecinas = cod => (window.supVec ? window.supVec(cod) : []);
+// si la alerta trae las vecinas que usó su cálculo (box.dataset.vecx), se muestran esas mismas; si no, las cercanas de la estación
+const vecinas = (cod, box) => { if (box && box.dataset.vecx) try { return JSON.parse(box.dataset.vecx); } catch (x) {} return window.supVec ? window.supVec(cod) : []; };
+const tope = box => box.dataset.vecx ? COLV.length : 4;
+// la variable de la alerta va primero: su gráfico es el que se compara con las vecinas y la tabla muestra esa variable
+const ordenar = (G, v) => { if (!v) return G; const i = G.findIndex(L => L.includes(v)); if (i < 0) return G; const L = [v, ...G[i].filter(x => x !== v)]; return [L, ...G.filter((_, j) => j !== i)]; };
 function chipsVec(box, e){
-  const V2 = vecinas(e.codigo), sel = (box.dataset.vec || "").split(",").filter(Boolean); if (!V2.length) return "";
-  return `<div class="sgsub" style="align-items:center"><span style="font-size:12px;color:var(--mu)">Comparar con estaciones cercanas:</span>${V2.map(v => `<button data-vec="${v.codigo}" class="${sel.includes(v.codigo) ? "on" : ""}" title="${v.obs ? "con observador" : "sin observador"} · ${v.codigo}">${esc(v.nombre)}${v.obs ? " · obs." : ""}</button>`).join("")}</div>`;
+  const V2 = vecinas(e.codigo, box), sel = (box.dataset.vec || "").split(",").filter(Boolean); if (!V2.length) return "";
+  return `<div class="sgsub" style="align-items:center"><span style="font-size:12px;color:var(--mu)">${box.dataset.vecx ? "Vecinas usadas en el cálculo de la alerta:" : "Comparar con estaciones cercanas:"}</span>${V2.map(v => `<button data-vec="${v.codigo}" class="${sel.includes(v.codigo) ? "on" : ""}" title="${v.obs ? "con observador" : "sin observador"} · ${v.codigo}">${esc(v.nombre)}${v.obs ? " · obs." : ""}</button>`).join("")}</div>`;
 }
 async function cargarVec(box, e, traer){
-  const V2 = vecinas(e.codigo), sel = (box.dataset.vec || "").split(",").filter(Boolean).filter(c => V2.some(v => v.codigo === c));
+  const V2 = vecinas(e.codigo, box), sel = (box.dataset.vec || "").split(",").filter(Boolean).filter(c => V2.some(v => v.codigo === c));
   return Promise.all(sel.map(async (c, i) => ({nom: (V2.find(v => v.codigo === c) || {}).nombre || c, color: COLV[i % COLV.length], F: await traer(c).catch(() => [])})));
 }
 // ---------------------------------------------------------------- alertas: gráfico de 24 h de la variable de la alerta
@@ -182,11 +186,11 @@ async function alerta(box, e, H, grp, hora){
   if (box.dataset.c !== e.codigo || box.dataset.g !== g) return;
   const c = box.querySelector(".supc"); if (!F.length){ c.textContent = "Sin datos minutarios en las últimas 24 h."; return; }
   const marcas = H.filter(h => h.tipo === g).map(h => Date.parse(h.hora + ":00Z"));
-  const cols = GR[g][1].flat().filter((v, i, a) => a.indexOf(v) === i);
+  const GG = ordenar(GR[g][1], box.dataset.var), cols = GG.flat().filter((v, i, a) => a.indexOf(v) === i);
   const filas = ms ? F.filter(o => Math.abs(o.t - ms) <= 30 * 60e3) : F.filter(o => new Date(o.t).getUTCMinutes() % 30 === 0).reverse();
   c.style.color = "";
-  c.innerHTML = grid(GR[g][1].map(vs => linea(F, vs, {marcas, sel: ms, otros}))) +
-    `<div style="font-size:12px;color:var(--mu);margin:4px 0">${ms ? `Minuto a minuto, ±30 min de la alerta ${esc(fecha(ms))} UTC · <a href="#" data-sg2h="">volver a cada 30 min</a>` : "Cada 30 min (haga clic en una alerta para ver minuto a minuto)"}</div>` + tablaCmp(filas, GR[g][1][0][0], otros, ms);
+  c.innerHTML = grid(GG.map(vs => linea(F, vs, {marcas, sel: ms, otros}))) +
+    `<div style="font-size:12px;color:var(--mu);margin:4px 0">${ms ? `Minuto a minuto, ±30 min de la alerta ${esc(fecha(ms))} UTC · <a href="#" data-sg2h="">volver a cada 30 min</a>` : "Cada 30 min (haga clic en una alerta para ver minuto a minuto)"}</div>` + tablaCmp(filas, GG[0][0], otros, ms);
 }
 
 // ---------------------------------------------------------------- pestaña «Estación»: Hora, Día, Semana, Mes, Año
@@ -226,7 +230,7 @@ document.addEventListener("click", ev => {
   const bp = ev.target.closest("button[data-per]"), bg = ev.target.closest("button[data-sg2]"), a = ev.target.closest("a[data-sg2h]"), bv = ev.target.closest("button[data-vec]");
   const box = (bp || bg || a || bv) && (bp || bg || a || bv).closest(".supbox"); if (!box) return;
   const e = window.supEst && window.supEst(box.dataset.c); if (!e) return;
-  if (bv){ const L = (box.dataset.vec || "").split(",").filter(Boolean), c = bv.dataset.vec, i = L.indexOf(c); if (i >= 0) L.splice(i, 1); else if (L.length < 4) L.push(c); box.dataset.vec = L.join(",");
+  if (bv){ const L = (box.dataset.vec || "").split(",").filter(Boolean), c = bv.dataset.vec, i = L.indexOf(c); if (i >= 0) L.splice(i, 1); else if (L.length < tope(box)) L.push(c); box.dataset.vec = L.join(",");
     return box.dataset.p && !box.dataset.g ? estacion(box, e, box.dataset.p) : alerta(box, e, e.hallazgos || [], box.dataset.g, box.dataset.h); }
   if (bp) return estacion(box, e, bp.dataset.per);
   if (a){ ev.preventDefault(); return alerta(box, e, e.hallazgos, box.dataset.g, ""); }

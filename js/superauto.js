@@ -217,9 +217,14 @@ document.addEventListener("click", ev => {
       tr.innerHTML = `<td colspan="7"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start"><div class="supbox" data-c="${al.dataset.c}" style="flex:1 1 560px;min-width:0"></div>
         <div style="flex:0 1 420px;min-width:300px"><div class="espMapT" style="font-size:12.5px;margin-bottom:4px"></div><div class="espMap" style="height:420px;border:1px solid var(--bd);border-radius:8px"></div>
         <small style="color:var(--mu)">Rojo = la estación · azul = vecinas DMC (valor a la hora de la alerta) · gris = sin dato</small></div></div></td>`; al.after(tr);
-      const box = tr.querySelector(".supbox"), V2 = window.supVec ? window.supVec(al.dataset.c) : [];
-      box.dataset.vec = V2.slice(0, 4).map(v => v.codigo).join(",");
+      const box = tr.querySelector(".supbox");
       const h = x.H.find(z => z.hora === al.dataset.h && z.regla === al.dataset.r) || x.H.find(z => z.hora === al.dataset.h && ESP.has(z.regla)) || {};
+      const Eg = (getR() || {}).estaciones || [], vk = h.regla === "ZK01" ? h.var : (VAR_R[h.regla] || [])[1];
+      // las mismas vecinas con que se calculó la alerta (si las trae) y su variable primero en el gráfico y la tabla
+      const V2 = Array.isArray(h.vec) && h.vec.length ? h.vec.map(c => ({codigo: c, nombre: (Eg.find(z => z.codigo === c) || {}).nombre || c})) : (window.supVec ? window.supVec(al.dataset.c) : []);
+      if (Array.isArray(h.vec) && h.vec.length) box.dataset.vecx = JSON.stringify(V2);
+      if (vk) box.dataset.var = vk;
+      box.dataset.vec = V2.slice(0, Array.isArray(h.vec) ? 12 : 4).map(v => v.codigo).join(",");
       SG.alerta(box, {...x.e, hallazgos: x.H}, x.H, (VAR_R[h.regla] || [al.dataset.tp])[0], al.dataset.h);
       mapaEsp(tr.querySelector(".espMap"), tr.querySelector(".espMapT"), x.e, V2, h, al.dataset.h); return; }
     tr.innerHTML = `<td colspan="5"><div class="supbox" data-c="${al.dataset.c}"></div></td>`; al.after(tr);

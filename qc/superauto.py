@@ -644,6 +644,7 @@ def _espaciales_extra(raiz, A, E, V, fin):
 # Diferencia de cada estación contra la mediana de sus vecinas, en σ de SU PROPIA diferencia habitual (media y σ móviles ~30 días, guardadas en datos/sigma/estado.json).
 SIX_VARS = {"T": ("Ts", "°C", True, 0.3), "Td": ("Td", "°C", False, 0.5), "HR": ("HR", "%", False, 3.0), "P_mar": ("QFF", "hPa", False, 0.3), "ff10": ("Viento medio", "kt", False, 1.5)}
 SIX_MIN_N, SIX_VENT, SIX_SOSP, SIX_ERR = 72, 720, 3.5, 6.0      # 3 días de horas para empezar · ventana ~30 días · 3,5σ sospechoso · 6σ erróneo
+SIX_COMPLETA, SIX_ESPERA = 0.6, 3       # se calcula con ≥ 60 % de las vecinas y ≥ 2 de las 3 más cercanas; si no, la hora espera hasta 3 h a que lleguen
 SIX_TIPO = {"T": "tem", "Td": "tem", "HR": "tem", "P_mar": "pre", "ff10": "vie"}
 
 
@@ -666,10 +667,15 @@ def _six_sigma(raiz, A, E, V, fin, leer=None, malos=None):
         except Exception:
             pass
     ult = ult if ult is not None and ult > fin - pd.Timedelta(hours=100) else fin - pd.Timedelta(hours=6)
-    H = P.horario(A[A["momento"] > ult - pd.Timedelta(hours=1)])
     hora_fin = fin.floor("h")
+    # horas que quedaron en espera porque faltaban vecinas (llegan atrasadas): se reintentan hasta SIX_ESPERA h después
+    pend = {c: {pd.Timestamp(x) for x in L if pd.Timestamp(x) > hora_fin - pd.Timedelta(hours=SIX_ESPERA)} for c, L in S.get("pend", {}).items()}
+    pend = {c: L for c, L in pend.items() if L}
+    desde = min([ult] + [x for L in pend.values() for x in L])
+    H = P.horario(A[A["momento"] > desde - pd.Timedelta(hours=1)])
     if not H.empty:           # sin horas nuevas igual se evalúan las alertas guardadas (antes se salía aquí y 5 de cada 6 corridas no mostraban ninguna)
-        H = H[(H["momento"] > ult) & (H["momento"] <= hora_fin)]
+        H = H[(H["momento"] >= desde) & (H["momento"] <= hora_fin)]
+    pend_n = {}
     alt = {c: (None if pd.isna(z) else float(z)) for c, z in E.set_index("codigo")["alt"].items()}
     for cod, v in malos:          # lo aprendido mientras el sensor ya estaba malo se descarta: se vuelve a aprender cuando se corrija
         st.pop(f"{cod}|{v}", None)
@@ -677,7 +683,8 @@ def _six_sigma(raiz, A, E, V, fin, leer=None, malos=None):
     for t, G in (H.groupby("momento") if len(H) else []):
         G = G.set_index("codigo")
         for cod in G.index:
-            vs = [c for c in (V or {}).get(cod, []) if c in G.index]
+            todas = (V or {}).get(cod, [])
+            vs = [c for c in todas if c in G.index]
             if len(vs) < 3:
                 continue
             for v, (nom, un, corr, piso) in SIX_VARS.items():
@@ -685,14 +692,22 @@ def _six_sigma(raiz, A, E, V, fin, leer=None, malos=None):
                     continue
                 if v == "P_mar" and (alt.get(cod) or 0) > ALT_PMAR:
                     continue
-                ref = [G.at[c, v] + (0.0065 * ((alt.get(c) or 0) - (alt.get(cod) or 0)) if corr else 0) for c in vs if not pd.isna(G.at[c, v])]
-                if len(ref) < 3:
+                k = f"{cod}|{v}"
+                if t <= ult and t not in pend.get(k, ()):       # hora ya evaluada (solo se repiten las que quedaron en espera)
                     continue
-                d = float(G.at[cod, v] - np.median(ref)); k = f"{cod}|{v}"; e = st.get(k, [0, 0.0, 0.0])   # [n, media, varianza]
+                usa = [c for c in vs if not pd.isna(G.at[c, v])]
+                # la mediana solo vale con la red casi completa: si faltan las más cercanas (llegan atrasadas) quedan solo las lejanas
+                # y la diferencia sale falsa (p. ej. Td de la costa contra el interior seco). Se espera a que lleguen.
+                if len(usa) < max(3, math.ceil(SIX_COMPLETA * len(todas))) or sum(c in usa for c in todas[:3]) < min(2, len(todas)):
+                    if t > hora_fin - pd.Timedelta(hours=SIX_ESPERA):
+                        pend_n.setdefault(k, set()).add(t)
+                    continue
+                ref = [G.at[c, v] + (0.0065 * ((alt.get(c) or 0) - (alt.get(cod) or 0)) if corr else 0) for c in usa]
+                d = float(G.at[cod, v] - np.median(ref)); e = st.get(k, [0, 0.0, 0.0])   # [n, media, varianza]
                 n, m, var = e; sd = max(math.sqrt(var), piso)
                 z = (d - m) / sd if n >= SIX_MIN_N else None
                 if z is not None:
-                    zs.setdefault(k, []).append((t, z, d, m, sd))
+                    zs.setdefault(k, []).append((t, z, d, m, sd, usa))
                 if (z is None or abs(z) < SIX_SOSP) and (cod, v) not in malos:          # lo raro y lo ya marcado como error no entran a la estadística
                     a = 1 / min(n + 1, SIX_VENT); dm = d - m
                     st[k] = [n + 1, round(m + a * dm, 4), round((1 - a) * (var + a * dm * dm), 5)]
@@ -703,30 +718,31 @@ def _six_sigma(raiz, A, E, V, fin, leer=None, malos=None):
             continue
         nom, un, _, _ = SIX_VARS[v]
         p = zprev.get(k) or []
-        hist = [(pd.Timestamp(p[0]), p[1], *(p[4:7] if len(p) >= 7 else (None, None, None)))] if p else []
+        hist = [(pd.Timestamp(p[0]), p[1], *(p[4:7] if len(p) >= 7 else (None, None, None)), p[7] if len(p) >= 8 else None)] if p else []
         if len(p) >= 4 and p[2]:
-            hist = [(pd.Timestamp(p[2]), p[3], None, None, None)] + hist
-        L = [x for x in hist if not zs.get(k) or x[0] < zs[k][0][0]] + zs.get(k, [])
+            hist = [(pd.Timestamp(p[2]), p[3], None, None, None, None)] + hist
+        L = sorted({x[0]: x for x in hist + zs.get(k, [])}.values(), key=lambda x: x[0])     # una hora en espera puede llegar después de otra más nueva
         if not L:
             continue
         L = L[-2:]
         u = L[-1]; ant = L[-2] if len(L) == 2 else None
         zprev[k] = [f"{u[0]:%Y-%m-%dT%H:%M}", round(float(u[1]), 2), f"{ant[0]:%Y-%m-%dT%H:%M}" if ant else None, round(float(ant[1]), 2) if ant else None,
-                    *( [round(float(u[2]), 2), round(float(u[3]), 2), round(float(u[4]), 2)] if u[2] is not None else (p[4:7] if len(p) >= 7 else []) )]
+                    *( [round(float(u[2]), 2), round(float(u[3]), 2), round(float(u[4]), 2), u[5]] if u[2] is not None else (p[4:8] if len(p) >= 7 else []) )]
         if ant is None or u[0] - ant[0] != pd.Timedelta(hours=1) or u[0] < lim_vivo:
             continue
         if abs(u[1]) >= SIX_SOSP and abs(ant[1]) >= SIX_SOSP and np.sign(u[1]) == np.sign(ant[1]):
             d, m, sd = (u[2], u[3], u[4]) if u[2] is not None else (tuple(p[4:7]) if len(p) >= 7 else (None, None, None))
+            usa = u[5] if u[5] is not None else (p[7] if len(p) >= 8 else None)
             if d is None:
                 continue
             t, z = u[0], u[1]
             out.setdefault(cod, []).append(dict(_hc(cod, "ZK01", 2 if abs(z) >= SIX_ERR else 1, SIX_TIPO[v], t,
                 f"{nom} {d:+.1f} {un} contra la mediana de sus vecinas; lo habitual en esta estación es {m:+.1f} ± {sd:.1f} {un} → {abs(z):.1f}σ ({'muy' if abs(z) >= SIX_ERR else ''} poco probable, sostenido 2 h).".replace("( ", "("),
-                ingresado=f"{d:+.1f} {un} vs vecinas", deberia=f"{m:+.1f} ± {sd:.1f} {un}"), sigma=round(abs(z), 1), var=v))
+                ingresado=f"{d:+.1f} {un} vs vecinas", deberia=f"{m:+.1f} ± {sd:.1f} {un}"), sigma=round(abs(z), 1), var=v, **({"vec": usa} if usa else {})))
     if len(H):
         lim = H["momento"].max() - pd.Timedelta(hours=6)
         zprev = {k: x for k, x in zprev.items() if pd.Timestamp(x[0]) >= lim}
-        S = {"ultima": f"{H['momento'].max():%Y-%m-%dT%H:%M}", "st": st, "z": zprev}
+        S = {"ultima": f"{max(H['momento'].max(), ult):%Y-%m-%dT%H:%M}", "st": st, "z": zprev, "pend": {c: sorted(f"{x:%Y-%m-%dT%H:%M}" for x in L) for c, L in pend_n.items()}}
         f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(S, separators=(",", ":")), encoding="utf-8")
     return out
 
