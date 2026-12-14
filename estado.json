@@ -1,19 +1,20 @@
 {
  "version": "0.1",
- "inicio": "2026-12-14T21:36:30+00:00",
- "errores": [],
+ "inicio": "2026-12-14T21:47:01+00:00",
+ "errores": [
+  "modelo: lote 1: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}; lote 2: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}; lote 3: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}"
+ ],
  "estaciones": 134,
- "con_datos": 127,
- "registros": 4238,
- "desde": "2026-12-14 20:36:00",
- "hasta": "2026-12-14 21:30:00",
+ "con_datos": 121,
+ "registros": 4689,
+ "desde": "2026-12-14 20:46:00",
+ "hasta": "2026-12-14 21:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
- "modelo": 6432,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026121300_ecmwf",
@@ -45,11 +46,7 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-14 21:00:00",
-  "obs": 23.5,
-  "fantasma": 22.9,
-  "dif": 0.6,
-  "umbral": 4.09
+  "estado": "sin datos"
  },
  "vecina_virtual": 24,
  "tormentas": {
@@ -57,10 +54,10 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 1,
+ "consenso_quitados": 0,
  "incendios_cerca": 7,
  "kv_incendios": "200",
- "ob_filas": 2867,
+ "ob_filas": 2897,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 539,
@@ -75,7 +72,7 @@
  ],
  "super": {
   "estaciones": 102,
-  "hallazgos": 76,
+  "hallazgos": 56,
   "kv": "200"
  },
  "historial": {
@@ -105,12 +102,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 38,
+ "alertas": 31,
  "resumen": {
-  "bien": 102,
-  "sospechoso": 15,
+  "bien": 105,
+  "sospechoso": 12,
   "erróneo": 11,
   "sin datos": 6
  },
- "fin": "2026-12-14T21:43:16+00:00"
+ "fin": "2026-12-14T21:56:55+00:00"
 }
