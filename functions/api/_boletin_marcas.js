@@ -21,7 +21,7 @@ export async function aplicar(env, b){
   const oculta = (est, col, msg) => {
     const m = R[idB(b.dia, est, col)];
     if (!m || !["omitir", "resuelto"].includes(m.v)) return false;
-    return m.v === "omitir" || !m.msg || m.msg === msg;
+    return m.v === "omitir" || !m.msg || m.msg === msg || (m.msg.length === 400 && String(msg || "").startsWith(m.msg));
   };
   const items = (b.items || []).filter(x => {
     if (!oculta(x.estacion, x.col, x.msg)) return true;
