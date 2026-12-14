@@ -161,6 +161,16 @@
 "v": "resuelto",
 "valor": "06:14"
 },
+"o|270001|2026-12-14 15:00|SPRE": {
+"msg": "se informó precipitación (ww 60, METAR RA) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo)",
+"t": "2026-12-14T15:30:09",
+"v": "omitir"
+},
+"o|290004|2026-12-14 12:00|E14": {
+"msg": "ppp 1.2 hPa, pero el QFE anotado cambió -0.4 hPa en 3 horas",
+"t": "2026-12-14T15:28:06",
+"v": "resuelto"
+},
 "o|360011|2026-12-14 14:00|SQFE": {
 "msg": "QFE anotado 994.2 hPa y la estación automática marcó entre 997.9 y 998 hPa de 13:45 a 14:00 (diferencia 3.7 hPa); el valor no aparece en ningún minuto de la hora previa.",
 "t": "2026-12-14T15:04:20",
@@ -181,9 +191,39 @@
 "t": "2026-12-14T15:15:56",
 "v": "resuelto"
 },
+"o|360011|2026-12-14 15:00|E14": {
+"msg": "ppp 1.3 hPa, pero el QFE anotado cambió -3.8 hPa en 3 horas",
+"t": "2026-12-14T15:32:25",
+"v": "resuelto"
+},
+"o|360011|2026-12-14 15:00|E16": {
+"msg": "característica a 3 (presión que sube) con QFE que bajó -3.8 hPa",
+"t": "2026-12-14T15:39:53",
+"v": "resuelto"
+},
+"o|360011|2026-12-14 15:00|SQNH": {
+"msg": "QNH anotado 1012.2 hPa y la estación automática marcó entre 1015.9 y 1016 hPa de 14:45 a 15:00 (diferencia 3.7 hPa); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-14T15:41:30",
+"v": "resuelto"
+},
 "o|370033|2026-12-14 12:00|C08": {
 "msg": "calima (ww 05) con humedad de 94 %: con aire tan húmedo es neblina",
 "t": "2026-12-14T15:11:07",
+"v": "resuelto"
+},
+"o|380029|2026-12-14 13:00|SPRE": {
+"msg": "el pluviómetro automático marcó 0.2 mm a las 12:58 (en los 20 min previos a la observación) y se informó METAR sin fenómenos: llovía al observar. Debería ir: precipitación en el METAR (RA, DZ o SHRA)",
+"t": "2026-12-14T15:30:38",
+"v": "omitir"
+},
+"o|510005|2026-12-14 12:00|E13": {
+"msg": "RRR6 0.1 mm sin ninguna hora con precipitación informada en el período, y el pluviómetro automático tampoco marcó nada en las 6 h: el RRR6 está mal. Debería ir: RRR6 0",
+"t": "2026-12-14T15:41:44",
+"v": "resuelto"
+},
+"o|530005|2026-12-14 15:00|C34": {
+"msg": "el METAR informa RA y el SYNOP ww 03 no tiene precipitación",
+"t": "2026-12-14T15:33:31",
 "v": "resuelto"
 }
 }

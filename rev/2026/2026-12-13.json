@@ -11,14 +11,34 @@
 "v": "resuelto",
 "valor": "23.4"
 },
+"o|270001|2026-12-13 15:00|SRRR6": {
+"msg": "RRR6 anotado 7.2 mm y el pluviómetro automático sumó 7.6 mm en las 6 h cerradas a las 15:00 (diferencia 0.4 mm; la precipitación debe calzar exacta)",
+"t": "2026-12-14T15:26:23",
+"v": "resuelto"
+},
 "o|270001|2026-12-13 19:00|C58": {
 "msg": "el METAR informa RERA (tiempo reciente) y además -RA en el tiempo presente: lo reciente ya terminó; si sigue ocurriendo va solo en el tiempo presente. Debería ir: -RA sin RERA, o RERA sin -RA si ya terminó",
 "t": "2026-12-14T14:30:46",
 "v": "resuelto"
 },
+"o|270001|2026-12-13 21:00|SRRR6": {
+"msg": "RRR6 anotado 10.6 mm y el pluviómetro automático sumó 10.8 mm en las 6 h cerradas a las 21:00 (diferencia 0.2 mm; la precipitación debe calzar exacta)",
+"t": "2026-12-14T15:24:59",
+"v": "resuelto"
+},
 "o|270008|2026-12-13 15:00|C34": {
 "msg": "el METAR informa DZ y el SYNOP ww 02 no tiene precipitación",
 "t": "2026-12-14T14:43:26",
+"v": "resuelto"
+},
+"o|360011|2026-12-13 21:00|C32": {
+"msg": "capa de TCu con CL 5: el Cu congestus es CL 2 (o 3/9 si hay Cb)",
+"t": "2026-12-14T15:41:29",
+"v": "resuelto"
+},
+"o|360011|2026-12-13 22:00|C32": {
+"msg": "capa de TCu con CL 4: el Cu congestus es CL 2 (o 3/9 si hay Cb)",
+"t": "2026-12-14T15:40:08",
 "v": "resuelto"
 },
 "o|430003|2026-12-13 00:00|C38": {
@@ -40,5 +60,10 @@
 "msg": "St con base a 960 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 293 m",
 "t": "2026-12-14T15:21:09",
 "v": "falsa"
+},
+"o|520006|2026-12-13 10:00|SPRE": {
+"msg": "el pluviómetro automático marcó 0.2 mm a las 09:56 (en los 20 min previos a la observación) y se informó METAR sin fenómenos: llovía al observar. Debería ir: precipitación en el METAR (RA, DZ o SHRA)",
+"t": "2026-12-14T15:41:45",
+"v": "resuelto"
 }
 }
