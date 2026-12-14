@@ -173,13 +173,13 @@
 },
 "o|270001|2026-12-14 00:00|SEXF": {
 "msg": "Se dio una mínima PM (18.5 °C a las 13:41), más baja que la de la mañana (19.9 °C), y no se ingresó. Debería ir: Tmin PM 18.5 °C a las 13:41",
-"t": "2026-12-14T19:30:48",
-"v": "resuelto"
+"t": "2026-12-14T19:47:51",
+"v": "omitir"
 },
 "o|270001|2026-12-14 03:00|SEXT": {
 "msg": "Tmax PM 22.9 °C: la estación automática nunca subió a ese valor en el período (10:00–22:00 local); la máxima real fue 20.2 °C (según el minutario), cerca de las 11:01. Coincide con la máxima de las últimas 24 h (a las 22:04 local del período anterior), fuera del bloque de la Tmax PM: probable lectura de «T 24H MAX» en vez de «T 12H MAX» en la pantalla de la estación, o lectura después de las 03 UT",
-"t": "2026-12-14T19:33:46",
-"v": "resuelto"
+"t": "2026-12-14T19:47:43",
+"v": "omitir"
 },
 "o|270001|2026-12-14 15:00|SPRE": {
 "msg": "se informó precipitación (ww 60, METAR RA) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo)",
@@ -374,6 +374,11 @@
 "o|430009|2026-12-14 18:00|C41H": {
 "msg": "HR 67 %: con Ts 17.1 °C y Td 10.1 °C corresponde 63 %. Si la HR es correcta, el Td sería 10.9 °C; si el Td es correcto, debería ir HR 63 %",
 "t": "2026-12-14T19:07:19",
+"v": "resuelto"
+},
+"o|450001|2026-12-14 12:00|SEXH": {
+"msg": "Tmin AM 12.3 °C a las 06:58: según el resumen diario oficial la mínima fue a las 06:38. Debería ir: 06:38",
+"t": "2026-12-14T19:48:18",
 "v": "resuelto"
 },
 "o|510005|2026-12-14 12:00|E13": {
