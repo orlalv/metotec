@@ -61,6 +61,16 @@
 "t": "2026-12-14T18:00:00",
 "v": "resuelto"
 },
+"o|360011|2026-12-13 12:00|SEXC": {
+"msg": "Ts 19.3 °C a las 12:00 UTC: más alto que la máxima real del período AM (16.8 °C según la estación automática, 2.5 °C de diferencia). Un Ts no puede quedar fuera de las extremas del período: es un error de digitación",
+"t": "2026-12-14T18:38:32",
+"v": "resuelto"
+},
+"o|360011|2026-12-13 12:00|SEXT": {
+"msg": "Tmin AM 13.5 °C, pero la mínima real fue 10.2 °C (según el resumen diario oficial), cerca de las 04:44. Debería ir: 10.2 °C a las 04:44",
+"t": "2026-12-14T18:38:29",
+"v": "resuelto"
+},
 "o|360011|2026-12-13 16:00|C32": {
 "msg": "capa de TCu con CL 4: el Cu congestus es CL 2 (o 3/9 si hay Cb)",
 "t": "2026-12-14T15:47:31",

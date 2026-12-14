@@ -171,6 +171,16 @@
 "t": "2026-12-14T17:23:56",
 "v": "resuelto"
 },
+"o|270001|2026-12-14 00:00|SEXF": {
+"msg": "Se dio una máxima AM (22.9 °C a las 20:00), más alta que la de la tarde (20.2 °C), y no se ingresó. Debería ir: Tmax AM 22.9 °C a las 20:00",
+"t": "2026-12-14T18:38:28",
+"v": "resuelto"
+},
+"o|270001|2026-12-14 03:00|SEXT": {
+"msg": "Tmax PM 22.9 °C: la estación automática nunca subió a ese valor en el período (10:00–22:00 local); la máxima real fue 20.2 °C (según el minutario), cerca de las 11:01. Coincide con la máxima de las últimas 24 h (a las 22:04 local del período anterior), fuera del bloque de la Tmax PM: probable lectura de «T 24H MAX» en vez de «T 12H MAX» en la pantalla de la estación, o lectura después de las 03 UT",
+"t": "2026-12-14T18:38:26",
+"v": "resuelto"
+},
 "o|270001|2026-12-14 15:00|SPRE": {
 "msg": "se informó precipitación (ww 60, METAR RA) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo)",
 "t": "2026-12-14T15:30:09",
@@ -189,6 +199,11 @@
 "o|290004|2026-12-14 12:00|E14": {
 "msg": "ppp 1.2 hPa, pero el QFE anotado cambió -0.4 hPa en 3 horas",
 "t": "2026-12-14T15:28:06",
+"v": "resuelto"
+},
+"o|320041|2026-12-14 12:00|SXRH": {
+"msg": "Tmax AM 18.5 °C a las 09:00: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática",
+"t": "2026-12-14T18:37:41",
 "v": "resuelto"
 },
 "o|330007|2026-12-14 12:00|Sffkmh": {
