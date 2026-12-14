@@ -1,0 +1,44 @@
+# Baja de SACLIM las observaciones horarias (todas las variables) del año en curso de una o más estaciones, a pedido.
+name: SACLIM de una estación
+on:
+  workflow_dispatch:
+    inputs:
+      cods:
+        description: "Códigos separados por coma"
+        required: true
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DMC_USUARIO: ${{ secrets.DMC_USUARIO }}
+      DMC_TOKEN: ${{ secrets.DMC_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas numpy requests
+      - name: Rama de datos
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+          cd datos && git sparse-checkout set --no-cone /saclim
+      - name: Descargar
+        run: |
+          python - <<'PY'
+          import sys, datetime
+          sys.path.insert(0, "qc"); import series_h as SH
+          y = datetime.date.today().year
+          cods = [c.strip() for c in "${{ inputs.cods }}".split(",") if c.strip()]
+          print(SH.actualizar("datos", cods, y, y, vars_=SH.VARS))
+          PY
+      - name: Guardar
+        run: |
+          cd datos
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add saclim
+          git commit -q -m "SACLIM a pedido: ${{ inputs.cods }}" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase -X ours origin datos && git push -q origin datos && exit 0; sleep 10; done
+          exit 1
