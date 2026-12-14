@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-14T08:06:40+00:00",
+ "inicio": "2026-12-14T08:16:45+00:00",
  "errores": [],
  "estaciones": 134,
  "con_datos": 122,
- "registros": 4147,
- "desde": "2026-12-14 07:05:01",
- "hasta": "2026-12-14 07:55:00",
- "horas_archivadas": 1,
+ "registros": 4680,
+ "desde": "2026-12-14 07:16:00",
+ "hasta": "2026-12-14 08:07:00",
+ "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 1
+  "horas": 0
  },
  "modelo": 6432,
  "wrf": "sin corridas nuevas",
@@ -31,9 +31,9 @@
   "estaciones": 289,
   "con_vecinas": 108,
   "desactivadas": 0,
-  "generado": "2026-12-14T07:25:51Z",
-  "pp_archivadas": 8404,
-  "ta_archivadas": 8436,
+  "generado": "2026-12-14T08:16:24Z",
+  "pp_archivadas": 8221,
+  "ta_archivadas": 8253,
   "desviadas": 5,
   "kv_desvio": "200"
  },
@@ -43,10 +43,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-14 07:00:00",
-  "obs": 20.1,
-  "fantasma": 18.7,
-  "dif": 1.4,
+  "momento": "2026-12-14 08:00:00",
+  "obs": 20.0,
+  "fantasma": 18.5,
+  "dif": 1.5,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
@@ -58,14 +58,14 @@
  "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1122,
+ "ob_filas": 1125,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 470,
+  "observaciones": 449,
   "fallas": 0,
-  "hallazgos": 512,
+  "hallazgos": 511,
   "kv": "200",
-  "completitud": "sin cambios"
+  "completitud": "200"
  },
  "diario": [
   "2026-12-13",
@@ -73,7 +73,7 @@
  ],
  "super": {
   "estaciones": 102,
-  "hallazgos": 67,
+  "hallazgos": 66,
   "kv": "200"
  },
  "historial": {
@@ -103,12 +103,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 37,
+ "alertas": 47,
  "resumen": {
-  "bien": 106,
-  "sospechoso": 7,
+  "bien": 101,
+  "sospechoso": 12,
   "erróneo": 12,
   "sin datos": 9
  },
- "fin": "2026-12-14T08:13:45+00:00"
+ "fin": "2026-12-14T08:21:17+00:00"
 }
