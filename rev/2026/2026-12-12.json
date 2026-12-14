@@ -27,6 +27,11 @@
 "v": "resuelto",
 "valor": "0.6"
 },
+"o|200006|2026-12-12 00:00|SXRV": {
+"msg": "Tmax PM 28.1 °C: mismo valor que el día anterior (2 días seguidos); la hora cambia (14:39). Puede ser el tiempo; confirmar con la automática",
+"t": "2026-12-14T18:43:33",
+"v": "resuelto"
+},
 "o|360015|2026-12-12 00:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-14T17:42:13",
@@ -81,6 +86,16 @@
 "msg": "St con base a 990 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 302 m",
 "t": "2026-12-14T15:22:37",
 "v": "falsa"
+},
+"o|470002|2026-12-12 15:00|C41H": {
+"msg": "HR 77 %: con Ts 16.8 °C y Td 12.1 °C corresponde 74 %. Si la HR es correcta, el Td sería 12.7 °C; si el Td es correcto, debería ir HR 74 %",
+"t": "2026-12-14T18:51:05",
+"v": "resuelto"
+},
+"o|520003|2026-12-12 21:00|C41H": {
+"msg": "HR 68 %: con Ts 11 °C y Td 6.1 °C corresponde 72 %. Si la HR es correcta, el Td sería 5.3 °C; si el Td es correcto, debería ir HR 72 %",
+"t": "2026-12-14T18:51:13",
+"v": "resuelto"
 },
 "o|950003|2026-12-12 15:00|C22": {
 "msg": "capa de Cb con CL 5: con cumulonimbo CL es 3 o 9",

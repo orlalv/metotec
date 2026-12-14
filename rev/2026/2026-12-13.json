@@ -11,6 +11,11 @@
 "v": "resuelto",
 "valor": "23.4"
 },
+"o|200006|2026-12-13 00:00|SXRV": {
+"msg": "Tmin PM 25 °C: mismo valor que el día anterior (2 días seguidos); la hora cambia (20:12). Puede ser el tiempo; confirmar con la automática",
+"t": "2026-12-14T18:43:44",
+"v": "resuelto"
+},
 "o|270001|2026-12-13 15:00|SRRR6": {
 "msg": "RRR6 anotado 7.2 mm y el pluviómetro automático sumó 7.6 mm en las 6 h cerradas a las 15:00 (diferencia 0.4 mm; la precipitación debe calzar exacta)",
 "t": "2026-12-14T15:26:23",
@@ -100,6 +105,11 @@
 "msg": "capa de TCu con CL 5: el Cu congestus es CL 2 (o 3/9 si hay Cb)",
 "t": "2026-12-14T15:41:29",
 "v": "resuelto"
+},
+"o|360011|2026-12-13 21:00|C41H": {
+"msg": "HR 53 %: con Ts 19.3 °C y Td 8.6 °C corresponde 50 %. Si la HR es correcta, el Td sería 9.5 °C; si el Td es correcto, debería ir HR 50 %",
+"t": "2026-12-14T18:48:15",
+"v": "falsa"
 },
 "o|360011|2026-12-13 22:00|C32": {
 "msg": "capa de TCu con CL 4: el Cu congestus es CL 2 (o 3/9 si hay Cb)",
