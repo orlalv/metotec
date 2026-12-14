@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-14T12:06:33+00:00",
+ "inicio": "2026-12-14T12:16:21+00:00",
  "errores": [],
  "estaciones": 135,
  "con_datos": 124,
- "registros": 4424,
- "desde": "2026-12-14 11:05:01",
- "hasta": "2026-12-14 12:00:00",
+ "registros": 4733,
+ "desde": "2026-12-14 11:16:00",
+ "hasta": "2026-12-14 12:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6480,
  "wrf": "sin corridas nuevas",
@@ -23,7 +23,7 @@
   "2026121400_ecmwf",
   "2026121400_gfs"
  ],
- "wrf_ref": 749,
+ "wrf_ref": 642,
  "satelite": {
   "imagenes": 23,
   "ultima": "2026-12-14T10:40Z"
@@ -32,7 +32,7 @@
   "estaciones": 289,
   "con_vecinas": 110,
   "desactivadas": 0,
-  "generado": "2026-12-14T11:16:23Z",
+  "generado": "2026-12-14T12:15:58Z",
   "pp_archivadas": 8132,
   "ta_archivadas": 8169,
   "desviadas": 4,
@@ -44,10 +44,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-14 11:00:00",
-  "obs": 20.1,
+  "momento": "2026-12-14 12:00:00",
+  "obs": 20.4,
   "fantasma": 18.0,
-  "dif": 2.1,
+  "dif": 2.4,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
@@ -56,15 +56,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 4,
+ "consenso_quitados": 5,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1626,
+ "ob_filas": 1629,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 474,
+  "observaciones": 476,
   "fallas": 0,
-  "hallazgos": 510,
+  "hallazgos": 533,
   "kv": "200",
   "completitud": "200"
  },
@@ -74,7 +74,7 @@
  ],
  "super": {
   "estaciones": 103,
-  "hallazgos": 69,
+  "hallazgos": 63,
   "kv": "200"
  },
  "historial": {
@@ -88,8 +88,8 @@
  "boletin": {
   "dia": "2026-12-14",
   "estaciones": 26,
-  "hallazgos": 24,
-  "cambios": 20,
+  "hallazgos": 26,
+  "cambios": 23,
   "kv": "200"
  },
  "productos": {
@@ -110,12 +110,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 40,
+ "alertas": 39,
  "resumen": {
-  "bien": 105,
+  "bien": 106,
   "sospechoso": 12,
-  "erróneo": 11,
+  "erróneo": 10,
   "sin datos": 7
  },
- "fin": "2026-12-14T12:12:56+00:00"
+ "fin": "2026-12-14T12:21:12+00:00"
 }
