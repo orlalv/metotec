@@ -211,6 +211,11 @@
 "t": "2026-12-14T18:01:57",
 "v": "resuelto"
 },
+"o|360011|2026-12-14 12:00|SEXC": {
+"msg": "Ts 19.3 °C a las 12:00 UTC: más alto que la máxima real del período AM (15.5 °C según la estación automática, 3.8 °C de diferencia). Un Ts no puede quedar fuera de las extremas del período: es un error de digitación",
+"t": "2026-12-14T18:28:57",
+"v": "resuelto"
+},
 "o|360011|2026-12-14 14:00|SQFE": {
 "msg": "QFE anotado 994.2 hPa y la estación automática marcó entre 997.9 y 998 hPa de 13:45 a 14:00 (diferencia 3.7 hPa); el valor no aparece en ningún minuto de la hora previa.",
 "t": "2026-12-14T15:04:20",
@@ -264,6 +269,11 @@
 "o|510005|2026-12-14 12:00|E13": {
 "msg": "RRR6 0.1 mm sin ninguna hora con precipitación informada en el período, y el pluviómetro automático tampoco marcó nada en las 6 h: el RRR6 está mal. Debería ir: RRR6 0",
 "t": "2026-12-14T15:41:44",
+"v": "resuelto"
+},
+"o|520006|2026-12-14 07:00|Sffkmh": {
+"msg": "viento anotado 14 kt y la estación automática marcó entre 8 y 9 kt: 14 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",
+"t": "2026-12-14T18:30:49",
 "v": "resuelto"
 },
 "o|530005|2026-12-14 15:00|C34": {
