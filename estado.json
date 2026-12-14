@@ -1,20 +1,19 @@
 {
  "version": "0.1",
- "inicio": "2026-12-14T17:36:18+00:00",
- "errores": [
-  "modelo: lote 1: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}; lote 2: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}; lote 3: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}"
- ],
+ "inicio": "2026-12-14T17:47:18+00:00",
+ "errores": [],
  "estaciones": 132,
- "con_datos": 127,
- "registros": 4376,
- "desde": "2026-12-14 16:35:01",
- "hasta": "2026-12-14 17:30:00",
+ "con_datos": 122,
+ "registros": 4801,
+ "desde": "2026-12-14 16:45:01",
+ "hasta": "2026-12-14 17:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
+ "modelo": 6336,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026121300_ecmwf",
@@ -45,7 +44,11 @@
   "activa": true
  },
  "fantasma": {
-  "estado": "sin datos"
+  "momento": "2026-12-14 17:00:00",
+  "obs": 22.9,
+  "fantasma": 21.8,
+  "dif": 1.1,
+  "umbral": 4.09
  },
  "vecina_virtual": 24,
  "tormentas": {
@@ -53,16 +56,16 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 1,
  "incendios_cerca": 1,
  "kv_incendios": "200",
- "ob_filas": 2361,
+ "ob_filas": 2390,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 517,
   "fallas": 0,
   "hallazgos": 509,
-  "kv": "sin cambios",
+  "kv": "200",
   "completitud": "sin cambios"
  },
  "diario": [
@@ -71,7 +74,7 @@
  ],
  "super": {
   "estaciones": 100,
-  "hallazgos": 47,
+  "hallazgos": 62,
   "kv": "200"
  },
  "historial": {
@@ -101,12 +104,12 @@
  },
  "marcas_archivadas": 3,
  "kv": "200",
- "alertas": 29,
+ "alertas": 31,
  "resumen": {
-  "bien": 105,
-  "sospechoso": 12,
+  "bien": 106,
+  "sospechoso": 11,
   "erróneo": 11,
   "sin datos": 4
  },
- "fin": "2026-12-14T17:42:21+00:00"
+ "fin": "2026-12-14T17:54:36+00:00"
 }
