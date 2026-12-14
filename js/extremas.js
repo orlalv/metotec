@@ -6,6 +6,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&
 const NIVC = ["var(--ok)", "var(--sos)", "var(--err)"];
 const TIT = {pp: "precipitación", tem: "temperatura y humedad", ext: "extremas", rec: "récords históricos"};
 let getR = () => null, tipo = "pp", q = "";
+const ORD = {llave: null, pos: new Map()};
 
 function init(fR, t){
   getR = fR || getR; if (t) tipo = t;
@@ -41,12 +42,20 @@ function pintar(){
     .sort((a, b) => b.hora.localeCompare(a.hora) || b.nivel - a.nivel || (a.e.nombre || "").localeCompare(b.e.nombre || ""));
   if (tipo !== "rec"){                          // una sola celda de estación; sus alertas, una debajo de otra
     const G = new Map(); V.forEach(f => { if (!G.has(f.e.codigo)) G.set(f.e.codigo, []); G.get(f.e.codigo).push(f); });
-    const orden = [...G.values()].sort((a, b) => Math.max(...b.map(x => x.nivel)) - Math.max(...a.map(x => x.nivel)) || b[0].hora.localeCompare(a[0].hora) || (a[0].e.nombre || "").localeCompare(b[0].e.nombre || ""));
+    // el orden de las estaciones se fija la primera vez que se dibuja cada revisión: al marcar una alerta, su estación no se mueve
+    const llave = tipo + "|" + (O.generado || "");
+    if (ORD.llave !== llave){ ORD.llave = llave; ORD.pos = new Map(); }
+    let orden = [...G.values()].sort((a, b) => Math.max(...b.map(x => x.nivel)) - Math.max(...a.map(x => x.nivel)) || b[0].hora.localeCompare(a[0].hora) || (a[0].e.nombre || "").localeCompare(b[0].e.nombre || ""));
+    orden.forEach((g, i) => { if (!ORD.pos.has(g[0].e.codigo)) ORD.pos.set(g[0].e.codigo, ORD.pos.size + i / 1e6); });
+    orden = orden.sort((a, b) => ORD.pos.get(a[0].e.codigo) - ORD.pos.get(b[0].e.codigo));
     V.length = 0; orden.forEach(g => g.forEach((f, i) => { f._ini = i === 0; f._n = g.length; V.push(f); }));
   }
   const cel = f => `<td class="nom"${f._n > 1 ? ` rowspan="${f._n}"` : ""}><b>${esc(f.e.nombre)}</b><br><small>${f.e.codigo}</small><br><a class="vlink" style="display:inline-block;margin-top:4px" href="https://climatologia.meteochile.gob.cl/application/diariob/visorDeDatosEma/${encodeURIComponent(f.e.codigo)}" target="_blank" rel="noopener" title="Abrir la estación en línea en el portal de climatología">↗ en línea</a></td>`;
   const kpi = (n, t, c) => `<div><b style="color:${c}">${n}</b><span>${esc(t)}</span></div>`;
   const porRegla = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, n]) => kpi(n, REGLAS.nombre(k), "var(--tx)")).join("");
+  // guardar dónde estaba la persona (la página y el contenedor con barra propia) para volver ahí después de redibujar
+  const scs = []; for (let el = $("#xOut"); el; el = el.parentElement){ const oy = getComputedStyle(el).overflowY; if (el.scrollTop > 0 || /auto|scroll/.test(oy)) scs.push([el, el.scrollTop]); }
+  const sc = document.scrollingElement; if (sc) scs.push([sc, sc.scrollTop]);
   $("#xOut").innerHTML = `<div class="hres">${kpi(est.size, "estaciones con alertas", "var(--oro)")}${porRegla}</div>
     ${V.length ? `<div class="bcard" style="padding:0"><table class="xtab"><tr><th>Estación</th><th>Obs. UTC</th><th>Alerta</th><th>Ingresado</th><th>${tipo === "rec" ? "Récord anterior" : "Debería ir"}</th><th>Detalle</th><th></th></tr>
       ${V.map(f => `<tr${f._ini ? ' class="gini"' : ""}>${f._ini || tipo === "rec" ? cel(f) : ""}<td style="white-space:nowrap">${f.hora.slice(8, 10)}/${f.hora.slice(5, 7)} ${f.hora.slice(11, 16)}</td>
@@ -58,6 +67,7 @@ function pintar(){
       : tipo === "rec" ? "Récord histórico: Tmin y Tmax AM/PM ingresadas por el observador frente a la máxima y mínima diarias de la estación desde 1990. Rojo/naranja: supera el récord de toda la historia (confirmar que el dato es correcto). Gris: supera el récord del mes."
       : "Ts, Td y HR del observador frente al sensor de la estación automática, y las diferencias constantes."} «Resuelto» quita la alerta y la manda al Historial; no vuelve mientras el dato sea el mismo.</p>
     ${tipo === "rec" ? `<h4 style="margin:18px 0 6px;font:600 14px var(--titulo)">Récords de temperatura por estación</h4><div id="xRec"><p style="color:var(--mu)">Cargando…</p></div>` : ""}`;
+  scs.forEach(([el, y]) => el.scrollTop = y);
   if (tipo === "rec") pintarRecords();
 }
 let RECS = null;
