@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-15T23:06:23+00:00",
+ "inicio": "2026-12-15T23:16:26+00:00",
  "errores": [],
  "estaciones": 131,
  "con_datos": 122,
- "registros": 4490,
- "desde": "2026-12-15 22:05:01",
- "hasta": "2026-12-15 23:00:00",
+ "registros": 4745,
+ "desde": "2026-12-15 22:15:01",
+ "hasta": "2026-12-15 23:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6288,
  "wrf": "sin corridas nuevas",
@@ -25,7 +25,7 @@
   "2026121512_ecmwf",
   "2026121512_gfs"
  ],
- "wrf_ref": 742,
+ "wrf_ref": 636,
  "satelite": {
   "imagenes": 12,
   "ultima": "2026-12-15T22:10Z"
@@ -34,10 +34,10 @@
   "estaciones": 257,
   "con_vecinas": 101,
   "desactivadas": 0,
-  "generado": "2026-12-15T22:26:21Z",
-  "pp_archivadas": 8437,
-  "ta_archivadas": 8485,
-  "desviadas": 12,
+  "generado": "2026-12-15T23:16:08Z",
+  "pp_archivadas": 8607,
+  "ta_archivadas": 8657,
+  "desviadas": 13,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -58,15 +58,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 5,
+ "consenso_quitados": 4,
  "incendios_cerca": 1,
  "kv_incendios": "200",
- "ob_filas": 3021,
+ "ob_filas": 3024,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 549,
+  "observaciones": 538,
   "fallas": 0,
-  "hallazgos": 364,
+  "hallazgos": 360,
   "kv": "200",
   "completitud": "200"
  },
@@ -76,16 +76,16 @@
  ],
  "super": {
   "estaciones": 99,
-  "hallazgos": 77,
+  "hallazgos": 71,
   "kv": "200"
  },
  "historial": {
   "2026-11-22": "200",
-  "2026-12-11": "200",
   "2026-12-12": "200",
   "2026-12-13": "200",
   "2026-12-14": "200",
-  "2026-12-15": "200"
+  "2026-12-15": "200",
+  "2026-12-16": "200"
  },
  "boletin": "fuera de horario",
  "productos": {
@@ -106,12 +106,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 50,
+ "alertas": 59,
  "resumen": {
-  "bien": 107,
-  "sospechoso": 12,
+  "bien": 106,
+  "sospechoso": 13,
   "erróneo": 8,
   "sin datos": 4
  },
- "fin": "2026-12-15T23:13:49+00:00"
+ "fin": "2026-12-15T23:22:35+00:00"
 }
