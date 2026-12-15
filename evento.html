@@ -250,7 +250,7 @@ function alarmas(){
   if (!QC) return [];
   const cods = new Set(lista().map(x => x.c)), M = QC.marcas || {}, out = [];
   ((QC.observaciones || {}).estaciones || []).forEach(e => { if (!cods.has(e.codigo)) return;
-    const hs = (e.hallazgos || []).filter(h => h.nivel >= 1).filter(h => { const m = M[`o|${e.codigo}|${String(h.hora).slice(0, 16)}|${h.regla}`]; return !(m && m.v !== "real" && (m.v === "omitir" || !m.msg || m.msg === h.msg || (m.msg.length === 400 && String(h.msg || "").startsWith(m.msg)))); });
+    const hs = (e.hallazgos || []).filter(h => h.nivel >= 1).filter(h => { const m = M[`o|${e.codigo}|${String(h.hora).slice(0, 16)}|${h.regla}`]; return !(m && m.v !== "real" && (m.v === "omitir" || !m.msg || (m.msgs || [m.msg]).some(g => g === h.msg || (g.length === 400 && String(h.msg || "").startsWith(g))))); });
     if (hs.length) out.push({c: e.codigo, nombre: e.nombre || (cat[e.codigo] || {}).nombre || e.codigo, hs: hs.sort((a, b) => b.nivel - a.nivel || String(b.hora).localeCompare(String(a.hora)))});
   });
   return out.sort((a, b) => b.hs[0].nivel - a.hs[0].nivel || String(b.hs[0].hora).localeCompare(String(a.hs[0].hora)));

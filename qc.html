@@ -409,7 +409,7 @@ const MARCA = window.MARCA = {
   estado(cod, h){
     const m = ((R && R.marcas) || {})[MARCA.id(cod, h)]; if (!m || m.v === "real") return null;
     if (m.v === "omitir") return "oculta";                                  // omitida: no vuelve nunca (estación/hora/regla), aunque el dato siga igual
-    if (m.msg && !MARCA.igual(m.msg, h.msg)) return null;                   // el dato cambió: es otra alerta
+    if (m.msg && !(m.msgs || [m.msg]).some(g => MARCA.igual(g, h.msg))) return null;   // el dato cambió: es otra alerta (msgs: varias alertas con el mismo id)
     if (m.v === "falsa") return "oculta";
     return "oculta";                                                        // resuelto: no vuelve mientras el dato (mensaje) sea el mismo; SACLIM no refleja la corrección en el servicio
   },
