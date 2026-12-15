@@ -411,14 +411,18 @@
 "v": "resuelto"
 },
 "o|360011|2026-12-14 15:00|E14": {
-"msg": "ppp 1.3 hPa, pero el QFE anotado cambió -3.8 hPa en 3 horas",
-"t": "2026-12-14T15:32:25",
+"msg": "ppp 2 hPa, pero el QFE anotado cambió -3.8 hPa en 3 horas",
+"msgs": [
+"ppp 1.3 hPa, pero el QFE anotado cambió -3.8 hPa en 3 horas",
+"ppp 2 hPa, pero el QFE anotado cambió -3.8 hPa en 3 horas"
+],
+"t": "2026-12-15T15:21:15",
 "v": "resuelto"
 },
 "o|360011|2026-12-14 15:00|E16": {
-"msg": "característica a 3 (presión que sube) con QFE que bajó -3.8 hPa",
-"t": "2026-12-14T15:39:53",
-"v": "resuelto"
+"msg": "característica a 2 (presión que sube) con QFE que bajó -3.8 hPa",
+"t": "2026-12-15T15:22:21",
+"v": "omitir"
 },
 "o|360011|2026-12-14 15:00|SQNH": {
 "msg": "QNH anotado 1012.2 hPa y la estación automática marcó entre 1015.9 y 1016 hPa de 14:45 a 15:00 (diferencia 3.7 hPa); el valor no aparece en ningún minuto de la hora previa.",
@@ -439,6 +443,11 @@
 "msg": "Ts anotado 19.3 °C y la estación automática marcó entre 22.2 y 23.2 °C de 15:45 a 16:00 (diferencia 2.9 °C); el valor no aparece en ningún minuto de la hora previa.",
 "t": "2026-12-14T18:44:13",
 "v": "resuelto"
+},
+"o|360011|2026-12-14 17:00|E09": {
+"msg": "QFE cambió +2.7 hPa en una hora",
+"t": "2026-12-15T15:20:37",
+"v": "omitir"
 },
 "o|360011|2026-12-14 18:00|E15": {
 "msg": "característica a 7 (presión que baja) con QFE que subió +2.0 hPa",
