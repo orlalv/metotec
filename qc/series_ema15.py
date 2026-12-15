@@ -18,6 +18,8 @@ URL = dmc.BASE + "getDatosRecientesEma/{cod}/{a}/{m:02d}"
 CAMPOS = {"temperatura": "T", "puntoDeRocio": "Td", "humedadRelativa": "HR", "presionEstacion": "P_est", "presionNivelDelMar": "P_mar",
           "direccionDelVientoPromedio10Minutos": "dd10", "fuerzaDelVientoPromedio10Minutos": "ff10", "fuerzaDelViento10MinutosMax": "fx10"}
 COLS = ["momento"] + list(CAMPOS.values())
+# Con --lluvia baja solo el agua caída (para la huella de la lluvia, SICCAP): rama datos lluvia15/{cod}/{año}/{mm}.csv.gz
+LLUVIA = {"aguaCaidaDelMinuto": "rr1m", "aguaCaida6Horas": "rr6", "aguaCaida24Horas": "rr24"}
 
 
 def filas(js):
@@ -31,6 +33,8 @@ def filas(js):
             if not d.get("momento"):
                 continue
             out.append([str(d["momento"])[:19]] + [dmc.numero(d.get(k)) for k in CAMPOS])
+            if all(v is None for v in out[-1][1:]):
+                out.pop()
     return out
 
 
@@ -69,9 +73,14 @@ def main():
     ap.add_argument("--minutos", type=int, default=0)
     ap.add_argument("--rehacer", action="store_true", help="vuelve a bajar meses ya guardados")
     ap.add_argument("--pausa", type=float, default=0.2)
+    ap.add_argument("--lluvia", action="store_true", help="solo agua caída del minuto, 6 h y 24 h → lluvia15/")
     a = ap.parse_args()
+    global CAMPOS, COLS
+    if a.lluvia:
+        CAMPOS = LLUVIA
+        COLS = ["momento"] + list(CAMPOS.values())
     usuario, token = os.environ["DMC_USUARIO"], os.environ["DMC_TOKEN"]
-    raiz = Path(a.datos) / "ema15"
+    raiz = Path(a.datos) / ("lluvia15" if a.lluvia else "ema15")
     if a.cods == "sinsaclim":
         cods = sin_saclim(a.datos)
     elif a.cods == "todas":

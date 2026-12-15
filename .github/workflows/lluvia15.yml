@@ -1,0 +1,48 @@
+name: Lluvia EMA cada 15 min (huella de la lluvia)
+# Baja el agua caída cada 15 min de todas las estaciones automáticas (servicio getDatosRecientesEma de la DMC) para armar
+# la huella de la lluvia por estación (SICCAP). Corre en tandas cada 3 h hasta completar; cada estación terminada deja
+# lluvia15/{cod}/.completo y la tanda siguiente la salta. No toca el sitio ni las alertas.
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        default: "2020"
+  schedule:
+    - cron: "17 */3 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: lluvia15
+  cancel-in-progress: false
+jobs:
+  lluvia15:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas numpy requests
+      - name: Rama de datos
+        run: git clone -q --depth 1 --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+      - name: ¿Ya está todo?
+        id: listo
+        run: |
+          n=$(python -c "import json;print(len(json.load(open('datos/estaciones.json'))))")
+          c=$(ls datos/lluvia15/*/.completo 2>/dev/null | wc -l)
+          echo "completas $c de $n"; [ "$c" -ge "$n" ] && echo "fin=1" >> $GITHUB_OUTPUT || echo "fin=0" >> $GITHUB_OUTPUT
+      - name: Descargar
+        if: steps.listo.outputs.fin != '1'
+        env:
+          DMC_USUARIO: ${{ secrets.DMC_USUARIO }}
+          DMC_TOKEN: ${{ secrets.DMC_TOKEN }}
+        run: python qc/series_ema15.py --lluvia --datos datos --cods todas --desde "${{ inputs.desde || '2020' }}" --minutos 160
+      - name: Guardar
+        if: always() && steps.listo.outputs.fin != '1'
+        run: |
+          cd datos
+          git config user.name "qc-metotec"; git config user.email "contacto.metotec@gmail.com"
+          git add -A lluvia15
+          git commit -q -m "lluvia EMA 15 min $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin datos && git push -q origin datos && break; sleep 5; done
