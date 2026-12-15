@@ -1,41 +1,37 @@
 {
  "version": "0.1",
- "inicio": "2026-12-15T19:06:03+00:00",
+ "inicio": "2026-12-15T19:26:10+00:00",
  "errores": [],
- "estaciones": 136,
- "con_datos": 124,
- "registros": 4844,
- "desde": "2026-12-15 18:05:01",
- "hasta": "2026-12-15 19:00:00",
+ "estaciones": 107,
+ "con_datos": 126,
+ "registros": 5175,
+ "desde": "2026-12-15 18:25:01",
+ "hasta": "2026-12-15 19:20:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6528,
- "wrf": "sin corridas nuevas",
- "corridas": [
-  "2026121400_ecmwf",
-  "2026121400_gfs",
-  "2026121412_ecmwf",
-  "2026121412_gfs",
-  "2026121500_ecmwf",
-  "2026121500_gfs"
+ "wrf": "corridas nuevas",
+ "nuevas": [
+  "2026121512_gfs"
  ],
- "wrf_ref": 742,
+ "fallas": 29,
+ "wrf_ref": 636,
  "satelite": {
   "imagenes": 7,
   "ultima": "2026-12-15T18:40Z"
  },
  "externas": {
-  "estaciones": 254,
+  "estaciones": 256,
   "con_vecinas": 101,
   "desactivadas": 0,
-  "generado": "2026-12-15T18:16:15Z",
-  "pp_archivadas": 8439,
-  "ta_archivadas": 8487,
-  "desviadas": 13,
+  "generado": "2026-12-15T19:25:53Z",
+  "pp_archivadas": 8604,
+  "ta_archivadas": 8655,
+  "desviadas": 15,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -52,19 +48,31 @@
  },
  "vecina_virtual": 21,
  "tormentas": {
-  "eventos": [],
+  "eventos": [
+   {
+    "codigo": "530005",
+    "tipo": "frente",
+    "ini": "2026-12-15 18:33:00",
+    "fin": "2026-12-15 19:03:00",
+    "caida": 4.3,
+    "vecinas": [
+     "520012",
+     "530008"
+    ]
+   }
+  ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 1
  },
- "consenso_quitados": 5,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2519,
+ "ob_filas": 2602,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 532,
+  "observaciones": 535,
   "fallas": 0,
-  "hallazgos": 385,
+  "hallazgos": 382,
   "kv": "200",
   "completitud": "200"
  },
@@ -74,7 +82,7 @@
  ],
  "super": {
   "estaciones": 104,
-  "hallazgos": 78,
+  "hallazgos": 77,
   "kv": "200"
  },
  "historial": {
@@ -104,12 +112,12 @@
  },
  "marcas_archivadas": 1,
  "kv": "200",
- "alertas": 46,
+ "alertas": 30,
  "resumen": {
-  "bien": 102,
-  "sospechoso": 14,
-  "erróneo": 10,
+  "bien": 104,
+  "sospechoso": 10,
+  "erróneo": 12,
   "sin datos": 10
  },
- "fin": "2026-12-15T19:17:22+00:00"
+ "fin": "2026-12-15T19:35:57+00:00"
 }

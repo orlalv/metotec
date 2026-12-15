@@ -123,6 +123,16 @@
 "t": "2026-12-15T15:47:57",
 "v": "resuelto"
 },
+"o|220002|2026-12-15 15:00|Sracha": {
+"msg": "racha informada 24 kt, pero en ninguna ventana de 10 min que termina entre 14:40–15:00 la racha superó al medio en 10 kt (lo más cerca: 23 kt sobre 13 kt): no correspondía informar racha",
+"t": "2026-12-15T19:20:10",
+"v": "resuelto"
+},
+"o|220002|2026-12-15 19:00|Sracha": {
+"msg": "racha informada 29 kt, pero en ninguna ventana de 10 min que termina entre 18:40–18:59 la racha superó al medio en 10 kt (lo más cerca: 28 kt sobre 19 kt): no correspondía informar racha",
+"t": "2026-12-15T19:21:33",
+"v": "resuelto"
+},
 "o|270001|2026-12-15 01:00|E09": {
 "msg": "QFE cambió +3.7 hPa en una hora",
 "t": "2026-12-15T13:47:01",
@@ -178,6 +188,11 @@
 "t": "2026-12-15T12:02:13",
 "v": "resuelto"
 },
+"o|330020|2026-12-15 04:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-15T19:32:21",
+"v": "falsa"
+},
 "o|330020|2026-12-15 04:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-15T12:02:18",
@@ -216,6 +231,11 @@
 ],
 "t": "2026-12-15T17:11:10",
 "v": "falsa"
+},
+"o|360015|2026-12-15 18:00|1980": {
+"msg": "debe ser Nube Alta Cs (Ch=7 cubre todo el cielo), para Nh = 0 (sin nubes bajas y medias) y Cielo Cubierto (N=8)",
+"t": "2026-12-15T19:31:14",
+"v": "resuelto"
 },
 "o|360019|2026-12-15 18:00|1960": {
 "msg": "ALERTA : Rango de Altura  (hshshs)  de  Nubes Altas  Ci, Cs y Cc :  6000 metros <= hshshs <= 10000 metros",
@@ -310,6 +330,11 @@
 "o|530005|2026-12-15 12:00|E14": {
 "msg": "ppp 0 hPa, pero el QFE anotado cambió -1.5 hPa en 3 horas",
 "t": "2026-12-15T18:50:39",
+"v": "resuelto"
+},
+"o|550001|2026-12-15 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-15T19:30:41",
 "v": "resuelto"
 },
 "o|560002|2026-12-15 12:00|E14": {
