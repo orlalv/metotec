@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-15T00:56:20+00:00",
+ "inicio": "2026-12-15T01:16:42+00:00",
  "errores": [],
  "estaciones": 134,
- "con_datos": 126,
- "registros": 5257,
- "desde": "2026-12-14 23:56:00",
- "hasta": "2026-12-15 00:50:00",
+ "con_datos": 123,
+ "registros": 4747,
+ "desde": "2026-12-15 00:16:00",
+ "hasta": "2026-12-15 01:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 1
  },
  "modelo": 6432,
  "wrf": "sin corridas nuevas",
@@ -30,10 +30,10 @@
   "estaciones": 252,
   "con_vecinas": 101,
   "desactivadas": 0,
-  "generado": "2026-12-15T00:15:59Z",
-  "pp_archivadas": 8587,
-  "ta_archivadas": 8635,
-  "desviadas": 10,
+  "generado": "2026-12-15T01:16:20Z",
+  "pp_archivadas": 8562,
+  "ta_archivadas": 8610,
+  "desviadas": 9,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -42,10 +42,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-15 00:00:00",
-  "obs": 22.9,
-  "fantasma": 22.3,
-  "dif": 0.6,
+  "momento": "2026-12-15 01:00:00",
+  "obs": 22.2,
+  "fantasma": 21.9,
+  "dif": 0.3,
   "umbral": 4.09
  },
  "vecina_virtual": 24,
@@ -54,15 +54,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 6,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3281,
+ "ob_filas": 3284,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 535,
+  "observaciones": 512,
   "fallas": 0,
-  "hallazgos": 511,
+  "hallazgos": 496,
   "kv": "200",
   "completitud": "200"
  },
@@ -72,7 +72,7 @@
  ],
  "super": {
   "estaciones": 102,
-  "hallazgos": 65,
+  "hallazgos": 62,
   "kv": "200"
  },
  "historial": {
@@ -102,12 +102,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 39,
+ "alertas": 41,
  "resumen": {
-  "bien": 109,
-  "sospechoso": 10,
-  "erróneo": 9,
+  "bien": 107,
+  "sospechoso": 13,
+  "erróneo": 8,
   "sin datos": 6
  },
- "fin": "2026-12-15T01:04:02+00:00"
+ "fin": "2026-12-15T01:23:49+00:00"
 }
