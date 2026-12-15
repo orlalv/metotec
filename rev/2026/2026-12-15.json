@@ -194,9 +194,13 @@
 "v": "resuelto"
 },
 "o|360011|2026-12-15 13:00|C02": {
-"msg": "el METAR informa BR (neblina) con visibilidad de 10000 m: la neblina se informa hasta 5000 m",
-"t": "2026-12-15T14:49:52",
-"v": "resuelto"
+"msg": "el METAR informa BR (neblina) con visibilidad de 9000 m: la neblina se informa hasta 5000 m",
+"msgs": [
+"el METAR informa BR (neblina) con visibilidad de 10000 m: la neblina se informa hasta 5000 m",
+"el METAR informa BR (neblina) con visibilidad de 9000 m: la neblina se informa hasta 5000 m"
+],
+"t": "2026-12-15T17:11:10",
+"v": "falsa"
 },
 "o|380029|2026-12-15 09:00|3117": {
 "msg": "Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",
@@ -241,6 +245,11 @@
 "o|410005|2026-12-15 15:00|E14": {
 "msg": "ppp 0.9 hPa, pero el QFE anotado cambió -0.1 hPa en 3 horas",
 "t": "2026-12-15T15:32:04",
+"v": "resuelto"
+},
+"o|430009|2026-12-15 16:00|C38": {
+"msg": "St con base a 1000 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 305 m",
+"t": "2026-12-15T17:04:37",
 "v": "resuelto"
 },
 "o|470002|2026-12-15 15:00|E14": {
