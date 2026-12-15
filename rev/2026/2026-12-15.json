@@ -91,7 +91,7 @@
 },
 "b|2026-12-15|Mataveri Isla de Pascua Ap.|tx_h": {
 "msg": "Hora de la máxima de ayer 14:05: a esa hora la automática marcaba 24.3 °C; su máximo (24.3 °C) fue a las 14:03 según el resumen diario de la estación (con todos sus decimales). Debería ir: 14:03 (24.3 °C, según la estación automática).",
-"t": "2026-12-15T11:28:55",
+"t": "2026-12-15T14:23:56",
 "v": "resuelto",
 "valor": "14:03"
 },
@@ -183,6 +183,21 @@
 "t": "2026-12-15T11:50:10",
 "v": "resuelto"
 },
+"o|520002|2026-12-15 03:00|E14": {
+"msg": "ppp 2.5 hPa, pero el QFE anotado cambió -1.4 hPa en 3 horas",
+"t": "2026-12-15T14:26:41",
+"v": "resuelto"
+},
+"o|520002|2026-12-15 06:00|E14": {
+"msg": "ppp 2 hPa, pero el QFE anotado cambió -2.6 hPa en 3 horas",
+"t": "2026-12-15T14:26:09",
+"v": "resuelto"
+},
+"o|520002|2026-12-15 09:00|E14": {
+"msg": "ppp 0.2 hPa, pero el QFE anotado cambió +0.9 hPa en 3 horas",
+"t": "2026-12-15T14:25:30",
+"v": "resuelto"
+},
 "o|520003|2026-12-15 09:00|E14": {
 "msg": "ppp 15 hPa, pero el QFE anotado cambió -2.0 hPa en 3 horas",
 "t": "2026-12-15T13:24:20",
@@ -191,6 +206,16 @@
 "o|520003|2026-12-15 12:00|E14": {
 "msg": "ppp 1 hPa, pero el QFE anotado cambió -4.0 hPa en 3 horas",
 "t": "2026-12-15T13:00:13",
+"v": "resuelto"
+},
+"o|560002|2026-12-15 12:00|E14": {
+"msg": "ppp 1.6 hPa, pero el QFE anotado cambió +4.0 hPa en 3 horas",
+"t": "2026-12-15T14:29:59",
+"v": "resuelto"
+},
+"o|560002|2026-12-15 12:00|E15": {
+"msg": "característica a 7 (presión que baja) con QFE que subió +4.0 hPa",
+"t": "2026-12-15T14:32:02",
 "v": "resuelto"
 },
 "o|950001|2026-12-15 00:00|E14": {
