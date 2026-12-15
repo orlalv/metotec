@@ -828,7 +828,13 @@ def evolucion(t, o, hist, A=None):
                 f"pero W2 es {W2}. W2 debe ser la segunda categoría más alta. Debería ir: W1 {dist[0]}, W2 {dist[1]}")
         # W1 con precipitación o tormenta: también la respalda el tiempo presente de la observación (puede haber empezado en el período)
         cat_hoy = [categoria_W(v(o, "WWSINOP", "ww"))] + [c_m for c_m, _ in fen_w(o)]
-        if W1 >= 5 and (mx is None or mx < 5) and not any(c_ is not None and c_ >= 5 for c_ in cat_hoy):
+        # Solo se puede afirmar que «nada lo respalda» si hubo observaciones DENTRO del período. Las sinópticas que observan cada 3 h
+        # (p. ej. faros de la Armada) no tienen nada entre medio: sin esto E11 saltaba siempre (falsa alarma, Isla Quiriquina 12-12 15 UTC).
+        dentro = [x for x in hist if ini < x < t and hist[x]]
+        # la precipitación medida también respalda: RRR6 > 0 o traza en la propia observación principal o en la siguiente (cubre el período)
+        sig = hist.get(t + pd.Timedelta(hours=(6 - t.hour % 6) % 6)) if t.hour % 6 else None
+        medida = any(x is not None and ((v(x, "RRR6", "RRR6") or 0) > 0 or bool(v(x, "RRR6", "Traza"))) for x in ([o] if t.hour % 6 == 0 else []) + [sig])
+        if W1 >= 5 and dentro and not medida and (mx is None or mx < 5) and not any(c_ is not None and c_ >= 5 for c_ in cat_hoy):
             add("E11", 1, f"W1 {W1} (precipitación o tormenta en el período de {per} h) sin ningún ww ni METAR horario que lo respalde")
     rr6, tz = v(o, "RRR6", "RRR6"), v(o, "RRR6", "Traza")
     if t.hour % 6 == 0 and rr6 == 0 and not tz and not importada(o) and ((W1 or 0) in (5, 6, 7, 8) or (W2 or 0) in (5, 6, 7, 8) or (ww is not None and 50 <= ww <= 90)):
