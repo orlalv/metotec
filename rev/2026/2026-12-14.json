@@ -161,6 +161,11 @@
 "v": "resuelto",
 "valor": "06:14"
 },
+"o|200006|2026-12-14 19:00|1954": {
+"msg": "ALERTA : Rango de Altura (hshshs) de Nubes Medias As, Ac :  2000 metros <= hshshs <= 5500 metros",
+"t": "2026-12-15T13:48:39",
+"v": "falsa"
+},
 "o|200910|2026-12-14 15:00|E15": {
 "msg": "característica a 7 (presión que baja) con QFE que subió +1.5 hPa",
 "t": "2026-12-14T15:54:19",
@@ -185,6 +190,26 @@
 "msg": "se informó precipitación (ww 60, METAR RA) y el pluviómetro automático no marcó nada en la última hora (una llovizna débil puede no alcanzar 0.2 mm; revisar si de verdad hubo)",
 "t": "2026-12-14T15:30:09",
 "v": "omitir"
+},
+"o|270001|2026-12-14 18:00|E09": {
+"msg": "QFE cambió -3.5 hPa en una hora",
+"t": "2026-12-15T13:45:49",
+"v": "resuelto"
+},
+"o|270001|2026-12-14 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo lluvia (-RA en el METAR de las 15 UTC, ww 60 a las 15 UTC), que corresponde a W 6, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 6, W2 2",
+"t": "2026-12-15T13:45:38",
+"v": "resuelto"
+},
+"o|270001|2026-12-14 18:00|E14": {
+"msg": "ppp 0.7 hPa, pero el QFE anotado cambió -2.9 hPa en 3 horas",
+"t": "2026-12-15T13:44:06",
+"v": "resuelto"
+},
+"o|270001|2026-12-14 18:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -2.9 hPa",
+"t": "2026-12-15T13:45:42",
+"v": "resuelto"
 },
 "o|290004|2026-12-14 00:00|E14": {
 "msg": "ppp 0.2 hPa, pero el QFE anotado cambió +1.3 hPa en 3 horas",
