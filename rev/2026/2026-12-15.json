@@ -101,6 +101,11 @@
 "v": "resuelto",
 "valor": "03:35"
 },
+"b|2026-12-15|Santo Domingo, Ad.|rr24": {
+"msg": "Agua caída 24 h del boletín S/P; el pluviómetro automático sumó 0.2 mm de 12 a 12 UTC. Debería ir: 0.2 mm (según la estación automática).",
+"t": "2026-12-15T14:21:37",
+"v": "resuelto"
+},
 "b|2026-12-15|Santo Domingo, Ad.|tn_h": {
 "msg": "Hora de la mínima 06:08: a esa hora la automática marcaba 13.3 °C; su mínimo (13.3 °C) fue a las 06:05 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:05 (13.3 °C, según la estación automática).",
 "t": "2026-12-15T12:53:21",
@@ -188,10 +193,20 @@
 "t": "2026-12-15T13:00:13",
 "v": "resuelto"
 },
+"o|950001|2026-12-15 00:00|E14": {
+"msg": "ppp 0.4 hPa, pero el QFE anotado cambió -1.0 hPa en 3 horas",
+"t": "2026-12-15T14:19:51",
+"v": "resuelto"
+},
 "o|950001|2026-12-15 06:00|C06": {
 "msg": "visibilidad 150 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-15T12:04:36",
 "v": "omitir"
+},
+"o|950001|2026-12-15 06:00|E11": {
+"msg": "W1 8 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde",
+"t": "2026-12-15T14:18:17",
+"v": "falsa"
 },
 "o|950001|2026-12-15 09:00|C06": {
 "msg": "visibilidad 50 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
@@ -202,6 +217,11 @@
 "msg": "visibilidad de 100 m sin un fenómeno que la explique (ww 28)",
 "t": "2026-12-15T12:29:42",
 "v": "omitir"
+},
+"o|950001|2026-12-15 12:00|E11": {
+"msg": "W1 7 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde",
+"t": "2026-12-15T14:15:19",
+"v": "resuelto"
 },
 "o|950003|2026-12-15 06:00|C01": {
 "msg": "niebla en la estación (ww 47) con visibilidad de 2000 m: la niebla exige menos de 1000 m",

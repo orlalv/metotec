@@ -475,6 +475,11 @@
 "t": "2026-12-14T15:33:31",
 "v": "resuelto"
 },
+"o|950001|2026-12-14 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo niebla (FG en el METAR de las 13 UTC), que corresponde a W 4, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 4, W2 2",
+"t": "2026-12-15T14:20:36",
+"v": "resuelto"
+},
 "o|950001|2026-12-14 20:00|C02": {
 "msg": "el METAR informa BR (neblina) con visibilidad de 10000 m: la neblina se informa hasta 5000 m",
 "t": "2026-12-15T11:58:18",
