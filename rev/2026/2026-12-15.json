@@ -118,6 +118,11 @@
 "v": "resuelto",
 "valor": "10.1"
 },
+"o|180005|2026-12-15 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.4 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-15T19:42:19",
+"v": "resuelto"
+},
 "o|220002|2026-12-15 03:00|E14": {
 "msg": "ppp 0.9 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
 "t": "2026-12-15T15:47:57",
@@ -129,9 +134,9 @@
 "v": "resuelto"
 },
 "o|220002|2026-12-15 19:00|Sracha": {
-"msg": "racha informada 29 kt, pero en ninguna ventana de 10 min que termina entre 18:40–18:59 la racha superó al medio en 10 kt (lo más cerca: 28 kt sobre 19 kt): no correspondía informar racha",
-"t": "2026-12-15T19:21:33",
-"v": "resuelto"
+"msg": "racha informada 29 kt, pero en ninguna ventana de 10 min que termina entre 18:40–19:00 la racha superó al medio en 10 kt (lo más cerca: 28 kt sobre 19 kt): no correspondía informar racha",
+"t": "2026-12-15T19:44:29",
+"v": "omitir"
 },
 "o|270001|2026-12-15 01:00|E09": {
 "msg": "QFE cambió +3.7 hPa en una hora",
@@ -183,6 +188,16 @@
 "t": "2026-12-15T19:01:28",
 "v": "resuelto"
 },
+"o|330007|2026-12-15 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-15T19:49:18",
+"v": "omitir"
+},
+"o|330007|2026-12-15 00:00|SBQFF": {
+"msg": "QFF del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-15T19:49:46",
+"v": "omitir"
+},
 "o|330020|2026-12-15 04:00|1673": {
 "msg": "RAPIDEZ MEDIA  debe ser Menor  a 10 nudos que RACHA del Viento   o  Rapidez Media = 0 (calma)",
 "t": "2026-12-15T12:02:13",
@@ -222,6 +237,11 @@
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-15T13:35:58",
 "v": "resuelto"
+},
+"o|340031|2026-12-15 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-15T19:38:29",
+"v": "omitir"
 },
 "o|360011|2026-12-15 13:00|C02": {
 "msg": "el METAR informa BR (neblina) con visibilidad de 9000 m: la neblina se informa hasta 5000 m",
@@ -292,6 +312,16 @@
 "t": "2026-12-15T17:04:37",
 "v": "resuelto"
 },
+"o|450001|2026-12-15 00:00|SBQFF": {
+"msg": "QFF del observador difiere en forma constante -1.3 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-15T19:36:34",
+"v": "omitir"
+},
+"o|450005|2026-12-15 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.8 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-15T19:37:27",
+"v": "omitir"
+},
 "o|450005|2026-12-15 12:00|E15": {
 "msg": "característica a 8 (presión que baja) con QFE que subió +1.4 hPa",
 "t": "2026-12-15T17:30:08",
@@ -325,6 +355,16 @@
 "o|520003|2026-12-15 12:00|E14": {
 "msg": "ppp 1 hPa, pero el QFE anotado cambió -4.0 hPa en 3 horas",
 "t": "2026-12-15T13:00:13",
+"v": "resuelto"
+},
+"o|520006|2026-12-15 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante -0.7 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-15T19:47:36",
+"v": "resuelto"
+},
+"o|520006|2026-12-15 18:00|Sracha": {
+"msg": "racha informada 38 kt, pero en ninguna ventana de 10 min que termina entre 17:40–18:00 la racha superó al medio en 10 kt (lo más cerca: 37 kt sobre 27 kt): no correspondía informar racha",
+"t": "2026-12-15T19:46:49",
 "v": "resuelto"
 },
 "o|530005|2026-12-15 12:00|E14": {
