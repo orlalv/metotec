@@ -168,6 +168,21 @@
 "t": "2026-12-15T12:02:18",
 "v": "resuelto"
 },
+"o|330020|2026-12-15 11:00|E09": {
+"msg": "QFE cambió +4.6 hPa en una hora",
+"t": "2026-12-15T14:40:04",
+"v": "omitir"
+},
+"o|330020|2026-12-15 11:00|E20": {
+"msg": "QFE 956.7 hPa: la secuencia de las horas vecinas esperaba ~952.1 hPa. Parece un dígito cambiado (956.7 en vez de 951.7). Debería ir: 951.7 hPa",
+"t": "2026-12-15T14:38:48",
+"v": "resuelto"
+},
+"o|330020|2026-12-15 12:00|E09": {
+"msg": "QFE cambió -4.6 hPa en una hora",
+"t": "2026-12-15T14:40:02",
+"v": "omitir"
+},
 "o|330031|2026-12-15 09:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
 "t": "2026-12-15T13:35:58",
@@ -246,6 +261,11 @@
 "o|950001|2026-12-15 12:00|E11": {
 "msg": "W1 7 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde",
 "t": "2026-12-15T14:15:19",
+"v": "resuelto"
+},
+"o|950001|2026-12-15 14:00|C02": {
+"msg": "el METAR informa BR (neblina) con visibilidad de 10000 m: la neblina se informa hasta 5000 m",
+"t": "2026-12-15T14:41:41",
 "v": "resuelto"
 },
 "o|950003|2026-12-15 06:00|C01": {
