@@ -474,6 +474,11 @@
 "t": "2026-12-14T15:30:38",
 "v": "omitir"
 },
+"o|380029|2026-12-14 18:00|E11": {
+"msg": "W1 5 (precipitación o tormenta en el período de 6 h) sin ningún ww ni METAR horario que lo respalde",
+"t": "2026-12-15T15:44:27",
+"v": "omitir"
+},
 "o|410007|2026-12-14 21:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-15T12:31:02",
@@ -612,6 +617,11 @@
 "o|950003|2026-12-14 18:00|C08": {
 "msg": "calima (ww 05) con humedad de 100 %: con aire tan húmedo es neblina",
 "t": "2026-12-14T19:29:45",
+"v": "resuelto"
+},
+"o|950006|2026-12-14 21:00|E20": {
+"msg": "QFF 999.9 hPa: la secuencia de las horas vecinas esperaba ~990.5 hPa. Parece un dígito cambiado (999.9 en vez de 990.9). Debería ir: 990.9 hPa",
+"t": "2026-12-15T15:49:09",
 "v": "resuelto"
 }
 }
