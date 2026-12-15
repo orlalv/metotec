@@ -173,6 +173,11 @@
 "t": "2026-12-15T13:28:46",
 "v": "resuelto"
 },
+"o|270001|2026-12-15 19:00|Sdd": {
+"msg": "dirección anotada 90° y la estación automática marca 257° (diferencia 167°)",
+"t": "2026-12-15T19:58:30",
+"v": "omitir"
+},
 "o|290005|2026-12-15 03:00|E14": {
 "msg": "ppp 0 hPa, pero el QFE anotado cambió +0.8 hPa en 3 horas",
 "t": "2026-12-15T12:35:37",
@@ -197,6 +202,11 @@
 "msg": "QFF del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-15T19:49:46",
 "v": "omitir"
+},
+"o|330007|2026-12-15 19:00|Sffkmh": {
+"msg": "viento anotado 9 kt y la estación automática marcó 4 kt: 9 km/h son 5 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 5 kt)",
+"t": "2026-12-15T19:54:48",
+"v": "resuelto"
 },
 "o|330020|2026-12-15 04:00|1673": {
 "msg": "RAPIDEZ MEDIA  debe ser Menor  a 10 nudos que RACHA del Viento   o  Rapidez Media = 0 (calma)",
@@ -316,6 +326,11 @@
 "msg": "QFF del observador difiere en forma constante -1.3 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-15T19:36:34",
 "v": "omitir"
+},
+"o|450004|2026-12-15 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante -1.0 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-15T19:56:22",
+"v": "resuelto"
 },
 "o|450005|2026-12-15 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante +1.8 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
