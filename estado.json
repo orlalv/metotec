@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-15T20:16:53+00:00",
+ "inicio": "2026-12-15T20:26:18+00:00",
  "errores": [],
  "estaciones": 136,
- "con_datos": 122,
- "registros": 4784,
- "desde": "2026-12-15 19:16:00",
- "hasta": "2026-12-15 20:10:00",
+ "con_datos": 124,
+ "registros": 5302,
+ "desde": "2026-12-15 19:26:00",
+ "hasta": "2026-12-15 20:20:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 0,
@@ -37,7 +37,7 @@
   "pp_archivadas": 8606,
   "ta_archivadas": 8656,
   "desviadas": 14,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -51,7 +51,7 @@
   "dif": 0.6,
   "umbral": 4.09
  },
- "vecina_virtual": 21,
+ "vecina_virtual": 22,
  "tormentas": {
   "eventos": [
    {
@@ -70,34 +70,33 @@
    {
     "codigo": "550001",
     "tipo": "real",
-    "ini": "2026-12-15 17:15:00",
-    "fin": "2026-12-15 17:45:00",
-    "caida": 4.5,
+    "ini": "2026-12-15 17:27:00",
+    "fin": "2026-12-15 17:55:00",
+    "caida": 4.3,
     "tope": -21.2,
     "enfria": 12.3,
     "rayos": 0,
     "senales": [
-     "HR +15 %",
-     "racha +17 kt",
-     "presión +1.6 hPa",
+     "racha +15 kt",
+     "presión +1.4 hPa",
      "0.6 mm de agua"
     ]
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 1
  },
- "consenso_quitados": 6,
+ "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2646,
+ "ob_filas": 2733,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 541,
   "fallas": 0,
   "hallazgos": 374,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-14",
@@ -135,12 +134,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 62,
+ "alertas": 39,
  "resumen": {
-  "bien": 95,
-  "sospechoso": 19,
+  "bien": 100,
+  "sospechoso": 14,
   "erróneo": 12,
   "sin datos": 10
  },
- "fin": "2026-12-15T20:23:35+00:00"
+ "fin": "2026-12-15T20:32:34+00:00"
 }
