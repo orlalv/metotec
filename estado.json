@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-15T20:06:07+00:00",
+ "inicio": "2026-12-15T20:16:53+00:00",
  "errores": [],
  "estaciones": 136,
  "con_datos": 122,
- "registros": 4612,
- "desde": "2026-12-15 19:05:01",
- "hasta": "2026-12-15 20:00:00",
+ "registros": 4784,
+ "desde": "2026-12-15 19:16:00",
+ "hasta": "2026-12-15 20:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6528,
  "wrf": "sin corridas nuevas",
@@ -24,19 +24,19 @@
   "2026121500_gfs",
   "2026121512_gfs"
  ],
- "wrf_ref": 742,
+ "wrf_ref": 636,
  "satelite": {
   "imagenes": 7,
-  "ultima": "2026-12-15T18:40Z"
+  "ultima": "2026-12-15T20:00Z"
  },
  "externas": {
-  "estaciones": 256,
+  "estaciones": 257,
   "con_vecinas": 101,
   "desactivadas": 0,
-  "generado": "2026-12-15T19:25:53Z",
-  "pp_archivadas": 8440,
-  "ta_archivadas": 8490,
-  "desviadas": 13,
+  "generado": "2026-12-15T20:16:31Z",
+  "pp_archivadas": 8606,
+  "ta_archivadas": 8656,
+  "desviadas": 14,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -63,7 +63,8 @@
     "vecinas": [
      "520012",
      "520014",
-     "530008"
+     "530008",
+     "520006"
     ]
    },
    {
@@ -76,7 +77,8 @@
     "enfria": 12.3,
     "rayos": 0,
     "senales": [
-     "racha +18 kt",
+     "HR +15 %",
+     "racha +17 kt",
      "presión +1.6 hPa",
      "0.6 mm de agua"
     ]
@@ -85,17 +87,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 7,
+ "consenso_quitados": 6,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2643,
+ "ob_filas": 2646,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 536,
+  "observaciones": 541,
   "fallas": 0,
-  "hallazgos": 377,
+  "hallazgos": 374,
   "kv": "200",
-  "completitud": "sin cambios"
+  "completitud": "200"
  },
  "diario": [
   "2026-12-14",
@@ -103,7 +105,7 @@
  ],
  "super": {
   "estaciones": 104,
-  "hallazgos": 81,
+  "hallazgos": 85,
   "kv": "200"
  },
  "historial": {
@@ -133,12 +135,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 59,
+ "alertas": 62,
  "resumen": {
-  "bien": 97,
-  "sospechoso": 17,
+  "bien": 95,
+  "sospechoso": 19,
   "erróneo": 12,
   "sin datos": 10
  },
- "fin": "2026-12-15T20:12:16+00:00"
+ "fin": "2026-12-15T20:23:35+00:00"
 }
