@@ -201,6 +201,31 @@
 "t": "2026-12-14T15:28:06",
 "v": "resuelto"
 },
+"o|290005|2026-12-14 06:00|E14": {
+"msg": "ppp 1.9 hPa, pero el QFE anotado cambió -3.3 hPa en 3 horas",
+"t": "2026-12-15T12:42:38",
+"v": "resuelto"
+},
+"o|290005|2026-12-14 06:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -3.3 hPa",
+"t": "2026-12-15T12:44:11",
+"v": "resuelto"
+},
+"o|290005|2026-12-14 09:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -0.8 hPa",
+"t": "2026-12-15T12:40:55",
+"v": "resuelto"
+},
+"o|290005|2026-12-14 15:00|E14": {
+"msg": "ppp 1.4 hPa, pero el QFE anotado cambió +2.6 hPa en 3 horas",
+"t": "2026-12-15T12:39:15",
+"v": "resuelto"
+},
+"o|290005|2026-12-14 18:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió -1.2 hPa en 3 horas",
+"t": "2026-12-15T12:36:32",
+"v": "resuelto"
+},
 "o|320041|2026-12-14 12:00|SXRH": {
 "msg": "Tmax AM 18.5 °C a las 09:00: misma hora (al minuto) que el día anterior (2 días seguidos); el valor cambia. Puede ser casualidad; confirmar con la automática",
 "t": "2026-12-14T18:37:41",
@@ -359,6 +384,11 @@
 "o|410932|2026-12-14 15:00|C41H": {
 "msg": "HR 90 %: con Ts 16 °C y Td 15 °C corresponde 94 %. Si la HR es correcta, el Td sería 14.4 °C; si el Td es correcto, debería ir HR 94 %",
 "t": "2026-12-14T19:09:01",
+"v": "resuelto"
+},
+"o|410932|2026-12-14 21:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-15T12:32:34",
 "v": "resuelto"
 },
 "o|430009|2026-12-14 14:00|C41H": {

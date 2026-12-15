@@ -4,11 +4,29 @@
 "t": "2026-12-15T11:27:25",
 "v": "resuelto"
 },
+"b|2026-12-15|Cerro Moreno Antofagasta Ap.|tn_h": {
+"msg": "Hora de la mínima 01:27: a esa hora la automática marcaba 21.3 °C; su mínimo (21.3 °C) fue a las 00:55 según el resumen diario de la estación (con todos sus decimales). Debería ir: 00:55 (21.3 °C, según la estación automática).",
+"t": "2026-12-15T12:36:11",
+"v": "resuelto",
+"valor": "00:55"
+},
 "b|2026-12-15|Chacalluta, Arica Ap.|tn_h": {
 "msg": "Hora de la mínima 05:59: a esa hora la automática marcaba 24.3 °C; su mínimo (24.3 °C) fue a las 03:22 según el resumen diario de la estación (con todos sus decimales). Debería ir: 03:22 (24.3 °C, según la estación automática).",
 "t": "2026-12-15T12:16:37",
 "v": "resuelto",
 "valor": "03:22"
+},
+"b|2026-12-15|Desierto de Atacama, Caldera Ad.|tn_h": {
+"msg": "Hora de la mínima 00:16: a esa hora la automática marcaba 18.0 °C; su mínimo (18.0 °C) fue a las 00:13 según el resumen diario de la estación (con todos sus decimales). Debería ir: 00:13 (18.0 °C, según la estación automática).",
+"t": "2026-12-15T12:42:21",
+"v": "resuelto",
+"valor": "00:13"
+},
+"b|2026-12-15|Diego Aracena Iquique Ap.|tn_h": {
+"msg": "Hora de la mínima 05:06: a esa hora la automática marcaba 23.0 °C; su mínimo (22.4 °C) fue a las 05:46 según el resumen diario de la estación (con todos sus decimales). Debería ir: 05:46 (22.4 °C, según la estación automática).",
+"t": "2026-12-15T12:34:04",
+"v": "resuelto",
+"valor": "05:46"
 },
 "b|2026-12-15|El Loa, Calama Ad.|tn_h": {
 "msg": "Hora de la mínima 05:02: a esa hora la automática marcaba 7.7 °C; su mínimo (7.7 °C) fue a las 05:00 según el resumen diario de la estación (con todos sus decimales). Debería ir: 05:00 (7.7 °C, según la estación automática).",
@@ -22,6 +40,12 @@
 "v": "resuelto",
 "valor": "26.7"
 },
+"b|2026-12-15|Eulogio Sánchez, Tobalaba Ad.|tn_h": {
+"msg": "Hora de la mínima 06:57: a esa hora la automática marcaba 13.3 °C; su mínimo (13.3 °C) fue a las 06:53 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:53 (13.3 °C, según la estación automática).",
+"t": "2026-12-15T12:45:28",
+"v": "resuelto",
+"valor": "06:53"
+},
 "b|2026-12-15|Mataveri Isla de Pascua Ap.|tx_h": {
 "msg": "Hora de la máxima de ayer 14:05: a esa hora la automática marcaba 24.3 °C; su máximo (24.3 °C) fue a las 14:03 según el resumen diario de la estación (con todos sus decimales). Debería ir: 14:03 (24.3 °C, según la estación automática).",
 "t": "2026-12-15T11:28:55",
@@ -33,6 +57,11 @@
 "t": "2026-12-15T12:16:31",
 "v": "resuelto",
 "valor": "10.1"
+},
+"o|290005|2026-12-15 03:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió +0.8 hPa en 3 horas",
+"t": "2026-12-15T12:35:37",
+"v": "resuelto"
 },
 "o|330020|2026-12-15 04:00|1673": {
 "msg": "RAPIDEZ MEDIA  debe ser Menor  a 10 nudos que RACHA del Viento   o  Rapidez Media = 0 (calma)",
