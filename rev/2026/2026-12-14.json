@@ -281,6 +281,21 @@
 "t": "2026-12-14T18:01:57",
 "v": "resuelto"
 },
+"o|330007|2026-12-14 18:00|Sdd": {
+"msg": "dirección anotada 230° y la estación automática marca 165° (diferencia 65°)",
+"t": "2026-12-15T14:53:47",
+"v": "resuelto"
+},
+"o|330007|2026-12-14 18:00|Sffkmh": {
+"msg": "viento anotado 14 kt y la estación automática marcó entre 8 y 9 kt: 14 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",
+"t": "2026-12-15T14:53:22",
+"v": "resuelto"
+},
+"o|330007|2026-12-14 19:00|Sffkmh": {
+"msg": "viento anotado 14 kt y la estación automática marcó entre 6 y 7 kt: 14 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",
+"t": "2026-12-15T14:52:56",
+"v": "resuelto"
+},
 "o|330007|2026-12-14 20:00|Sffkmh": {
 "msg": "viento anotado 14 kt y la estación automática marcó entre 6 y 8 kt: 14 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",
 "t": "2026-12-15T14:52:33",
@@ -498,6 +513,11 @@
 "o|520006|2026-12-14 07:00|Sffkmh": {
 "msg": "viento anotado 14 kt y la estación automática marcó entre 8 y 9 kt: 14 km/h son 8 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 8 kt)",
 "t": "2026-12-14T18:30:49",
+"v": "resuelto"
+},
+"o|520006|2026-12-14 22:00|Sracha": {
+"msg": "racha informada 29 kt, pero en ninguna ventana de 10 min que termina entre 21:40–22:00 la racha superó al medio en 10 kt (lo más cerca: 29 kt sobre 19 kt): no correspondía informar racha",
+"t": "2026-12-15T14:57:56",
 "v": "resuelto"
 },
 "o|530005|2026-12-14 11:00|C41H": {
