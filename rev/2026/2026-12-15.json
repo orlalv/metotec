@@ -1,8 +1,33 @@
 {
+"b|2026-12-15|Balmaceda Ad.|tn_h": {
+"msg": "Hora de la mínima 01:27: a esa hora la automática marcaba 10.1 °C; su mínimo (10.0 °C) fue a las 01:28 según el resumen diario de la estación (con todos sus decimales). Debería ir: 01:28 (10.0 °C, según la estación automática).",
+"t": "2026-12-15T12:56:36",
+"v": "resuelto",
+"valor": "01:28"
+},
+"b|2026-12-15|C.M.A. Eduardo Frei Montalva, Antártica|tn_h": {
+"msg": "Hora de la mínima 03:13: a esa hora la automática marcaba -0.1 °C; su mínimo (-0.1 °C) fue a las 03:08 según el resumen diario de la estación (con todos sus decimales). Debería ir: 03:08 (-0.1 °C, según la estación automática).",
+"t": "2026-12-15T12:59:15",
+"v": "resuelto",
+"valor": "03:08"
+},
 "b|2026-12-15|C.M.A. Eduardo Frei Montalva, Antártica|tx_h": {
-"msg": "Hora de la máxima de ayer 23:11: a esa hora la automática marcaba 3.6 °C; su máximo (3.6 °C) fue a las 22:59 según el resumen diario de la estación (con todos sus decimales). Debería ir: 22:59 (3.6 °C, según la estación automática).",
-"t": "2026-12-15T11:27:25",
-"v": "resuelto"
+"msg": "Hora de la máxima de ayer 22:59; el observador la ingresó a las 23:11 (TxAM). Debería ir: 22:59 (3.6 °C, según la estación automática).",
+"t": "2026-12-15T12:59:45",
+"v": "resuelto",
+"valor": "22:59"
+},
+"b|2026-12-15|Carlos Ibañez, Punta Arenas Ap.|tn_h": {
+"msg": "Hora de la mínima 22:38: a esa hora la automática marcaba 12.9 °C; su mínimo (12.9 °C) fue a las 22:37 según el resumen diario de la estación (con todos sus decimales). Debería ir: 22:37 (12.9 °C, según la estación automática).",
+"t": "2026-12-15T12:57:32",
+"v": "resuelto",
+"valor": "22:37"
+},
+"b|2026-12-15|Carriel Sur, Concepción Ap.|tn_h": {
+"msg": "Hora de la mínima 04:43: a esa hora la automática marcaba 12.8 °C; su mínimo (12.8 °C) fue a las 04:42 según el resumen diario de la estación (con todos sus decimales). Debería ir: 04:42 (12.8 °C, según la estación automática).",
+"t": "2026-12-15T12:52:13",
+"v": "resuelto",
+"valor": "04:42"
 },
 "b|2026-12-15|Cerro Moreno Antofagasta Ap.|tn_h": {
 "msg": "Hora de la mínima 01:27: a esa hora la automática marcaba 21.3 °C; su mínimo (21.3 °C) fue a las 00:55 según el resumen diario de la estación (con todos sus decimales). Debería ir: 00:55 (21.3 °C, según la estación automática).",
@@ -40,17 +65,47 @@
 "v": "resuelto",
 "valor": "26.7"
 },
+"b|2026-12-15|El Tepual Puerto Montt Ap.|tn_h": {
+"msg": "Hora de la mínima 05:47: a esa hora la automática marcaba 6.6 °C; su mínimo (6.6 °C) fue a las 05:45 según el resumen diario de la estación (con todos sus decimales). Debería ir: 05:45 (6.6 °C, según la estación automática).",
+"t": "2026-12-15T12:55:32",
+"v": "resuelto",
+"valor": "05:45"
+},
 "b|2026-12-15|Eulogio Sánchez, Tobalaba Ad.|tn_h": {
 "msg": "Hora de la mínima 06:57: a esa hora la automática marcaba 13.3 °C; su mínimo (13.3 °C) fue a las 06:53 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:53 (13.3 °C, según la estación automática).",
 "t": "2026-12-15T12:45:28",
 "v": "resuelto",
 "valor": "06:53"
 },
+"b|2026-12-15|General Bernardo O'Higgins, Chillán Ad.|tn_h": {
+"msg": "Hora de la mínima 05:30: a esa hora la automática marcaba 11.2 °C; su mínimo (11.2 °C) fue a las 05:20 según el resumen diario de la estación (con todos sus decimales). Debería ir: 05:20 (11.2 °C, según la estación automática).",
+"t": "2026-12-15T12:48:24",
+"v": "resuelto",
+"valor": "05:20"
+},
+"b|2026-12-15|Guardiamarina Zañartu, Pto Williams Ad.|tn_h": {
+"msg": "Hora de la mínima 01:04: a esa hora la automática marcaba 7.6 °C; su mínimo (7.6 °C) fue a las 01:03 según el resumen diario de la estación (con todos sus decimales). Debería ir: 01:03 (7.6 °C, según la estación automática).",
+"t": "2026-12-15T12:58:22",
+"v": "resuelto",
+"valor": "01:03"
+},
 "b|2026-12-15|Mataveri Isla de Pascua Ap.|tx_h": {
 "msg": "Hora de la máxima de ayer 14:05: a esa hora la automática marcaba 24.3 °C; su máximo (24.3 °C) fue a las 14:03 según el resumen diario de la estación (con todos sus decimales). Debería ir: 14:03 (24.3 °C, según la estación automática).",
 "t": "2026-12-15T11:28:55",
 "v": "resuelto",
 "valor": "14:03"
+},
+"b|2026-12-15|Pichoy, Valdivia Ad.|tn_h": {
+"msg": "Hora de la mínima 03:36: a esa hora la automática marcaba 7.6 °C; su mínimo (7.6 °C) fue a las 03:35 según el resumen diario de la estación (con todos sus decimales). Debería ir: 03:35 (7.6 °C, según la estación automática).",
+"t": "2026-12-15T12:54:34",
+"v": "resuelto",
+"valor": "03:35"
+},
+"b|2026-12-15|Santo Domingo, Ad.|tn_h": {
+"msg": "Hora de la mínima 06:08: a esa hora la automática marcaba 13.3 °C; su mínimo (13.3 °C) fue a las 06:05 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:05 (13.3 °C, según la estación automática).",
+"t": "2026-12-15T12:53:21",
+"v": "resuelto",
+"valor": "06:05"
 },
 "b|2026-12-15|Teniente Vidal, Coyhaique Ad.|tn": {
 "msg": "Mínima del boletín 12.9 °C a las 05:46; la automática registró 10.1 °C a las 03:40. Debería ir: 10.1 °C a las 03:40 (según la estación automática).",
@@ -81,6 +136,11 @@
 "o|410005|2026-12-15 10:00|C02": {
 "msg": "el METAR informa BR (neblina) con visibilidad de 600 m: con menos de 1000 m es niebla",
 "t": "2026-12-15T11:50:10",
+"v": "resuelto"
+},
+"o|520003|2026-12-15 12:00|E14": {
+"msg": "ppp 1 hPa, pero el QFE anotado cambió -4.0 hPa en 3 horas",
+"t": "2026-12-15T13:00:13",
 "v": "resuelto"
 },
 "o|950001|2026-12-15 06:00|C06": {

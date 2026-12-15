@@ -46,6 +46,36 @@
 "t": "2026-12-14T17:30:37",
 "v": "resuelto"
 },
+"o|290005|2026-12-13 00:00|E14": {
+"msg": "ppp 2.4 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
+"t": "2026-12-15T12:56:17",
+"v": "resuelto"
+},
+"o|290005|2026-12-13 03:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió +1.4 hPa en 3 horas",
+"t": "2026-12-15T12:53:45",
+"v": "resuelto"
+},
+"o|290005|2026-12-13 03:00|E20": {
+"msg": "HR 96 %: la secuencia de las horas vecinas esperaba ~76 %. Parece un dígito cambiado (96 en vez de 76). Debería ir: 76 %",
+"t": "2026-12-15T12:54:57",
+"v": "resuelto"
+},
+"o|290005|2026-12-13 06:00|E14": {
+"msg": "ppp 0.8 hPa, pero el QFE anotado cambió -1.4 hPa en 3 horas",
+"t": "2026-12-15T12:50:23",
+"v": "resuelto"
+},
+"o|290005|2026-12-13 09:00|E14": {
+"msg": "ppp 0.8 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
+"t": "2026-12-15T12:49:44",
+"v": "resuelto"
+},
+"o|290005|2026-12-13 21:00|E14": {
+"msg": "ppp 0.9 hPa, pero el QFE anotado cambió +8.7 hPa en 3 horas",
+"t": "2026-12-15T12:49:04",
+"v": "resuelto"
+},
 "o|320041|2026-12-13 12:00|SEXC": {
 "msg": "Ts 13.2 °C a las 08:00 UTC: más bajo que la mínima real del período AM (14.3 °C según la estación automática, 1.1 °C de diferencia). Un Ts no puede quedar fuera de las extremas del período: es un error de digitación",
 "t": "2026-12-14T19:42:26",
@@ -164,6 +194,11 @@
 "o|470002|2026-12-13 09:00|C41H": {
 "msg": "HR 82 %: con Ts 14.4 °C y Td 10.3 °C corresponde 76 %. Si la HR es correcta, el Td sería 11.4 °C; si el Td es correcto, debería ir HR 76 %",
 "t": "2026-12-14T19:13:47",
+"v": "resuelto"
+},
+"o|520003|2026-12-13 09:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió -15.0 hPa en 3 horas",
+"t": "2026-12-15T13:00:57",
 "v": "resuelto"
 },
 "o|520006|2026-12-13 10:00|SPRE": {
