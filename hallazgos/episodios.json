@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-15 08:45",
-"visto": "2026-12-15 08:59",
+"fin": "2026-12-15 09:00",
+"visto": "2026-12-15 09:22",
 "detalle": [
-"HR · rango: 406 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -34,12 +34,12 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-15 02:07",
-"visto": "2026-12-15 08:59",
+"fin": "2026-12-15 03:21",
+"visto": "2026-12-15 09:22",
 "detalle": [
-"QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 516.9)",
-"QFE · rango: 6 valores fuera de lo habitual para la zona sur [946, 1026] (valor 502.9)",
-"QFE · salto: meseta: de 02:07 a 03:19 (73 min) quedó desplazada +486.4 y volvió a 502.9; valor esperado ≈ 502.9 (valor 989.2)"
+"QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 516.9)",
+"QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 502.9)",
+"QFE · salto: meseta: de 03:21 a 04:33 (73 min) quedó desplazada +486.3 y volvió a 503.0; valor esperado ≈ 502.9 (valor 989.3)"
 ]
 },
 "340048|barómetro": {
@@ -55,12 +55,12 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-15 02:48",
-"visto": "2026-12-15 08:59",
+"fin": "2026-12-15 04:48",
+"visto": "2026-12-15 09:22",
 "detalle": [
-"QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 522.4)",
-"QFE · rango: 6 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.4)",
-"QFE · salto: meseta: de 02:48 a 03:46 (59 min) quedó desplazada +473.6 y volvió a 503.4; valor esperado ≈ 503.4 (valor 977.1)"
+"QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 522.5)",
+"QFE · rango: 5 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.4)",
+"QFE · salto: meseta: de 04:48 a 05:46 (59 min) quedó desplazada +473.6 y volvió a 503.2; valor esperado ≈ 503.2 (valor 976.8)"
 ]
 },
 "400013|barómetro": {
@@ -77,10 +77,10 @@
 ],
 "nivel": 2,
 "fin": "2026-12-15 05:15",
-"visto": "2026-12-15 08:59",
+"visto": "2026-12-15 09:22",
 "detalle": [
-"QFF · rango: 399 valores fuera de rango físico [900, 1080] (valor 503.8)",
-"QFE · rango: 399 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.7)"
+"QFF · rango: 355 valores fuera de rango físico [900, 1080] (valor 503.9)",
+"QFE · rango: 355 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.7)"
 ]
 },
 "330162|barómetro": {
@@ -97,7 +97,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-15 03:04",
-"visto": "2026-12-15 08:59",
+"visto": "2026-12-15 09:22",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 549.1)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona centro [886, 966] (valor 503.5)",
@@ -115,10 +115,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-15 02:59",
-"visto": "2026-12-15 08:59",
+"fin": "2026-12-15 03:59",
+"visto": "2026-12-15 09:22",
 "detalle": [
-"radiación · rango: 406 valores fuera de rango físico [0, 1600] (valor 6458.83)"
+"radiación · rango: 361 valores fuera de rango físico [0, 1600] (valor 6993.99)"
 ]
 },
 "550001|piranómetro (radiación)": {
@@ -132,44 +132,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-15 02:59",
-"visto": "2026-12-15 08:59",
+"fin": "2026-12-15 03:59",
+"visto": "2026-12-15 09:22",
 "detalle": [
-"radiación · rango: 336 valores fuera de rango físico [0, 1600] (valor -1.7)"
-]
-},
-"260010|barómetro": {
-"codigo": "260010",
-"sensor": "barómetro",
-"inicio": "2026-12-15 02:40",
-"vars": [
-"P_est"
-],
-"pruebas": [
-"pegado"
-],
-"nivel": 1,
-"fin": "2026-12-15 07:40",
-"visto": "2026-12-15 08:08",
-"detalle": [
-"QFE · pegado: sin cambio durante 3 h (valor 838.0)"
-]
-},
-"280010|barómetro": {
-"codigo": "280010",
-"sensor": "barómetro",
-"inicio": "2026-12-15 04:40",
-"vars": [
-"P_est"
-],
-"pruebas": [
-"pegado"
-],
-"nivel": 1,
-"fin": "2026-12-15 07:40",
-"visto": "2026-12-15 08:08",
-"detalle": [
-"QFE · pegado: sin cambio durante 3 h (valor 992.0)"
+"radiación · rango: 276 valores fuera de rango físico [0, 1600] (valor -2.0)"
 ]
 }
 }
