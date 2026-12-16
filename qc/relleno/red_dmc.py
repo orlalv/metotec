@@ -16,6 +16,8 @@ EXTRA = [
     dict(codigo="950003", nombre="Bernardo O'Higgins, Base Antártica", lat=-(63 + 19 / 60 + 15 / 3600), lon=-(57 + 53 / 60 + 58 / 3600), alt=10.0),
     # estaciones con observador sin automática en la red: coordenadas del catastro de estaciones DMC
     dict(codigo="400009", nombre="Cañal Bajo, Osorno Ad.", lat=-(40 + 36 / 60 + 52 / 3600), lon=-(73 + 3 / 60 + 27 / 3600), alt=57.0),
+    dict(codigo="430004", nombre="Alto Palena Ad.", lat=-(43 + 36 / 60 + 42 / 3600), lon=-(71 + 48 / 60 + 5 / 3600), alt=256.0),
+    dict(codigo="470001", nombre="Lord Cochrane Ad.", lat=-(47 + 14 / 60 + 38 / 3600), lon=-(72 + 34 / 60 + 57 / 3600), alt=196.0),
 ]
 VAR = {"tx": "TA_MAX", "tn": "TA_MIN"}
 
