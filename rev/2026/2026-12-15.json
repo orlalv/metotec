@@ -352,6 +352,21 @@
 "t": "2026-12-15T19:36:34",
 "v": "omitir"
 },
+"o|450001|2026-12-15 12:00|E21": {
+"msg": "RRR6 traza sin ningún fenómeno informado en las 6 h (ni precipitación, neblina ni niebla) y el pluviómetro en 0: confirmar la traza",
+"t": "2026-12-16T11:56:27",
+"v": "resuelto"
+},
+"o|450001|2026-12-15 15:00|E10": {
+"msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 13 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-16T12:00:52",
+"v": "resuelto"
+},
+"o|450001|2026-12-15 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 13 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-16T12:09:22",
+"v": "resuelto"
+},
 "o|450004|2026-12-15 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante -1.0 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-15T19:56:22",
@@ -375,6 +390,11 @@
 "o|470002|2026-12-15 15:00|E14": {
 "msg": "ppp 1.9 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
 "t": "2026-12-15T15:54:34",
+"v": "resuelto"
+},
+"o|470002|2026-12-15 18:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió -1.9 hPa en 3 horas",
+"t": "2026-12-16T12:11:28",
 "v": "resuelto"
 },
 "o|520002|2026-12-15 03:00|E14": {
