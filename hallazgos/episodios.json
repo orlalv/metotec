@@ -15,9 +15,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-16 12:45",
-"visto": "2026-12-16 12:58",
+"visto": "2026-12-16 13:08",
 "detalle": [
-"HR · rango: 406 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 346 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,10 +35,10 @@
 ],
 "nivel": 2,
 "fin": "2026-12-16 09:18",
-"visto": "2026-12-16 12:58",
+"visto": "2026-12-16 13:08",
 "detalle": [
-"QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.7)",
-"QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.6)",
+"QFF · rango: 4 valores fuera de rango físico [900, 1080] (valor 517.8)",
+"QFE · rango: 4 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.6)",
 "QFE · salto: meseta: de 09:18 a 10:30 (73 min) quedó desplazada +483.9 y volvió a 504.0; valor esperado ≈ 503.6 (valor 987.5)"
 ]
 },
@@ -56,10 +56,10 @@
 ],
 "nivel": 2,
 "fin": "2026-12-16 09:22",
-"visto": "2026-12-16 12:58",
+"visto": "2026-12-16 13:08",
 "detalle": [
-"QFF · rango: 11 valores fuera de rango físico [900, 1080] (valor 523.0)",
-"QFE · rango: 11 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.8)",
+"QFF · rango: 10 valores fuera de rango físico [900, 1080] (valor 521.5)",
+"QFE · rango: 10 valores fuera de lo habitual para la zona centro [936, 1016] (valor 502.4)",
 "QFE · salto: meseta: de 09:22 a 10:20 (59 min) quedó desplazada +475.0 y volvió a 502.6; valor esperado ≈ 502.5 (valor 977.3)"
 ]
 },
@@ -76,11 +76,11 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-16 06:59",
-"visto": "2026-12-16 12:58",
+"fin": "2026-12-16 07:59",
+"visto": "2026-12-16 13:08",
 "detalle": [
-"QFF · rango: 398 valores fuera de rango físico [900, 1080] (valor 504.0)",
-"QFE · rango: 398 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.8)"
+"QFF · rango: 339 valores fuera de rango físico [900, 1080] (valor 504.0)",
+"QFE · rango: 339 valores fuera de lo habitual para la zona sur [967, 1047] (valor 500.8)"
 ]
 },
 "330162|barómetro": {
@@ -97,10 +97,10 @@
 ],
 "nivel": 2,
 "fin": "2026-12-16 10:15",
-"visto": "2026-12-16 12:58",
+"visto": "2026-12-16 13:08",
 "detalle": [
-"QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 549.3)",
-"QFE · rango: 6 valores fuera de lo habitual para la zona centro [886, 966] (valor 503.3)",
+"QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 549.4)",
+"QFE · rango: 5 valores fuera de lo habitual para la zona centro [886, 966] (valor 503.4)",
 "QFE · salto: meseta: de 10:15 a 11:27 (73 min) quedó desplazada +423.4 y volvió a 504.3; valor esperado ≈ 503.5 (valor 926.8)"
 ]
 },
@@ -115,10 +115,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-16 06:59",
-"visto": "2026-12-16 12:58",
+"fin": "2026-12-16 07:59",
+"visto": "2026-12-16 13:08",
 "detalle": [
-"radiación · rango: 406 valores fuera de rango físico [0, 1600] (valor 8539.28)"
+"radiación · rango: 346 valores fuera de rango físico [0, 1600] (valor 8877.05)"
 ]
 },
 "550001|piranómetro (radiación)": {
@@ -132,33 +132,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-16 06:59",
-"visto": "2026-12-16 12:58",
+"fin": "2026-12-16 07:33",
+"visto": "2026-12-16 13:08",
 "detalle": [
-"radiación · rango: 94 valores fuera de rango físico [0, 1600] (valor -3.5)"
-]
-},
-"330006|termohigrómetro": {
-"codigo": "330006",
-"sensor": "termohigrómetro",
-"inicio": "2026-12-16 04:22",
-"vars": [
-"HR",
-"T",
-"Td"
-],
-"pruebas": [
-"rango",
-"salto"
-],
-"nivel": 2,
-"fin": "2026-12-16 05:17",
-"visto": "2026-12-16 11:49",
-"detalle": [
-"HR · rango: 3 valores fuera de rango físico [1, 100] (valor 0.0)",
-"Ts · salto: valor aislado: 13.8 → -1.6 → 14.0 (se aleja 15.4 y vuelve); valor esperado ≈ 13.9 (valor -1.6)",
-"Td · salto: valor aislado: 13.8 → -1.6 → 14.0 (se aleja 15.4 y vuelve); valor esperado ≈ 13.9 (valor -1.6)",
-"HR · salto: meseta: de 05:14 a 05:16 (3 min) quedó desplazada -99.0 y volvió a 99.0; valor esperado ≈ 99.0 (valor 0.0)"
+"radiación · rango: 34 valores fuera de rango físico [0, 1600] (valor -0.3)"
 ]
 },
 "400060|barómetro": {
@@ -173,7 +150,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-16 12:40",
-"visto": "2026-12-16 12:58",
+"visto": "2026-12-16 13:08",
 "detalle": [
 "QFE · pegado: sin cambio durante 3 h (valor 967.0)"
 ]
