@@ -444,10 +444,15 @@ def codificacion(o):
     fm = fen_metar(o)
     VVm = v(o, "VVMETAR", "Reinante")
     if "BR" in fm and VVm is not None:       # la visibilidad se ingresa tal cual: solo se avisa fuera de lo posible para neblina
+        # La visibilidad mínima direccional también cuenta: «9999 3000W BR» es válido (neblina en un sector). Frei 15-12-2026 14 UTC:
+        # la alerta solo miraba la reinante y llevó a corregir mal. El límite de 5000 m es criterio OACI (Anexo 3) / OMM 306,
+        # no una regla de SACLIM: por eso es solo informativo y nunca un error.
+        VVmin = v(o, "VVMETAR", "Minima")
         if VVm < 1000:
             add("C02", 2, f"el METAR informa BR (neblina) con visibilidad de {VVm} m: con menos de 1000 m es niebla")
-        elif VVm > VV_FEN:
-            add("C02", 1, f"el METAR informa BR (neblina) con visibilidad de {VVm} m: la neblina se informa hasta 5000 m")
+        elif VVm > VV_FEN and (VVmin is None or VVmin > VV_FEN):
+            add("C02", 0, f"el METAR informa BR (neblina) con visibilidad reinante de {VVm} m" + (f" y mínima de {VVmin} m" if VVmin is not None else "")
+                + ": según el Anexo 3 de la OACI y el Manual 306 de la OMM, BR se asocia a visibilidades de 1000 a 5000 m (criterio OACI/OMM, no regla de SACLIM). Revisar con la estación antes de corregir")
     if ww is not None and fm:
         if ("DZ" in fm or "RA" in fm or "SN" in fm) and not (ww in PRECIP or 20 <= ww <= 29 or 13 <= ww <= 16):
             add("C34", 2, f"el METAR informa {'/'.join(f for f in fm if f in ('DZ', 'RA'))} y el SYNOP ww {ww:02d} no tiene precipitación")
@@ -992,6 +997,10 @@ def frente_sensor(t, o, A, sesgo=None):
         if d >= 3 and dk < d and dk <= 1.5:
             add("Sffkmh", 2, f"viento anotado {ff} kt y la estación automática marcó " + (f"entre {lo:.0f} y {hi:.0f} kt" if round(hi) > round(lo) else f"{lo:.0f} kt")
                 + f": {ff} km/h son {kmh:.0f} kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería {round(kmh)} kt)")
+        elif ff == 0 and lo >= 3 and not _sensor_marco(A, t, "ff10", 0, 1):
+            # calma anotada con viento sostenido (Diego Aracena 16-12-2026: 00000 con 4–8 kt): la calma es menos de 1 kt
+            add("Sff", 2, f"calma (0 kt) anotada y la estación automática marcó entre {lo:.0f} y {hi:.0f} kt en los {VENTANA} min previos, "
+                "sin bajar de 1 kt en la hora: la calma es viento menor que 1 kt")
         elif d > DIF_FF and not _sensor_marco(A, t, "ff10", ff, TOL_BASE["ff"]):
             txt = f"viento anotado {ff} kt y la estación automática marcó " + (f"entre {lo:.0f} y {hi:.0f} kt en los {VENTANA} min previos" if hi > lo else f"{lo:.0f} kt")
             s2m = W["ff2"].dropna() if "ff2" in W else pd.Series(dtype=float)
@@ -1508,6 +1517,116 @@ def campos(h, o, t, hist, A, sg=None):
 EXT_PP = {"SEXT", "SEXH", "SEXF", "SEXC", "SXRA", "SXRV", "SXRH", "RHA", "RHM", "RHP", "RHPM", "SRRR6", "SPRE", "E12", "E13", "E17"}     # extremas y precipitación
 
 
+
+# ── Visor congelado ────────────────────────────────────────────────────────────────────────────────────────────
+# Chillán 13/14-12-2026: el visor de la estación quedó pegado en lo que marcaba el 12-12 a las 22:39 y durante 17 horas se
+# reportaron los mismos Ts, Td, HR, QFE, QFF y viento, mientras la automática seguía cambiando. El control lo veía como 5 a 10
+# alertas sueltas por hora. Esta regla lo junta en una sola y busca de qué minuto salieron los valores.
+VC_N = 3            # observaciones seguidas idénticas
+VC_SALTO = 4        # horas máximas entre una observación y la siguiente (sirve también para sinópticas cada 3 h)
+VC_CAMBIO = {"T": 1.0, "P_est": 1.0}      # la automática debe haber cambiado al menos esto en el tramo (°C, hPa)
+
+
+def visor_congelado(t, o, hist, A=None):
+    """Valores repetidos: una variable (o todas, visor congelado) igual en VC_N observaciones seguidas mientras la estación
+    automática cambió de verdad. Chillán 13/14-12-2026 (todo pegado 17 h) y Diego Aracena 16-12-2026 (viento 00000 9 h con
+    la automática entre 3 y 11 kt)."""
+    VARS = {"Ts": (("Ts",), "T", 1.0, "°C"), "Td": (("Td",), "Td", 1.0, "°C"), "HR": (("HR",), "HR", 5.0, "%"),
+            "QFE": (("QFE",), "P_est", 1.0, "hPa"), "QFF": (("QFF",), "P_mar", 1.0, "hPa"), "viento": (None, "ff10", 3.0, "kt")}
+    def val(h, k):
+        if k == "viento":
+            dd, ff = v(h, "VTO", "dd"), v(h, "VTO", "ff")
+            return None if ff is None else (0 if ff == 0 else dd, ff)
+        return v(h, *VARS[k][0])
+    prev = sorted((x for x in hist if x < t and hist[x]), reverse=True)
+    rep = {}
+    for k in VARS:
+        x0 = val(o, k)
+        if x0 is None:
+            continue
+        seq = [t]
+        for x in prev:
+            if seq[-1] - x > pd.Timedelta(hours=VC_SALTO) or val(hist[x], k) != x0:
+                break
+            seq.append(x)
+        if len(seq) >= VC_N:
+            rep[k] = (x0, seq)
+    if not rep:
+        return []
+    todas = all(k in rep for k in ("Ts", "Td", "HR", "QFE", "QFF"))
+    n = min(len(rep[k][1]) for k in ("Ts", "Td", "HR", "QFE", "QFF")) if todas else 0
+    if todas and (n - VC_N) % 3:             # una alerta al completar VC_N y luego cada 3 más
+        return []
+    def cambio(k, ini):
+        """(cambió de verdad, texto con lo que marcó la automática) o None si no hay minutario."""
+        if A is None or A.empty:
+            return None
+        col, umbral, u = VARS[k][1], VARS[k][2], VARS[k][3]
+        W = A[(A["momento"] >= ini - pd.Timedelta(minutes=15)) & (A["momento"] <= t)]
+        if col not in W or not W[col].notna().any():
+            return None
+        lo, hi = float(W[col].min()), float(W[col].max())
+        if k == "viento":
+            x0 = rep[k][0]
+            ok = (hi - lo >= umbral) or (x0[1] == 0 and lo >= umbral)      # calma anotada con viento sostenido
+            return ok, f"viento de 10 min entre {lo:.0f} y {hi:.0f} kt"
+        return hi - lo >= umbral, f"{k} entre {lo:.1f} y {hi:.1f} {u}"
+    if todas:
+        ini = min(rep[k][1][-1] for k in ("Ts", "Td", "HR", "QFE", "QFF"))
+        Ts, Td, HR, QFE, QFF = (rep[k][0] for k in ("Ts", "Td", "HR", "QFE", "QFF"))
+        txt = f"Ts {Ts} °C, Td {Td} °C, HR {HR:.0f} %, QFE {QFE} hPa, QFF {QFF} hPa"
+        if "viento" in rep:
+            dd, ff = rep["viento"][0]
+            txt += f", viento {0 if not dd else dd:03.0f}°/{ff:.0f} kt"
+        msg = f"{n} observaciones seguidas idénticas ({ini:%d/%m %H}–{t:%d/%m %H} UTC): {txt}"
+        niv = 1
+        c = [cambio(k, ini) for k in ("Ts", "QFE")]
+        if any(x is not None for x in c):
+            if not any(x and x[0] for x in c):
+                return []                    # tiempo realmente estable: la automática tampoco cambió
+            niv = 2
+            msg += ", mientras la estación automática cambió (" + ", ".join(x[1] for x in c if x) + ")"
+            B = A[A["momento"] < ini - pd.Timedelta(minutes=15)]
+            if len(B) and {"T", "Td", "HR", "P_est"} <= set(B.columns):
+                m = B[((B["T"] - Ts).abs() < 0.05) & ((B["Td"] - Td).abs() < 0.05) & ((B["HR"] - HR).abs() < 0.5) & ((B["P_est"] - QFE).abs() < 0.15)]
+                if len(m):
+                    msg += f". Esos valores son los que marcó la automática el {m['momento'].iloc[-1]:%d/%m a las %H:%M} UTC"
+        msg += ". Probable visor o pantalla congelada: revisar el equipo y corregir las observaciones con el minutario"
+        return [("sensor", "SVC", niv, msg)]
+    # variables sueltas repetidas: además de que la automática cambie, el valor repetido tiene que NO calzar con ella en la
+    # mayoría de las horas repetidas (si calza, es un valor estable bien leído: QFE 976 con la automática en 975,7–976,8)
+    TOL = {"Ts": 0.5, "Td": 0.5, "HR": 5, "QFE": 0.5, "QFF": 0.5, "viento": 3}
+    def no_calza(k, x0, x):
+        W = A[(A["momento"] > x - pd.Timedelta(minutes=VENTANA)) & (A["momento"] <= x)][VARS[k][1]].dropna()
+        if not len(W):
+            return False
+        y = x0[1] if k == "viento" else x0
+        if k == "viento" and y == 0:
+            return float(W.min()) >= 3       # calma anotada con viento sostenido (igual que la regla de calma)
+        tol = TOL[k] + (0.5 if k != "viento" and float(y) == round(float(y)) else 0)   # algunas estaciones anotan enteros
+        return float((W - y).abs().min()) > tol
+    partes, niv = [], 0
+    for k, (x0, seq) in rep.items():
+        if (len(seq) - VC_N) % 3:
+            continue
+        c = cambio(k, seq[-1])
+        if c is None or not c[0]:
+            continue                         # sin minutario o la automática tampoco cambió
+        mal = sum(no_calza(k, x0, x) for x in seq[:-1])     # sin contar la primera (de ahí se copió)
+        if mal < max(2, (len(seq) - 1) * 2 // 3):
+            continue
+        if k == "viento":
+            dd, ff = x0
+            vt = "calma (00000)" if ff == 0 else f"{0 if not dd else dd:03.0f}{ff:02.0f} kt"
+            partes.append(f"viento {vt} repetido en {len(seq)} observaciones ({seq[-1]:%d/%m %H}–{t:%d/%m %H} UTC) y la automática marcó {c[1]}")
+        else:
+            partes.append(f"{k} {x0} repetido en {len(seq)} observaciones ({seq[-1]:%d/%m %H}–{t:%d/%m %H} UTC) y la automática marcó {c[1]}")
+        niv = 2
+    if not partes:
+        return []
+    return [("sensor", "SVR", niv, "; ".join(partes) + ". Probable valor copiado de la observación anterior o lectura pegada: corregir con el minutario")]
+
+
 def revisar(codigo, obs, A=None, horas=None, sat=None, horas_ext=None, oficial=None, records=None):
     """Revisa las horas indicadas (por defecto la última) de una estación. Devuelve lista de hallazgos.
     horas_ext: horas (contadas desde la última) en que se revisan además las extremas y la precipitación, más atrás de «horas»
@@ -1526,7 +1645,7 @@ def revisar(codigo, obs, A=None, horas=None, sat=None, horas_ext=None, oficial=N
                             msg=f"{el} del observador difiere en forma constante {sg[el]:+.1f} hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)"))
     for t in sel:
         o = obs[t]
-        for tipo, cod, niv, msg in reglas_sistema(o) + codificacion(o) + evolucion(t, o, obs, A) + frente_sensor(t, o, A, sg) + extremas(t, o, A, codigo, obs, oficial) + extremas_repetidas(t, o, obs) + ts_fuera_extremas(t, o, A, obs) + extremas_records(t, o, codigo, (records or {}).get("t")) + records_pv(t, o, codigo, records, obs) + satelital(t, o, sat):
+        for tipo, cod, niv, msg in reglas_sistema(o) + codificacion(o) + evolucion(t, o, obs, A) + visor_congelado(t, o, obs, A) + frente_sensor(t, o, A, sg) + extremas(t, o, A, codigo, obs, oficial) + extremas_repetidas(t, o, obs) + ts_fuera_extremas(t, o, A, obs) + extremas_records(t, o, codigo, (records or {}).get("t")) + records_pv(t, o, codigo, records, obs) + satelital(t, o, sat):
             out.append(campos(dict(codigo=str(codigo), hora=str(t), tipo=tipo, regla=cod, nivel=niv, msg=msg, revisado="si" if o.get("_qa") else "no"), o, t, obs, A, sg))
     for t in ext:
         o = obs[t]
