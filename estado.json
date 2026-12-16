@@ -1,28 +1,31 @@
 {
  "version": "0.1",
- "inicio": "2026-12-16T07:16:52+00:00",
+ "inicio": "2026-12-16T07:46:32+00:00",
  "errores": [],
- "estaciones": 106,
- "con_datos": 123,
- "registros": 4809,
- "desde": "2026-12-16 06:16:00",
- "hasta": "2026-12-16 07:10:00",
+ "estaciones": 133,
+ "con_datos": 120,
+ "registros": 4724,
+ "desde": "2026-12-16 06:46:00",
+ "hasta": "2026-12-16 07:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
- "modelo": 6336,
- "wrf": "corridas nuevas",
- "nuevas": [
+ "modelo": 6384,
+ "wrf": "sin corridas nuevas",
+ "corridas": [
+  "2026121500_ecmwf",
+  "2026121500_gfs",
+  "2026121512_ecmwf",
+  "2026121512_gfs",
   "2026121600_gfs"
  ],
- "fallas": 26,
  "wrf_ref": 636,
  "satelite": {
-  "imagenes": 44,
-  "ultima": "2026-12-16T07:00Z"
+  "imagenes": 46,
+  "ultima": "2026-12-16T07:30Z"
  },
  "externas": {
   "estaciones": 300,
@@ -32,7 +35,7 @@
   "pp_archivadas": 8241,
   "ta_archivadas": 8291,
   "desviadas": 10,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -52,25 +55,25 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 2,
+ "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1005,
+ "ob_filas": 1122,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 452,
   "fallas": 0,
   "hallazgos": 356,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-15",
   "2026-12-16"
  ],
  "super": {
-  "estaciones": 100,
-  "hallazgos": 60,
+  "estaciones": 101,
+  "hallazgos": 61,
   "kv": "200"
  },
  "historial": {
@@ -88,24 +91,24 @@
  },
  "reputacion": {
   "resumen": {
-   "cuarentena": 4,
-   "en_revision": 88,
-   "operativa": 40,
+   "cuarentena": 5,
+   "en_revision": 80,
+   "operativa": 48,
    "verde": 1,
-   "amarillo": 44,
-   "rojo": 87,
+   "amarillo": 54,
+   "rojo": 78,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 45,
+ "alertas": 14,
  "resumen": {
-  "bien": 110,
-  "sospechoso": 6,
+  "bien": 112,
+  "sospechoso": 4,
   "erróneo": 10,
-  "sin datos": 6
+  "sin datos": 7
  },
- "fin": "2026-12-16T07:27:43+00:00"
+ "fin": "2026-12-16T07:53:47+00:00"
 }
