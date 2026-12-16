@@ -1,0 +1,39 @@
+name: Mensajes SYNOP/METAR por año (archivo ww)
+# Baja del historial de codificación de SACLIM (público) los SYNOP y METAR/SPECI de las estaciones pedidas y los guarda en
+# la rama datos (ww/{cod}/{año}.csv.gz y {año}_metar.csv.gz), igual que el archivo 2016–2025. El año en curso llega hasta ayer.
+on:
+  workflow_dispatch:
+    inputs:
+      cods:
+        description: "Códigos separados por coma"
+        default: "950001"
+      desde:
+        default: "2026"
+      hasta:
+        default: "2026"
+permissions:
+  contents: write
+concurrency:
+  group: ww-anio
+  cancel-in-progress: false
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas numpy requests
+      - name: Descargar
+        run: |
+          for c in $(echo "${{ inputs.cods }}" | tr ',' ' '); do python qc/ww_hist.py out $c --desde "${{ inputs.desde }}" --hasta "${{ inputs.hasta }}"; done
+      - name: Guardar en datos
+        if: always()
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+          cd datos && git sparse-checkout set ww && mkdir -p ww && cp -r ../out/ww/* ww/ 2>/dev/null || true
+          git config user.name qc-metotec; git config user.email contacto.metotec@gmail.com
+          git add ww && git commit -qm "ww ${{ inputs.cods }} ${{ inputs.desde }}-${{ inputs.hasta }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin datos && git push -q origin datos && break; sleep $((RANDOM % 20 + 5)); done
