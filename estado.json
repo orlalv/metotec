@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-16T05:06:27+00:00",
+ "inicio": "2026-12-16T05:16:42+00:00",
  "errores": [],
  "estaciones": 132,
- "con_datos": 124,
- "registros": 4300,
- "desde": "2026-12-16 04:05:01",
- "hasta": "2026-12-16 05:00:00",
+ "con_datos": 123,
+ "registros": 4801,
+ "desde": "2026-12-16 04:16:00",
+ "hasta": "2026-12-16 05:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6336,
  "wrf": "sin corridas nuevas",
@@ -21,18 +21,18 @@
   "2026121512_ecmwf",
   "2026121512_gfs"
  ],
- "wrf_ref": 742,
+ "wrf_ref": 636,
  "satelite": {
-  "imagenes": 40,
-  "ultima": "2026-12-16T04:50Z"
+  "imagenes": 41,
+  "ultima": "2026-12-16T05:00Z"
  },
  "externas": {
   "estaciones": 259,
   "con_vecinas": 101,
   "desactivadas": 0,
-  "generado": "2026-12-16T04:15:45Z",
-  "pp_archivadas": 8484,
-  "ta_archivadas": 8533,
+  "generado": "2026-12-16T05:16:22Z",
+  "pp_archivadas": 8636,
+  "ta_archivadas": 8686,
   "desviadas": 10,
   "kv_desvio": "200"
  },
@@ -42,10 +42,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-16 04:00:00",
-  "obs": 20.6,
-  "fantasma": 19.7,
-  "dif": 0.9,
+  "momento": "2026-12-16 05:00:00",
+  "obs": 20.0,
+  "fantasma": 19.4,
+  "dif": 0.6,
   "umbral": 4.09
  },
  "vecina_virtual": 22,
@@ -57,10 +57,10 @@
  "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3775,
+ "ob_filas": 3778,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 507,
+  "observaciones": 480,
   "fallas": 0,
   "hallazgos": 364,
   "kv": "200",
@@ -72,7 +72,7 @@
  ],
  "super": {
   "estaciones": 100,
-  "hallazgos": 66,
+  "hallazgos": 64,
   "kv": "200"
  },
  "historial": {
@@ -102,12 +102,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 43,
+ "alertas": 48,
  "resumen": {
   "bien": 106,
   "sospechoso": 10,
   "erróneo": 10,
   "sin datos": 6
  },
- "fin": "2026-12-16T05:12:40+00:00"
+ "fin": "2026-12-16T05:23:37+00:00"
 }
