@@ -14,6 +14,8 @@ from pathlib import Path
 EXTRA = [
     dict(codigo="950002", nombre="Arturo Prat, Base Antártica", lat=-(62 + 28 / 60 + 43 / 3600), lon=-(59 + 39 / 60 + 51 / 3600), alt=5.0),
     dict(codigo="950003", nombre="Bernardo O'Higgins, Base Antártica", lat=-(63 + 19 / 60 + 15 / 3600), lon=-(57 + 53 / 60 + 58 / 3600), alt=10.0),
+    # estaciones con observador sin automática en la red: coordenadas del catastro de estaciones DMC
+    dict(codigo="400009", nombre="Cañal Bajo, Osorno Ad.", lat=-(40 + 36 / 60 + 52 / 3600), lon=-(73 + 3 / 60 + 27 / 3600), alt=57.0),
 ]
 VAR = {"tx": "TA_MAX", "tn": "TA_MIN"}
 
