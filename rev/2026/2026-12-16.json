@@ -15,8 +15,22 @@
 "valor": "17:19"
 },
 "b|2026-12-16|Carlos Ibañez, Punta Arenas Ap.|tn_h": {
-"msg": "Hora de la mínima 06:33: a esa hora la automática marcaba 6.6 °C; su mínimo (6.6 °C) fue a las 06:30 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:30 (6.6 °C, según la estación automática).",
-"t": "2026-12-16T13:18:47",
+"msg": "Hora de la mínima 06:30; el observador la ingresó a las 06:33 (TnAM). Debería ir: 06:30 (6.6 °C, según la estación automática).",
+"msgs": [
+"Hora de la mínima 06:33: a esa hora la automática marcaba 6.6 °C; su mínimo (6.6 °C) fue a las 06:30 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:30 (6.6 °C, según la estación automática).",
+"Hora de la mínima 06:30; el observador la ingresó a las 06:33 (TnAM). Debería ir: 06:30 (6.6 °C, según la estación automática)."
+],
+"t": "2026-12-16T13:37:43",
+"v": "resuelto"
+},
+"b|2026-12-16|Carriel Sur, Concepción Ap.|tn_h": {
+"msg": "Hora de la mínima 07:10: a esa hora la automática marcaba 12.7 °C; su mínimo (12.7 °C) fue a las 07:08 según el resumen diario de la estación (con todos sus decimales). Debería ir: 07:08 (12.7 °C, según la estación automática).",
+"t": "2026-12-16T13:37:13",
+"v": "resuelto"
+},
+"b|2026-12-16|Carriel Sur, Concepción Ap.|tx_h": {
+"msg": "Hora de la máxima de ayer 14:06: a esa hora la automática marcaba 22.5 °C; su máximo (22.6 °C) fue a las 14:05 según el resumen diario de la estación (con todos sus decimales). Debería ir: 14:05 (22.6 °C, según la estación automática).",
+"t": "2026-12-16T13:37:15",
 "v": "resuelto"
 },
 "b|2026-12-16|Cerro Moreno Antofagasta Ap.|tn_h": {
@@ -44,32 +58,49 @@
 "valor": "04:53"
 },
 "b|2026-12-16|El Loa, Calama Ad.|tx": {
-"msg": "Máxima de ayer del boletín 26.5 °C a las 16:33; la automática registró 26.6 °C a las 16:33. Debería ir: 26.6 °C a las 16:33 (según la estación automática).",
-"t": "2026-12-16T13:07:25",
-"v": "resuelto",
-"valor": "26.6"
+"msg": "Máxima de ayer del boletín 26.6 °C; el observador ingresó TxAM 18.6 °C a las 21:01 y TxPM 26.5 °C a las 16:33 y TxAM 20.3 °C a las 21:01: la máxima del día es 26.5 °C (TxPM). Debería ir: 26.6 °C a las 16:33 (según la estación automática).",
+"msgs": [
+"Máxima de ayer del boletín 26.5 °C a las 16:33; la automática registró 26.6 °C a las 16:33. Debería ir: 26.6 °C a las 16:33 (según la estación automática).",
+"Máxima de ayer del boletín 26.6 °C; el observador ingresó TxAM 18.6 °C a las 21:01 y TxPM 26.5 °C a las 16:33 y TxAM 20.3 °C a las 21:01: la máxima del día es 26.5 °C (TxPM). Debería ir: 26.6 °C a las 16:33 (según la estación automática)."
+],
+"t": "2026-12-16T13:38:29",
+"v": "resuelto"
 },
 "b|2026-12-16|El Tepual Puerto Montt Ap.|tn_h": {
-"msg": "Hora de la mínima 03:55: a esa hora la automática marcaba 12.7 °C; su mínimo (12.7 °C) fue a las 03:45 según el resumen diario de la estación (con todos sus decimales). Debería ir: 03:45 (12.7 °C, según la estación automática).",
-"t": "2026-12-16T13:29:27",
+"msg": "Hora de la mínima 03:45; el observador la ingresó a las 03:55 (TnAM). Debería ir: 03:45 (12.7 °C, según la estación automática).",
+"msgs": [
+"Hora de la mínima 03:55: a esa hora la automática marcaba 12.7 °C; su mínimo (12.7 °C) fue a las 03:45 según el resumen diario de la estación (con todos sus decimales). Debería ir: 03:45 (12.7 °C, según la estación automática).",
+"Hora de la mínima 03:45; el observador la ingresó a las 03:55 (TnAM). Debería ir: 03:45 (12.7 °C, según la estación automática)."
+],
+"t": "2026-12-16T13:37:49",
 "v": "resuelto"
 },
 "b|2026-12-16|El Tepual Puerto Montt Ap.|tx_h": {
-"msg": "Hora de la máxima de ayer 14:36: a esa hora la automática marcaba 21.2 °C; su máximo (21.2 °C) fue a las 14:35 según el resumen diario de la estación (con todos sus decimales). Debería ir: 14:35 (21.2 °C, según la estación automática).",
-"t": "2026-12-16T13:29:25",
+"msg": "Hora de la máxima de ayer 14:35; el observador la ingresó a las 14:36 (TxPM). Debería ir: 14:35 (21.2 °C, según la estación automática).",
+"msgs": [
+"Hora de la máxima de ayer 14:36: a esa hora la automática marcaba 21.2 °C; su máximo (21.2 °C) fue a las 14:35 según el resumen diario de la estación (con todos sus decimales). Debería ir: 14:35 (21.2 °C, según la estación automática).",
+"Hora de la máxima de ayer 14:35; el observador la ingresó a las 14:36 (TxPM). Debería ir: 14:35 (21.2 °C, según la estación automática)."
+],
+"t": "2026-12-16T13:37:39",
 "v": "resuelto"
 },
 "b|2026-12-16|Eulogio Sánchez, Tobalaba Ad.|tn_h": {
-"msg": "Hora de la mínima 06:09: a esa hora la automática marcaba 15.9 °C; su mínimo (15.9 °C) fue a las 06:07 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:07 (15.9 °C, según la estación automática).",
-"t": "2026-12-16T13:15:20",
-"v": "resuelto",
-"valor": "06:07"
+"msg": "Hora de la mínima 06:07; el observador la ingresó a las 06:09 (TnAM). Debería ir: 06:07 (15.9 °C, según la estación automática).",
+"msgs": [
+"Hora de la mínima 06:09: a esa hora la automática marcaba 15.9 °C; su mínimo (15.9 °C) fue a las 06:07 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:07 (15.9 °C, según la estación automática).",
+"Hora de la mínima 06:07; el observador la ingresó a las 06:09 (TnAM). Debería ir: 06:07 (15.9 °C, según la estación automática)."
+],
+"t": "2026-12-16T13:38:35",
+"v": "resuelto"
 },
 "b|2026-12-16|Eulogio Sánchez, Tobalaba Ad.|tx_h": {
-"msg": "Hora de la máxima de ayer 17:23: a esa hora la automática marcaba 30.1 °C; su máximo (31.9 °C) fue a las 14:21. Debería ir: 14:21 (31.9 °C, según la estación automática).",
-"t": "2026-12-16T13:18:37",
-"v": "resuelto",
-"valor": "14:21"
+"msg": "Hora de la máxima de ayer 14:21; el observador la ingresó a las 17:23 (TxPM). Debería ir: 14:21 (31.9 °C, según la estación automática).",
+"msgs": [
+"Hora de la máxima de ayer 17:23: a esa hora la automática marcaba 30.1 °C; su máximo (31.9 °C) fue a las 14:21. Debería ir: 14:21 (31.9 °C, según la estación automática).",
+"Hora de la máxima de ayer 14:21; el observador la ingresó a las 17:23 (TxPM). Debería ir: 14:21 (31.9 °C, según la estación automática)."
+],
+"t": "2026-12-16T13:38:36",
+"v": "resuelto"
 },
 "b|2026-12-16|Guardiamarina Zañartu, Pto Williams Ad.|rr24": {
 "msg": "Agua caída 24 h del boletín 1.6; la suma de los RRR6 del observador (18, 00, 06 y 12 UTC) es 1.4 mm. Probable: 1.4 mm (según lo ingresado por el observador; sin minutario completo para confirmarlo).",
@@ -82,25 +113,39 @@
 "valor": "1.4"
 },
 "b|2026-12-16|La Florida, La Serena Ad.|tn_h": {
-"msg": "Hora de la mínima 06:22: a esa hora la automática marcaba 18.1 °C; su mínimo (18.1 °C) fue a las 06:20 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:20 (18.1 °C, según la estación automática).",
-"t": "2026-12-16T13:12:10",
-"v": "resuelto",
-"valor": "06:20"
+"msg": "Hora de la mínima 06:20; el observador la ingresó a las 06:22 (TnAM). Debería ir: 06:20 (18.1 °C, según la estación automática).",
+"msgs": [
+"Hora de la mínima 06:22: a esa hora la automática marcaba 18.1 °C; su mínimo (18.1 °C) fue a las 06:20 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:20 (18.1 °C, según la estación automática).",
+"Hora de la mínima 06:20; el observador la ingresó a las 06:22 (TnAM). Debería ir: 06:20 (18.1 °C, según la estación automática)."
+],
+"t": "2026-12-16T13:38:31",
+"v": "resuelto"
 },
 "b|2026-12-16|Pichoy, Valdivia Ad.|tn_h": {
-"msg": "Hora de la mínima 06:05: a esa hora la automática marcaba 8.8 °C; su mínimo (8.8 °C) fue a las 06:01 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:01 (8.8 °C, según la estación automática).",
-"t": "2026-12-16T13:30:44",
+"msg": "Hora de la mínima 06:01; el observador la ingresó a las 06:05 (TnAM). Debería ir: 06:01 (8.8 °C, según la estación automática).",
+"msgs": [
+"Hora de la mínima 06:05: a esa hora la automática marcaba 8.8 °C; su mínimo (8.8 °C) fue a las 06:01 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:01 (8.8 °C, según la estación automática).",
+"Hora de la mínima 06:01; el observador la ingresó a las 06:05 (TnAM). Debería ir: 06:01 (8.8 °C, según la estación automática)."
+],
+"t": "2026-12-16T13:37:35",
 "v": "resuelto"
 },
 "b|2026-12-16|Santo Domingo, Ad.|tn_h": {
-"msg": "Hora de la mínima 06:55: a esa hora la automática marcaba 12.2 °C; su mínimo (12.2 °C) fue a las 06:54 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:54 (12.2 °C, según la estación automática).",
-"t": "2026-12-16T13:17:22",
-"v": "resuelto",
-"valor": "06:54"
+"msg": "Hora de la mínima 06:54; el observador la ingresó a las 06:55 (TnAM). Debería ir: 06:54 (12.2 °C, según la estación automática).",
+"msgs": [
+"Hora de la mínima 06:55: a esa hora la automática marcaba 12.2 °C; su mínimo (12.2 °C) fue a las 06:54 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:54 (12.2 °C, según la estación automática).",
+"Hora de la mínima 06:54; el observador la ingresó a las 06:55 (TnAM). Debería ir: 06:54 (12.2 °C, según la estación automática)."
+],
+"t": "2026-12-16T13:38:38",
+"v": "resuelto"
 },
 "b|2026-12-16|Teniente Vidal, Coyhaique Ad.|tn_h": {
-"msg": "Hora de la mínima 08:01: a esa hora la automática marcaba 11.6 °C; su mínimo (11.6 °C) fue a las 07:39 según el resumen diario de la estación (con todos sus decimales). Debería ir: 07:39 (11.6 °C, según la estación automática).",
-"t": "2026-12-16T13:27:19",
+"msg": "Hora de la mínima 07:39; el observador la ingresó a las 08:01 (TnAM). Debería ir: 07:39 (11.6 °C, según la estación automática).",
+"msgs": [
+"Hora de la mínima 08:01: a esa hora la automática marcaba 11.6 °C; su mínimo (11.6 °C) fue a las 07:39 según el resumen diario de la estación (con todos sus decimales). Debería ir: 07:39 (11.6 °C, según la estación automática).",
+"Hora de la mínima 07:39; el observador la ingresó a las 08:01 (TnAM). Debería ir: 07:39 (11.6 °C, según la estación automática)."
+],
+"t": "2026-12-16T13:37:28",
 "v": "resuelto"
 },
 "o|200006|2026-12-16 09:00|E21": {
@@ -111,6 +156,11 @@
 "o|290004|2026-12-16 00:00|E14": {
 "msg": "ppp 0.8 hPa, pero el QFE anotado cambió +2.5 hPa en 3 horas",
 "t": "2026-12-16T12:07:47",
+"v": "resuelto"
+},
+"o|290004|2026-12-16 13:00|SQFF": {
+"msg": "QFF anotado 1016.6 hPa y la estación automática marcó entre 1010.6 y 1010.8 hPa de 12:45 a 13:00 (diferencia 5.8 hPa); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-16T13:41:06",
 "v": "resuelto"
 },
 "o|330020|2026-12-16 00:00|E14": {
@@ -132,6 +182,11 @@
 "msg": "ppp 1.6 hPa, pero el QFE anotado cambió -0.6 hPa en 3 horas",
 "t": "2026-12-16T11:23:08",
 "v": "omitir"
+},
+"o|510005|2026-12-16 12:00|Sffkmh": {
+"msg": "viento anotado 13 kt y la estación automática marcó entre 8 y 10 kt: 13 km/h son 7 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 7 kt)",
+"t": "2026-12-16T13:43:11",
+"v": "resuelto"
 },
 "o|550001|2026-12-16 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante +1.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
