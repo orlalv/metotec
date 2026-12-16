@@ -153,6 +153,21 @@
 "t": "2026-12-16T11:42:10",
 "v": "omitir"
 },
+"o|270001|2026-12-16 00:00|2002": {
+"msg": "No hay Nubes Bajas ( Cl = 0 ) , Dirección de las Nubes Bajas debe ser Cero ( Dl = 0)",
+"t": "2026-12-16T14:12:13",
+"v": "resuelto"
+},
+"o|270001|2026-12-16 00:00|C23": {
+"msg": "dirección de nubes bajas (Dl 6) sin nubes bajas",
+"t": "2026-12-16T14:12:17",
+"v": "resuelto"
+},
+"o|270001|2026-12-16 00:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -0.5 hPa",
+"t": "2026-12-16T14:11:06",
+"v": "resuelto"
+},
 "o|290004|2026-12-16 00:00|E14": {
 "msg": "ppp 0.8 hPa, pero el QFE anotado cambió +2.5 hPa en 3 horas",
 "t": "2026-12-16T12:07:47",
@@ -183,10 +198,20 @@
 "t": "2026-12-16T11:24:26",
 "v": "resuelto"
 },
+"o|450001|2026-12-16 00:00|SBQFF": {
+"msg": "QFF del observador difiere en forma constante -1.2 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-16T14:12:47",
+"v": "omitir"
+},
 "o|450001|2026-12-16 12:00|Sffkmh": {
 "msg": "viento anotado 7 kt y la estación automática marcó entre 3 y 4 kt: 7 km/h son 4 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 4 kt)",
 "t": "2026-12-16T13:44:49",
 "v": "resuelto"
+},
+"o|450004|2026-12-16 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante -1.0 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-16T14:06:18",
+"v": "omitir"
 },
 "o|450004|2026-12-16 10:00|2043": {
 "msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
