@@ -218,6 +218,16 @@
 "t": "2026-12-15T19:54:48",
 "v": "resuelto"
 },
+"o|330019|2026-12-15 20:00|E22": {
+"msg": "N 5 a las 19 UTC entre N 0 y N 0: la hora anterior parece un valor aislado de nubosidad",
+"t": "2026-12-16T11:44:17",
+"v": "omitir"
+},
+"o|330019|2026-12-15 21:00|E22": {
+"msg": "N 0 a las 20 UTC entre N 5 y N 5: la hora anterior parece un valor aislado de nubosidad",
+"t": "2026-12-16T11:44:16",
+"v": "omitir"
+},
 "o|330020|2026-12-15 04:00|1673": {
 "msg": "RAPIDEZ MEDIA  debe ser Menor  a 10 nudos que RACHA del Viento   o  Rapidez Media = 0 (calma)",
 "t": "2026-12-15T12:02:13",
@@ -345,6 +355,11 @@
 "o|450004|2026-12-15 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante -1.0 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-15T19:56:22",
+"v": "resuelto"
+},
+"o|450004|2026-12-15 21:00|Sracha": {
+"msg": "racha informada 21 kt, pero en ninguna ventana de 10 min que termina entre 20:40–21:00 la racha superó al medio en 10 kt (lo más cerca: 19 kt sobre 10 kt): no correspondía informar racha",
+"t": "2026-12-16T11:51:00",
 "v": "resuelto"
 },
 "o|450005|2026-12-15 00:00|SBQFE": {
