@@ -148,6 +148,11 @@
 "t": "2026-12-16T13:37:28",
 "v": "resuelto"
 },
+"o|180005|2026-12-16 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.4 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-16T14:26:20",
+"v": "resuelto"
+},
 "o|200006|2026-12-16 09:00|E21": {
 "msg": "la nubosidad pasó de N 2 a N 8 en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas",
 "t": "2026-12-16T11:42:10",
@@ -168,6 +173,11 @@
 "t": "2026-12-16T14:11:06",
 "v": "resuelto"
 },
+"o|270001|2026-12-16 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +3.4 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-16T14:23:29",
+"v": "resuelto"
+},
 "o|290004|2026-12-16 00:00|E14": {
 "msg": "ppp 0.8 hPa, pero el QFE anotado cambió +2.5 hPa en 3 horas",
 "t": "2026-12-16T12:07:47",
@@ -177,6 +187,16 @@
 "msg": "QFF anotado 1016.6 hPa y la estación automática marcó entre 1010.6 y 1010.8 hPa de 12:45 a 13:00 (diferencia 5.8 hPa); el valor no aparece en ningún minuto de la hora previa.",
 "t": "2026-12-16T13:41:06",
 "v": "resuelto"
+},
+"o|330007|2026-12-16 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-16T14:27:55",
+"v": "omitir"
+},
+"o|330007|2026-12-16 00:00|SBQFF": {
+"msg": "QFF del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-16T14:27:56",
+"v": "omitir"
 },
 "o|330020|2026-12-16 00:00|E14": {
 "msg": "ppp 1 hPa, pero el QFE anotado cambió +2.0 hPa en 3 horas",
@@ -199,9 +219,9 @@
 "v": "omitir"
 },
 "o|410005|2026-12-16 00:00|SBQFE": {
-"msg": "QFE del observador difiere en forma constante +0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
-"t": "2026-12-16T14:16:10",
-"v": "resuelto"
+"msg": "QFE del observador difiere en forma constante +0.8 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-16T14:24:57",
+"v": "omitir"
 },
 "o|430003|2026-12-16 06:00|E14": {
 "msg": "ppp 0.7 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
