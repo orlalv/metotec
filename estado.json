@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-16T09:26:15+00:00",
+ "inicio": "2026-12-16T09:36:03+00:00",
  "errores": [],
  "estaciones": 131,
- "con_datos": 124,
- "registros": 5193,
- "desde": "2026-12-16 08:26:00",
- "hasta": "2026-12-16 09:20:00",
+ "con_datos": 125,
+ "registros": 4233,
+ "desde": "2026-12-16 08:35:01",
+ "hasta": "2026-12-16 09:30:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6288,
  "wrf": "sin corridas nuevas",
@@ -25,7 +25,7 @@
  "wrf_ref": 636,
  "satelite": {
   "imagenes": 52,
-  "ultima": "2026-12-16T09:10Z"
+  "ultima": "2026-12-16T09:20Z"
  },
  "externas": {
   "estaciones": 300,
@@ -35,7 +35,7 @@
   "pp_archivadas": 8272,
   "ta_archivadas": 8322,
   "desviadas": 9,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -61,19 +61,19 @@
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 1
+  "catalogados": 0
  },
  "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1340,
+ "ob_filas": 1347,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 436,
   "fallas": 0,
   "hallazgos": 343,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-15",
@@ -81,7 +81,7 @@
  ],
  "super": {
   "estaciones": 99,
-  "hallazgos": 60,
+  "hallazgos": 59,
   "kv": "200"
  },
  "historial": {
@@ -100,23 +100,23 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
-   "en_revision": 78,
-   "operativa": 49,
+   "en_revision": 79,
+   "operativa": 48,
    "verde": 1,
-   "amarillo": 56,
-   "rojo": 74,
+   "amarillo": 55,
+   "rojo": 75,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 23,
+ "alertas": 19,
  "resumen": {
   "bien": 108,
   "sospechoso": 8,
   "erróneo": 10,
   "sin datos": 5
  },
- "fin": "2026-12-16T09:32:27+00:00"
+ "fin": "2026-12-16T09:42:05+00:00"
 }
