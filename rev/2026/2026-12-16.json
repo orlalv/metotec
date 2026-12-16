@@ -273,10 +273,20 @@
 "t": "2026-12-16T14:18:02",
 "v": "omitir"
 },
+"o|350007|2026-12-16 18:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-16T18:36:36",
+"v": "resuelto"
+},
 "o|360011|2026-12-16 12:00|C08": {
 "msg": "calima (ww 05) con humedad de 91 %: con aire tan húmedo es neblina",
 "t": "2026-12-16T17:15:47",
 "v": "resuelto"
+},
+"o|360011|2026-12-16 12:00|C35": {
+"msg": "el METAR informa BR (neblina) y el SYNOP ww 05: correspondería ww 10 si no hay otro fenómeno más importante",
+"t": "2026-12-16T18:38:45",
+"v": "omitir"
 },
 "o|360011|2026-12-16 12:00|C37": {
 "msg": "el METAR informa HZ (calima) y el SYNOP ww 01: correspondería ww 05",
@@ -293,9 +303,19 @@
 "t": "2026-12-16T15:48:57",
 "v": "resuelto"
 },
+"o|360969|2026-12-16 18:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-16T18:35:37",
+"v": "resuelto"
+},
 "o|380004|2026-12-16 15:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-16T15:48:01",
+"v": "resuelto"
+},
+"o|380004|2026-12-16 18:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-16T18:37:22",
 "v": "resuelto"
 },
 "o|380029|2026-12-16 08:00|E22": {
@@ -386,6 +406,11 @@
 "o|470001|2026-12-16 15:00|E08": {
 "msg": "ww 03 (las nubes se forman) pero N bajó de 8 a 7",
 "t": "2026-12-16T17:56:51",
+"v": "resuelto"
+},
+"o|470001|2026-12-16 16:00|C38": {
+"msg": "St con base a 1620 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 494 m",
+"t": "2026-12-16T18:32:45",
 "v": "resuelto"
 },
 "o|510005|2026-12-16 12:00|Sffkmh": {
