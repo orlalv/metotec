@@ -29,9 +29,14 @@
 "v": "resuelto"
 },
 "b|2026-12-16|Carriel Sur, Concepción Ap.|tx_h": {
-"msg": "Hora de la máxima de ayer 14:06: a esa hora la automática marcaba 22.5 °C; su máximo (22.6 °C) fue a las 14:05 según el resumen diario de la estación (con todos sus decimales). Debería ir: 14:05 (22.6 °C, según la estación automática).",
-"t": "2026-12-16T13:37:15",
-"v": "resuelto"
+"msg": "Hora de la máxima de ayer 14:05; el observador la ingresó a las 14:06 (TxPM). Debería ir: 14:05 (22.6 °C, según la estación automática).",
+"msgs": [
+"Hora de la máxima de ayer 14:06: a esa hora la automática marcaba 22.5 °C; su máximo (22.6 °C) fue a las 14:05 según el resumen diario de la estación (con todos sus decimales). Debería ir: 14:05 (22.6 °C, según la estación automática).",
+"Hora de la máxima de ayer 14:05; el observador la ingresó a las 14:06 (TxPM). Debería ir: 14:05 (22.6 °C, según la estación automática)."
+],
+"t": "2026-12-16T15:31:34",
+"v": "resuelto",
+"valor": "14:05"
 },
 "b|2026-12-16|Cerro Moreno Antofagasta Ap.|tn_h": {
 "msg": "Hora de la mínima 02:03: a esa hora la automática marcaba 21.4 °C; su mínimo (21.4 °C) fue a las 02:02 según el resumen diario de la estación (con todos sus decimales). Debería ir: 02:02 (21.4 °C, según la estación automática).",
@@ -121,6 +126,12 @@
 "t": "2026-12-16T13:38:31",
 "v": "resuelto"
 },
+"b|2026-12-16|Mataveri Isla de Pascua Ap.|tn": {
+"msg": "Mínima del boletín 18.5 °C a las 07:29; la automática registró 18.6 °C a las 02:57. Debería ir: 18.6 °C a las 02:57 (según la estación automática).",
+"t": "2026-12-16T15:30:57",
+"v": "resuelto",
+"valor": "18.5"
+},
 "b|2026-12-16|Pichoy, Valdivia Ad.|tn_h": {
 "msg": "Hora de la mínima 06:01; el observador la ingresó a las 06:05 (TnAM). Debería ir: 06:01 (8.8 °C, según la estación automática).",
 "msgs": [
@@ -157,6 +168,11 @@
 "msg": "la nubosidad pasó de N 2 a N 8 en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas",
 "t": "2026-12-16T11:42:10",
 "v": "omitir"
+},
+"o|220002|2026-12-16 00:00|E14": {
+"msg": "ppp 0.5 hPa, pero el QFE anotado cambió +1.6 hPa en 3 horas",
+"t": "2026-12-16T15:29:10",
+"v": "resuelto"
 },
 "o|270001|2026-12-16 00:00|2002": {
 "msg": "No hay Nubes Bajas ( Cl = 0 ) , Dirección de las Nubes Bajas debe ser Cero ( Dl = 0)",
@@ -257,6 +273,21 @@
 "msg": "QFE del observador difiere en forma constante +1.8 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-16T13:47:13",
 "v": "omitir"
+},
+"o|450005|2026-12-16 10:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-16T15:26:45",
+"v": "resuelto"
+},
+"o|450005|2026-12-16 12:00|E14": {
+"msg": "ppp 0.5 hPa, pero el QFE anotado cambió +1.1 hPa en 3 horas",
+"t": "2026-12-16T15:27:40",
+"v": "resuelto"
+},
+"o|450005|2026-12-16 12:00|E15": {
+"msg": "característica a 5 (presión que baja) con QFE que subió +1.1 hPa",
+"t": "2026-12-16T15:27:12",
+"v": "resuelto"
 },
 "o|460002|2026-12-16 03:00|E14": {
 "msg": "ppp 1.6 hPa, pero el QFE anotado cambió -0.6 hPa en 3 horas",
