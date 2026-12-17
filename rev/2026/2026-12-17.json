@@ -287,6 +287,21 @@
 "t": "2026-12-17T17:28:03",
 "v": "resuelto"
 },
+"o|330020|2026-12-17 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo lluvia (ww 21 a las 14 UTC), que corresponde a W 6, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 6, W2 2",
+"t": "2026-12-17T19:32:26",
+"v": "resuelto"
+},
+"o|330020|2026-12-17 18:00|E14": {
+"msg": "ppp 1.1 hPa, pero el QFE anotado cambió -2.4 hPa en 3 horas",
+"t": "2026-12-17T19:32:27",
+"v": "resuelto"
+},
+"o|330020|2026-12-17 18:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -2.4 hPa",
+"t": "2026-12-17T19:32:30",
+"v": "resuelto"
+},
 "o|330030|2026-12-17 11:00|1673": {
 "msg": "RAPIDEZ MEDIA  debe ser Menor  a 10 nudos que RACHA del Viento   o  Rapidez Media = 0 (calma)",
 "t": "2026-12-17T14:43:40",
@@ -322,9 +337,19 @@
 "t": "2026-12-17T19:10:15",
 "v": "resuelto"
 },
+"o|340031|2026-12-17 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 13 UTC, -SHRA en el METAR de las 14 UTC, -SHRA en el METAR de las 15 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-17T19:34:00",
+"v": "resuelto"
+},
 "o|350007|2026-12-17 18:00|C21": {
 "msg": "CL 3 (cumulonimbo) sin una capa de Cb",
 "t": "2026-12-17T18:48:13",
+"v": "resuelto"
+},
+"o|360011|2026-12-17 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 14 UTC), que corresponde a W 8, pero W1 es 0. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 0",
+"t": "2026-12-17T19:35:03",
 "v": "resuelto"
 },
 "o|360020|2026-12-17 00:00|C06": {
@@ -345,6 +370,16 @@
 "o|360969|2026-12-17 09:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-17T14:35:36",
+"v": "resuelto"
+},
+"o|370033|2026-12-17 17:00|1955": {
+"msg": "ALERTA : Rango de Altura (hshshs) de Nubes Medias As, Ac :  2000 metros <= hshshs <= 5500 metros",
+"t": "2026-12-17T19:43:03",
+"v": "resuelto"
+},
+"o|370033|2026-12-17 19:00|3101": {
+"msg": "ALERTA: para Cielo Cubierto (Ns=8) la Primera Capa, Nubosidad debe ser Distinta a CU y TCU",
+"t": "2026-12-17T19:43:02",
 "v": "resuelto"
 },
 "o|380004|2026-12-17 00:00|C06": {
