@@ -167,6 +167,16 @@
 "t": "2026-12-17T14:37:18",
 "v": "omitir"
 },
+"o|220002|2026-12-17 18:00|E08": {
+"msg": "ww 03 (las nubes se forman) pero N bajó de 7 a 6",
+"t": "2026-12-17T18:54:16",
+"v": "resuelto"
+},
+"o|230001|2026-12-17 18:00|E14": {
+"msg": "ppp 1.7 hPa, pero el QFE anotado cambió -0.9 hPa en 3 horas",
+"t": "2026-12-17T18:49:48",
+"v": "resuelto"
+},
 "o|270001|2026-12-17 00:00|E14": {
 "msg": "ppp 0.1 hPa, pero el QFE anotado cambió +3.6 hPa en 3 horas",
 "t": "2026-12-17T12:05:58",
@@ -287,9 +297,24 @@
 "t": "2026-12-17T14:43:54",
 "v": "resuelto"
 },
+"o|330066|2026-12-17 17:00|C18": {
+"msg": "N 6 mayor que la suma de las capas (5 octas): falta una capa o la cantidad de alguna",
+"t": "2026-12-17T18:44:54",
+"v": "resuelto"
+},
 "o|330163|2026-12-17 17:00|E19": {
 "msg": "QNH 1010.1: pasó de 1014.8 a 1010.1 en una hora",
 "t": "2026-12-17T17:47:07",
+"v": "resuelto"
+},
+"o|330163|2026-12-17 17:00|E20": {
+"msg": "QNH 1010.1 hPa: la secuencia de las horas vecinas esperaba ~1014.1 hPa. Parece un dígito cambiado (1010.1 en vez de 1014.1). Debería ir: 1014.1 hPa",
+"t": "2026-12-17T18:51:30",
+"v": "resuelto"
+},
+"o|350007|2026-12-17 18:00|C21": {
+"msg": "CL 3 (cumulonimbo) sin una capa de Cb",
+"t": "2026-12-17T18:48:13",
 "v": "resuelto"
 },
 "o|360020|2026-12-17 00:00|C06": {
