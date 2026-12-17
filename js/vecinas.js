@@ -14,19 +14,19 @@ window.VECI = (() => {
     if (!el.dataset.listo){
       el.dataset.listo = 1;
       el.innerHTML = `${CSS_}<div style="padding:14px 18px;display:flex;flex-direction:column;gap:16px">
-        <div class="vcard" style="--ac:#E8783A;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px">
+        <div class="vcard" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px">
           <b style="font-size:15px">Vecinas de una estación</b>
           <div style="position:relative"><input id="veQ" autocomplete="off" placeholder="Nombre o código de la estación" style="width:340px;padding:6px 10px;border-radius:7px;border:1px solid var(--bd);background:transparent;color:inherit">
           <div id="veL" hidden style="position:absolute;top:100%;left:0;width:340px;max-height:300px;overflow:auto;z-index:1000;margin-top:3px;background:var(--panel,#161b22);border:1px solid var(--bd);border-radius:7px;box-shadow:0 6px 18px rgba(0,0,0,.4)"></div></div>
           <small style="color:var(--mu)">Las mismas vecinas que usa el control: hasta 120 km y hasta 500 m de diferencia de altura, por distancia (máximo 12).</small>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
-          <div class="vcard" style="--ac:#E8783A;flex:0 0 440px;box-sizing:border-box"><div class="vch"><b>Mapa</b><span style="flex:1"></span><span class="vpill" style="--ac:#58a6ff"><i></i>DMC</span><span class="vpill" style="--ac:#a371f7"><i></i>externas</span></div>
+          <div class="vcard" style="flex:0 0 440px;box-sizing:border-box"><div class="vch"><b>Mapa</b><span style="flex:1"></span><span class="vpill" style="--ac:#58a6ff"><i></i>DMC</span><span class="vpill" style="--ac:#a371f7"><i></i>externas</span></div>
             <div id="veMapa" style="height:520px;border-radius:10px;overflow:hidden"></div></div>
-          <div id="veTab" class="vcard" style="--ac:#58a6ff;flex:1 1 560px"></div>
-          <div id="veExt" class="vcard" style="--ac:#a371f7;flex:1 1 400px"></div>
+          <div id="veTab" class="vcard" style="flex:1 1 560px"></div>
+          <div id="veExt" class="vcard" style="flex:1 1 400px"></div>
         </div>
-        <div id="veCmp" class="vcard" style="--ac:#3fb950"></div></div>`;
+        <div id="veCmp" class="vcard"></div></div>`;
       mapa = L.map("veMapa", {zoomControl: true}).setView([-33.5, -71], 5);
       L.tileLayer(typeof capaMapa === "function" ? capaMapa() : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {attribution: "© OpenStreetMap", maxZoom: 13}).addTo(mapa);
       capa = L.layerGroup().addTo(mapa);
@@ -49,7 +49,7 @@ window.VECI = (() => {
     pintar();
   }
   const CSS_ = `<style>
-        .vcard{--ac:#8b949e;position:relative;background:color-mix(in srgb,var(--ac) 7%,color-mix(in srgb,var(--panel,#171c21) 80%,transparent));border:1px solid color-mix(in srgb,var(--ac) 22%,var(--bd));border-radius:14px;padding:14px 16px 12px;min-width:0}
+        .vcard{--ac:#7d8fa8;position:relative;background:color-mix(in srgb,var(--ac) 7%,color-mix(in srgb,var(--panel,#171c21) 80%,transparent));border:1px solid color-mix(in srgb,var(--ac) 22%,var(--bd));border-radius:14px;padding:14px 16px 12px;min-width:0}
         .vcard:empty{display:none}
         .vch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.vch b{font-size:15px}
         .vpill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mu);border:1px solid var(--bd);border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--ac) 10%,transparent)}
@@ -81,7 +81,7 @@ window.VECI = (() => {
       <td style="text-align:right">${yo ? "—" : Math.round(x.d)}</td><td style="text-align:right">${x.alt ?? "—"}${yo || x.alt == null || e.alt == null ? "" : ` <small style="color:var(--mu)">(${x.dz >= 0 ? "+" : ""}${Math.round(x.dz)})</small>`}</td>
       <td style="text-align:right">${f1(v(x).T)}</td><td style="text-align:right">${v(x).HR == null ? "—" : Math.round(v(x).HR)}</td><td style="text-align:right">${f1(v(x).rr1h)}</td>
       <td style="text-align:right">${f1(v(x).ff10)}</td><td>${hora(x.hora)}</td><td>${esc(x.estado || "")}</td></tr>`;
-    tab.innerHTML = `<div class="vch"><b>${esc(e.nombre)}</b> <span class="vpill"><i></i>Vecinas DMC · ${V.length}</span> <span style="color:var(--mu)">${e.codigo} · ${e.alt ?? "?"} m · ${V.length} vecina${V.length === 1 ? "" : "s"}${e.aislada ? " · <b style='color:#d29922'>aislada (menos de 3 vecinas): el control la compara con el modelo</b>" : ""}</span></div>
+    tab.innerHTML = `<div class="vch"><b>${esc(e.nombre)}</b> <span class="vpill" style="--ac:#58a6ff"><i></i>Vecinas DMC · ${V.length}</span> <span style="color:var(--mu)">${e.codigo} · ${e.alt ?? "?"} m · ${V.length} vecina${V.length === 1 ? "" : "s"}${e.aislada ? " · <b style='color:#d29922'>aislada (menos de 3 vecinas): el control la compara con el modelo</b>" : ""}</span></div>
       ${V.length ? "" : `<p style="color:var(--mu)">No tiene estaciones DMC a menos de 120 km con menos de 500 m de diferencia de altura.</p>`}
       <table style="width:100%;border-collapse:collapse;font-size:13px" class="vetab">
       <tr style="color:var(--mu);text-align:left"><th>Estación</th><th style="text-align:right">km</th><th style="text-align:right">Altura m</th><th style="text-align:right">Ts °C</th><th style="text-align:right">HR %</th><th style="text-align:right">Lluvia 1 h mm</th><th style="text-align:right">Viento kt</th><th>Último dato UTC</th><th>Estado</th></tr>
@@ -106,7 +106,7 @@ window.VECI = (() => {
     X.forEach(x => { L.polyline([[e.lat, e.lon], [x.lat, x.lon]], {color: "#a371f7", weight: 1.5, opacity: .7, dashArray: "2 5"}).addTo(capa);
       L.circleMarker([x.lat, x.lon], {radius: 6, color: "#a371f7", weight: 2, fillColor: "#a371f7", fillOpacity: .35}).bindTooltip(`${esc(x.nombre)} (${esc(x.inst)}) · ${Math.round(x.d)} km`).addTo(capa); });
     if (X.length){ caja = capa.getLayers().filter(l => l.getLatLng).map(l => l.getLatLng()); encuadrar(); }
-    box.innerHTML = `<div class="vch"><b>Vecinas externas</b> <span class="vpill"><i></i>${X.length} · INIA y otras redes</span> <span style="color:var(--mu);font-size:12px">· hasta 80 km y 400 m de diferencia de altura, las 4 más cercanas (así entran al control, con menor peso) · <span style="color:#a371f7">●</span> en el mapa</span></div>
+    box.innerHTML = `<div class="vch"><b>Vecinas externas</b> <span class="vpill" style="--ac:#a371f7"><i></i>${X.length} · INIA y otras redes</span> <span style="color:var(--mu);font-size:12px">· hasta 80 km y 400 m de diferencia de altura, las 4 más cercanas (así entran al control, con menor peso) · <span style="color:#a371f7">●</span> en el mapa</span></div>
       ${X.length ? `<table style="width:100%;border-collapse:collapse;font-size:13px" class="vetab"><tr style="color:var(--mu);text-align:left"><th>Estación</th><th>Institución</th><th style="text-align:right">km</th><th style="text-align:right">Altura m</th><th style="text-align:right">Lluvia última hora mm</th><th>Hora UTC</th></tr>
       ${X.map(x => { const u = ult(x.id); return `<tr><td>${esc(x.nombre)}<br><small style="color:var(--mu)">${esc(x.id)}</small></td><td>${esc(x.inst)}</td><td style="text-align:right">${Math.round(x.d)}</td><td style="text-align:right">${Math.round(x.alt)} <small style="color:var(--mu)">(${x.dz >= 0 ? "+" : ""}${Math.round(x.dz)})</small></td><td style="text-align:right">${u ? f1(u.mm) : "—"}</td><td>${u ? hora(u.h) : "—"}</td></tr>`; }).join("")}</table>`
         : `<p style="color:var(--mu);font-size:12px">Sin estaciones externas activas a menos de 80 km y 400 m de diferencia de altura.</p>`}`;
@@ -213,7 +213,7 @@ window.VECI = (() => {
       if (![...S.flat(), ...MK.flat().map(m => m.v)].some(v => v != null)) return "";
       let ie = 0, id = 0; const cols = F.map(x => color(x, x.t === "ext" ? ie++ : id++));
       const k = GR.push({F, S, MK, xs, etq, unidad, titulo, cols, charts: [], modo: F.length > 6 ? "franja" : "lineas"}) - 1;
-      return `<div class="vcard" style="--ac:#E8783A;margin-top:16px;background:color-mix(in srgb,var(--fondo,#0f1215) 55%,transparent)">
+      return `<div class="vcard" style="margin-top:16px;background:color-mix(in srgb,var(--fondo,#0f1215) 55%,transparent)">
         <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px"><b style="font-size:14px">${esc(titulo)}</b><span style="color:var(--mu);font-size:12px">${esc(unidad)}</span><span style="flex:1"></span>
         ${F.length > 2 ? `<span style="position:relative"><button class="vcx-sel" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">☰ Seleccionar estaciones</button></span>` : ""}
         ${F.length > 2 ? `<button class="vmodo" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">${GR[k].modo === "franja" ? "Ver todas las líneas" : "Ver franja de vecinas"}</button>` : ""}
