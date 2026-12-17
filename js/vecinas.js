@@ -49,13 +49,12 @@ window.VECI = (() => {
     pintar();
   }
   const CSS_ = `<style>
-        .vcard{--ac:#8b949e;position:relative;background:color-mix(in srgb,var(--panel,#171c21) 78%,transparent);border:1px solid color-mix(in srgb,var(--bd) 85%,transparent);border-radius:14px;padding:14px 16px 12px;box-shadow:0 12px 28px -22px var(--ac),inset 0 1px 0 rgba(255,255,255,.03);min-width:0}
-        .vcard::before{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--ac);opacity:.75}
+        .vcard{--ac:#8b949e;position:relative;background:color-mix(in srgb,var(--ac) 7%,color-mix(in srgb,var(--panel,#171c21) 80%,transparent));border:1px solid color-mix(in srgb,var(--ac) 22%,var(--bd));border-radius:14px;padding:14px 16px 12px;min-width:0}
         .vcard:empty{display:none}
         .vch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.vch b{font-size:15px}
         .vpill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mu);border:1px solid var(--bd);border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--ac) 10%,transparent)}
         .vpill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac)}
-        :root[data-tema="claro"] .vcard{background:color-mix(in srgb,#fff 85%,transparent)}
+        :root[data-tema="claro"] .vcard{background:color-mix(in srgb,var(--ac) 6%,#fff)}
       </style>`;
   const est = () => ((getR() || {}).estaciones || []).map(e => ({...e, nombre: (e.nombre || e.codigo).trim()}));
 
