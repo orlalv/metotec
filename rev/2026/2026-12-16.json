@@ -478,6 +478,16 @@
 "t": "2026-12-16T14:01:49",
 "v": "resuelto"
 },
+"o|450004|2026-12-16 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 13 UTC, -SHRA en el METAR de las 17 UTC), que corresponde a W 8, pero W1 es 6. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 6",
+"t": "2026-12-17T17:59:07",
+"v": "resuelto"
+},
+"o|450004|2026-12-16 21:00|E10": {
+"msg": "tiempo pasado: en las 3 h anteriores hubo chubascos (-SHRA en el METAR de las 19 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-17T17:58:37",
+"v": "resuelto"
+},
 "o|450005|2026-12-16 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante +1.8 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-16T13:47:13",
@@ -517,6 +527,16 @@
 "t": "2026-12-16T11:23:08",
 "v": "omitir"
 },
+"o|460002|2026-12-16 15:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió -7.5 hPa en 3 horas",
+"t": "2026-12-17T17:58:05",
+"v": "resuelto"
+},
+"o|460002|2026-12-16 21:00|E14": {
+"msg": "ppp 0.1 hPa, pero el QFE anotado cambió +10.6 hPa en 3 horas",
+"t": "2026-12-17T17:55:08",
+"v": "resuelto"
+},
 "o|470001|2026-12-16 12:00|C38": {
 "msg": "St con base a 1650 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 503 m",
 "t": "2026-12-16T14:35:05",
@@ -550,6 +570,26 @@
 "o|510005|2026-12-16 12:00|Sffkmh": {
 "msg": "viento anotado 13 kt y la estación automática marcó entre 8 y 10 kt: 13 km/h son 7 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 7 kt)",
 "t": "2026-12-16T13:43:11",
+"v": "resuelto"
+},
+"o|520002|2026-12-16 06:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -0.5 hPa",
+"t": "2026-12-17T18:01:27",
+"v": "resuelto"
+},
+"o|520003|2026-12-16 06:00|E14": {
+"msg": "ppp 1 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
+"t": "2026-12-17T18:00:58",
+"v": "resuelto"
+},
+"o|520003|2026-12-16 12:00|E14": {
+"msg": "ppp 1 hPa, pero el QFE anotado cambió +2.0 hPa en 3 horas",
+"t": "2026-12-17T18:01:30",
+"v": "resuelto"
+},
+"o|520003|2026-12-16 15:00|E14": {
+"msg": "ppp 1 hPa, pero el QFE anotado cambió +0.0 hPa en 3 horas",
+"t": "2026-12-17T18:01:48",
 "v": "resuelto"
 },
 "o|520006|2026-12-16 00:00|SBQFE": {
