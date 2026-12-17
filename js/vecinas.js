@@ -31,15 +31,16 @@ window.VECI = (() => {
       const elegir = () => { const v = q.value.trim(); const E = est(); const m = v.match(/^(\d{6})/);
         const e = (m && E.find(x => x.codigo === m[1])) || E.find(x => x.nombre.toLowerCase() === v.toLowerCase()) || (v.length >= 3 && E.find(x => x.nombre.toLowerCase().includes(v.toLowerCase())));
         if (e){ cod = e.codigo; pintar(); } };
-      q.addEventListener("change", elegir); q.addEventListener("keydown", ev => ev.key === "Enter" && elegir());
+      q.addEventListener("change", elegir); q.addEventListener("input", () => /^\d{6} · /.test(q.value) && elegir()); q.addEventListener("keydown", ev => ev.key === "Enter" && elegir());
       el.addEventListener("click", ev => { const t = ev.target.closest("[data-ve]"); if (t){ cod = t.dataset.ve; q.value = ""; pintar(); } });
     }
     llenarLista(); pintar(); setTimeout(() => { mapa.invalidateSize(); if (!est().some(x => x.codigo === cod)) mapa.setView([-33.5, -71], 5); else pintar(); }, 80);
   }
   const est = () => ((getR() || {}).estaciones || []).map(e => ({...e, nombre: (e.nombre || e.codigo).trim()}));
-  function llenarLista(){ el.querySelector("#veL").innerHTML = est().map(e => `<option value="${e.codigo} · ${esc(e.nombre)}">`).join(""); }
+  function llenarLista(){ const dl = el.querySelector("#veL"), E = est(); if (dl.options.length === E.length) return; dl.innerHTML = E.map(e => `<option value="${e.codigo} · ${esc(e.nombre)}">`).join(""); }
 
   function pintar(){
+    llenarLista(); mapa.invalidateSize();
     const tab = el.querySelector("#veTab"); capa.clearLayers();
     const E = est(), e = E.find(x => x.codigo === cod);
     if (!e){ tab.innerHTML = `<p style="color:var(--mu)">Escriba el nombre o el código de una estación.</p>`; return; }
