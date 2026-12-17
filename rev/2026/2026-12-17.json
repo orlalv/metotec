@@ -312,6 +312,16 @@
 "t": "2026-12-17T18:51:30",
 "v": "resuelto"
 },
+"o|330163|2026-12-17 17:00|SQFF": {
+"msg": "QFF anotado 1013.5 hPa y la estación automática marcó entre 1009.7 y 1010.3 hPa de 16:45 a 17:00 (diferencia 3.2 hPa); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-17T19:10:14",
+"v": "resuelto"
+},
+"o|330163|2026-12-17 17:00|SQNH": {
+"msg": "QNH anotado 1010.1 hPa y la estación automática marcó entre 1013.5 y 1013.8 hPa de 16:45 a 17:00 (diferencia 3.4 hPa); el valor no aparece en ningún minuto de la hora previa.",
+"t": "2026-12-17T19:10:15",
+"v": "resuelto"
+},
 "o|350007|2026-12-17 18:00|C21": {
 "msg": "CL 3 (cumulonimbo) sin una capa de Cb",
 "t": "2026-12-17T18:48:13",
@@ -352,6 +362,31 @@
 "t": "2026-12-17T12:59:28",
 "v": "resuelto"
 },
+"o|390006|2026-12-17 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 13 UTC), que corresponde a W 8, pero W1 es 6. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 6",
+"t": "2026-12-17T19:24:27",
+"v": "resuelto"
+},
+"o|400009|2026-12-17 06:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-17T19:28:58",
+"v": "falsa"
+},
+"o|400009|2026-12-17 18:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-17T19:27:27",
+"v": "resuelto"
+},
+"o|400009|2026-12-17 18:00|3018": {
+"msg": "para Cielo Cubierto (N) distinto de SIN DATO, Dirección Nubes Medias ( Dm ): debe ser 0 <= Dm <= 9",
+"t": "2026-12-17T19:27:25",
+"v": "resuelto"
+},
+"o|400009|2026-12-17 18:00|3019": {
+"msg": "para Cielo Cubierto (N) distinto de SIN DATO, Dirección Nubes Altas ( Dh ): debe ser 0 <= Dh <= 9",
+"t": "2026-12-17T19:27:29",
+"v": "resuelto"
+},
 "o|410005|2026-12-17 03:00|E10": {
 "msg": "tiempo pasado: en el período de 3 h hubo chubascos (-SHRA en el METAR de las 02 UTC) y lluvia (-RA en el METAR de las 01 UTC), pero W2 es 2. W2 debe ser la segunda categoría más alta. Debería ir: W1 8, W2 6",
 "t": "2026-12-17T17:48:35",
@@ -380,6 +415,11 @@
 "o|430004|2026-12-17 06:00|1828": {
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
 "t": "2026-12-17T14:47:52",
+"v": "resuelto"
+},
+"o|430004|2026-12-17 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (SHRA en el METAR de las 16 UTC), que corresponde a W 8, pero W1 es 6. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 6",
+"t": "2026-12-17T19:23:03",
 "v": "resuelto"
 },
 "o|430009|2026-12-17 15:00|C38": {
@@ -435,6 +475,11 @@
 "o|520006|2026-12-17 09:00|E07": {
 "msg": "ww 01 (las nubes se disuelven) pero N subió de 1 a 3",
 "t": "2026-12-17T11:57:08",
+"v": "resuelto"
+},
+"o|520006|2026-12-17 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 14 UTC, ww 25 a las 15 UTC), que corresponde a W 8, pero W1 es 2. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 2",
+"t": "2026-12-17T19:24:07",
 "v": "resuelto"
 },
 "o|550001|2026-12-17 00:00|SBQFE": {
