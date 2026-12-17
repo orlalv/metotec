@@ -92,6 +92,21 @@
 "t": "2026-12-17T12:00:11",
 "v": "resuelto"
 },
+"o|270008|2026-12-17 12:00|C02": {
+"msg": "el METAR informa BR (neblina) con visibilidad reinante de 9000 m: según el Anexo 3 de la OACI y el Manual 306 de la OMM, BR se asocia a visibilidades de 1000 a 5000 m (criterio OACI/OMM, no regla de SACLIM). Revisar con la estación antes de corregir",
+"t": "2026-12-17T13:49:47",
+"v": "omitir"
+},
+"o|270008|2026-12-17 12:00|C03": {
+"msg": "humo, calima o polvo (ww 05) con visibilidad de 9000 m: se informa con 5000 m o menos",
+"t": "2026-12-17T13:49:50",
+"v": "resuelto"
+},
+"o|270008|2026-12-17 12:00|C35": {
+"msg": "el METAR informa BR (neblina) y el SYNOP ww 05: correspondería ww 10 si no hay otro fenómeno más importante",
+"t": "2026-12-17T13:49:49",
+"v": "resuelto"
+},
 "o|290004|2026-12-17 05:00|E21": {
 "msg": "la nubosidad pasó de N 0 a N 6 en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas",
 "t": "2026-12-17T12:07:36",
@@ -115,6 +130,16 @@
 "o|360969|2026-12-17 00:00|E14": {
 "msg": "ppp 1.1 hPa, pero el QFE anotado cambió -0.6 hPa en 3 horas",
 "t": "2026-12-17T12:45:23",
+"v": "resuelto"
+},
+"o|380004|2026-12-17 00:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-17T13:45:22",
+"v": "resuelto"
+},
+"o|380004|2026-12-17 03:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-17T13:45:21",
 "v": "resuelto"
 },
 "o|380029|2026-12-17 09:00|E10": {
