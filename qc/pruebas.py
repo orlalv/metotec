@@ -549,6 +549,88 @@ def lluvia(H, M, V, X=None):
     return out
 
 
+# ------------------------------------------------------------------ 7b. agua sin señal atmosférica de lluvia (agua artificial)
+# Estilo Estévez et al. 2015 (IJC 35:1556, doi 10.1002/joc.4076): riego o manguera sobre el pluviómetro se reconoce porque el agua cae
+# con sol (transmisividad alta) y aire seco, sin que la humedad suba ni la temperatura baje. Calibrado con 506 eventos del minutario
+# (8-nov a 17-dic-2026): la lluvia real tiene kt mediana 0,14, HR mediana 93 % y la HR sube (+8). Marcó 2 de 506.
+AGUA_MIN = 0.5        # mm del evento
+AGUA_CORTE = 60       # min sin agua que separan eventos
+AGUA_CERRADO = 30     # min sin agua al final del archivo para evaluar el evento (no se avisa a medio evento)
+
+
+def _elev_sol(t, lat, lon):
+    d = t.dt.dayofyear.values; h = (t.dt.hour + t.dt.minute / 60).values
+    dec = np.radians(23.44) * np.sin(np.radians(360 / 365 * (d - 81)))
+    ha = np.radians(15 * (h + lon / 15 - 12)); la = np.radians(lat)
+    return np.degrees(np.arcsin(np.sin(la) * np.sin(dec) + np.cos(la) * np.cos(dec) * np.cos(ha)))
+
+
+def _cielo_despejado(el, alt):     # Haurwitz con corrección simple por altura (W/m²)
+    s = np.sin(np.radians(np.clip(el, 0, 90)))
+    return 1098 * s * np.exp(-0.057 / np.maximum(s, 1e-3)) * (1 + alt / 8000 * 0.3)
+
+
+def agua_artificial(D, E, V=None):
+    out = []
+    if D.empty or "rr1m" not in D:
+        return out
+    fin = D["momento"].max()
+    ini0 = D["momento"].min()
+    geo = {} if E is None else {r["codigo"]: r for r in E[["codigo", "lat", "lon", "alt"]].to_dict("records")}
+    lluvia = D[D["rr1m"] > 0]
+    for cod, g in lluvia.groupby("codigo"):
+        G = D[D["codigo"] == cod].drop_duplicates("momento").set_index("momento").sort_index()
+        m = g["momento"].sort_values().drop_duplicates()
+        grupo = (m.diff() > pd.Timedelta(minutes=AGUA_CORTE)).cumsum()
+        for _, mm in m.groupby(grupo.values):
+            a, b = mm.min(), mm.max()
+            if b > fin - pd.Timedelta(minutes=AGUA_CERRADO) or a < ini0 + pd.Timedelta(minutes=60):
+                continue
+            w = G.loc[a:b]
+            tot = float(w["rr1m"].sum())
+            if tot < AGUA_MIN:
+                continue
+            prev = G.loc[a - pd.Timedelta(minutes=60):a - pd.Timedelta(minutes=1)]
+            hr = w["HR"].where(w["HR"] > 5) if "HR" in w else pd.Series(dtype=float)
+            hp = prev["HR"].where(prev["HR"] > 5) if "HR" in prev else pd.Series(dtype=float)
+            wr = w[w["rr1m"] > 0]
+            hrr = hr.loc[wr.index].dropna()
+            if len(hrr) < 2 or hp.notna().sum() < 10:
+                continue
+            HRm = float(hrr.median())
+            dHR = float(hr.max() - hp.mean())
+            dT = float(w["T"].min() - prev["T"].mean()) if "T" in w and prev["T"].notna().sum() >= 10 and w["T"].notna().any() else None
+            kt = None
+            p = geo.get(cod)
+            if p is not None and pd.notna(p.get("lat")) and "Rad" in w:
+                el = _elev_sol(wr.index.to_series(), p["lat"], p["lon"])
+                dia = (el > 15) & wr["Rad"].notna().values
+                if dia.sum() >= 3:
+                    kt = float(np.median(wr["Rad"].values[dia] / _cielo_despejado(el[dia], p.get("alt") or 0)))
+            if kt is not None and kt < 0.4:
+                continue                                   # nublado: lluvia débil con aire seco es posible
+            seco = HRm < 65 and dHR < 3 and (dT is None or dT > -0.5)
+            sol = kt is not None and kt >= 0.6 and HRm < 80 and dHR < 3
+            if not (seco or sol):
+                continue
+            vec = []
+            for c in (V or {}).get(cod, []):
+                x = D[(D["codigo"] == c) & (D["momento"] >= a - pd.Timedelta(minutes=60)) & (D["momento"] <= b + pd.Timedelta(minutes=60))]["rr1m"]
+                if x.notna().sum() >= 30:
+                    vec.append((c, round(float(x.sum()), 1)))
+            moja = [c for c, x in vec if x >= 0.2]
+            dur = int((b - a).total_seconds() / 60) + 1
+            cielo = (f"con sol (transmisividad {kt:.2f}; la lluvia real cae con cielo cubierto, mediana 0.14)" if kt is not None and kt >= 0.6
+                     else f"transmisividad {kt:.2f}" if kt is not None else "de noche o sin radiación")
+            t_txt = f", temperatura {dT + 0:+.1f} °C".replace("-0.0", "0.0").replace("+0.0", "0.0") if dT is not None else ""
+            v_txt = (f"; vecinas: {len(vec) - len(moja)} de {len(vec)} secas" if vec else "; sin vecinas con dato")
+            out.append(alerta(cod, "lluvia", "agua", 0 if moja else 1, a, tot, None,
+                              f"agua sin señal atmosférica de lluvia: {tot:.1f} mm en {dur} min ({a:%H:%M}–{b:%H:%M} UTC) {cielo}, humedad {HRm:.0f} % "
+                              f"y sin subir ({dHR:+.0f}){t_txt}{v_txt}. Posible riego, manguera, limpieza o prueba del pluviómetro"))
+            out[-1]["detalle"] = [f"{c}: {x:.1f} mm" for c, x in vec]
+    return out
+
+
 # ------------------------------------------------------------------ 8. completitud de la última hora
 def completitud(D, E):
     out, pct = [], {}
