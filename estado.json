@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-17T06:36:31+00:00",
+ "inicio": "2026-12-17T06:46:11+00:00",
  "errores": [],
  "estaciones": 134,
- "con_datos": 123,
- "registros": 4318,
- "desde": "2026-12-17 05:35:01",
- "hasta": "2026-12-17 06:30:00",
+ "con_datos": 118,
+ "registros": 4742,
+ "desde": "2026-12-17 05:46:00",
+ "hasta": "2026-12-17 06:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6432,
  "wrf": "sin corridas nuevas",
@@ -24,13 +24,13 @@
  "wrf_ref": 648,
  "satelite": {
   "imagenes": 57,
-  "ultima": "2026-12-17T06:20Z"
+  "ultima": "2026-12-17T06:30Z"
  },
  "externas": {
   "estaciones": 307,
   "con_vecinas": 112,
   "desactivadas": 0,
-  "generado": "2026-12-17T06:16:04Z",
+  "generado": "2026-12-17T06:42:06Z",
   "pp_archivadas": 8669,
   "ta_archivadas": 8717,
   "desviadas": 10,
@@ -50,14 +50,22 @@
  },
  "vecina_virtual": 22,
  "tormentas": {
-  "eventos": [],
+  "eventos": [
+   {
+    "codigo": "210901",
+    "tipo": "sensor",
+    "ini": "2026-12-17 05:51:00",
+    "fin": "2026-12-17 06:15:00",
+    "caida": 4.1
+   }
+  ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 1
  },
- "consenso_quitados": 1,
+ "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 967,
+ "ob_filas": 991,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 459,
@@ -92,23 +100,23 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 6,
-   "en_revision": 62,
-   "operativa": 66,
+   "en_revision": 61,
+   "operativa": 67,
    "verde": 1,
-   "amarillo": 74,
-   "rojo": 59,
+   "amarillo": 76,
+   "rojo": 57,
    "listas_para_aprobar": 1
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 24,
+ "alertas": 21,
  "resumen": {
   "bien": 106,
   "sospechoso": 13,
   "erróneo": 7,
   "sin datos": 8
  },
- "fin": "2026-12-17T06:42:51+00:00"
+ "fin": "2026-12-17T06:53:17+00:00"
 }
