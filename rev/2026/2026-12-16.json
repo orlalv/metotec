@@ -164,6 +164,11 @@
 "t": "2026-12-16T14:26:20",
 "v": "resuelto"
 },
+"o|180005|2026-12-16 16:00|E21": {
+"msg": "la nubosidad pasó de N 8 a N 0 en una hora sin precipitación, niebla ni cambio de visibilidad que lo explique: revisar ambas horas",
+"t": "2026-12-17T15:52:00",
+"v": "omitir"
+},
 "o|180005|2026-12-16 21:00|E16": {
 "msg": "característica a 0 (presión que sube) con QFE que bajó -0.5 hPa",
 "t": "2026-12-17T13:58:38",
@@ -426,6 +431,11 @@
 "o|430003|2026-12-16 15:00|E14": {
 "msg": "ppp 1 hPa, pero el QFE anotado cambió +0.3 hPa en 3 horas",
 "t": "2026-12-16T17:18:43",
+"v": "resuelto"
+},
+"o|430003|2026-12-16 21:00|E20": {
+"msg": "QFF 1000 hPa: la secuencia de las horas vecinas esperaba ~1008.9 hPa. Parece un dígito cambiado (1000.0 en vez de 1009.0). Debería ir: 1009.0 hPa",
+"t": "2026-12-17T15:51:07",
 "v": "resuelto"
 },
 "o|430004|2026-12-16 18:00|E10": {
