@@ -483,6 +483,15 @@
 "t": "2026-12-17T14:08:24",
 "v": "resuelto"
 },
+"o|460001|2026-12-16 14:00|E20": {
+"msg": "HR 79 %: la secuencia de las horas vecinas esperaba ~48 %. Parece un dígito cambiado (79 en vez de 49). Debería ir: 49 %",
+"msgs": [
+"Ts 13.1 °C: la secuencia de las horas vecinas esperaba ~18.1 °C. Parece un dígito cambiado (13.1 en vez de 18.1). Debería ir: 18.1 °C",
+"HR 79 %: la secuencia de las horas vecinas esperaba ~48 %. Parece un dígito cambiado (79 en vez de 49). Debería ir: 49 %"
+],
+"t": "2026-12-17T14:55:37",
+"v": "resuelto"
+},
 "o|460002|2026-12-16 03:00|E14": {
 "msg": "ppp 1.6 hPa, pero el QFE anotado cambió -0.6 hPa en 3 horas",
 "t": "2026-12-16T11:23:08",
@@ -523,6 +532,11 @@
 "t": "2026-12-16T11:12:59",
 "v": "omitir"
 },
+"o|550001|2026-12-16 19:00|Sdd": {
+"msg": "dirección anotada 270° y la estación automática marca 170° (diferencia 100°)",
+"t": "2026-12-17T14:45:35",
+"v": "omitir"
+},
 "o|550001|2026-12-16 21:00|C34": {
 "msg": "el METAR informa RA y el SYNOP ww 03 no tiene precipitación",
 "t": "2026-12-17T14:33:45",
@@ -531,6 +545,11 @@
 "o|550001|2026-12-16 21:00|C38": {
 "msg": "St con base a 1100 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 335 m",
 "t": "2026-12-17T14:33:46",
+"v": "resuelto"
+},
+"o|950002|2026-12-16 00:00|3117": {
+"msg": "Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",
+"t": "2026-12-17T14:53:30",
 "v": "resuelto"
 },
 "o|950003|2026-12-16 00:00|C01": {

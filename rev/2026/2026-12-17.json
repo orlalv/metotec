@@ -122,6 +122,11 @@
 "t": "2026-12-17T12:07:36",
 "v": "omitir"
 },
+"o|290004|2026-12-17 13:00|E20": {
+"msg": "QFE 996.1 hPa: la secuencia de las horas vecinas esperaba ~993.9 hPa. Parece un dígito cambiado (996.1 en vez de 994.1). Debería ir: 994.1 hPa",
+"t": "2026-12-17T14:52:44",
+"v": "omitir"
+},
 "o|330007|2026-12-17 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante -0.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-17T14:36:43",
@@ -140,6 +145,21 @@
 "o|330020|2026-12-17 03:00|E14": {
 "msg": "ppp 0.8 hPa, pero el QFE anotado cambió +1.5 hPa en 3 horas",
 "t": "2026-12-17T12:06:05",
+"v": "resuelto"
+},
+"o|330020|2026-12-17 04:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-17T14:46:39",
+"v": "resuelto"
+},
+"o|330020|2026-12-17 07:00|1673": {
+"msg": "RAPIDEZ MEDIA  debe ser Menor  a 10 nudos que RACHA del Viento   o  Rapidez Media = 0 (calma)",
+"t": "2026-12-17T14:45:58",
+"v": "resuelto"
+},
+"o|330020|2026-12-17 07:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-17T14:46:01",
 "v": "resuelto"
 },
 "o|330020|2026-12-17 12:00|E15": {
@@ -192,6 +212,11 @@
 "t": "2026-12-17T12:59:28",
 "v": "resuelto"
 },
+"o|430004|2026-12-17 06:00|1828": {
+"msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
+"t": "2026-12-17T14:47:52",
+"v": "resuelto"
+},
 "o|450005|2026-12-17 12:00|E14": {
 "msg": "ppp 0.3 hPa, pero el QFE anotado cambió +2.0 hPa en 3 horas",
 "t": "2026-12-17T14:07:29",
@@ -201,6 +226,11 @@
 "msg": "ww 01 (las nubes se disuelven) pero N subió de 1 a 3",
 "t": "2026-12-17T11:57:08",
 "v": "resuelto"
+},
+"o|550001|2026-12-17 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +1.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-17T14:45:56",
+"v": "omitir"
 },
 "o|550001|2026-12-17 12:00|E14": {
 "msg": "ppp 1.1 hPa, pero el QFE anotado cambió +2.7 hPa en 3 horas",
