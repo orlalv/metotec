@@ -192,8 +192,8 @@ window.VECI = (() => {
     const nom = x => `<td style="padding:4px 8px;border-bottom:1px solid var(--bd);white-space:nowrap${x.yo ? ";font-weight:700" : ""}">${x.t === "ext" ? '<span style="color:#a371f7">●</span> ' : ""}${esc(x.nombre)}${x.km != null ? ` <small style="color:var(--mu)">${Math.round(x.km)} km</small>` : ""}</td>`;
     const PAL = ["#58a6ff", "#3fb950", "#d29922", "#f778ba", "#79c0ff", "#56d364", "#e3b341", "#ff7b72", "#a5d6ff", "#7ee787", "#ffa657", "#d2a8ff"];
     const color = (x, i) => x.yo ? "#E8783A" : x.t === "ext" ? ["#a371f7", "#bc8cff", "#8957e5", "#d2a8ff"][i % 4] : PAL[i % PAL.length];
-    function grafico(F, serie, xs, etq, unidad, titulo){        // serie(x) → [valor por cada xs] (null = sin dato)
-      const W = 1100, Hh = 340, ml = 52, mr = 16, mt = 26, mb = 34, S = F.map(x => serie(x)), V = S.flat().filter(v => v != null);
+    function grafico(F, serie, xs, etq, unidad, titulo, marcas){        // serie(x) → [valor por cada xs] (null = sin dato); marcas(x) → [{x (posición en xs, con decimales), v, max}]
+      const W = 1100, Hh = 340, ml = 52, mr = 16, mt = 26, mb = 34, S = F.map(x => serie(x)), MK = F.map(x => marcas ? marcas(x) : []), V = [...S.flat(), ...MK.flat().map(m => m.v)].filter(v => v != null);
       if (!V.length) return "";
       let lo = Math.min(...V), hi = Math.max(...V); if (hi === lo){ hi += 1; lo -= 1; } const pad = (hi - lo) * .08; lo -= pad; hi += pad; if (unidad === "mm") lo = 0;
       const X = i => ml + (W - ml - mr) * (xs.length === 1 ? .5 : i / (xs.length - 1)), Y = v => mt + (Hh - mt - mb) * (1 - (v - lo) / (hi - lo));
@@ -208,6 +208,10 @@ window.VECI = (() => {
         S[i].forEach((v, k) => { if (v == null){ pen = false; return; } d += (pen ? "L" : "M") + X(k).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
         g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${x.yo ? 3.2 : 1.6}"${x.t === "ext" ? ' stroke-dasharray="5 4"' : ""} opacity="${x.yo ? 1 : .85}"><title>${esc(x.nombre)}</title></path>`;
         if (x.yo) S[i].forEach((v, k) => v != null && (g += `<circle cx="${X(k)}" cy="${Y(v)}" r="2.6" fill="${c}"/>`)); });
+      orden.forEach(i => { const x = F[i], c = cols[i];                 // máxima ▲ y mínima ▼ del día, en su hora exacta, con el valor
+        MK[i].forEach(m => { const cx = X(m.x), cy = Y(m.v), t = 6.5, dy = m.max ? -1 : 1;
+          g += `<path d="M${cx - t},${cy - dy * t * .9}L${cx + t},${cy - dy * t * .9}L${cx},${cy + dy * t * .4}Z" transform="translate(0,${-dy * 2})" fill="${c}" stroke="var(--fondo,#0f1215)" stroke-width="1"><title>${esc(x.nombre)} · ${m.max ? "máxima" : "mínima"} ${m.v.toFixed(1)} °C a las ${esc(m.h)} UTC</title></path>`
+            + `<text x="${cx}" y="${cy + (m.max ? -12 : 20)}" text-anchor="middle" fill="${c}" style="font-weight:${x.yo ? 700 : 500};font-size:${x.yo ? 12 : 10.5}px;paint-order:stroke;stroke:var(--fondo,#0f1215);stroke-width:3px">${m.v.toFixed(1)}</text>`; }); });
       g += `<text x="${W - mr}" y="15" text-anchor="end" fill="var(--mu)">${esc(unidad)}</text></svg>`;
       const ley = `<div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin:4px 0 0 ${ml}px">${F.map((x, i) => `<span style="white-space:nowrap"><span style="display:inline-block;width:18px;height:0;border-top:${x.yo ? 3 : 2}px ${x.t === "ext" ? "dashed" : "solid"} ${cols[i]};vertical-align:middle;margin-right:5px"></span>${x.yo ? "<b>" + esc(x.nombre) + "</b>" : esc(x.nombre)}</span>`).join("")}</div>`;
       return g + ley;
@@ -244,7 +248,8 @@ window.VECI = (() => {
             + celda(TN[i], mn, 4, e ? e.tn.toFixed(1) : "—") + `<td style="padding:4px 6px;border-bottom:1px solid var(--bd)">${e ? e.htn : ""}</td>`
             + `<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)">${s && s.tx != null ? s.tx.toFixed(1) + ` <small style="color:var(--mu)">${esc(s.htx)}</small>` : "—"}</td><td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)">${s && s.tn != null ? s.tn.toFixed(1) + ` <small style="color:var(--mu)">${esc(s.htn)}</small>` : "—"}</td>`
             + `<td style="padding:4px 6px;border-bottom:1px solid var(--bd);color:var(--mu)">${esc(D[x.cod].fuente)}</td></tr>`; }).join("")}</table>
-          ${grafico(F, x => [...Array(24).keys()].map(h => n((D[x.cod].h[h] || {}).T)), [...Array(24).keys()], h => String(h).padStart(2, "0"), "°C", `Marcha de la temperatura · ${st.fecha} (UTC)`)}
+          ${grafico(F, x => [...Array(24).keys()].map(h => n((D[x.cod].h[h] || {}).T)), [...Array(24).keys()], h => String(h).padStart(2, "0"), "°C", `Marcha de la temperatura · ${st.fecha} (UTC) · ▲ máxima y ▼ mínima del día en su hora`,
+            x => { const e = D[x.cod].ext, hx = t => t ? Math.min(23, +t.slice(0, 2) + +t.slice(3, 5) / 60) : null; return e ? [{x: hx(e.htx), v: e.tx, max: true, h: e.htx}, {x: hx(e.htn), v: e.tn, max: false, h: e.htn}].filter(m => m.x != null) : []; })}
           <p style="color:var(--mu);font-size:12px">Tmáx y Tmín del día UTC (00 a 24) con los datos de cada estación. Las de SACLIM son las oficiales del observador (TxPM y TnAM en hora local), solo en estaciones con observador.</p>`;
       }
     }
