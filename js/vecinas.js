@@ -190,33 +190,82 @@ window.VECI = (() => {
     const celda = (v, m, u, txt) => { const malo = u && m != null && v != null && Math.abs(v - m) > u;
       return `<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)${malo ? ";background:#f8514940;font-weight:700" : ""}">${txt}</td>`; };
     const nom = x => `<td style="padding:4px 8px;border-bottom:1px solid var(--bd);white-space:nowrap${x.yo ? ";font-weight:700" : ""}">${x.t === "ext" ? '<span style="color:#a371f7">●</span> ' : ""}${esc(x.nombre)}${x.km != null ? ` <small style="color:var(--mu)">${Math.round(x.km)} km</small>` : ""}</td>`;
-    const PAL = ["#58a6ff", "#3fb950", "#d29922", "#f778ba", "#79c0ff", "#56d364", "#e3b341", "#ff7b72", "#a5d6ff", "#7ee787", "#ffa657", "#d2a8ff"];
-    const color = (x, i) => x.yo ? "#E8783A" : x.t === "ext" ? ["#a371f7", "#bc8cff", "#8957e5", "#d2a8ff"][i % 4] : PAL[i % PAL.length];
-    function grafico(F, serie, xs, etq, unidad, titulo, marcas){        // serie(x) → [valor por cada xs] (null = sin dato); marcas(x) → [{x (posición en xs, con decimales), v, max}]
-      const W = 1100, Hh = 340, ml = 52, mr = 16, mt = 26, mb = 34, S = F.map(x => serie(x)), MK = F.map(x => marcas ? marcas(x) : []), V = [...S.flat(), ...MK.flat().map(m => m.v)].filter(v => v != null);
-      if (!V.length) return "";
-      let lo = Math.min(...V), hi = Math.max(...V); if (hi === lo){ hi += 1; lo -= 1; } const pad = (hi - lo) * .08; lo -= pad; hi += pad; if (unidad === "mm") lo = 0;
-      const X = i => ml + (W - ml - mr) * (xs.length === 1 ? .5 : i / (xs.length - 1)), Y = v => mt + (Hh - mt - mb) * (1 - (v - lo) / (hi - lo));
-      const paso = (hi - lo) / 5, ej = [...Array(6).keys()].map(k => lo + k * paso);
-      let g = `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;max-width:1400px;height:auto;font:11px system-ui;margin-top:12px"><text x="${ml}" y="15" fill="currentColor" style="font-weight:600;font-size:13px">${esc(titulo)}</text>`;
-      ej.forEach(v => g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)" stroke-width=".6"/><text x="${ml - 6}" y="${Y(v) + 4}" text-anchor="end" fill="var(--mu)">${v.toFixed(unidad === "%" || Math.abs(hi) > 100 ? 0 : 1)}</text>`);
-      xs.forEach((x, i) => g += `<text x="${X(i)}" y="${Hh - mb + 16}" text-anchor="middle" fill="var(--mu)">${etq(x)}</text>`);
-      let ie = 0, id = 0;
-      const orden = F.map((x, i) => i).sort((a, b) => (F[a].yo ? 1 : 0) - (F[b].yo ? 1 : 0));    // la estación al final (encima)
-      const cols = F.map(x => color(x, x.t === "ext" ? ie++ : id++));
-      orden.forEach(i => { const x = F[i], c = cols[i]; let d = "", pen = false;
-        S[i].forEach((v, k) => { if (v == null){ pen = false; return; } d += (pen ? "L" : "M") + X(k).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
-        g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${x.yo ? 3.2 : 1.6}"${x.t === "ext" ? ' stroke-dasharray="5 4"' : ""} opacity="${x.yo ? 1 : .85}"><title>${esc(x.nombre)}</title></path>`;
-        if (x.yo) S[i].forEach((v, k) => v != null && (g += `<circle cx="${X(k)}" cy="${Y(v)}" r="2.6" fill="${c}"/>`)); });
-      orden.forEach(i => { const x = F[i], c = cols[i];                 // máxima ▲ y mínima ▼ del día, en su hora exacta, con el valor
-        MK[i].forEach(m => { const cx = X(m.x), cy = Y(m.v), t = 6.5, dy = m.max ? -1 : 1;
-          g += `<path d="M${cx - t},${cy - dy * t * .9}L${cx + t},${cy - dy * t * .9}L${cx},${cy + dy * t * .4}Z" transform="translate(0,${-dy * 2})" fill="${c}" stroke="var(--fondo,#0f1215)" stroke-width="1"><title>${esc(x.nombre)} · ${m.max ? "máxima" : "mínima"} ${m.v.toFixed(1)} °C a las ${esc(m.h)} UTC</title></path>`
-            + `<text x="${cx}" y="${cy + (m.max ? -12 : 20)}" text-anchor="middle" fill="${c}" style="font-weight:${x.yo ? 700 : 500};font-size:${x.yo ? 12 : 10.5}px;paint-order:stroke;stroke:var(--fondo,#0f1215);stroke-width:3px">${m.v.toFixed(1)}</text>`; }); });
-      g += `<text x="${W - mr}" y="15" text-anchor="end" fill="var(--mu)">${esc(unidad)}</text></svg>`;
-      const ley = `<div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin:4px 0 0 ${ml}px">${F.map((x, i) => `<span style="white-space:nowrap"><span style="display:inline-block;width:18px;height:0;border-top:${x.yo ? 3 : 2}px ${x.t === "ext" ? "dashed" : "solid"} ${cols[i]};vertical-align:middle;margin-right:5px"></span>${x.yo ? "<b>" + esc(x.nombre) + "</b>" : esc(x.nombre)}</span>`).join("")}</div>`;
-      return g + ley;
+    const PAL = ["#58a6ff", "#3fb950", "#e3b341", "#f778ba", "#39c5cf", "#ff7b72", "#a5d6ff", "#7ee787", "#ffa657", "#db61a2", "#79c0ff", "#d29922"];
+    const PEXT = ["#a371f7", "#2dd4bf", "#f0abfc", "#c4b5fd", "#fb923c", "#94a3b8"];
+    const color = (x, i) => x.yo ? "#E8783A" : x.t === "ext" ? PEXT[i % PEXT.length] : PAL[i % PAL.length];
+    const GR = [];                                                    // gráficos de la vista actual (para ampliar, ocultar series y el cursor)
+    function grafico(F, serie, xs, etq, unidad, titulo, marcas){        // serie(x) → [valor por cada xs] (null = sin dato); marcas(x) → [{x (posición en xs, con decimales), v, max, h}]
+      const S = F.map(x => serie(x)), MK = F.map(x => marcas ? marcas(x) : []);
+      if (![...S.flat(), ...MK.flat().map(m => m.v)].some(v => v != null)) return "";
+      let ie = 0, id = 0; const cols = F.map(x => color(x, x.t === "ext" ? ie++ : id++));
+      const k = GR.push({F, S, MK, xs, etq, unidad, titulo, cols, off: new Set()}) - 1;
+      return `<div class="vgr" data-gi="${k}" style="position:relative;margin-top:12px;cursor:zoom-in" title="Clic para ampliar">${svg(GR[k], 1100, 360, false)}</div>${leyenda(k)}`;
     }
-    function dibujar(){
+    function leyenda(k){ const G = GR[k];
+      return `<div class="vley" data-gi="${k}" style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:6px 0 0 52px">${G.F.map((x, i) => `<span data-si="${i}" title="Clic para ocultar o mostrar" style="white-space:nowrap;cursor:pointer;user-select:none;${G.off.has(i) ? "opacity:.35;text-decoration:line-through" : ""}"><span style="display:inline-block;width:20px;height:0;border-top:${x.yo ? 3 : 2}px ${x.t === "ext" ? "dashed" : "solid"} ${G.cols[i]};vertical-align:middle;margin-right:5px"></span>${x.yo ? "<b>" + esc(x.nombre) + "</b>" : esc(x.nombre)}</span>`).join("")}</div>`; }
+    function svg(G, W, Hh, grande){
+      const {F, S, MK, xs, etq, unidad, titulo, cols, off} = G, f = grande ? 1.35 : 1;
+      const ml = 56 * f, mr = 18, mt = 34 * f, mb = 36 * f, vis = F.map((x, i) => i).filter(i => !off.has(i));
+      const V = vis.flatMap(i => [...S[i], ...MK[i].map(m => m.v)]).filter(v => v != null);
+      if (!V.length) return `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto"></svg>`;
+      let lo = Math.min(...V), hi = Math.max(...V); if (hi === lo){ hi += 1; lo -= 1; } const pad = (hi - lo) * .1; lo -= pad; hi += pad; if (unidad === "mm") lo = 0;
+      const X = i => ml + (W - ml - mr) * (xs.length === 1 ? .5 : i / (xs.length - 1)), Y = v => mt + (Hh - mt - mb) * (1 - (v - lo) / (hi - lo));
+      const nt = grande ? 8 : 5, ej = [...Array(nt + 1).keys()].map(q => lo + q * (hi - lo) / nt), dec = unidad === "%" || hi - lo > 40 ? 0 : 1;
+      let g = `<svg viewBox="0 0 ${W} ${Hh}" data-ml="${ml}" data-mr="${mr}" style="width:100%;height:auto;display:block;font:${11 * f}px system-ui">
+        <rect x="${ml}" y="${mt}" width="${W - ml - mr}" height="${Hh - mt - mb}" fill="color-mix(in srgb,var(--panel2,#13171b) 70%,transparent)" rx="4"/>
+        <text x="${ml}" y="${20 * f}" fill="currentColor" style="font-weight:600;font-size:${13.5 * f}px">${esc(titulo)}</text>`;
+      ej.forEach(v => g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)" stroke-width=".7"/><text x="${ml - 7}" y="${Y(v) + 4}" text-anchor="end" fill="var(--mu)">${v.toFixed(dec)}</text>`);
+      xs.forEach((x, i) => g += `<line x1="${X(i)}" x2="${X(i)}" y1="${mt}" y2="${Hh - mb}" stroke="var(--bd)" stroke-width=".35"/><text x="${X(i)}" y="${Hh - mb + 17 * f}" text-anchor="middle" fill="var(--mu)">${etq(x)}</text>`);
+      const orden = vis.sort((a, b) => (F[a].yo ? 1 : 0) - (F[b].yo ? 1 : 0));
+      orden.forEach(i => { const x = F[i], c = cols[i]; let d = "", pen = false;
+        S[i].forEach((v, q) => { if (v == null){ pen = false; return; } d += (pen ? "L" : "M") + X(q).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
+        g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${(x.yo ? 3.4 : 1.9) * f}" stroke-linejoin="round" stroke-linecap="round"${x.t === "ext" ? ` stroke-dasharray="${6 * f} ${4 * f}"` : ""}><title>${esc(x.nombre)}</title></path>`;
+        if (x.yo || grande) S[i].forEach((v, q) => v != null && (g += `<circle cx="${X(q)}" cy="${Y(v)}" r="${(x.yo ? 3 : 2) * f}" fill="${c}"/>`)); });
+      orden.forEach(i => { const x = F[i], c = cols[i];                 // máxima ▲ y mínima ▼ del día, en su hora exacta, con el valor
+        MK[i].forEach(m => { const cx = X(m.x), cy = Y(m.v), t = 6.5 * f, dy = m.max ? -1 : 1;
+          g += `<path d="M${cx - t},${cy - dy * t * .9}L${cx + t},${cy - dy * t * .9}L${cx},${cy + dy * t * .4}Z" transform="translate(0,${-dy * 2})" fill="${c}" stroke="var(--fondo,#0f1215)" stroke-width="1"><title>${esc(x.nombre)} · ${m.max ? "máxima" : "mínima"} ${m.v.toFixed(1)} °C a las ${esc(m.h)} UTC</title></path>`
+            + `<text x="${cx}" y="${cy + (m.max ? -13 : 21) * f}" text-anchor="middle" fill="${c}" style="font-weight:${x.yo ? 700 : 500};font-size:${(x.yo ? 12.5 : 11) * f}px;paint-order:stroke;stroke:var(--fondo,#0f1215);stroke-width:3px">${m.v.toFixed(1)}</text>`; }); });
+      g += `<text x="${W - mr}" y="${20 * f}" text-anchor="end" fill="var(--mu)">${esc(unidad)}</text>
+        <line class="vcur" x1="0" x2="0" y1="${mt}" y2="${Hh - mb}" stroke="currentColor" stroke-width="1" opacity="0" stroke-dasharray="3 3"/></svg>`;
+      return g;
+    }
+    function cursor(cont, G, ev){                                  // línea vertical y cuadro con los valores de la hora más cercana
+      const sv = cont.querySelector("svg"), vb = sv.viewBox.baseVal, rc = sv.getBoundingClientRect(), ml = +sv.dataset.ml, mr = +sv.dataset.mr;
+      const px = (ev.clientX - rc.left) / rc.width * vb.width, q = Math.round((px - ml) / (vb.width - ml - mr) * (G.xs.length - 1));
+      let tip = cont.querySelector(".vtip"); const ln = sv.querySelector(".vcur");
+      if (q < 0 || q >= G.xs.length){ ln.setAttribute("opacity", 0); if (tip) tip.hidden = true; return; }
+      const xq = ml + (vb.width - ml - mr) * q / (G.xs.length - 1); ln.setAttribute("x1", xq); ln.setAttribute("x2", xq); ln.setAttribute("opacity", .5);
+      if (!tip){ tip = document.createElement("div"); tip.className = "vtip"; tip.style.cssText = "position:absolute;pointer-events:none;background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:7px;padding:6px 9px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.4);z-index:5;white-space:nowrap"; cont.appendChild(tip); }
+      const filas = G.F.map((x, i) => [x, i, G.S[i][q]]).filter(([, i, v]) => !G.off.has(i) && v != null).sort((a, b) => b[2] - a[2]);
+      tip.innerHTML = `<b>${esc(G.etq(G.xs[q]))} UTC</b>` + filas.map(([x, i, v]) => `<div><span style="display:inline-block;width:12px;height:0;border-top:3px ${x.t === "ext" ? "dashed" : "solid"} ${G.cols[i]};vertical-align:middle;margin-right:5px"></span>${x.yo ? "<b>" : ""}${esc(x.nombre)}: ${v.toFixed(G.unidad === "%" ? 0 : 1)} ${esc(G.unidad)}${x.yo ? "</b>" : ""}</div>`).join("");
+      tip.hidden = false; const crc = cont.getBoundingClientRect(), xpx = xq / vb.width * rc.width + (rc.left - crc.left);
+      tip.style.left = (xpx > crc.width / 2 ? xpx - tip.offsetWidth - 14 : xpx + 14) + "px"; tip.style.top = (ev.clientY - crc.top - 20) + "px";
+    }
+    function activar(raiz){
+      raiz.querySelectorAll(".vgr").forEach(c => { const G = GR[+c.dataset.gi];
+        c.onmousemove = ev => cursor(c, G, ev); c.onmouseleave = () => { const t = c.querySelector(".vtip"); if (t) t.hidden = true; const l = c.querySelector(".vcur"); if (l) l.setAttribute("opacity", 0); };
+        if (!c.dataset.grande) c.onclick = () => ampliar(+c.dataset.gi); });
+      raiz.querySelectorAll(".vley [data-si]").forEach(b => b.onclick = () => { const k = +b.closest(".vley").dataset.gi, G = GR[k], i = +b.dataset.si;
+        G.off.has(i) ? G.off.delete(i) : G.off.add(i); redibujar(k); });
+    }
+    function redibujar(k){
+      document.querySelectorAll(`.vgr[data-gi="${k}"]`).forEach(c => { const g = !!c.dataset.grande; c.innerHTML = g ? svg(GR[k], 1600, 820, true) : svg(GR[k], 1100, 360, false); });
+      document.querySelectorAll(`.vley[data-gi="${k}"]`).forEach(l => l.outerHTML = leyenda(k));
+      activar(document);
+    }
+    function ampliar(k){
+      const fondo = document.createElement("div");
+      fondo.style.cssText = "position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center";
+      fondo.innerHTML = `<div style="background:var(--fondo,#0f1215);border:1px solid var(--bd);border-radius:12px;width:96vw;max-height:94vh;overflow:auto;padding:14px 18px;position:relative">
+        <button class="vcerrar" title="Cerrar (Esc)" style="position:absolute;right:12px;top:10px;background:none;border:1px solid var(--bd);color:inherit;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px">✕</button>
+        <div class="vgr" data-gi="${k}" data-grande="1" style="position:relative">${svg(GR[k], 1600, 820, true)}</div>${leyenda(k)}
+        <p style="color:var(--mu);font-size:12px;margin:8px 0 0 52px">Pase el mouse para ver los valores de cada hora. Clic en un nombre de la leyenda para ocultar o mostrar esa estación.</p></div>`;
+      const cerrar = () => { fondo.remove(); removeEventListener("keydown", esc_); }, esc_ = ev => ev.key === "Escape" && cerrar();
+      fondo.onclick = ev => { if (ev.target === fondo || ev.target.closest(".vcerrar")) cerrar(); };
+      addEventListener("keydown", esc_); document.body.appendChild(fondo); activar(fondo);
+    }
+    function dibujar(){ GR.length = 0; dibujar_(); activar(el.querySelector("#cmOut")); }
+    function dibujar_(){
       const out = el.querySelector("#cmOut"); if (!CUR) return; const {F, D} = CUR;
       const fila0 = x => `<tr${x.yo ? ' style="background:color-mix(in srgb,var(--oro) 14%,transparent)"' : ""}>`;
       const th = t => `<th style="padding:4px 6px;color:var(--mu);font-weight:600;text-align:right;border-bottom:1px solid var(--bd)">${t}</th>`;
