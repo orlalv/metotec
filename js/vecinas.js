@@ -201,6 +201,7 @@ window.VECI = (() => {
       const k = GR.push({F, S, MK, xs, etq, unidad, titulo, cols, charts: [], modo: F.length > 6 ? "franja" : "lineas"}) - 1;
       return `<div style="margin-top:16px;border:1px solid var(--bd);border-radius:10px;padding:14px 16px 10px">
         <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px"><b style="font-size:14px">${esc(titulo)}</b><span style="color:var(--mu);font-size:12px">${esc(unidad)}</span><span style="flex:1"></span>
+        ${F.length > 2 ? `<span style="position:relative"><button class="vcx-sel" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">☰ Seleccionar estaciones</button></span>` : ""}
         ${F.length > 2 ? `<button class="vmodo" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">${GR[k].modo === "franja" ? "Ver todas las líneas" : "Ver franja de vecinas"}</button>` : ""}
         <button class="vamp" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">⤢ Ampliar</button></div>
         <div class="vgr" data-gi="${k}" style="position:relative;width:100%;min-width:0;height:380px"><canvas></canvas></div></div>`;
@@ -222,11 +223,12 @@ window.VECI = (() => {
         ds.push({...base, label: "q1", data: serieQ(.25), fill: false, order: 4, _f: "q1", _oc: true});
         ds.push({...base, label: "Mediana de las vecinas", data: serieQ(.5), borderColor: claro ? "#57606a" : "#c9d1d9", backgroundColor: claro ? "#57606a" : "#c9d1d9", borderWidth: grande ? 1.8 : 1.4, borderDash: [5, 4], pointHoverRadius: 3, order: 3, _f: "med"});
       }
-      G.F.forEach((x, i) => (!franja || x.yo) && ds.push({label: x.nombre, data: G.S[i].map((v, q) => ({x: q, y: v})), borderColor: G.cols[i], backgroundColor: G.cols[i],
+      const elegida = i => G.F[i].yo || !G.sel || G.sel.has(i);
+      G.F.forEach((x, i) => (franja ? x.yo : elegida(i)) && ds.push({label: x.nombre, data: G.S[i].map((v, q) => ({x: q, y: v})), borderColor: G.cols[i], backgroundColor: G.cols[i],
         borderWidth: x.yo ? (grande ? 3 : 2.5) : (grande ? 1.8 : 1.4), borderDash: x.t === "ext" ? [5, 4] : [], pointRadius: 0, pointHoverRadius: x.yo ? 5 : 4,
         pointHoverBorderColor: claro ? "#fff" : "#0f1215", pointHoverBorderWidth: 2, tension: mm ? 0 : .35, cubicInterpolationMode: mm ? "default" : "monotone", spanGaps: false,
         order: x.yo ? 0 : 2, _i: i, _yo: !!x.yo}));
-      G.F.forEach((x, i) => G.MK[i].length && (!franja || x.yo) && ds.push({label: x.nombre + " (extremas)", type: "scatter", data: G.MK[i].map(m => ({x: m.x, y: m.v, _m: m})),
+      G.F.forEach((x, i) => G.MK[i].length && (franja ? x.yo : elegida(i)) && ds.push({label: x.nombre + " (extremas)", type: "scatter", data: G.MK[i].map(m => ({x: m.x, y: m.v, _m: m})),
         pointStyle: "triangle", rotation: G.MK[i].map(m => m.max ? 0 : 180), pointRadius: x.yo ? (grande ? 8 : 7) : (grande ? 6 : 5), pointHoverRadius: x.yo ? 8 : 6,
         backgroundColor: G.cols[i], borderColor: claro ? "#fff" : "#0f1215", borderWidth: 1, order: x.yo ? -1 : 1, _mk: true, _i: i, _yo: !!x.yo}));
       const etiquetas = {id: "vetq", afterDatasetsDraw(ch){            // valor de la máxima y la mínima de la estación elegida
@@ -263,16 +265,40 @@ window.VECI = (() => {
     function activar(raiz){
       raiz.querySelectorAll(".vgr").forEach(c => { if (c.dataset.listo) return; c.dataset.listo = 1; crear(c, GR[+c.dataset.gi], !!c.dataset.grande); });
       raiz.querySelectorAll(".vamp").forEach(b => b.onclick = () => ampliar(+b.dataset.gi));
-      raiz.querySelectorAll(".vmodo").forEach(b => b.onclick = () => { const k = +b.dataset.gi, G = GR[k]; G.modo = G.modo === "franja" ? "lineas" : "franja";
-        document.querySelectorAll(`.vmodo[data-gi="${k}"]`).forEach(x => x.textContent = G.modo === "franja" ? "Ver todas las líneas" : "Ver franja de vecinas");
-        G.charts.forEach(c => c.destroy()); G.charts = [];
-        document.querySelectorAll(`.vgr[data-gi="${k}"]`).forEach(c => { delete c.dataset.listo; c.innerHTML = "<canvas></canvas>"; }); activar(document); });
+      raiz.querySelectorAll(".vmodo").forEach(b => b.onclick = () => { const k = +b.dataset.gi, G = GR[k]; G.modo = G.modo === "franja" ? "lineas" : "franja"; if (G.modo === "lineas") G.sel = null; rehacer(k); });
+      raiz.querySelectorAll(".vcx-sel").forEach(b => b.onclick = ev => { ev.stopPropagation(); selector(b, +b.dataset.gi); });
+    }
+    function rehacer(k){
+      const G = GR[k];
+      document.querySelectorAll(`.vmodo[data-gi="${k}"]`).forEach(x => x.textContent = G.modo === "franja" ? "Ver todas las líneas" : "Ver franja de vecinas");
+      document.querySelectorAll(`.vcx-sel[data-gi="${k}"]`).forEach(x => x.textContent = G.sel && G.modo === "lineas" ? `☰ Seleccionar estaciones (${G.sel.size})` : "☰ Seleccionar estaciones");
+      G.charts.forEach(c => c.destroy()); G.charts = [];
+      document.querySelectorAll(`.vgr[data-gi="${k}"]`).forEach(c => { delete c.dataset.listo; c.innerHTML = "<canvas></canvas>"; }); activar(document);
+    }
+    function selector(btn, k){                                     // lista de vecinas con casillas: nombre, km y red
+      const G = GR[k], viejo = document.querySelector(".vcx-pan"); if (viejo){ viejo.remove(); if (viejo.dataset.gi == k && viejo._btn === btn) return; }
+      const idx = G.F.map((x, i) => i).filter(i => !G.F[i].yo).sort((a, b) => (G.F[a].km ?? 1e9) - (G.F[b].km ?? 1e9));
+      const marc = i => G.modo === "lineas" && (!G.sel || G.sel.has(i));
+      const p = document.createElement("div"); p.className = "vcx-pan"; p.dataset.gi = k; p._btn = btn;
+      p.style.cssText = "position:absolute;right:0;top:calc(100% + 6px);z-index:4100;min-width:330px;max-height:360px;overflow:auto;background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:9px;box-shadow:0 12px 32px rgba(0,0,0,.5);padding:8px 0;font-size:13px;text-align:left";
+      p.innerHTML = `<div style="display:flex;gap:8px;padding:2px 12px 8px;border-bottom:1px solid var(--bd);margin-bottom:4px"><b style="flex:1">Vecinas a mostrar</b>
+          <a href="#" data-t="1" style="color:var(--oro)">Todas</a><a href="#" data-t="0" style="color:var(--mu)">Ninguna</a></div>`
+        + idx.map(i => { const x = G.F[i]; return `<label style="display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer">
+          <input type="checkbox" data-i="${i}"${marc(i) ? " checked" : ""}><span style="display:inline-block;width:14px;border-top:2px ${x.t === "ext" ? "dashed" : "solid"} ${G.cols[i]}"></span>
+          <span style="flex:1">${esc(x.nombre)}</span><span style="color:var(--mu);font-size:12px">${x.km != null ? Math.round(x.km) + " km" : ""}${x.t === "ext" ? " · externa" : ""}</span></label>`; }).join("");
+      const aplicar = () => { const S = new Set([...p.querySelectorAll("input[data-i]:checked")].map(c => +c.dataset.i)); G.sel = S; G.modo = "lineas"; rehacer(k); };
+      p.addEventListener("change", aplicar);
+      p.addEventListener("click", ev => { ev.stopPropagation(); const a = ev.target.closest("[data-t]"); if (a){ ev.preventDefault(); p.querySelectorAll("input[data-i]").forEach(c => c.checked = a.dataset.t === "1"); aplicar(); } });
+      btn.parentElement.appendChild(p);
+      const fuera = ev => { if (!p.contains(ev.target) && ev.target !== btn){ p.remove(); document.removeEventListener("click", fuera, true); } };
+      setTimeout(() => document.addEventListener("click", fuera, true), 0);
     }
     function ampliar(k){
       const fondo = document.createElement("div");
       fondo.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:4000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;box-sizing:border-box";
       fondo.innerHTML = `<div style="background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:12px;width:94vw;max-width:94vw;max-height:94vh;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;padding:14px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
         <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><b style="font-size:16px">${esc(GR[k].titulo)}</b><span style="color:var(--mu)">${esc(GR[k].unidad)}</span><span style="flex:1"></span>
+        ${GR[k].F.length > 2 ? `<span style="position:relative;margin-right:6px"><button class="vcx-sel" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">☰ Seleccionar estaciones</button></span>` : ""}
         ${GR[k].F.length > 2 ? `<button class="vmodo" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:7px;padding:4px 12px;cursor:pointer;font-size:13px;margin-right:6px">${GR[k].modo === "franja" ? "Ver todas las líneas" : "Ver franja de vecinas"}</button>` : ""}
         <button class="vcerrar" title="Cerrar (Esc)" style="background:none;border:1px solid var(--bd);color:inherit;border-radius:7px;padding:4px 12px;cursor:pointer;font-size:13px">✕ Cerrar</button></div>
         <div class="vgr" data-gi="${k}" data-grande="1" style="position:relative;width:100%;min-width:0;height:min(74vh,calc(94vh - 70px))"><canvas></canvas></div></div>`;
