@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-17T03:16:18+00:00",
+ "inicio": "2026-12-17T03:26:20+00:00",
  "errores": [],
  "estaciones": 135,
- "con_datos": 121,
- "registros": 4623,
- "desde": "2026-12-17 02:16:00",
- "hasta": "2026-12-17 03:10:00",
+ "con_datos": 124,
+ "registros": 5105,
+ "desde": "2026-12-17 02:26:00",
+ "hasta": "2026-12-17 03:20:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 0,
@@ -23,8 +23,8 @@
  ],
  "wrf_ref": 646,
  "satelite": {
-  "imagenes": 51,
-  "ultima": "2026-12-17T03:00Z"
+  "imagenes": 52,
+  "ultima": "2026-12-17T03:10Z"
  },
  "externas": {
   "estaciones": 307,
@@ -34,7 +34,7 @@
   "pp_archivadas": 8637,
   "ta_archivadas": 8686,
   "desviadas": 12,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -54,17 +54,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 3,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3521,
+ "ob_filas": 3597,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 487,
   "fallas": 0,
-  "hallazgos": 353,
+  "hallazgos": 354,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-16",
@@ -72,7 +72,7 @@
  ],
  "super": {
   "estaciones": 102,
-  "hallazgos": 62,
+  "hallazgos": 61,
   "kv": "200"
  },
  "historial": {
@@ -92,23 +92,23 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 6,
-   "en_revision": 66,
-   "operativa": 63,
+   "en_revision": 63,
+   "operativa": 66,
    "verde": 1,
-   "amarillo": 70,
-   "rojo": 64,
+   "amarillo": 73,
+   "rojo": 61,
    "listas_para_aprobar": 0
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 59,
+ "alertas": 31,
  "resumen": {
-  "bien": 106,
-  "sospechoso": 13,
+  "bien": 107,
+  "sospechoso": 12,
   "erróneo": 8,
   "sin datos": 8
  },
- "fin": "2026-12-17T03:22:33+00:00"
+ "fin": "2026-12-17T03:31:54+00:00"
 }
