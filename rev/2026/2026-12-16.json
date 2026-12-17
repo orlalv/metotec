@@ -333,6 +333,11 @@
 "t": "2026-12-16T18:35:37",
 "v": "resuelto"
 },
+"o|360969|2026-12-16 21:00|E14": {
+"msg": "ppp 0.6 hPa, pero el QFE anotado cambió -1.1 hPa en 3 horas",
+"t": "2026-12-17T12:45:31",
+"v": "resuelto"
+},
 "o|380004|2026-12-16 15:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-16T15:48:01",
@@ -376,6 +381,11 @@
 "o|430003|2026-12-16 15:00|E14": {
 "msg": "ppp 1 hPa, pero el QFE anotado cambió +0.3 hPa en 3 horas",
 "t": "2026-12-16T17:18:43",
+"v": "resuelto"
+},
+"o|430004|2026-12-16 18:00|E10": {
+"msg": "tiempo pasado: en las 6 h anteriores hubo chubascos (-SHRA en el METAR de las 14 UTC, -SHRA en el METAR de las 15 UTC, ww 80 a las 15 UTC), que corresponde a W 8, pero W1 es 6. W1 debe ser la categoría más alta del período (sin contar la hora de la observación). Debería ir: W1 8, W2 6",
+"t": "2026-12-17T12:46:42",
 "v": "resuelto"
 },
 "o|450001|2026-12-16 00:00|SBQFF": {
