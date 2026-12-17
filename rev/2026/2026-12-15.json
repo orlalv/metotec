@@ -302,6 +302,11 @@
 "t": "2026-12-15T19:04:38",
 "v": "resuelto"
 },
+"o|360969|2026-12-15 21:00|1980": {
+"msg": "debe ser Nube Alta Cs (Ch=7 cubre todo el cielo), para Nh = 0 (sin nubes bajas y medias) y Cielo Cubierto (N=8)",
+"t": "2026-12-17T17:14:39",
+"v": "resuelto"
+},
 "o|380029|2026-12-15 09:00|3117": {
 "msg": "Visibilidad Vertical  debe  ser  menor a 30 m ,  para  Cielo Oscurecido .",
 "t": "2026-12-15T15:00:20",
@@ -477,6 +482,16 @@
 "t": "2026-12-16T19:15:24",
 "v": "omitir"
 },
+"o|560002|2026-12-15 12:00|1669": {
+"msg": "Presión Nivel Estación (QFE)  Mayor o Igual  que  Presión Nivel Mar (QFF)",
+"t": "2026-12-17T17:15:22",
+"v": "omitir"
+},
+"o|560002|2026-12-15 12:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-17T17:15:23",
+"v": "omitir"
+},
 "o|560002|2026-12-15 12:00|E14": {
 "msg": "ppp 4 hPa, pero el QFE anotado cambió +6.0 hPa en 3 horas",
 "t": "2026-12-16T18:06:38",
@@ -487,9 +502,19 @@
 "t": "2026-12-15T14:32:02",
 "v": "resuelto"
 },
+"o|560002|2026-12-15 15:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-17T17:15:21",
+"v": "omitir"
+},
 "o|560002|2026-12-15 15:00|E14": {
 "msg": "ppp 0 hPa, pero el QFE anotado cambió -7.6 hPa en 3 horas",
 "t": "2026-12-16T18:06:37",
+"v": "omitir"
+},
+"o|560002|2026-12-15 18:00|2112": {
+"msg": "ALERTA : Revisar Valores de Temperatura ( Ts )  , Punto de Rocío ( Td )  y  Humedad Relativa  ( HR )",
+"t": "2026-12-17T17:14:52",
 "v": "omitir"
 },
 "o|950001|2026-12-15 00:00|E14": {
