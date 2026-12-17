@@ -202,7 +202,7 @@ window.VECI = (() => {
       return `<div style="margin-top:16px;border:1px solid var(--bd);border-radius:10px;padding:14px 16px 10px">
         <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px"><b style="font-size:14px">${esc(titulo)}</b><span style="color:var(--mu);font-size:12px">${esc(unidad)}</span><span style="flex:1"></span>
         <button class="vamp" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">⤢ Ampliar</button></div>
-        <div class="vgr" data-gi="${k}" style="position:relative;height:380px"><canvas></canvas></div></div>`;
+        <div class="vgr" data-gi="${k}" style="position:relative;width:100%;min-width:0;height:380px"><canvas></canvas></div></div>`;
     }
     const cssv = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n) || "").trim() || d;
     const rgba = (hex, a) => { const h = hex.replace("#", ""); return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`; };
@@ -239,7 +239,7 @@ window.VECI = (() => {
                                    label: p => { const d = p.dataset, nom = d._mk ? G.F[d._i].nombre : d.label; return ` ${nom}: ${p.parsed.y.toFixed(G.unidad === "%" ? 0 : 1)} ${G.unidad}`; },
                                    labelPointStyle: p => ({pointStyle: p.dataset._mk ? "triangle" : "circle", rotation: p.raw && p.raw._m && !p.raw._m.max ? 180 : 0})},
                        filter: (it, n, all) => { const mk = all.some(a => a.dataset._mk); return mk ? it.dataset._mk : true; }}}}});
-      G.charts.push(ch); return ch;
+      G.charts.push(ch); requestAnimationFrame(() => ch.resize()); return ch;
     }
     function activar(raiz){
       raiz.querySelectorAll(".vgr").forEach(c => { if (c.dataset.listo) return; c.dataset.listo = 1; crear(c, GR[+c.dataset.gi], !!c.dataset.grande); });
@@ -247,11 +247,11 @@ window.VECI = (() => {
     }
     function ampliar(k){
       const fondo = document.createElement("div");
-      fondo.style.cssText = "position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center";
-      fondo.innerHTML = `<div style="background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:12px;width:94vw;padding:14px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+      fondo.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:4000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;box-sizing:border-box";
+      fondo.innerHTML = `<div style="background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:12px;width:94vw;max-width:94vw;max-height:94vh;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;padding:14px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
         <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><b style="font-size:16px">${esc(GR[k].titulo)}</b><span style="color:var(--mu)">${esc(GR[k].unidad)}</span><span style="flex:1"></span>
         <button class="vcerrar" title="Cerrar (Esc)" style="background:none;border:1px solid var(--bd);color:inherit;border-radius:7px;padding:4px 12px;cursor:pointer;font-size:13px">✕ Cerrar</button></div>
-        <div class="vgr" data-gi="${k}" data-grande="1" style="position:relative;height:74vh"><canvas></canvas></div></div>`;
+        <div class="vgr" data-gi="${k}" data-grande="1" style="position:relative;width:100%;min-width:0;height:min(74vh,calc(94vh - 70px))"><canvas></canvas></div></div>`;
       const cerrar = () => { fondo.remove(); removeEventListener("keydown", tecla); }, tecla = ev => ev.key === "Escape" && cerrar();
       fondo.addEventListener("click", ev => { if (ev.target === fondo || ev.target.closest(".vcerrar")) cerrar(); });
       addEventListener("keydown", tecla); document.body.appendChild(fondo); activar(fondo);
