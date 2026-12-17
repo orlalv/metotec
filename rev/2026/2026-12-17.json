@@ -18,9 +18,14 @@
 "valor": "06:00"
 },
 "b|2026-12-17|C.M.A. Eduardo Frei Montalva, Antártica|tx_h": {
-"msg": "Hora de la máxima de ayer 21:06: a esa hora la automática marcaba 2.2 °C; su máximo (2.2 °C) fue a las 21:05 según el resumen diario de la estación (con todos sus decimales). Debería ir: 21:05 (2.2 °C, según la estación automática).",
-"t": "2026-12-17T11:36:14",
-"v": "resuelto"
+"msg": "Hora de la máxima de ayer 21:05; el observador la ingresó a las 21:06 (TxAM). Debería ir: 21:05 (2.2 °C, según la estación automática).",
+"msgs": [
+"Hora de la máxima de ayer 21:06: a esa hora la automática marcaba 2.2 °C; su máximo (2.2 °C) fue a las 21:05 según el resumen diario de la estación (con todos sus decimales). Debería ir: 21:05 (2.2 °C, según la estación automática).",
+"Hora de la máxima de ayer 21:05; el observador la ingresó a las 21:06 (TxAM). Debería ir: 21:05 (2.2 °C, según la estación automática)."
+],
+"t": "2026-12-17T15:35:49",
+"v": "resuelto",
+"valor": "21:05"
 },
 "b|2026-12-17|Carlos Ibañez, Punta Arenas Ap.|tn_h": {
 "msg": "Hora de la mínima 05:10: a esa hora la automática marcaba 3.7 °C; su mínimo (3.7 °C) fue a las 05:09 según el resumen diario de la estación (con todos sus decimales). Debería ir: 05:09 (3.7 °C, según la estación automática).",
@@ -72,6 +77,12 @@
 "t": "2026-12-17T11:43:28",
 "v": "resuelto"
 },
+"b|2026-12-17|El Tepual Puerto Montt Ap.|rr24": {
+"msg": "Agua caída 24 h del boletín 16.2 mm; el pluviómetro automático sumó 16.6 mm de 12 a 12 UTC. Debería ir: 16.6 mm (según la estación automática).",
+"t": "2026-12-17T15:35:54",
+"v": "resuelto",
+"valor": "16.6"
+},
 "b|2026-12-17|El Tepual Puerto Montt Ap.|tn_h": {
 "msg": "Hora de la mínima 03:03: a esa hora la automática marcaba 13.8 °C; su mínimo (13.8 °C) fue a las 03:02 según el resumen diario de la estación (con todos sus decimales). Debería ir: 03:02 (13.8 °C, según la estación automática).",
 "t": "2026-12-17T15:14:23",
@@ -116,6 +127,12 @@
 "t": "2026-12-17T15:06:44",
 "v": "resuelto",
 "valor": "05:07"
+},
+"b|2026-12-17|Pichoy, Valdivia Ad.|rr24": {
+"msg": "Agua caída 24 h del boletín 4.2 mm; el pluviómetro automático sumó 4.4 mm de 12 a 12 UTC. Debería ir: 4.4 mm (según la estación automática).",
+"t": "2026-12-17T15:33:50",
+"v": "resuelto",
+"valor": "4.4"
 },
 "b|2026-12-17|Pichoy, Valdivia Ad.|tn_h": {
 "msg": "Hora de la mínima 04:58: a esa hora la automática marcaba 15.5 °C; su mínimo (15.5 °C) fue a las 04:45 según el resumen diario de la estación (con todos sus decimales). Debería ir: 04:45 (15.5 °C, según la estación automática).",
