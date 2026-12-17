@@ -144,14 +144,16 @@ window.VECI = (() => {
         const dmc = F.filter(x => x.t === "dmc").map(x => x.cod);
         const T0 = Date.parse(f + "T00:00Z");
         if (f >= MINU0){                          // archivo minutario: horarios, lluvia por hora y extremas del día
-          const r = await fetch(`/api/minutarios?cod=${dmc.join(",")}&desde=${f}T00&hasta=${sig(f)}T00`); const j = r.ok ? await r.json() : null;
+          const ant = new Date(T0 - 36e5).toISOString().slice(0, 13);
+          const r = await fetch(`/api/minutarios?cod=${dmc.join(",")}&desde=${ant}&hasta=${sig(f)}T00`); const j = r.ok ? await r.json() : null;
           const cab = j && j.cab ? j.cab.split(",") : [];
           (j ? j.filas : []).forEach(l => { const v = l.split(","), o = {}; cab.forEach((c, i) => o[c] = v[i]); const d = D[o.codigo]; if (!d) return;
             const m = o.momento, dia = m.slice(0, 10), hh = +m.slice(11, 13), mm = +m.slice(14, 16);
-            if (dia === f && mm === 0) d.h[hh] = o;
+            const tm = Date.parse(m.replace(" ", "T") + "Z"), hc = Math.round((tm - T0) / 36e5), dif = Math.abs(tm - T0 - hc * 36e5);
+            if (hc >= 0 && hc <= 23 && dif <= 15 * 6e4 && (!d.dh || d.dh[hc] == null || dif < d.dh[hc])){ d.h[hc] = o; (d.dh = d.dh || {})[hc] = dif; }
             const rr = n(o.rr1m), hf = Math.ceil((Date.parse(m.replace(" ", "T") + "Z") - T0) / 36e5);     // hora que termina: (HH-1, HH]
             if (rr != null && hf >= 1 && hf <= 24) d.pp[hf] = (d.pp[hf] || 0) + rr;
-            const T = n(o.T); if (dia === f && T != null){ d.ext = d.ext || {tx: -1e9, tn: 1e9}; if (T > d.ext.tx){ d.ext.tx = T; d.ext.htx = m.slice(11, 16); } if (T < d.ext.tn){ d.ext.tn = T; d.ext.htn = m.slice(11, 16); } }
+            const T = n(o.T); if (dia === f && T != null && !(hh === 0 && mm === 0 && tm < T0)){ d.ext = d.ext || {tx: -1e9, tn: 1e9}; if (T > d.ext.tx){ d.ext.tx = T; d.ext.htx = m.slice(11, 16); } if (T < d.ext.tn){ d.ext.tn = T; d.ext.htn = m.slice(11, 16); } }
             d.fuente = "minutario"; });
           dmc.forEach(c => { for (let h = 1; h <= 24; h++) if (D[c].fuente && D[c].pp[h] == null) D[c].pp[h] = 0; });
         } else {                                  // antes del minutario: cada 15 min (ema15) y RRR6 (lluvia15)
@@ -188,6 +190,28 @@ window.VECI = (() => {
     const celda = (v, m, u, txt) => { const malo = u && m != null && v != null && Math.abs(v - m) > u;
       return `<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)${malo ? ";background:#f8514940;font-weight:700" : ""}">${txt}</td>`; };
     const nom = x => `<td style="padding:4px 8px;border-bottom:1px solid var(--bd);white-space:nowrap${x.yo ? ";font-weight:700" : ""}">${x.t === "ext" ? '<span style="color:#a371f7">●</span> ' : ""}${esc(x.nombre)}${x.km != null ? ` <small style="color:var(--mu)">${Math.round(x.km)} km</small>` : ""}</td>`;
+    const PAL = ["#58a6ff", "#3fb950", "#d29922", "#f778ba", "#79c0ff", "#56d364", "#e3b341", "#ff7b72", "#a5d6ff", "#7ee787", "#ffa657", "#d2a8ff"];
+    const color = (x, i) => x.yo ? "#E8783A" : x.t === "ext" ? ["#a371f7", "#bc8cff", "#8957e5", "#d2a8ff"][i % 4] : PAL[i % PAL.length];
+    function grafico(F, serie, xs, etq, unidad, titulo){        // serie(x) → [valor por cada xs] (null = sin dato)
+      const W = 1100, Hh = 340, ml = 52, mr = 16, mt = 26, mb = 34, S = F.map(x => serie(x)), V = S.flat().filter(v => v != null);
+      if (!V.length) return "";
+      let lo = Math.min(...V), hi = Math.max(...V); if (hi === lo){ hi += 1; lo -= 1; } const pad = (hi - lo) * .08; lo -= pad; hi += pad; if (unidad === "mm") lo = 0;
+      const X = i => ml + (W - ml - mr) * (xs.length === 1 ? .5 : i / (xs.length - 1)), Y = v => mt + (Hh - mt - mb) * (1 - (v - lo) / (hi - lo));
+      const paso = (hi - lo) / 5, ej = [...Array(6).keys()].map(k => lo + k * paso);
+      let g = `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;max-width:1400px;height:auto;font:11px system-ui;margin-top:12px"><text x="${ml}" y="15" fill="currentColor" style="font-weight:600;font-size:13px">${esc(titulo)}</text>`;
+      ej.forEach(v => g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)" stroke-width=".6"/><text x="${ml - 6}" y="${Y(v) + 4}" text-anchor="end" fill="var(--mu)">${v.toFixed(unidad === "%" || Math.abs(hi) > 100 ? 0 : 1)}</text>`);
+      xs.forEach((x, i) => g += `<text x="${X(i)}" y="${Hh - mb + 16}" text-anchor="middle" fill="var(--mu)">${etq(x)}</text>`);
+      let ie = 0, id = 0;
+      const orden = F.map((x, i) => i).sort((a, b) => (F[a].yo ? 1 : 0) - (F[b].yo ? 1 : 0));    // la estación al final (encima)
+      const cols = F.map(x => color(x, x.t === "ext" ? ie++ : id++));
+      orden.forEach(i => { const x = F[i], c = cols[i]; let d = "", pen = false;
+        S[i].forEach((v, k) => { if (v == null){ pen = false; return; } d += (pen ? "L" : "M") + X(k).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
+        g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${x.yo ? 3.2 : 1.6}"${x.t === "ext" ? ' stroke-dasharray="5 4"' : ""} opacity="${x.yo ? 1 : .85}"><title>${esc(x.nombre)}</title></path>`;
+        if (x.yo) S[i].forEach((v, k) => v != null && (g += `<circle cx="${X(k)}" cy="${Y(v)}" r="2.6" fill="${c}"/>`)); });
+      g += `<text x="${W - mr}" y="15" text-anchor="end" fill="var(--mu)">${esc(unidad)}</text></svg>`;
+      const ley = `<div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin:4px 0 0 ${ml}px">${F.map((x, i) => `<span style="white-space:nowrap"><span style="display:inline-block;width:18px;height:0;border-top:${x.yo ? 3 : 2}px ${x.t === "ext" ? "dashed" : "solid"} ${cols[i]};vertical-align:middle;margin-right:5px"></span>${x.yo ? "<b>" + esc(x.nombre) + "</b>" : esc(x.nombre)}</span>`).join("")}</div>`;
+      return g + ley;
+    }
     function dibujar(){
       const out = el.querySelector("#cmOut"); if (!CUR) return; const {F, D} = CUR;
       const fila0 = x => `<tr${x.yo ? ' style="background:color-mix(in srgb,var(--oro) 14%,transparent)"' : ""}>`;
@@ -199,7 +223,8 @@ window.VECI = (() => {
         const M = H.map(h => med(Fv.map(x => n((D[x.cod].h[h] || {})[v]))));
         out.innerHTML = `<table style="border-collapse:collapse;font-size:12.5px"><tr>${th("Estación")}${H.map(h => th(String(h).padStart(2, "0"))).join("")}</tr>
           ${Fv.map(x => fila0(x) + nom(x) + H.map(h => { const y = n((D[x.cod].h[h] || {})[v]); return celda(y, M[h], UMB[v], y == null ? "—" : (v === "HR" || v === "dd10" ? Math.round(y) : y.toFixed(1))); }).join("") + "</tr>").join("")}</table>
-          <p style="color:var(--mu);font-size:12px">Valor de cada hora en punto (HH:00 UTC). ${v === "T" ? "Las externas entran con su valor horario." : "Las externas solo traen temperatura y lluvia."}</p>`;
+          <p style="color:var(--mu);font-size:12px">Valor de cada hora en punto (HH:00 UTC; si falta ese minuto, el más cercano dentro de 15 min). ${v === "T" ? "Las externas entran con su valor horario." : "Las externas solo traen temperatura y lluvia."}</p>`
+          + grafico(Fv, x => H.map(h => n((D[x.cod].h[h] || {})[v])), H, h => String(h).padStart(2, "0"), (VARS.find(z => z[0] === v) || [, ""])[1].split(" ").pop(), `${(VARS.find(z => z[0] === v) || [, v])[1].split(" ")[0]} hora a hora · ${st.fecha} (UTC)`);
       } else if (st.vista === "pp"){
         const horas = F.some(x => x.t === "dmc" && D[x.cod].fuente === "minutario") || st.fecha >= MINU0;
         const H = horas ? [...Array(24).keys()].map(i => i + 1) : [6, 12, 18, 24];
@@ -210,7 +235,8 @@ window.VECI = (() => {
           ${F.map(x => { const t = tot(x); return fila0(x) + nom(x) + H.map(h => { const y = D[x.cod].pp[h]; return `<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)${y > 0 ? `;background:rgba(56,139,253,${Math.min(.15 + y / 10, .7)})` : ""}">${y == null ? "—" : y.toFixed(1)}</td>`; }).join("")
             + `<td style="text-align:right;padding:4px 8px;border-bottom:1px solid var(--bd);font-weight:700${x.yo && (sola || falta) ? ";background:#f8514940" : ""}">${t == null ? "—" : t.toFixed(1)}</td></tr>`; }).join("")}</table>
           <p style="color:var(--mu);font-size:12px">${horas ? "Lluvia de cada hora que termina en HH UTC (24 = hasta las 00 del día siguiente)." : "Antes del 8-nov-2026 no hay lluvia por hora archivada: se muestran los acumulados de 6 h (RRR6) de la estación automática."}
-          ${sola ? " <b style='color:#f85149'>La estación marcó lluvia y todas sus vecinas con dato quedaron en 0.</b>" : ""}${falta ? " <b style='color:#f85149'>La estación quedó en 0 y sus vecinas marcaron lluvia.</b>" : ""}</p>`;
+          ${sola ? " <b style='color:#f85149'>La estación marcó lluvia y todas sus vecinas con dato quedaron en 0.</b>" : ""}${falta ? " <b style='color:#f85149'>La estación quedó en 0 y sus vecinas marcaron lluvia.</b>" : ""}</p>`
+          + grafico(F, x => { let a = 0, alg = false; return [0, ...H].map(h => { if (h === 0) return 0; const y = D[x.cod].pp[h]; if (y != null){ a += y; alg = true; } return alg || y != null ? +a.toFixed(1) : null; }); }, [0, ...H], h => String(h).padStart(2, "0"), "mm", `Lluvia acumulada en el día · ${st.fecha} (UTC)`);
       } else {
         const TX = F.map(x => D[x.cod].ext ? D[x.cod].ext.tx : null), TN = F.map(x => D[x.cod].ext ? D[x.cod].ext.tn : null), mx = med(TX), mn = med(TN);
         out.innerHTML = `<table style="border-collapse:collapse;font-size:12.5px"><tr>${th("Estación")}${th("Tmáx °C")}${th("hora UTC")}${th("Tmín °C")}${th("hora UTC")}${th("SACLIM TxPM")}${th("SACLIM TnAM")}${th("Fuente")}</tr>
@@ -218,6 +244,7 @@ window.VECI = (() => {
             + celda(TN[i], mn, 4, e ? e.tn.toFixed(1) : "—") + `<td style="padding:4px 6px;border-bottom:1px solid var(--bd)">${e ? e.htn : ""}</td>`
             + `<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)">${s && s.tx != null ? s.tx.toFixed(1) + ` <small style="color:var(--mu)">${esc(s.htx)}</small>` : "—"}</td><td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)">${s && s.tn != null ? s.tn.toFixed(1) + ` <small style="color:var(--mu)">${esc(s.htn)}</small>` : "—"}</td>`
             + `<td style="padding:4px 6px;border-bottom:1px solid var(--bd);color:var(--mu)">${esc(D[x.cod].fuente)}</td></tr>`; }).join("")}</table>
+          ${grafico(F, x => [...Array(24).keys()].map(h => n((D[x.cod].h[h] || {}).T)), [...Array(24).keys()], h => String(h).padStart(2, "0"), "°C", `Marcha de la temperatura · ${st.fecha} (UTC)`)}
           <p style="color:var(--mu);font-size:12px">Tmáx y Tmín del día UTC (00 a 24) con los datos de cada estación. Las de SACLIM son las oficiales del observador (TxPM y TnAM en hora local), solo en estaciones con observador.</p>`;
       }
     }
