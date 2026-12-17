@@ -198,9 +198,10 @@ window.VECI = (() => {
       const S = F.map(x => serie(x)), MK = F.map(x => marcas ? marcas(x) : []);
       if (![...S.flat(), ...MK.flat().map(m => m.v)].some(v => v != null)) return "";
       let ie = 0, id = 0; const cols = F.map(x => color(x, x.t === "ext" ? ie++ : id++));
-      const k = GR.push({F, S, MK, xs, etq, unidad, titulo, cols, charts: []}) - 1;
+      const k = GR.push({F, S, MK, xs, etq, unidad, titulo, cols, charts: [], modo: F.length > 6 ? "franja" : "lineas"}) - 1;
       return `<div style="margin-top:16px;border:1px solid var(--bd);border-radius:10px;padding:14px 16px 10px">
         <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px"><b style="font-size:14px">${esc(titulo)}</b><span style="color:var(--mu);font-size:12px">${esc(unidad)}</span><span style="flex:1"></span>
+        ${F.length > 2 ? `<button class="vmodo" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">${GR[k].modo === "franja" ? "Ver todas las líneas" : "Ver franja de vecinas"}</button>` : ""}
         <button class="vamp" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">⤢ Ampliar</button></div>
         <div class="vgr" data-gi="${k}" style="position:relative;width:100%;min-width:0;height:380px"><canvas></canvas></div></div>`;
     }
@@ -210,12 +211,22 @@ window.VECI = (() => {
       if (!window.Chart) return;
       const fz = grande ? 13 : 11.5, txt = cssv("--tx", "#c9d1d9"), mu = cssv("--mu", "#8b949e"), claro = document.documentElement.dataset.tema === "claro";
       const rej = claro ? "rgba(0,0,0,.07)" : "rgba(255,255,255,.06)", mm = G.unidad === "mm";
-      const ds = [];
-      G.F.forEach((x, i) => ds.push({label: x.nombre, data: G.S[i].map((v, q) => ({x: q, y: v})), borderColor: G.cols[i], backgroundColor: G.cols[i],
+      const ds = [], franja = G.modo === "franja";
+      if (franja){                                                   // vecinas resumidas: mín–máx, mitad central y mediana
+        const vec = G.F.map((x, i) => i).filter(i => !G.F[i].yo), qn = (a, p) => { const b = a.filter(v => v != null).sort((x, y) => x - y); if (!b.length) return null; const t = (b.length - 1) * p, l = Math.floor(t); return b[l] + (b[Math.min(l + 1, b.length - 1)] - b[l]) * (t - l); };
+        const serieQ = p => G.xs.map((_, q) => ({x: q, y: qn(vec.map(i => G.S[i][q]), p)}));
+        const gris = claro ? "rgba(90,100,110," : "rgba(139,148,158,", base = {pointRadius: 0, pointHoverRadius: 0, borderWidth: 0, tension: mm ? 0 : .35, cubicInterpolationMode: mm ? "default" : "monotone", order: 5};
+        ds.push({...base, label: `Vecinas: mínimo a máximo (${vec.length})`, data: serieQ(1), backgroundColor: gris + ".16)", borderColor: gris + ".16)", fill: "+1", _f: "max"});
+        ds.push({...base, label: "min", data: serieQ(0), backgroundColor: gris + ".16)", fill: false, _f: "min", _oc: true});
+        ds.push({...base, label: "Vecinas: mitad central", data: serieQ(.75), backgroundColor: gris + ".24)", borderColor: gris + ".24)", fill: "+1", order: 4, _f: "q3"});
+        ds.push({...base, label: "q1", data: serieQ(.25), fill: false, order: 4, _f: "q1", _oc: true});
+        ds.push({...base, label: "Mediana de las vecinas", data: serieQ(.5), borderColor: claro ? "#57606a" : "#c9d1d9", backgroundColor: claro ? "#57606a" : "#c9d1d9", borderWidth: grande ? 1.8 : 1.4, borderDash: [5, 4], pointHoverRadius: 3, order: 3, _f: "med"});
+      }
+      G.F.forEach((x, i) => (!franja || x.yo) && ds.push({label: x.nombre, data: G.S[i].map((v, q) => ({x: q, y: v})), borderColor: G.cols[i], backgroundColor: G.cols[i],
         borderWidth: x.yo ? (grande ? 3 : 2.5) : (grande ? 1.8 : 1.4), borderDash: x.t === "ext" ? [5, 4] : [], pointRadius: 0, pointHoverRadius: x.yo ? 5 : 4,
         pointHoverBorderColor: claro ? "#fff" : "#0f1215", pointHoverBorderWidth: 2, tension: mm ? 0 : .35, cubicInterpolationMode: mm ? "default" : "monotone", spanGaps: false,
         order: x.yo ? 0 : 2, _i: i, _yo: !!x.yo}));
-      G.F.forEach((x, i) => G.MK[i].length && ds.push({label: x.nombre + " (extremas)", type: "scatter", data: G.MK[i].map(m => ({x: m.x, y: m.v, _m: m})),
+      G.F.forEach((x, i) => G.MK[i].length && (!franja || x.yo) && ds.push({label: x.nombre + " (extremas)", type: "scatter", data: G.MK[i].map(m => ({x: m.x, y: m.v, _m: m})),
         pointStyle: "triangle", rotation: G.MK[i].map(m => m.max ? 0 : 180), pointRadius: x.yo ? (grande ? 8 : 7) : (grande ? 6 : 5), pointHoverRadius: x.yo ? 8 : 6,
         backgroundColor: G.cols[i], borderColor: claro ? "#fff" : "#0f1215", borderWidth: 1, order: x.yo ? -1 : 1, _mk: true, _i: i, _yo: !!x.yo}));
       const etiquetas = {id: "vetq", afterDatasetsDraw(ch){            // valor de la máxima y la mínima de la estación elegida
@@ -229,27 +240,40 @@ window.VECI = (() => {
           scales: {x: {type: "linear", min: 0, max: G.xs.length - 1, grid: {color: rej, drawTicks: false}, border: {display: false},
                        ticks: {color: mu, font: {size: fz}, stepSize: grande || G.xs.length <= 13 ? 1 : 2, autoSkip: false, maxRotation: 0, padding: 6, callback: v => Number.isInteger(v) && G.xs[v] != null ? G.etq(G.xs[v]) : ""}},
                    y: {beginAtZero: mm, grace: "6%", grid: {color: rej, drawTicks: false}, border: {display: false}, ticks: {color: mu, font: {size: fz}, padding: 8, maxTicksLimit: grande ? 10 : 8}}},
-          plugins: {legend: {position: "bottom", labels: {color: txt, font: {size: fz}, usePointStyle: true, pointStyle: "line", boxWidth: 26, padding: 14, filter: it => !ds[it.datasetIndex]._mk},
-                       onClick: (e, it, lg) => { const c = lg.chart, i = ds[it.datasetIndex]._i, ver = !c.isDatasetVisible(it.datasetIndex);
-                         ds.forEach((d, n) => d._i === i && c.setDatasetVisibility(n, ver)); c.update(); }},
+          plugins: {legend: {position: "bottom", labels: {color: txt, font: {size: fz}, usePointStyle: true, boxWidth: 26, padding: 14,
+                         generateLabels: ch => Chart.defaults.plugins.legend.labels.generateLabels(ch).map(l => { const d = ds[l.datasetIndex], area = d._f === "max" || d._f === "q3";
+                           l.pointStyle = area ? "rect" : "line"; if (area){ l.fillStyle = l.strokeStyle = (d.backgroundColor || "").replace(/,[.\d]+\)$/, ",.45)"); l.lineWidth = 0; } else { l.lineWidth = d._yo ? 3 : 2; } return l; }),
+                         filter: it => !ds[it.datasetIndex]._mk && !ds[it.datasetIndex]._oc},
+                       onHover: (e, it, lg) => { if (franja) return; const d0 = ds[it.datasetIndex]; ds.forEach(d => { if (d._i == null) return; const on = d._i === d0._i || d._yo; d.borderColor = d._mk ? d.borderColor : rgba(G.cols[d._i], on ? 1 : .12); if (d._mk) d.backgroundColor = rgba(G.cols[d._i], on ? 1 : .15); }); lg.chart.update("none"); },
+                       onLeave: (e, it, lg) => { if (franja) return; ds.forEach(d => { if (d._i == null) return; if (d._mk) d.backgroundColor = G.cols[d._i]; else d.borderColor = G.cols[d._i]; }); lg.chart.update("none"); },
+                       onClick: (e, it, lg) => { const c = lg.chart, d0 = ds[it.datasetIndex], ver = !c.isDatasetVisible(it.datasetIndex);
+                         ds.forEach((d, n) => { if (d === d0 || (d0._i != null && d._i === d0._i) || (d0._f === "max" && d._f === "min") || (d0._f === "q3" && d._f === "q1")) c.setDatasetVisibility(n, ver); }); c.update(); }},
                     tooltip: {backgroundColor: claro ? "#fff" : "#171c21", titleColor: txt, bodyColor: txt, borderColor: claro ? "#d0d7de" : "#30363d", borderWidth: 1, padding: 10, boxPadding: 5,
                        usePointStyle: true, titleFont: {size: fz, weight: "600"}, bodyFont: {size: fz},
-                       itemSort: (a, b) => (b.parsed.y ?? -1e9) - (a.parsed.y ?? -1e9),
+                       itemSort: (a, b) => (a.dataset._yo ? -1 : 0) - (b.dataset._yo ? -1 : 0) || (b.parsed.y ?? -1e9) - (a.parsed.y ?? -1e9),
                        callbacks: {title: it => { const p = it[0]; if (!p) return ""; const m = p.raw && p.raw._m; return m ? `${m.max ? "Máxima" : "Mínima"} a las ${m.h} UTC` : `${G.etq(G.xs[Math.round(p.parsed.x)])} UTC`; },
-                                   label: p => { const d = p.dataset, nom = d._mk ? G.F[d._i].nombre : d.label; return ` ${nom}: ${p.parsed.y.toFixed(G.unidad === "%" ? 0 : 1)} ${G.unidad}`; },
+                                   label: p => { const d = p.dataset, dec = G.unidad === "%" ? 0 : 1;
+                                     if (d._f === "max"){ const mn = ds.find(z => z._f === "min").data[p.dataIndex].y; return ` Vecinas: ${mn == null ? "—" : mn.toFixed(dec)} a ${p.parsed.y.toFixed(dec)} ${G.unidad}`; }
+                                     if (d._f === "med") return ` Mediana de las vecinas: ${p.parsed.y.toFixed(dec)} ${G.unidad}`;
+                                     const nom = d._mk ? G.F[d._i].nombre : d.label; return ` ${nom}: ${p.parsed.y.toFixed(dec)} ${G.unidad}`; },
                                    labelPointStyle: p => ({pointStyle: p.dataset._mk ? "triangle" : "circle", rotation: p.raw && p.raw._m && !p.raw._m.max ? 180 : 0})},
-                       filter: (it, n, all) => { const mk = all.some(a => a.dataset._mk); return mk ? it.dataset._mk : true; }}}}});
+                       filter: (it, n, all) => { if (it.dataset._oc || it.dataset._f === "q3" || it.parsed.y == null) return false; const mk = all.some(a => a.dataset._mk); return mk ? it.dataset._mk : true; }}}}});
       G.charts.push(ch); requestAnimationFrame(() => ch.resize()); return ch;
     }
     function activar(raiz){
       raiz.querySelectorAll(".vgr").forEach(c => { if (c.dataset.listo) return; c.dataset.listo = 1; crear(c, GR[+c.dataset.gi], !!c.dataset.grande); });
       raiz.querySelectorAll(".vamp").forEach(b => b.onclick = () => ampliar(+b.dataset.gi));
+      raiz.querySelectorAll(".vmodo").forEach(b => b.onclick = () => { const k = +b.dataset.gi, G = GR[k]; G.modo = G.modo === "franja" ? "lineas" : "franja";
+        document.querySelectorAll(`.vmodo[data-gi="${k}"]`).forEach(x => x.textContent = G.modo === "franja" ? "Ver todas las líneas" : "Ver franja de vecinas");
+        G.charts.forEach(c => c.destroy()); G.charts = [];
+        document.querySelectorAll(`.vgr[data-gi="${k}"]`).forEach(c => { delete c.dataset.listo; c.innerHTML = "<canvas></canvas>"; }); activar(document); });
     }
     function ampliar(k){
       const fondo = document.createElement("div");
       fondo.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:4000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;box-sizing:border-box";
       fondo.innerHTML = `<div style="background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:12px;width:94vw;max-width:94vw;max-height:94vh;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;padding:14px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
         <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><b style="font-size:16px">${esc(GR[k].titulo)}</b><span style="color:var(--mu)">${esc(GR[k].unidad)}</span><span style="flex:1"></span>
+        ${GR[k].F.length > 2 ? `<button class="vmodo" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:7px;padding:4px 12px;cursor:pointer;font-size:13px;margin-right:6px">${GR[k].modo === "franja" ? "Ver todas las líneas" : "Ver franja de vecinas"}</button>` : ""}
         <button class="vcerrar" title="Cerrar (Esc)" style="background:none;border:1px solid var(--bd);color:inherit;border-radius:7px;padding:4px 12px;cursor:pointer;font-size:13px">✕ Cerrar</button></div>
         <div class="vgr" data-gi="${k}" data-grande="1" style="position:relative;width:100%;min-width:0;height:min(74vh,calc(94vh - 70px))"><canvas></canvas></div></div>`;
       const cerrar = () => { fondo.remove(); removeEventListener("keydown", tecla); }, tecla = ev => ev.key === "Escape" && cerrar();
