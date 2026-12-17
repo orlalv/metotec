@@ -20,7 +20,7 @@ window.VECI = (() => {
           <datalist id="veL"></datalist>
           <small style="color:var(--mu)">Las mismas vecinas que usa el control: hasta 120 km y hasta 500 m de diferencia de altura, por distancia (máximo 12).</small>
         </div>
-        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px">
           <div id="veMapa" style="height:520px;border-radius:8px;border:1px solid var(--bd)"></div>
           <div id="veTab" style="overflow:auto;max-height:520px"></div>
         </div></div>`;
@@ -34,7 +34,7 @@ window.VECI = (() => {
       q.addEventListener("change", elegir); q.addEventListener("keydown", ev => ev.key === "Enter" && elegir());
       el.addEventListener("click", ev => { const t = ev.target.closest("[data-ve]"); if (t){ cod = t.dataset.ve; q.value = ""; pintar(); } });
     }
-    llenarLista(); setTimeout(() => mapa.invalidateSize(), 60); pintar();
+    llenarLista(); pintar(); setTimeout(() => { mapa.invalidateSize(); if (!est().some(x => x.codigo === cod)) mapa.setView([-33.5, -71], 5); else pintar(); }, 80);
   }
   const est = () => ((getR() || {}).estaciones || []).map(e => ({...e, nombre: (e.nombre || e.codigo).trim()}));
   function llenarLista(){ el.querySelector("#veL").innerHTML = est().map(e => `<option value="${e.codigo} · ${esc(e.nombre)}">`).join(""); }
