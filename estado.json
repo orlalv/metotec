@@ -1,19 +1,19 @@
 {
  "version": "0.1",
- "inicio": "2026-12-17T14:56:40+00:00",
+ "inicio": "2026-12-17T15:06:24+00:00",
  "errores": [],
- "estaciones": 132,
- "con_datos": 126,
- "registros": 5366,
- "desde": "2026-12-17 13:55:01",
- "hasta": "2026-12-17 14:50:00",
+ "estaciones": 130,
+ "con_datos": 124,
+ "registros": 4653,
+ "desde": "2026-12-17 14:06:00",
+ "hasta": "2026-12-17 15:00:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
- "modelo": 6336,
+ "modelo": 6240,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026121600_ecmwf",
@@ -23,19 +23,19 @@
   "2026121700_ecmwf",
   "2026121700_gfs"
  ],
- "wrf_ref": 648,
+ "wrf_ref": 756,
  "satelite": {
   "imagenes": 54,
-  "ultima": "2026-12-17T14:40Z"
+  "ultima": "2026-12-17T14:50Z"
  },
  "externas": {
   "estaciones": 308,
   "con_vecinas": 111,
   "desactivadas": 0,
   "generado": "2026-12-17T14:26:09Z",
-  "pp_archivadas": 8740,
-  "ta_archivadas": 8789,
-  "desviadas": 9,
+  "pp_archivadas": 8576,
+  "ta_archivadas": 8624,
+  "desviadas": 8,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -44,10 +44,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-17 14:00:00",
-  "obs": 17.2,
-  "fantasma": 18.3,
-  "dif": -1.1,
+  "momento": "2026-12-17 15:00:00",
+  "obs": 21.3,
+  "fantasma": 19.1,
+  "dif": 2.2,
   "umbral": 4.09
  },
  "vecina_virtual": 22,
@@ -56,15 +56,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 5,
+ "consenso_quitados": 7,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1996,
+ "ob_filas": 1997,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 501,
+  "observaciones": 500,
   "fallas": 0,
-  "hallazgos": 356,
+  "hallazgos": 354,
   "kv": "200",
   "completitud": "200"
  },
@@ -73,7 +73,7 @@
   "2026-12-17"
  ],
  "super": {
-  "estaciones": 100,
+  "estaciones": 98,
   "hallazgos": 56,
   "kv": "200"
  },
@@ -99,24 +99,24 @@
  },
  "reputacion": {
   "resumen": {
-   "cuarentena": 7,
-   "en_revision": 52,
-   "operativa": 73,
+   "cuarentena": 5,
+   "en_revision": 54,
+   "operativa": 71,
    "verde": 1,
-   "amarillo": 82,
+   "amarillo": 80,
    "rojo": 49,
    "listas_para_aprobar": 1
   },
   "kv": "200"
  },
- "marcas_archivadas": 4,
+ "marcas_archivadas": 1,
  "kv": "200",
- "alertas": 48,
+ "alertas": 43,
  "resumen": {
-  "bien": 99,
-  "sospechoso": 19,
+  "bien": 103,
+  "sospechoso": 15,
   "erróneo": 8,
-  "sin datos": 6
+  "sin datos": 4
  },
- "fin": "2026-12-17T15:03:11+00:00"
+ "fin": "2026-12-17T15:12:53+00:00"
 }
