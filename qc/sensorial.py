@@ -872,8 +872,11 @@ def evolucion(t, o, hist, A=None):
         w6 = A[(A["momento"] > t - pd.Timedelta(hours=6)) & (A["momento"] <= t)]
         fen = any(v(h, "WWSINOP", "ww") is not None and (v(h, "WWSINOP", "ww") in PRECIP or 10 <= v(h, "WWSINOP", "ww") <= 49)
                   or fen_metar(h) for h in [o] + disponibles)
+        # el tiempo pasado de la misma observación también informa precipitación (Frei 17-12-2026 06 UTC: W1 8, chubascos)
+        fen = fen or any((v(h, "W1W2", "W1") or 0) >= 5 or (v(h, "W1W2", "W2") or 0) >= 5 for h in [o] + disponibles)
         if len(w6) >= 300 and float(w6["rr1m"].sum()) == 0 and not fen:
-            add("E21", 0, "RRR6 traza sin ningún fenómeno informado en las 6 h (ni precipitación, neblina ni niebla) y el pluviómetro en 0: confirmar la traza")
+            # código propio: antes usaba E21 (salto de nubosidad) y la página la mostraba con ese nombre
+            add("E23", 0, "RRR6 traza sin ningún fenómeno informado en las 6 h (ni precipitación en ww, W1W2 o METAR, ni neblina o niebla) y el pluviómetro en 0: confirmar la traza")
     # tendencia barométrica
     a, ppp = v(o, "a", "a"), v(o, "a", "ppp")
     h3 = hist.get(t - pd.Timedelta(hours=3))

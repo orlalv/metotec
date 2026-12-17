@@ -162,7 +162,7 @@ def prueba_traza():
     si_alerta(S.frente_sensor(T, obs(N=0, rr6=0, traza=1), A), "SRRR6", "traza con 0.3 mm en el pluviómetro", nivel=1)
     h = {T - pd.Timedelta(hours=k): obs(ww=2, N=2) for k in range(1, 6)}
     h[T] = obs(ww=2, N=2, rr6=0, traza=1)
-    si_alerta(S.evolucion(T, h[T], h, minutario(T)), "E21", "traza sin fenómenos", nivel=0)
+    si_alerta(S.evolucion(T, h[T], h, minutario(T)), "E23", "traza sin fenómenos", nivel=0)
 
 
 def prueba_extremas_oficiales():
