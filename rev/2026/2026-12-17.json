@@ -82,9 +82,19 @@
 "v": "resuelto",
 "valor": "06:51"
 },
+"o|200006|2026-12-17 03:00|Sffkmh": {
+"msg": "viento anotado 9 kt y la estación automática marcó 5 kt: 9 km/h son 5 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 5 kt)",
+"t": "2026-12-17T14:37:18",
+"v": "omitir"
+},
 "o|270001|2026-12-17 00:00|E14": {
 "msg": "ppp 0.1 hPa, pero el QFE anotado cambió +3.6 hPa en 3 horas",
 "t": "2026-12-17T12:05:58",
+"v": "resuelto"
+},
+"o|270001|2026-12-17 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante +3.4 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-17T14:42:13",
 "v": "resuelto"
 },
 "o|270001|2026-12-17 09:00|3073": {
@@ -112,6 +122,21 @@
 "t": "2026-12-17T12:07:36",
 "v": "omitir"
 },
+"o|330007|2026-12-17 00:00|SBQFE": {
+"msg": "QFE del observador difiere en forma constante -0.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-17T14:36:43",
+"v": "omitir"
+},
+"o|330007|2026-12-17 00:00|SBQFF": {
+"msg": "QFF del observador difiere en forma constante -0.5 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
+"t": "2026-12-17T14:36:44",
+"v": "omitir"
+},
+"o|330007|2026-12-17 14:00|Sffkmh": {
+"msg": "viento anotado 8 kt y la estación automática marcó 3 kt: 8 km/h son 4 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 4 kt)",
+"t": "2026-12-17T14:36:01",
+"v": "omitir"
+},
 "o|330020|2026-12-17 03:00|E14": {
 "msg": "ppp 0.8 hPa, pero el QFE anotado cambió +1.5 hPa en 3 horas",
 "t": "2026-12-17T12:06:05",
@@ -122,6 +147,16 @@
 "t": "2026-12-17T13:32:44",
 "v": "omitir"
 },
+"o|330030|2026-12-17 11:00|1673": {
+"msg": "RAPIDEZ MEDIA  debe ser Menor  a 10 nudos que RACHA del Viento   o  Rapidez Media = 0 (calma)",
+"t": "2026-12-17T14:43:40",
+"v": "resuelto"
+},
+"o|330030|2026-12-17 11:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-17T14:43:54",
+"v": "resuelto"
+},
 "o|360020|2026-12-17 00:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-17T13:41:35",
@@ -130,6 +165,16 @@
 "o|360969|2026-12-17 00:00|E14": {
 "msg": "ppp 1.1 hPa, pero el QFE anotado cambió -0.6 hPa en 3 horas",
 "t": "2026-12-17T12:45:23",
+"v": "resuelto"
+},
+"o|360969|2026-12-17 06:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-17T14:35:37",
+"v": "resuelto"
+},
+"o|360969|2026-12-17 09:00|C06": {
+"msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
+"t": "2026-12-17T14:35:36",
 "v": "resuelto"
 },
 "o|380004|2026-12-17 00:00|C06": {
