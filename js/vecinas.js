@@ -105,8 +105,8 @@ window.VECI = (() => {
   }
   // ---------------------------------------------------------------- comparar en una fecha
   const CMP = (() => {
-    const UMB = {T: 3, Td: 4, HR: 20, P_mar: 3, ff10: 10};          // diferencia con la mediana de la hora que se marca
-    const VARS = [["T", "Ts °C"], ["Td", "Td °C"], ["HR", "HR %"], ["P_est", "QFE hPa"], ["P_mar", "QFF hPa"], ["ff10", "Viento kt"], ["dd10", "Dirección °"]];
+    const UMB = {T: 3, Td: 4, HR: 20, P_mar: 3, ff10: 10, fx10: 15};          // diferencia con la mediana de la hora que se marca
+    const VARS = [["T", "Ts °C"], ["Td", "Td °C"], ["HR", "HR %"], ["P_est", "QFE hPa"], ["P_mar", "QFF hPa"], ["ff10", "Viento kt"], ["fx10", "Racha kt"], ["dd10", "Dirección °"]];
     const MINU0 = "2026-11-08";
     let st = {fecha: new Date(Date.now() - 864e5).toISOString().slice(0, 10), vista: "hor", var: "T"}, cache = {}, filas = [], est0 = null;
     const n = v => v === "" || v == null ? null : (isFinite(+v) ? +v : null);
@@ -153,6 +153,9 @@ window.VECI = (() => {
             if (hc >= 0 && hc <= 23 && dif <= 15 * 6e4 && (!d.dh || d.dh[hc] == null || dif < d.dh[hc])){ d.h[hc] = o; (d.dh = d.dh || {})[hc] = dif; }
             const rr = n(o.rr1m), hf = Math.ceil((Date.parse(m.replace(" ", "T") + "Z") - T0) / 36e5);     // hora que termina: (HH-1, HH]
             if (rr != null && hf >= 1 && hf <= 24) d.pp[hf] = (d.pp[hf] || 0) + rr;
+            const fx = n(o.fx10); if (fx != null){ if (hf >= 0 && hf <= 23){ d.fx = d.fx || {}; d.fx[hf] = Math.max(d.fx[hf] ?? -1, fx); }
+              if (dia === f){ const e = d.rx = d.rx || {v: -1}; if (fx > e.v){ e.v = fx; e.h = m.slice(11, 16); } } }
+            const ff = n(o.ff10); if (ff != null && dia === f){ const e = d.vx = d.vx || {v: -1}; if (ff > e.v){ e.v = ff; e.h = m.slice(11, 16); e.dd = n(o.dd10); } }
             const T = n(o.T); if (dia === f && T != null && !(hh === 0 && mm === 0 && tm < T0)){ d.ext = d.ext || {tx: -1e9, tn: 1e9}; if (T > d.ext.tx){ d.ext.tx = T; d.ext.htx = m.slice(11, 16); } if (T < d.ext.tn){ d.ext.tn = T; d.ext.htn = m.slice(11, 16); } }
             d.fuente = "minutario"; });
           dmc.forEach(c => { for (let h = 1; h <= 24; h++) if (D[c].fuente && D[c].pp[h] == null) D[c].pp[h] = 0; });
@@ -161,6 +164,8 @@ window.VECI = (() => {
           await Promise.all(dmc.map(async c => {
             const A = csv(await gz(`ema15/${c}/${y}/${mo}.csv.gz`), ";").filter(o => o.momento && o.momento.startsWith(f));
             A.forEach(o => { const hh = +o.momento.slice(11, 13), mm = +o.momento.slice(14, 16); if (mm === 0) D[c].h[hh] = o;
+              const ff = n(o.ff10); if (ff != null){ const e = D[c].vx = D[c].vx || {v: -1}; if (ff > e.v){ e.v = ff; e.h = o.momento.slice(11, 16); e.dd = n(o.dd10); } }
+              const fx = n(o.fx10); if (fx != null){ const e = D[c].rx = D[c].rx || {v: -1}; if (fx > e.v){ e.v = fx; e.h = o.momento.slice(11, 16); } const hf = mm === 0 ? hh : hh + 1; if (hf <= 23){ (D[c].fx = D[c].fx || {}); D[c].fx[hf] = Math.max(D[c].fx[hf] ?? -1, fx); } }
               const T = n(o.T); if (T != null){ const x = D[c].ext = D[c].ext || {tx: -1e9, tn: 1e9}; if (T > x.tx){ x.tx = T; x.htx = o.momento.slice(11, 16); } if (T < x.tn){ x.tn = T; x.htn = o.momento.slice(11, 16); } } });
             if (A.length) D[c].fuente = "cada 15 min";
             const P = [...csv(await gz(`lluvia15/${c}/${y}/${mo}.csv.gz`), ";"), ...(s2.slice(5, 7) !== mo ? csv(await gz(`lluvia15/${c}/${s2.slice(0, 4)}/${s2.slice(5, 7)}.csv.gz`), ";") : [])];
@@ -315,11 +320,12 @@ window.VECI = (() => {
       if (sinDatos){ out.innerHTML = `<p style="color:var(--mu)">No hay datos archivados para ${st.fecha}.</p>`; return; }
       if (st.vista === "hor"){
         const v = st.var, Fv = F.filter(x => x.t === "dmc" || v === "T"), H = [...Array(24).keys()];
-        const M = H.map(h => med(Fv.map(x => n((D[x.cod].h[h] || {})[v]))));
+        const val = (x, h) => v === "fx10" ? ((D[x.cod].fx || {})[h] ?? null) : n((D[x.cod].h[h] || {})[v]);
+        const M = H.map(h => med(Fv.map(x => val(x, h))));
         out.innerHTML = `<table style="border-collapse:collapse;font-size:12.5px"><tr>${th("Estación")}${H.map(h => th(String(h).padStart(2, "0"))).join("")}</tr>
-          ${Fv.map(x => fila0(x) + nom(x) + H.map(h => { const y = n((D[x.cod].h[h] || {})[v]); return celda(y, M[h], UMB[v], y == null ? "—" : (v === "HR" || v === "dd10" ? Math.round(y) : y.toFixed(1))); }).join("") + "</tr>").join("")}</table>
-          <p style="color:var(--mu);font-size:12px">Valor de cada hora en punto (HH:00 UTC; si falta ese minuto, el más cercano dentro de 15 min). ${v === "T" ? "Las externas entran con su valor horario." : "Las externas solo traen temperatura y lluvia."}</p>`
-          + grafico(Fv, x => H.map(h => n((D[x.cod].h[h] || {})[v])), H, h => String(h).padStart(2, "0"), (VARS.find(z => z[0] === v) || [, ""])[1].split(" ").pop(), `${(VARS.find(z => z[0] === v) || [, v])[1].split(" ")[0]} hora a hora · ${st.fecha} (UTC)`);
+          ${Fv.map(x => fila0(x) + nom(x) + H.map(h => { const y = val(x, h); return celda(y, M[h], UMB[v], y == null ? "—" : (v === "HR" || v === "dd10" ? Math.round(y) : y.toFixed(1))); }).join("") + "</tr>").join("")}</table>
+          <p style="color:var(--mu);font-size:12px">${v === "fx10" ? "Racha máxima de la hora que termina en HH UTC." : "Valor de cada hora en punto (HH:00 UTC; si falta ese minuto, el más cercano dentro de 15 min)."} ${v === "T" ? "Las externas entran con su valor horario." : "Las externas solo traen temperatura y lluvia."}</p>`
+          + grafico(Fv, x => H.map(h => val(x, h)), H, h => String(h).padStart(2, "0"), (VARS.find(z => z[0] === v) || [, ""])[1].split(" ").pop(), `${(VARS.find(z => z[0] === v) || [, v])[1].split(" ")[0]} hora a hora · ${st.fecha} (UTC)`);
       } else if (st.vista === "pp"){
         const horas = F.some(x => x.t === "dmc" && D[x.cod].fuente === "minutario") || st.fecha >= MINU0;
         const H = horas ? [...Array(24).keys()].map(i => i + 1) : [6, 12, 18, 24];
@@ -334,10 +340,12 @@ window.VECI = (() => {
           + grafico(F, x => { let a = 0, alg = false; return [0, ...H].map(h => { if (h === 0) return 0; const y = D[x.cod].pp[h]; if (y != null){ a += y; alg = true; } return alg || y != null ? +a.toFixed(1) : null; }); }, [0, ...H], h => String(h).padStart(2, "0"), "mm", `Lluvia acumulada en el día · ${st.fecha} (UTC)`);
       } else {
         const TX = F.map(x => D[x.cod].ext ? D[x.cod].ext.tx : null), TN = F.map(x => D[x.cod].ext ? D[x.cod].ext.tn : null), mx = med(TX), mn = med(TN);
-        out.innerHTML = `<table style="border-collapse:collapse;font-size:12.5px"><tr>${th("Estación")}${th("Tmáx °C")}${th("hora UTC")}${th("Tmín °C")}${th("hora UTC")}${th("SACLIM TxPM")}${th("SACLIM TnAM")}${th("Fuente")}</tr>
+        out.innerHTML = `<table style="border-collapse:collapse;font-size:12.5px"><tr>${th("Estación")}${th("Tmáx °C")}${th("hora UTC")}${th("Tmín °C")}${th("hora UTC")}${th("SACLIM TxPM")}${th("SACLIM TnAM")}${th("Viento máx kt")}${th("hora UTC")}${th("Racha máx kt")}${th("hora UTC")}${th("Fuente")}</tr>
           ${F.map((x, i) => { const e = D[x.cod].ext, s = D[x.cod].sac; return fila0(x) + nom(x) + celda(TX[i], mx, 4, e ? e.tx.toFixed(1) : "—") + `<td style="padding:4px 6px;border-bottom:1px solid var(--bd)">${e ? e.htx : ""}</td>`
             + celda(TN[i], mn, 4, e ? e.tn.toFixed(1) : "—") + `<td style="padding:4px 6px;border-bottom:1px solid var(--bd)">${e ? e.htn : ""}</td>`
             + `<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)">${s && s.tx != null ? s.tx.toFixed(1) + ` <small style="color:var(--mu)">${esc(s.htx)}</small>` : "—"}</td><td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)">${s && s.tn != null ? s.tn.toFixed(1) + ` <small style="color:var(--mu)">${esc(s.htn)}</small>` : "—"}</td>`
+            + (z => `<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)">${z ? Math.round(z.v) + (z.dd != null ? ` <small style="color:var(--mu)">${String(Math.round(z.dd)).padStart(3, "0")}°</small>` : "") : "—"}</td><td style="padding:4px 6px;border-bottom:1px solid var(--bd)">${z ? z.h : ""}</td>`)(D[x.cod].vx && D[x.cod].vx.v >= 0 ? D[x.cod].vx : null)
+            + `<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)">${D[x.cod].rx && D[x.cod].rx.v >= 0 ? Math.round(D[x.cod].rx.v) : "—"}</td><td style="padding:4px 6px;border-bottom:1px solid var(--bd)">${D[x.cod].rx && D[x.cod].rx.v >= 0 ? D[x.cod].rx.h : ""}</td>`
             + `<td style="padding:4px 6px;border-bottom:1px solid var(--bd);color:var(--mu)">${esc(D[x.cod].fuente)}</td></tr>`; }).join("")}</table>
           ${grafico(F, x => [...Array(24).keys()].map(h => n((D[x.cod].h[h] || {}).T)), [...Array(24).keys()], h => String(h).padStart(2, "0"), "°C", `Marcha de la temperatura · ${st.fecha} (UTC) · ▲ máxima y ▼ mínima del día en su hora`,
             x => { const e = D[x.cod].ext, hx = t => t ? Math.min(23, +t.slice(0, 2) + +t.slice(3, 5) / 60) : null; return e ? [{x: hx(e.htx), v: e.tx, max: true, h: e.htx}, {x: hx(e.htn), v: e.tn, max: false, h: e.htn}].filter(m => m.x != null) : []; })}
