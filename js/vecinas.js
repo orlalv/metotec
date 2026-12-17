@@ -16,8 +16,8 @@ window.VECI = (() => {
       el.innerHTML = `<div style="padding:14px 18px;max-width:1300px">
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
           <b style="font-size:15px">Vecinas de una estación</b>
-          <input id="veQ" list="veL" placeholder="Nombre o código de la estación" style="min-width:320px;padding:6px 10px;border-radius:7px;border:1px solid var(--bd);background:transparent;color:inherit">
-          <datalist id="veL"></datalist>
+          <div style="position:relative"><input id="veQ" autocomplete="off" placeholder="Nombre o código de la estación" style="width:340px;padding:6px 10px;border-radius:7px;border:1px solid var(--bd);background:transparent;color:inherit">
+          <div id="veL" hidden style="position:absolute;top:100%;left:0;width:340px;max-height:300px;overflow:auto;z-index:1000;margin-top:3px;background:var(--panel,#161b22);border:1px solid var(--bd);border-radius:7px;box-shadow:0 6px 18px rgba(0,0,0,.4)"></div></div>
           <small style="color:var(--mu)">Las mismas vecinas que usa el control: hasta 120 km y hasta 500 m de diferencia de altura, por distancia (máximo 12).</small>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px">
@@ -27,23 +27,30 @@ window.VECI = (() => {
       mapa = L.map("veMapa", {zoomControl: true}).setView([-33.5, -71], 5);
       L.tileLayer(typeof capaMapa === "function" ? capaMapa() : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {attribution: "© OpenStreetMap", maxZoom: 13}).addTo(mapa);
       capa = L.layerGroup().addTo(mapa);
-      const q = el.querySelector("#veQ");
-      const elegir = () => { const v = q.value.trim(); const E = est(); const m = v.match(/^(\d{6})/);
-        const e = (m && E.find(x => x.codigo === m[1])) || E.find(x => x.nombre.toLowerCase() === v.toLowerCase()) || (v.length >= 3 && E.find(x => x.nombre.toLowerCase().includes(v.toLowerCase())));
-        if (e){ cod = e.codigo; pintar(); } };
-      q.addEventListener("change", elegir); q.addEventListener("input", () => /^\d{6} · /.test(q.value) && elegir()); q.addEventListener("keydown", ev => ev.key === "Enter" && elegir());
-      el.addEventListener("click", ev => { const t = ev.target.closest("[data-ve]"); if (t){ cod = t.dataset.ve; q.value = ""; pintar(); } });
+      const q = el.querySelector("#veQ"), lista = el.querySelector("#veL");
+      const sin = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const hallar = () => { const v = sin(q.value.trim()); if (!v) return [];
+        return est().filter(x => x.codigo.startsWith(v) || sin(x.nombre).includes(v)).slice(0, 12); };
+      const mostrar = () => { const H = hallar(); lista.hidden = !H.length;
+        lista.innerHTML = H.map((x, i) => `<div data-op="${x.codigo}" style="padding:6px 10px;cursor:pointer;font-size:13px${i ? ";border-top:1px solid var(--bd)" : ""}"><b>${esc(x.nombre)}</b> <small style="color:var(--mu)">${x.codigo}</small></div>`).join(""); };
+      const elegir = c => { if (!c) return; cod = c; q.value = (est().find(x => x.codigo === c) || {}).nombre || c; lista.hidden = true; pintar(); };
+      q.addEventListener("input", mostrar); q.addEventListener("focus", mostrar);
+      q.addEventListener("keydown", ev => { if (ev.key === "Enter"){ const H = hallar(); H.length && elegir(H[0].codigo); } else if (ev.key === "Escape") lista.hidden = true; });
+      lista.addEventListener("mousedown", ev => { const o = ev.target.closest("[data-op]"); if (o){ ev.preventDefault(); elegir(o.dataset.op); } });
+      lista.addEventListener("mouseover", ev => { lista.querySelectorAll("[data-op]").forEach(o => o.style.background = o.contains(ev.target) ? "color-mix(in srgb,var(--oro) 20%,transparent)" : ""); });
+      q.addEventListener("blur", () => setTimeout(() => lista.hidden = true, 150)); q.addEventListener("keydown", ev => ev.key === "Enter" && elegir());
+      el.addEventListener("click", ev => { const t = ev.target.closest("[data-ve]"); if (t){ ev.preventDefault(); elegir(t.dataset.ve); } });
     }
-    llenarLista(); pintar(); setTimeout(() => { mapa.invalidateSize(); if (!est().some(x => x.codigo === cod)) mapa.setView([-33.5, -71], 5); else pintar(); }, 80);
+    pintar(); setTimeout(() => { mapa.invalidateSize(); if (!est().some(x => x.codigo === cod)) mapa.fitBounds([[-44, -74], [-18, -68]]); else pintar(); }, 80);
   }
   const est = () => ((getR() || {}).estaciones || []).map(e => ({...e, nombre: (e.nombre || e.codigo).trim()}));
-  function llenarLista(){ const dl = el.querySelector("#veL"), E = est(); if (dl.options.length === E.length) return; dl.innerHTML = E.map(e => `<option value="${e.codigo} · ${esc(e.nombre)}">`).join(""); }
+
 
   function pintar(){
-    llenarLista(); mapa.invalidateSize();
+    mapa.invalidateSize();
     const tab = el.querySelector("#veTab"); capa.clearLayers();
     const E = est(), e = E.find(x => x.codigo === cod);
-    if (!e){ tab.innerHTML = `<p style="color:var(--mu)">Escriba el nombre o el código de una estación.</p>`; return; }
+    if (!e){ mapa.fitBounds([[-44, -74], [-18, -68]]); tab.innerHTML = `<p style="color:var(--mu)">Escriba el nombre o el código de una estación.</p>`; return; }
     if (e.lat == null){ tab.innerHTML = `<p><b>${esc(e.nombre)}</b> (${e.codigo}) no tiene coordenadas en el catálogo: no se le pueden buscar vecinas.</p>`; return; }
     const V = (e.vecinas || []).map(c => E.find(x => x.codigo === c)).filter(Boolean).map(x => ({...x, d: km(e, x), dz: (x.alt ?? 0) - (e.alt ?? 0)}));
     const pto = (x, r, col, borde) => L.circleMarker([x.lat, x.lon], {radius: r, color: borde, weight: 2, fillColor: col, fillOpacity: .9});
