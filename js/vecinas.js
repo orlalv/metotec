@@ -27,6 +27,8 @@ window.VECI = (() => {
       mapa = L.map("veMapa", {zoomControl: true}).setView([-33.5, -71], 5);
       L.tileLayer(typeof capaMapa === "function" ? capaMapa() : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {attribution: "© OpenStreetMap", maxZoom: 13}).addTo(mapa);
       capa = L.layerGroup().addTo(mapa);
+      let ancho = 0;          // el mapa nace con la pestaña oculta (tamaño 0): al tomar su tamaño real se reacomoda y se vuelve a encuadrar
+      new ResizeObserver(() => { const w = el.querySelector("#veMapa").clientWidth; if (!w || w === ancho) return; ancho = w; mapa.invalidateSize(false); encuadrar(); }).observe(el.querySelector("#veMapa"));
       const q = el.querySelector("#veQ"), lista = el.querySelector("#veL");
       const sin = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       const hallar = () => { const v = sin(q.value.trim()); if (!v) return [];
@@ -38,26 +40,29 @@ window.VECI = (() => {
       q.addEventListener("keydown", ev => { if (ev.key === "Enter"){ const H = hallar(); H.length && elegir(H[0].codigo); } else if (ev.key === "Escape") lista.hidden = true; });
       lista.addEventListener("mousedown", ev => { const o = ev.target.closest("[data-op]"); if (o){ ev.preventDefault(); elegir(o.dataset.op); } });
       lista.addEventListener("mouseover", ev => { lista.querySelectorAll("[data-op]").forEach(o => o.style.background = o.contains(ev.target) ? "color-mix(in srgb,var(--oro) 20%,transparent)" : ""); });
-      q.addEventListener("blur", () => setTimeout(() => lista.hidden = true, 150)); q.addEventListener("keydown", ev => ev.key === "Enter" && elegir());
+      q.addEventListener("blur", () => setTimeout(() => lista.hidden = true, 150));
       el.addEventListener("click", ev => { const t = ev.target.closest("[data-ve]"); if (t){ ev.preventDefault(); elegir(t.dataset.ve); } });
     }
-    pintar(); setTimeout(() => { mapa.invalidateSize(); if (!est().some(x => x.codigo === cod)) mapa.fitBounds([[-44, -74], [-18, -68]]); else pintar(); }, 80);
+    pintar();
   }
   const est = () => ((getR() || {}).estaciones || []).map(e => ({...e, nombre: (e.nombre || e.codigo).trim()}));
 
 
+  let caja = null;
+  const CHILE = [[-44, -74], [-18, -68]];
+  function encuadrar(){ mapa.fitBounds(caja || CHILE, {padding: [30, 30], maxZoom: 9, animate: false}); }
   function pintar(){
     mapa.invalidateSize();
     const tab = el.querySelector("#veTab"); capa.clearLayers();
     const E = est(), e = E.find(x => x.codigo === cod);
-    if (!e){ mapa.fitBounds([[-44, -74], [-18, -68]]); tab.innerHTML = `<p style="color:var(--mu)">Escriba el nombre o el código de una estación.</p>`; return; }
+    if (!e){ caja = null; encuadrar(); tab.innerHTML = `<p style="color:var(--mu)">Escriba el nombre o el código de una estación.</p>`; return; }
     if (e.lat == null){ tab.innerHTML = `<p><b>${esc(e.nombre)}</b> (${e.codigo}) no tiene coordenadas en el catálogo: no se le pueden buscar vecinas.</p>`; return; }
     const V = (e.vecinas || []).map(c => E.find(x => x.codigo === c)).filter(Boolean).map(x => ({...x, d: km(e, x), dz: (x.alt ?? 0) - (e.alt ?? 0)}));
     const pto = (x, r, col, borde) => L.circleMarker([x.lat, x.lon], {radius: r, color: borde, weight: 2, fillColor: col, fillOpacity: .9});
     V.forEach(x => { L.polyline([[e.lat, e.lon], [x.lat, x.lon]], {color: "#58a6ff", weight: 1.5, opacity: .7, dashArray: "4 4"}).addTo(capa);
       pto(x, 7, COLN[x.nivel] || COLN[3], "#1f6feb").bindTooltip(`${esc(x.nombre)} · ${Math.round(x.d)} km`).on("click", () => { cod = x.codigo; pintar(); }).addTo(capa); });
     pto(e, 10, COLN[e.nivel] || COLN[3], "#000").bindTooltip(esc(e.nombre), {permanent: true, direction: "top", offset: [0, -8]}).addTo(capa);
-    mapa.fitBounds([[e.lat, e.lon], ...V.map(x => [x.lat, x.lon])], {padding: [30, 30], maxZoom: 9});
+    caja = [[e.lat, e.lon], ...V.map(x => [x.lat, x.lon])]; encuadrar();
     const v = x => x.valores || {};
     const fila = (x, yo) => `<tr${yo ? ' style="font-weight:700;background:color-mix(in srgb,var(--oro) 14%,transparent)"' : ""}>
       <td><span style="color:${COLN[x.nivel] || COLN[3]}">●</span> ${yo ? esc(x.nombre) : `<a href="#" data-ve="${x.codigo}" style="color:inherit">${esc(x.nombre)}</a>`}<br><small style="color:var(--mu)">${x.codigo}</small></td>
@@ -87,7 +92,7 @@ window.VECI = (() => {
     const ult = id => { const m = d.pp.get(id); if (!m || !m.size) return null; const t = Math.max(...m.keys()); return {mm: m.get(t), h: new Date(t).toISOString().slice(0, 16).replace("T", " ")}; };
     X.forEach(x => { L.polyline([[e.lat, e.lon], [x.lat, x.lon]], {color: "#a371f7", weight: 1.5, opacity: .7, dashArray: "2 5"}).addTo(capa);
       L.circleMarker([x.lat, x.lon], {radius: 6, color: "#a371f7", weight: 2, fillColor: "#a371f7", fillOpacity: .35}).bindTooltip(`${esc(x.nombre)} (${esc(x.inst)}) · ${Math.round(x.d)} km`).addTo(capa); });
-    if (X.length){ const b = capa.getLayers().filter(l => l.getLatLng).map(l => l.getLatLng()); mapa.fitBounds(b, {padding: [30, 30], maxZoom: 9}); }
+    if (X.length){ caja = capa.getLayers().filter(l => l.getLatLng).map(l => l.getLatLng()); encuadrar(); }
     box.innerHTML = `<div style="margin:14px 0 6px"><b>Vecinas externas</b> <span style="color:var(--mu);font-size:12px">· hasta 80 km y 400 m de diferencia de altura, las 4 más cercanas (así entran al control, con menor peso) · <span style="color:#a371f7">●</span> en el mapa</span></div>
       ${X.length ? `<table style="width:100%;border-collapse:collapse;font-size:13px" class="vetab"><tr style="color:var(--mu);text-align:left"><th>Estación</th><th>Institución</th><th style="text-align:right">km</th><th style="text-align:right">Altura m</th><th style="text-align:right">Lluvia última hora mm</th><th>Hora UTC</th></tr>
       ${X.map(x => { const u = ult(x.id); return `<tr><td>${esc(x.nombre)}<br><small style="color:var(--mu)">${esc(x.id)}</small></td><td>${esc(x.inst)}</td><td style="text-align:right">${Math.round(x.d)}</td><td style="text-align:right">${Math.round(x.alt)} <small style="color:var(--mu)">(${x.dz >= 0 ? "+" : ""}${Math.round(x.dz)})</small></td><td style="text-align:right">${u ? f1(u.mm) : "—"}</td><td>${u ? hora(u.h) : "—"}</td></tr>`; }).join("")}</table>`
