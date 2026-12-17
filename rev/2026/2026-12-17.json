@@ -222,6 +222,11 @@
 "t": "2026-12-17T14:36:01",
 "v": "omitir"
 },
+"o|330007|2026-12-17 16:00|Sffkmh": {
+"msg": "viento anotado 5 kt y la estación automática marcó entre 1 y 2 kt: 5 km/h son 3 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 3 kt)",
+"t": "2026-12-17T17:09:56",
+"v": "resuelto"
+},
 "o|330020|2026-12-17 03:00|E14": {
 "msg": "ppp 0.8 hPa, pero el QFE anotado cambió +1.5 hPa en 3 horas",
 "t": "2026-12-17T12:06:05",
@@ -292,6 +297,16 @@
 "t": "2026-12-17T12:59:28",
 "v": "resuelto"
 },
+"o|410005|2026-12-17 15:00|C58": {
+"msg": "el METAR informa RESHRA (tiempo reciente) y además -SHRA en el tiempo presente: lo reciente ya terminó; si sigue ocurriendo va solo en el tiempo presente. Debería ir: -SHRA sin RESHRA, o RESHRA sin -SHRA si ya terminó",
+"t": "2026-12-17T17:10:47",
+"v": "resuelto"
+},
+"o|410005|2026-12-17 15:00|C59": {
+"msg": "el METAR informa RESHRA (tiempo reciente) pero el SYNOP tiene ww 80, que es ese mismo fenómeno en el tiempo presente: lo reciente ya terminó. Debería ir: o el ww de tiempo presente, o el RESHRA, pero no los dos",
+"t": "2026-12-17T17:10:47",
+"v": "resuelto"
+},
 "o|430003|2026-12-17 09:00|E14": {
 "msg": "ppp 2.2 hPa, pero el QFE anotado cambió -1.2 hPa en 3 horas",
 "t": "2026-12-17T15:50:18",
@@ -300,6 +315,16 @@
 "o|430004|2026-12-17 06:00|1828": {
 "msg": "Dirección Nubes (Dl Dm Dh)  debe ser distinta de  SIN DATO, Existen Datos para  Capa de Nube(s) NsChshshs",
 "t": "2026-12-17T14:47:52",
+"v": "resuelto"
+},
+"o|430009|2026-12-17 15:00|C38": {
+"msg": "St con base a 1850 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 564 m",
+"t": "2026-12-17T17:04:36",
+"v": "resuelto"
+},
+"o|430009|2026-12-17 16:00|C38": {
+"msg": "St con base a 1550 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 472 m",
+"t": "2026-12-17T17:04:05",
 "v": "resuelto"
 },
 "o|450005|2026-12-17 12:00|E14": {
@@ -325,6 +350,11 @@
 "o|560002|2026-12-17 09:00|E14": {
 "msg": "ppp 2.1 hPa, pero el QFE anotado cambió +1.5 hPa en 3 horas",
 "t": "2026-12-17T11:50:21",
+"v": "resuelto"
+},
+"o|950003|2026-12-17 15:00|C22": {
+"msg": "capa de Cb con CL 5: con cumulonimbo CL es 3 o 9",
+"t": "2026-12-17T17:11:27",
 "v": "resuelto"
 }
 }
