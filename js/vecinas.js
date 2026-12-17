@@ -186,12 +186,11 @@ window.VECI = (() => {
             Object.entries((ta || {})[x.cod] || {}).forEach(([h, v]) => { d.h[+h] = {T: v}; if (v != null){ const e = d.ext = d.ext || {tx: -1e9, tn: 1e9}; if (v > e.tx){ e.tx = v; e.htx = h + ":00"; } if (v < e.tn){ e.tn = v; e.htn = h + ":00"; } } });
             if (pa || ta) d.fuente = "externa (horaria)"; });
         }
-        if (SIG === undefined) SIG = await js("sigma/estado.json").catch(() => null);
         cache[k] = {F, D};
       }
       if (yo === (est0 && est0.codigo) && f === st.fecha) { CUR = cache[k]; dibujar(); }
     }
-    let CUR = null, SIG;
+    let CUR = null;
     const med = a => { const b = a.filter(x => x != null).sort((x, y) => x - y); return b.length ? b[b.length >> 1] : null; };
     const celda = (v, m, u, txt) => { const malo = u && m != null && v != null && Math.abs(v - m) > u;
       return `<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)${malo ? ";background:#f8514940;font-weight:700" : ""}">${txt}</td>`; };
@@ -312,70 +311,9 @@ window.VECI = (() => {
       fondo.addEventListener("click", ev => { if (ev.target === fondo || ev.target.closest(".vcerrar")) cerrar(); });
       addEventListener("keydown", tecla); document.body.appendChild(fondo); activar(fondo);
     }
-    function dibujar(){ GR.forEach(g => g.charts.forEach(c => c.destroy())); GR.length = 0; dibujar_(); const o = el.querySelector("#cmOut"); if (CUR) o.insertAdjacentHTML("afterbegin", medidores()); activar(o); }
+    function dibujar(){ GR.forEach(g => g.charts.forEach(c => c.destroy())); GR.length = 0; dibujar_(); activar(el.querySelector("#cmOut")); }
 
-    // ------------------------------------------------ concordancia con las vecinas: ¿la estación se mueve al mismo ritmo que ellas?
-    // Ritmo: en cada hora se compara el cambio de la estación (x[h] − x[h−1]) con la mediana del cambio de sus vecinas; calza si la
-    // diferencia queda dentro de max(piso, 2,5 · 1,4826 · MAD de los cambios de las vecinas). Antes se descartan las vecinas que no
-    // acompañan a las demás (ritmo < 60 % contra el resto) y la HR ≤ 5 % (sensor malo). Se exigen 3 vecinas sanas.
-    // Nivel: diferencia mediana del día contra la mediana de las vecinas (Ts corregida por altura), frente a la diferencia habitual
-    // de la estación que guarda el motor σ del control (datos/sigma/estado.json, ~30 días): «como siempre» si |z| < 3,5.
-    const CVAR = [["T", "Ts", "°C", .7, .3, true, 8], ["Td", "Td", "°C", 1, .5, false, 10], ["HR", "HR", "%", 6, 3, false, 40], ["P_mar", "QFF", "hPa", .5, .3, false, 6], ["ff10", "Viento", "kt", 4, 1.5, false, 25]];
-    const mad = (a, m) => med(a.map(x => Math.abs(x - m)));
-    function ritmo(serie, refs, piso){                             // serie: [24]; refs: [[24], …] → {ok, n}
-      let ok = 0, n = 0; const hora = Array(24).fill(null);
-      for (let h = 1; h < 24; h++){
-        const ds = serie[h] != null && serie[h - 1] != null ? serie[h] - serie[h - 1] : null; if (ds == null) continue;
-        const dv = refs.map(r => r[h] != null && r[h - 1] != null ? r[h] - r[h - 1] : null).filter(x => x != null); if (dv.length < 3) continue;
-        const m = med(dv), tol = Math.max(piso, 2.5 * 1.4826 * mad(dv, m)); n++; hora[h] = Math.abs(ds - m) <= tol; if (hora[h]) ok++;
-      }
-      return {ok, n, hora};
-    }
-    function medidores(){
-      const {F, D} = CUR, yo = F[0], E = est(), alt = c => { const e = E.find(x => x.codigo === c); if (e) return e.alt; const x = EXTS.find(z => z.id === c); return x ? x.alt : null; };
-      const serie = (x, v) => [...Array(24).keys()].map(h => { const y = n((D[x.cod].h[h] || {})[v]); return v === "HR" && y != null && y <= 5 ? null : y; });
-      const caja = [];
-      CVAR.forEach(([v, nom, un, piso, pisoN, corr, grueso]) => {
-        const sy = serie(yo, v); if (sy.filter(y => y != null).length < 6){ caja.push({nom, gris: "sin datos de la estación"}); return; }
-        let vec = F.slice(1).filter(x => x.t === "dmc" || v === "T").map(x => ({x, s: serie(x, v)})).filter(o => o.s.filter(y => y != null).length >= 6);
-        const excl = vec.filter(o => { const r = ritmo(o.s, vec.filter(q => q !== o).map(q => q.s), piso); return r.n >= 6 && r.ok / r.n < .6; });
-        vec.forEach(o => { if (excl.includes(o)) return;               // vecina con nivel absurdo frente a las demás (p. ej. QFF mal reducida)
-          const d = [...Array(24).keys()].map(h => { const ot = vec.filter(q => q !== o && !excl.includes(q)).map(q => q.s[h]).filter(y => y != null); return o.s[h] != null && ot.length >= 3 ? o.s[h] - med(ot) : null; }).filter(y => y != null);
-          if (d.length >= 6 && Math.abs(med(d)) > grueso * (corr ? 2 : 1)) excl.push(o); });
-        vec = vec.filter(o => !excl.includes(o));
-        if (vec.length < 3){ caja.push({nom, gris: `pocas vecinas confiables (${vec.length})`}); return; }
-        const r = ritmo(sy, vec.map(o => o.s), piso); if (r.n < 6){ caja.push({nom, gris: "pocas horas para comparar"}); return; }
-        const z0 = alt(yo.cod) ?? 0, difH = [...Array(24).keys()].map(h => { if (sy[h] == null) return null;
-          const ref = vec.map(o => o.s[h] == null ? null : o.s[h] + (corr ? .0065 * ((alt(o.x.cod) ?? 0) - z0) : 0)).filter(y => y != null); return ref.length >= 3 ? sy[h] - med(ref) : null; });
-        const dif = difH.filter(y => y != null), st = SIG && SIG.st && SIG.st[`${yo.cod}|${v}`], habit = st && st[0] >= 72 && Math.abs(st[1]) < grueso ? st[1] : 0;
-        // una hora calza solo si sigue el ritmo Y su nivel no se aparta groseramente (más que el umbral de «erróneo» del control) de lo habitual
-        let ok = 0, nh = 0, malas = 0; r.hora.forEach((b, h) => { if (b == null) return; nh++; const g = difH[h] != null && Math.abs(difH[h] - habit) > grueso; if (g) malas++; if (b && !g) ok++; });
-        let nivel = null;
-        if (dif.length >= 6){ const d = med(dif);
-          if (Math.abs(d - habit) > grueso) nivel = {ok: false, grueso: true, d, m: habit};
-          else if (st && st[0] >= 72){ const sd = Math.max(Math.sqrt(st[2]), pisoN), z = (d - st[1]) / sd; nivel = {ok: Math.abs(z) < 3.5, d, m: st[1], sd}; } }
-        caja.push({nom, un, pct: Math.round(100 * ok / nh), n: nh, nv: vec.length, ex: excl.map(o => o.x.nombre), nivel, malas});
-      });
-      // lluvia: ¿llovió o no, igual que la mayoría? solo horas con lluvia en la estación o en al menos un tercio de las vecinas
-      (() => { const H = [...Array(24).keys()].map(i => i + 1), si = (x, h) => { const y = D[x.cod].pp[h]; return y == null ? null : y >= .2; };
-        if (st.fecha < MINU0){ caja.push({nom: "Lluvia", gris: "sin lluvia por hora antes del 8-nov-2026"}); return; }
-        let ok = 0, nh = 0, nv = 0;
-        H.forEach(h => { const a = si(yo, h); if (a == null) return; const L = F.slice(1).map(x => si(x, h)).filter(y => y != null); if (L.length < 3) return; nv = Math.max(nv, L.length);
-          const f = L.filter(Boolean).length / L.length; if (!a && f < 1 / 3) return; if (f > 1 / 3 && f < 2 / 3) return; nh++; if (a === (f >= 2 / 3)) ok++; });
-        caja.push(nh ? {nom: "Lluvia", un: "", pct: Math.round(100 * ok / nh), n: nh, nv, ex: [], lluvia: true} : {nom: "Lluvia", gris: "sin lluvia en la zona"}); })();
-      const anillo = c => { const R = 34, L = 2 * Math.PI * R, col = c.gris ? "#6e7681" : c.pct >= 90 ? "#3fb950" : c.pct >= 70 ? "#d29922" : "#f85149";
-        return `<svg viewBox="0 0 90 90" width="92" height="92" style="display:block;margin:0 auto"><circle cx="45" cy="45" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="8"/>
-          ${c.gris ? "" : `<circle cx="45" cy="45" r="${R}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(L * c.pct / 100).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 45 45)"/>`}
-          <text x="45" y="${c.gris ? 50 : 52}" text-anchor="middle" fill="${c.gris ? "#8b949e" : "currentColor"}" style="font:700 ${c.gris ? 15 : 21}px system-ui">${c.gris ? "—" : c.pct + "%"}</text></svg>`; };
-      const tit = "Concordancia con las vecinas: % de horas en que la estación sube y baja al mismo ritmo que la mediana de sus vecinas (no importa que marque distinto, sino que se mueva igual). Las vecinas que no acompañan al resto se excluyen.";
-      return `<div style="display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 16px;align-items:stretch">
-        <div style="flex:0 0 190px;font-size:12.5px;color:var(--mu);padding-top:10px" title="${esc(tit)}"><b style="color:var(--tx);font-size:14px">Concordancia con vecinas</b><br>% de horas que siguen el ritmo de las vecinas sin un nivel absurdo. ${esc(st.fecha)}<br><span style="font-size:11.5px">verde ≥ 90 % · amarillo 70–90 % · rojo &lt; 70 %</span></div>
-        ${caja.map(c => `<div style="flex:0 0 150px;border:1px solid var(--bd);border-radius:10px;padding:8px 8px 10px;text-align:center" title="${esc(c.gris || (c.lluvia ? `Coincide en ${c.pct} % de las ${c.n} horas con lluvia en la estación o en la zona (con ${c.nv} vecinas).` : `${c.pct} % de ${c.n} horas al mismo ritmo que ${c.nv} vecinas${c.ex.length ? "; excluidas: " + c.ex.join(", ") : ""}.`))}">
-          <div style="font-weight:600;font-size:13px;margin-bottom:2px">${esc(c.nom)}</div>${anillo(c)}
-          <div style="font-size:11.5px;color:var(--mu);margin-top:3px;line-height:1.35">${c.gris ? esc(c.gris) : `${c.n} h · ${c.nv} vecinas${c.ex.length ? ` · ${c.ex.length} excluida${c.ex.length > 1 ? "s" : ""}` : ""}`}</div>
-          ${c.nivel ? (c.nivel.grueso ? `<div style="font-size:11.5px;margin-top:4px;color:#f85149;font-weight:600" title="Diferencia mediana de hoy con las vecinas: ${c.nivel.d >= 0 ? "+" : ""}${c.nivel.d.toFixed(1)} ${c.un}. Supera el umbral de dato erróneo del control: aunque siga el ritmo, el valor está mal.">nivel muy distinto: ${c.nivel.d >= 0 ? "+" : ""}${Math.abs(c.nivel.d) >= 100 ? Math.round(c.nivel.d) : c.nivel.d.toFixed(1)} ${esc(c.un)} ✗</div>`
-            : `<div style="font-size:11.5px;margin-top:4px;color:${c.nivel.ok ? "#3fb950" : "#f85149"}" title="Diferencia de hoy con la mediana de las vecinas: ${c.nivel.d >= 0 ? "+" : ""}${c.nivel.d.toFixed(1)} ${c.un}; lo habitual en esta estación (últimos ~30 días): ${c.nivel.m >= 0 ? "+" : ""}${c.nivel.m.toFixed(1)} ± ${c.nivel.sd.toFixed(1)} ${c.un}">nivel ${c.nivel.ok ? "habitual ✓" : "distinto al habitual ✗"}</div>`) : ""}</div>`).join("")}</div>`;
-    }
+
     function dibujar_(){
       const out = el.querySelector("#cmOut"); if (!CUR) return; const {F, D} = CUR;
       const fila0 = x => `<tr${x.yo ? ' style="background:color-mix(in srgb,var(--oro) 14%,transparent)"' : ""}>`;
