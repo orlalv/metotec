@@ -224,6 +224,11 @@
 "t": "2026-12-17T12:14:45",
 "v": "resuelto"
 },
+"o|270001|2026-12-16 18:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -2.6 hPa",
+"t": "2026-12-17T17:50:57",
+"v": "resuelto"
+},
 "o|270001|2026-12-16 18:00|SQFE": {
 "msg": "QFE anotado 1009 hPa y la estación automática marcó entre 1012 y 1013 hPa de 17:45 a 18:00 (diferencia 3.0 hPa, descontada la diferencia propia de la estación +3.4); el valor no aparece en ningún minuto de la hora previa.",
 "t": "2026-12-16T19:13:43",
@@ -248,6 +253,11 @@
 "msg": "QFE anotado 1008.3 hPa y la estación automática marcó entre 1011.5 y 1011.9 hPa de 21:45 a 22:00 (diferencia 3.2 hPa, descontada la diferencia propia de la estación +3.4); el valor no aparece en ningún minuto de la hora previa.",
 "t": "2026-12-17T14:41:38",
 "v": "resuelto"
+},
+"o|270001|2026-12-16 23:00|E09": {
+"msg": "QFE cambió +3.7 hPa en una hora",
+"t": "2026-12-17T17:51:26",
+"v": "omitir"
 },
 "o|270008|2026-12-16 15:00|Sracha": {
 "msg": "racha informada 18 kt, pero en ninguna ventana de 10 min que termina entre 14:40–15:00 la racha superó al medio en 10 kt (lo más cerca: 14 kt sobre 7 kt): no correspondía informar racha",
@@ -521,6 +531,21 @@
 "msg": "St con base a 1620 m: el estrato rara vez pasa de 600 m. Si el dato viene del cielómetro (en pies) serían 494 m",
 "t": "2026-12-16T18:32:45",
 "v": "resuelto"
+},
+"o|470002|2026-12-16 00:00|E14": {
+"msg": "ppp 0.1 hPa, pero el QFE anotado cambió -1.0 hPa en 3 horas",
+"t": "2026-12-17T17:50:51",
+"v": "resuelto"
+},
+"o|470002|2026-12-16 03:00|E14": {
+"msg": "ppp 0 hPa, pero el QFE anotado cambió -1.0 hPa en 3 horas",
+"t": "2026-12-17T17:51:36",
+"v": "resuelto"
+},
+"o|470002|2026-12-16 09:00|E16": {
+"msg": "característica a 2 (presión que sube) con QFE que bajó -1.6 hPa",
+"t": "2026-12-17T17:52:20",
+"v": "omitir"
 },
 "o|510005|2026-12-16 12:00|Sffkmh": {
 "msg": "viento anotado 13 kt y la estación automática marcó entre 8 y 10 kt: 13 km/h son 7 kt, justo lo de la estación. Parece anotado en km/h en vez de nudos (correspondería 7 kt)",

@@ -207,6 +207,11 @@
 "t": "2026-12-17T14:52:44",
 "v": "omitir"
 },
+"o|290005|2026-12-17 09:00|E14": {
+"msg": "ppp 0.1 hPa, pero el QFE anotado cambió -1.5 hPa en 3 horas",
+"t": "2026-12-17T17:48:21",
+"v": "resuelto"
+},
 "o|330007|2026-12-17 00:00|SBQFE": {
 "msg": "QFE del observador difiere en forma constante -0.6 hPa de la estación automática (diferencia propia: altura del sensor o de pista; ya se descuenta al comparar)",
 "t": "2026-12-17T14:36:43",
@@ -267,6 +272,11 @@
 "t": "2026-12-17T14:43:54",
 "v": "resuelto"
 },
+"o|330163|2026-12-17 17:00|E19": {
+"msg": "QNH 1010.1: pasó de 1014.8 a 1010.1 en una hora",
+"t": "2026-12-17T17:47:07",
+"v": "resuelto"
+},
 "o|360020|2026-12-17 00:00|C06": {
 "msg": "visibilidad 100000 m no se puede cifrar en SYNOP (pasos de 100 m hasta 5 km y de 1 km hasta 30 km)",
 "t": "2026-12-17T13:41:35",
@@ -302,6 +312,16 @@
 "t": "2026-12-17T12:59:28",
 "v": "resuelto"
 },
+"o|410005|2026-12-17 03:00|E10": {
+"msg": "tiempo pasado: en el período de 3 h hubo chubascos (-SHRA en el METAR de las 02 UTC) y lluvia (-RA en el METAR de las 01 UTC), pero W2 es 2. W2 debe ser la segunda categoría más alta. Debería ir: W1 8, W2 6",
+"t": "2026-12-17T17:48:35",
+"v": "resuelto"
+},
+"o|410005|2026-12-17 06:00|E10": {
+"msg": "tiempo pasado: en el período de 6 h hubo chubascos (-SHRA en el METAR de las 02 UTC, -SHRA en el METAR de las 03 UTC, -SHRA en el METAR de las 04 UTC) y lluvia (-RA en el METAR de las 01 UTC), pero W2 es 2. W2 debe ser la segunda categoría más alta. Debería ir: W1 8, W2 6",
+"t": "2026-12-17T17:47:49",
+"v": "resuelto"
+},
 "o|410005|2026-12-17 15:00|C58": {
 "msg": "el METAR informa RESHRA (tiempo reciente) y además -SHRA en el tiempo presente: lo reciente ya terminó; si sigue ocurriendo va solo en el tiempo presente. Debería ir: -SHRA sin RESHRA, o RESHRA sin -SHRA si ya terminó",
 "t": "2026-12-17T17:10:47",
@@ -335,6 +355,11 @@
 "o|450005|2026-12-17 12:00|E14": {
 "msg": "ppp 0.3 hPa, pero el QFE anotado cambió +2.0 hPa en 3 horas",
 "t": "2026-12-17T14:07:29",
+"v": "resuelto"
+},
+"o|470001|2026-12-17 15:00|E11": {
+"msg": "W1 8 (precipitación o tormenta en el período de 3 h) sin ningún ww ni METAR horario que lo respalde",
+"t": "2026-12-17T17:42:37",
 "v": "resuelto"
 },
 "o|520006|2026-12-17 09:00|E07": {
