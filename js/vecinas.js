@@ -193,96 +193,70 @@ window.VECI = (() => {
     const PAL = ["#58a6ff", "#3fb950", "#e3b341", "#f778ba", "#39c5cf", "#ff7b72", "#a5d6ff", "#7ee787", "#ffa657", "#db61a2", "#79c0ff", "#d29922"];
     const PEXT = ["#a371f7", "#2dd4bf", "#f0abfc", "#c4b5fd", "#fb923c", "#94a3b8"];
     const color = (x, i) => x.yo ? "#E8783A" : x.t === "ext" ? PEXT[i % PEXT.length] : PAL[i % PAL.length];
-    const GR = [];                                                    // gráficos de la vista actual (para ampliar, ocultar series y el cursor)
-    function grafico(F, serie, xs, etq, unidad, titulo, marcas){        // serie(x) → [valor por cada xs] (null = sin dato); marcas(x) → [{x (posición en xs, con decimales), v, max, h}]
+    const GR = [];                                                    // gráficos de la vista actual
+    function grafico(F, serie, xs, etq, unidad, titulo, marcas){        // serie(x) → [valor por cada xs]; marcas(x) → [{x (posición en xs, con decimales), v, max, h}]
       const S = F.map(x => serie(x)), MK = F.map(x => marcas ? marcas(x) : []);
       if (![...S.flat(), ...MK.flat().map(m => m.v)].some(v => v != null)) return "";
       let ie = 0, id = 0; const cols = F.map(x => color(x, x.t === "ext" ? ie++ : id++));
-      const k = GR.push({F, S, MK, xs, etq, unidad, titulo, cols, off: new Set()}) - 1;
-      return `<div class="vgr" data-gi="${k}" style="position:relative;margin-top:12px;cursor:zoom-in" title="Clic para ampliar">${svg(GR[k], 1200, 380, false)}</div>${leyenda(k)}`;
+      const k = GR.push({F, S, MK, xs, etq, unidad, titulo, cols, charts: []}) - 1;
+      return `<div style="margin-top:16px;border:1px solid var(--bd);border-radius:10px;padding:14px 16px 10px">
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px"><b style="font-size:14px">${esc(titulo)}</b><span style="color:var(--mu);font-size:12px">${esc(unidad)}</span><span style="flex:1"></span>
+        <button class="vamp" data-gi="${k}" style="background:none;border:1px solid var(--bd);color:var(--mu);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">⤢ Ampliar</button></div>
+        <div class="vgr" data-gi="${k}" style="position:relative;height:380px"><canvas></canvas></div></div>`;
     }
-    function leyenda(k){ const G = GR[k];
-      return `<div class="vley" data-gi="${k}" style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:6px 0 0 52px">${G.F.map((x, i) => `<span data-si="${i}" title="Clic para ocultar o mostrar" style="white-space:nowrap;cursor:pointer;user-select:none;${G.off.has(i) ? "opacity:.35;text-decoration:line-through" : ""}"><span style="display:inline-block;width:20px;height:0;border-top:${x.yo ? 3 : 2}px ${x.t === "ext" ? "dashed" : "solid"} ${G.cols[i]};vertical-align:middle;margin-right:5px"></span>${x.yo ? "<b>" + esc(x.nombre) + "</b>" : esc(x.nombre)}</span>`).join("")}</div>`; }
-    function curva(P){                                             // curva suave que no se pasa de los valores (monótona, Fritsch–Carlson)
-      if (P.length < 3) return P.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("");
-      const n_ = P.length, dx = [], m = [], t = [];
-      for (let i = 0; i < n_ - 1; i++){ dx[i] = P[i + 1][0] - P[i][0]; m[i] = (P[i + 1][1] - P[i][1]) / dx[i]; }
-      t[0] = m[0]; t[n_ - 1] = m[n_ - 2];
-      for (let i = 1; i < n_ - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]);
-      let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
-      for (let i = 0; i < n_ - 1; i++){ const h = dx[i] / 3;
-        d += `C${(P[i][0] + h).toFixed(1)},${(P[i][1] + t[i] * h).toFixed(1)} ${(P[i + 1][0] - h).toFixed(1)},${(P[i + 1][1] - t[i + 1] * h).toFixed(1)} ${P[i + 1][0].toFixed(1)},${P[i + 1][1].toFixed(1)}`; }
-      return d;
-    }
-    function svg(G, W, Hh, grande){
-      const {F, S, MK, xs, etq, unidad, titulo, cols, off} = G, f = grande ? 1.3 : 1, mm = unidad === "mm";
-      const ml = 50 * f, mr = 24, mt = 40 * f, mb = 30 * f, vis = F.map((x, i) => i).filter(i => !off.has(i));
-      const V = vis.flatMap(i => [...S[i], ...MK[i].map(m => m.v)]).filter(v => v != null);
-      if (!V.length) return `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto"></svg>`;
-      let lo = Math.min(...V), hi = Math.max(...V); if (hi === lo){ hi += 1; lo -= 1; }
-      const nt = grande ? 7 : 5, bruto = (hi - lo) / nt, mag = 10 ** Math.floor(Math.log10(bruto)), paso = [1, 2, 2.5, 5, 10].map(q => q * mag).find(q => q >= bruto);
-      lo = mm ? 0 : Math.floor(lo / paso) * paso; hi = Math.ceil(hi / paso) * paso; if (hi - lo < paso * 2) hi = lo + paso * 2;
-      const X = i => ml + (W - ml - mr) * (xs.length === 1 ? .5 : i / (xs.length - 1)), Y = v => mt + (Hh - mt - mb) * (1 - (v - lo) / (hi - lo));
-      const dec = paso >= 1 ? 0 : 1;
-      let g = `<svg viewBox="0 0 ${W} ${Hh}" data-ml="${ml}" data-mr="${mr}" data-mt="${mt}" data-mb="${mb}" data-lo="${lo}" data-hi="${hi}" style="width:100%;height:auto;display:block;font:${11.5 * f}px system-ui,sans-serif;shape-rendering:geometricPrecision">
-        <text x="${ml}" y="${17 * f}" fill="currentColor" style="font-weight:600;font-size:${14 * f}px">${esc(titulo)}</text>
-        <text x="${ml}" y="${17 * f + 15 * f}" fill="var(--mu)" style="font-size:${11 * f}px">${esc(unidad)}</text>`;
-      for (let v = lo; v <= hi + 1e-9; v += paso) g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="currentColor" stroke-opacity="${Math.abs(v - lo) < 1e-9 ? .35 : .08}" stroke-width="1"/><text x="${ml - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" fill="var(--mu)">${v.toFixed(dec)}</text>`;
-      const salto = xs.length > 16 && !grande ? 2 : 1;
-      xs.forEach((x, i) => i % salto === 0 && (g += `<text x="${X(i).toFixed(1)}" y="${(Hh - mb + 18 * f).toFixed(1)}" text-anchor="middle" fill="var(--mu)">${etq(x)}</text>`));
-      const orden = vis.sort((a, b) => (F[a].yo ? 1 : 0) - (F[b].yo ? 1 : 0));
-      orden.forEach(i => { const x = F[i], c = cols[i], tramos = [[]];
-        S[i].forEach((v, q) => v == null ? tramos.push([]) : tramos[tramos.length - 1].push([X(q), Y(v)]));
-        const d = tramos.filter(t => t.length).map(t => mm ? t.map((p, k) => (k ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("") : curva(t)).join("");
-        if (x.yo && !mm) g += `<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="${8 * f}" stroke-linejoin="round" stroke-linecap="round"/>`;
-        g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${(x.yo ? 2.6 : 1.5) * f}" stroke-opacity="${x.yo ? 1 : .8}" stroke-linejoin="round" stroke-linecap="round"${x.t === "ext" ? ` stroke-dasharray="${5 * f} ${4 * f}"` : ""}><title>${esc(x.nombre)}</title></path>`; });
-      orden.forEach(i => { const x = F[i], c = cols[i];                 // máxima ▲ y mínima ▼ en su hora exacta; el valor solo en la estación elegida
-        MK[i].forEach(m => { const cx = X(m.x), cy = Y(m.v), t = (x.yo ? 5.5 : 4.2) * f, up = m.max;
-          const pts = up ? `${cx - t},${cy - 3} ${cx + t},${cy - 3} ${cx},${cy - 3 - t * 1.7}` : `${cx - t},${cy + 3} ${cx + t},${cy + 3} ${cx},${cy + 3 + t * 1.7}`;
-          g += `<polygon points="${pts}" fill="${c}" stroke="var(--fondo,#0f1215)" stroke-width="1" stroke-linejoin="round"><title>${esc(x.nombre)} · ${up ? "máxima" : "mínima"} ${m.v.toFixed(1)} °C a las ${esc(m.h)} UTC</title></polygon>`;
-          if (x.yo) g += `<text x="${cx}" y="${(up ? cy - 9 - t * 1.6 : cy + 16 + t * 1.6).toFixed(1)}" text-anchor="middle" fill="${c}" style="font-weight:700;font-size:${12.5 * f}px;paint-order:stroke;stroke:var(--fondo,#0f1215);stroke-width:4px">${m.v.toFixed(1)}</text>`; }); });
-      g += `<g class="vcurg" opacity="0"><line class="vcur" x1="0" x2="0" y1="${mt}" y2="${Hh - mb}" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/><g class="vpts"></g></g></svg>`;
-      return g;
-    }
-    function cursor(cont, G, ev){                                  // línea vertical, puntos y cuadro con los valores de la hora más cercana
-      const sv = cont.querySelector("svg"), vb = sv.viewBox.baseVal, rc = sv.getBoundingClientRect(), ml = +sv.dataset.ml, mr = +sv.dataset.mr, mt = +sv.dataset.mt, mb = +sv.dataset.mb, lo = +sv.dataset.lo, hi = +sv.dataset.hi;
-      const px = (ev.clientX - rc.left) / rc.width * vb.width, q = Math.round((px - ml) / (vb.width - ml - mr) * (G.xs.length - 1));
-      let tip = cont.querySelector(".vtip"); const gr = sv.querySelector(".vcurg");
-      if (!gr) return;
-      if (q < 0 || q >= G.xs.length){ gr.setAttribute("opacity", 0); if (tip) tip.hidden = true; return; }
-      const xq = ml + (vb.width - ml - mr) * q / (G.xs.length - 1), Y = v => mt + (vb.height - mt - mb) * (1 - (v - lo) / (hi - lo));
-      const ln = sv.querySelector(".vcur"); ln.setAttribute("x1", xq); ln.setAttribute("x2", xq); gr.setAttribute("opacity", 1);
-      const filas = G.F.map((x, i) => [x, i, G.S[i][q]]).filter(([, i, v]) => !G.off.has(i) && v != null).sort((a, b) => b[2] - a[2]);
-      sv.querySelector(".vpts").innerHTML = filas.map(([x, i, v]) => `<circle cx="${xq}" cy="${Y(v)}" r="${x.yo ? 4.5 : 3.5}" fill="${G.cols[i]}" stroke="var(--fondo,#0f1215)" stroke-width="1.5"/>`).join("");
-      if (!tip){ tip = document.createElement("div"); tip.className = "vtip"; tip.style.cssText = "position:absolute;pointer-events:none;background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:5;white-space:nowrap"; cont.appendChild(tip); }
-      tip.innerHTML = `<div style="color:var(--mu);margin-bottom:2px">${esc(G.etq(G.xs[q]))} UTC</div>` + filas.map(([x, i, v]) => `<div style="display:flex;gap:10px;justify-content:space-between"><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${G.cols[i]};margin-right:6px"></span>${x.yo ? "<b>" : ""}${esc(x.nombre)}${x.yo ? "</b>" : ""}</span><b>${v.toFixed(G.unidad === "%" ? 0 : 1)}</b></div>`).join("");
-      tip.hidden = false; const crc = cont.getBoundingClientRect(), xpx = xq / vb.width * rc.width + (rc.left - crc.left);
-      tip.style.left = (xpx > crc.width / 2 ? xpx - tip.offsetWidth - 16 : xpx + 16) + "px"; tip.style.top = Math.max(0, Math.min(ev.clientY - crc.top - 30, crc.height - tip.offsetHeight)) + "px";
+    const cssv = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n) || "").trim() || d;
+    const rgba = (hex, a) => { const h = hex.replace("#", ""); return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`; };
+    function crear(cont, G, grande){
+      if (!window.Chart) return;
+      const fz = grande ? 13 : 11.5, txt = cssv("--tx", "#c9d1d9"), mu = cssv("--mu", "#8b949e"), claro = document.documentElement.dataset.tema === "claro";
+      const rej = claro ? "rgba(0,0,0,.07)" : "rgba(255,255,255,.06)", mm = G.unidad === "mm";
+      const ds = [];
+      G.F.forEach((x, i) => ds.push({label: x.nombre, data: G.S[i].map((v, q) => ({x: q, y: v})), borderColor: G.cols[i], backgroundColor: G.cols[i],
+        borderWidth: x.yo ? (grande ? 3 : 2.5) : (grande ? 1.8 : 1.4), borderDash: x.t === "ext" ? [5, 4] : [], pointRadius: 0, pointHoverRadius: x.yo ? 5 : 4,
+        pointHoverBorderColor: claro ? "#fff" : "#0f1215", pointHoverBorderWidth: 2, tension: mm ? 0 : .35, cubicInterpolationMode: mm ? "default" : "monotone", spanGaps: false,
+        order: x.yo ? 0 : 2, _i: i, _yo: !!x.yo}));
+      G.F.forEach((x, i) => G.MK[i].length && ds.push({label: x.nombre + " (extremas)", type: "scatter", data: G.MK[i].map(m => ({x: m.x, y: m.v, _m: m})),
+        pointStyle: "triangle", rotation: G.MK[i].map(m => m.max ? 0 : 180), pointRadius: x.yo ? (grande ? 8 : 7) : (grande ? 6 : 5), pointHoverRadius: x.yo ? 8 : 6,
+        backgroundColor: G.cols[i], borderColor: claro ? "#fff" : "#0f1215", borderWidth: 1, order: x.yo ? -1 : 1, _mk: true, _i: i, _yo: !!x.yo}));
+      const etiquetas = {id: "vetq", afterDatasetsDraw(ch){            // valor de la máxima y la mínima de la estación elegida
+        const c = ch.ctx; ch.data.datasets.forEach((d, n) => { if (!d._mk || !d._yo || !ch.isDatasetVisible(n)) return;
+          ch.getDatasetMeta(n).data.forEach((p, q) => { const m = d.data[q]._m; c.save(); c.font = `700 ${fz + 1}px system-ui,sans-serif`; c.textAlign = "center";
+            c.lineWidth = 4; c.strokeStyle = claro ? "#fff" : "#0f1215"; c.fillStyle = d.backgroundColor; const y = p.y + (m.max ? -14 : 22);
+            c.strokeText(m.v.toFixed(1), p.x, y); c.fillText(m.v.toFixed(1), p.x, y); c.restore(); }); }); }};
+      const ch = new Chart(cont.querySelector("canvas"), {type: "line", data: {datasets: ds}, plugins: [etiquetas],
+        options: {responsive: true, maintainAspectRatio: false, animation: false, normalized: true, layout: {padding: {top: 18, right: 8}},
+          interaction: {mode: "nearest", axis: "x", intersect: false},
+          scales: {x: {type: "linear", min: 0, max: G.xs.length - 1, grid: {color: rej, drawTicks: false}, border: {display: false},
+                       ticks: {color: mu, font: {size: fz}, stepSize: grande || G.xs.length <= 13 ? 1 : 2, autoSkip: false, maxRotation: 0, padding: 6, callback: v => Number.isInteger(v) && G.xs[v] != null ? G.etq(G.xs[v]) : ""}},
+                   y: {beginAtZero: mm, grace: "6%", grid: {color: rej, drawTicks: false}, border: {display: false}, ticks: {color: mu, font: {size: fz}, padding: 8, maxTicksLimit: grande ? 10 : 8}}},
+          plugins: {legend: {position: "bottom", labels: {color: txt, font: {size: fz}, usePointStyle: true, pointStyle: "line", boxWidth: 26, padding: 14, filter: it => !ds[it.datasetIndex]._mk},
+                       onClick: (e, it, lg) => { const c = lg.chart, i = ds[it.datasetIndex]._i, ver = !c.isDatasetVisible(it.datasetIndex);
+                         ds.forEach((d, n) => d._i === i && c.setDatasetVisibility(n, ver)); c.update(); }},
+                    tooltip: {backgroundColor: claro ? "#fff" : "#171c21", titleColor: txt, bodyColor: txt, borderColor: claro ? "#d0d7de" : "#30363d", borderWidth: 1, padding: 10, boxPadding: 5,
+                       usePointStyle: true, titleFont: {size: fz, weight: "600"}, bodyFont: {size: fz},
+                       itemSort: (a, b) => (b.parsed.y ?? -1e9) - (a.parsed.y ?? -1e9),
+                       callbacks: {title: it => { const p = it[0]; if (!p) return ""; const m = p.raw && p.raw._m; return m ? `${m.max ? "Máxima" : "Mínima"} a las ${m.h} UTC` : `${G.etq(G.xs[Math.round(p.parsed.x)])} UTC`; },
+                                   label: p => { const d = p.dataset, nom = d._mk ? G.F[d._i].nombre : d.label; return ` ${nom}: ${p.parsed.y.toFixed(G.unidad === "%" ? 0 : 1)} ${G.unidad}`; },
+                                   labelPointStyle: p => ({pointStyle: p.dataset._mk ? "triangle" : "circle", rotation: p.raw && p.raw._m && !p.raw._m.max ? 180 : 0})},
+                       filter: (it, n, all) => { const mk = all.some(a => a.dataset._mk); return mk ? it.dataset._mk : true; }}}}});
+      G.charts.push(ch); return ch;
     }
     function activar(raiz){
-      raiz.querySelectorAll(".vgr").forEach(c => { const G = GR[+c.dataset.gi];
-        c.onmousemove = ev => cursor(c, G, ev); c.onmouseleave = () => { const t = c.querySelector(".vtip"); if (t) t.hidden = true; const l = c.querySelector(".vcurg"); if (l) l.setAttribute("opacity", 0); };
-        if (!c.dataset.grande) c.onclick = () => ampliar(+c.dataset.gi); });
-      raiz.querySelectorAll(".vley [data-si]").forEach(b => b.onclick = () => { const k = +b.closest(".vley").dataset.gi, G = GR[k], i = +b.dataset.si;
-        G.off.has(i) ? G.off.delete(i) : G.off.add(i); redibujar(k); });
-    }
-    function redibujar(k){
-      document.querySelectorAll(`.vgr[data-gi="${k}"]`).forEach(c => { const g = !!c.dataset.grande; c.innerHTML = g ? svg(GR[k], 1600, 760, true) : svg(GR[k], 1200, 380, false); });
-      document.querySelectorAll(`.vley[data-gi="${k}"]`).forEach(l => l.outerHTML = leyenda(k));
-      activar(document);
+      raiz.querySelectorAll(".vgr").forEach(c => { if (c.dataset.listo) return; c.dataset.listo = 1; crear(c, GR[+c.dataset.gi], !!c.dataset.grande); });
+      raiz.querySelectorAll(".vamp").forEach(b => b.onclick = () => ampliar(+b.dataset.gi));
     }
     function ampliar(k){
       const fondo = document.createElement("div");
-      fondo.style.cssText = "position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center";
-      fondo.innerHTML = `<div style="background:var(--fondo,#0f1215);border:1px solid var(--bd);border-radius:12px;width:96vw;max-height:94vh;overflow:auto;padding:10px 18px 14px">
-        <div style="display:flex;justify-content:flex-end;margin-bottom:4px"><button class="vcerrar" title="Cerrar (Esc)" style="background:var(--panel,#171c21);border:1px solid var(--bd);color:inherit;border-radius:7px;padding:4px 12px;cursor:pointer;font-size:13px">✕ Cerrar</button></div>
-        <div class="vgr" data-gi="${k}" data-grande="1" style="position:relative">${svg(GR[k], 1600, 760, true)}</div>${leyenda(k)}
-        <p style="color:var(--mu);font-size:12px;margin:8px 0 0 52px">Pase el mouse para ver los valores de cada hora. Clic en un nombre de la leyenda para ocultar o mostrar esa estación.</p></div>`;
-      const cerrar = () => { fondo.remove(); removeEventListener("keydown", esc_); }, esc_ = ev => ev.key === "Escape" && cerrar();
-      fondo.onclick = ev => { if (ev.target === fondo || ev.target.closest(".vcerrar")) cerrar(); };
-      addEventListener("keydown", esc_); document.body.appendChild(fondo); activar(fondo);
+      fondo.style.cssText = "position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center";
+      fondo.innerHTML = `<div style="background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:12px;width:94vw;padding:14px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><b style="font-size:16px">${esc(GR[k].titulo)}</b><span style="color:var(--mu)">${esc(GR[k].unidad)}</span><span style="flex:1"></span>
+        <button class="vcerrar" title="Cerrar (Esc)" style="background:none;border:1px solid var(--bd);color:inherit;border-radius:7px;padding:4px 12px;cursor:pointer;font-size:13px">✕ Cerrar</button></div>
+        <div class="vgr" data-gi="${k}" data-grande="1" style="position:relative;height:74vh"><canvas></canvas></div></div>`;
+      const cerrar = () => { fondo.remove(); removeEventListener("keydown", tecla); }, tecla = ev => ev.key === "Escape" && cerrar();
+      fondo.addEventListener("click", ev => { if (ev.target === fondo || ev.target.closest(".vcerrar")) cerrar(); });
+      addEventListener("keydown", tecla); document.body.appendChild(fondo); activar(fondo);
     }
-    function dibujar(){ GR.length = 0; dibujar_(); activar(el.querySelector("#cmOut")); }
+    function dibujar(){ GR.forEach(g => g.charts.forEach(c => c.destroy())); GR.length = 0; dibujar_(); activar(el.querySelector("#cmOut")); }
     function dibujar_(){
       const out = el.querySelector("#cmOut"); if (!CUR) return; const {F, D} = CUR;
       const fila0 = x => `<tr${x.yo ? ' style="background:color-mix(in srgb,var(--oro) 14%,transparent)"' : ""}>`;
