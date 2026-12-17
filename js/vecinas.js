@@ -245,13 +245,24 @@ window.VECI = (() => {
       G.F.forEach((x, i) => G.MK[i].length && (franja ? x.yo : elegida(i)) && ds.push({label: x.nombre + " (extremas)", type: "scatter", data: G.MK[i].map(m => ({x: m.x, y: m.v, _m: m})),
         pointStyle: "triangle", rotation: G.MK[i].map(m => m.max ? 0 : 180), pointRadius: x.yo ? (grande ? 8 : 7) : (grande ? 6 : 5), pointHoverRadius: x.yo ? 8 : 6,
         backgroundColor: G.cols[i], borderColor: claro ? "#fff" : "#0f1215", borderWidth: 1, order: x.yo ? -1 : 1, _mk: true, _i: i, _yo: !!x.yo}));
-      const etiquetas = {id: "vetq", afterDatasetsDraw(ch){            // valor de la máxima y la mínima de la estación elegida
-        const c = ch.ctx; ch.data.datasets.forEach((d, n) => { if (!d._mk || !d._yo || !ch.isDatasetVisible(n)) return;
-          ch.getDatasetMeta(n).data.forEach((p, q) => { const m = d.data[q]._m; c.save(); c.font = `700 ${fz + 1}px system-ui,sans-serif`; c.textAlign = "center";
-            c.lineWidth = 4; c.strokeStyle = claro ? "#fff" : "#0f1215"; c.fillStyle = d.backgroundColor; const y = p.y + (m.max ? -14 : 22);
-            c.strokeText(m.v.toFixed(1), p.x, y); c.fillText(m.v.toFixed(1), p.x, y); c.restore(); }); }); }};
+      const etiquetas = {id: "vetq", afterDatasetsDraw(ch){            // etiqueta de la máxima y la mínima de la estación elegida: píldora con valor y hora
+        const c = ch.ctx, A = ch.chartArea, un = G.unidad === "°C" ? "°" : " " + G.unidad;
+        ch.data.datasets.forEach((d, n) => { if (!d._mk || !d._yo || !ch.isDatasetVisible(n)) return;
+          ch.getDatasetMeta(n).data.forEach((p, q) => { const m = d.data[q]._m, col = d.backgroundColor;
+            const t1 = `${m.max ? "Máx" : "Mín"} ${m.v.toFixed(1)}${un}`, t2 = m.h || "";
+            c.save(); const f1 = `600 ${fz}px system-ui,sans-serif`, f2 = `400 ${fz - 1}px system-ui,sans-serif`;
+            c.font = f1; const w1 = c.measureText(t1).width; c.font = f2; const w2 = t2 ? c.measureText(t2).width + 8 : 0;
+            const w = w1 + w2 + 18, h = fz + 10, gap = 12;
+            let x = Math.min(Math.max(p.x - w / 2, A.left + 2), A.right - w - 2);
+            let y = m.max ? p.y - gap - h - 6 : p.y + gap + 6; if (y < A.top + 2) y = p.y + gap + 6; if (y + h > A.bottom - 2) y = p.y - gap - h - 6;
+            c.strokeStyle = col; c.globalAlpha = .55; c.lineWidth = 1; c.beginPath(); c.moveTo(p.x, m.max ? p.y - 8 : p.y + 8); c.lineTo(p.x, m.max ? y + h : y); c.stroke(); c.globalAlpha = 1;
+            c.fillStyle = claro ? "rgba(255,255,255,.96)" : "rgba(23,28,33,.94)"; c.strokeStyle = col; c.lineWidth = 1.2;
+            c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, h / 2) : c.rect(x, y, w, h); c.fill(); c.stroke();
+            c.textBaseline = "middle"; c.textAlign = "left"; c.font = f1; c.fillStyle = col; c.fillText(t1, x + 9, y + h / 2 + .5);
+            if (t2){ c.font = f2; c.fillStyle = claro ? "#57606a" : "#8b949e"; c.fillText(t2, x + 9 + w1 + 8, y + h / 2 + .5); }
+            c.restore(); }); }); }};
       const ch = new Chart(cont.querySelector("canvas"), {type: "line", data: {datasets: ds}, plugins: [etiquetas],
-        options: {responsive: true, maintainAspectRatio: false, animation: false, normalized: true, layout: {padding: {top: 18, right: 8}},
+        options: {responsive: true, maintainAspectRatio: false, animation: false, normalized: true, layout: {padding: {top: 30, right: 8, bottom: 4}},
           interaction: {mode: "nearest", axis: "x", intersect: false},
           scales: {x: {type: "linear", min: 0, max: G.xs.length - 1, grid: {color: rej, drawTicks: false}, border: {display: false},
                        ticks: {color: mu, font: {size: fz}, stepSize: grande || G.xs.length <= 13 ? 1 : 2, autoSkip: false, maxRotation: 0, padding: 6, callback: v => Number.isInteger(v) && G.xs[v] != null ? G.etq(G.xs[v]) : ""}},
