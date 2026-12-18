@@ -19,8 +19,9 @@ window.SATF = (() => {
     fuegoT:{niv: 7, ext: "png", id: "GOES-East_ABI_FireTemp", t: "Temperatura de fuego (Fire Temperature RGB)", sub: "GOES-19 · cada 10 min · incendios activos en amarillo-rojo intenso", paso: 10, fmt: "image/png"},
     nieve: {niv: 8, ext: "png", id: "MODIS_Terra_NDSI_Snow_Cover", t: "Cobertura de nieve (MODIS)", sub: "Terra · diario · nieve en el suelo", paso: 0, fmt: "image/png", base: "VIIRS_NOAA20_CorrectedReflectance_TrueColor"},
   };
-  const GRUPOS = {tor: ["Tormentas", ["geo", "ir", "imerg", "air"]], nie: ["Niebla y visibilidad", ["geo", "vis", "ir", "viirs"]],
-                  humo: ["Humo, polvo e incendios", ["geo", "polvo", "fuegoT", "fuego"]], nieve: ["Nieve", ["geo", "vis", "nieve", "viirs"]]};
+  const ORDEN = [["geo", "Color real (GeoColor)"], ["ir", "Infrarrojo · banda 13"], ["vis", "Visible · banda 2"], ["imerg", "Lluvia estimada (IMERG)"], ["air", "Masas de aire"],
+                 ["polvo", "Polvo"], ["fuegoT", "Temperatura de fuego"], ["fuego", "Focos de incendio (diario)"], ["viirs", "Color real diario (VIIRS)"], ["nieve", "Cobertura de nieve (diario)"]];
+  const PANELES0 = ["geo", "ir", "imerg", "air"];
   const ZONAS = {chile: ["Todo Chile", [[-56, -76], [-17.5, -66]]], norte: ["Norte", [[-30, -72.5], [-17.5, -67]]], centro: ["Centro", [[-38.5, -74.5], [-29.5, -69.5]]],
                  sur: ["Sur", [[-44.5, -75.5], [-37.5, -70.5]]], austral: ["Austral", [[-56, -76], [-44, -66]]]};
   const WMTS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
@@ -41,7 +42,7 @@ window.SATF = (() => {
     return {ir(t){ const [key, l] = crear(t); want = key; if (l._ok) ver(l); }, precargar(ts){ ts.forEach(crear); }};
   }
   const ahora = () => { const t = new Date(Date.now() - 70 * 6e4); t.setUTCMinutes(Math.floor(t.getUTCMinutes() / 10) * 10, 0, 0); return t; };
-  let el, getR, st = {t: ahora(), g: "tor", z: "centro", cod: null}, MAPS = [], CAPAS = [], MARC = [], sinc = false, anim = null, datos = null, tok = 0;
+  let el, getR, st = {t: ahora(), g: "tor", z: "centro", cod: null, pan: (() => { try { const a = JSON.parse(localStorage.getItem("satPaneles")); return Array.isArray(a) && a.length === 4 && a.every(k => k in L_) ? a : PANELES0.slice(); } catch (e) { return PANELES0.slice(); } })()}, MAPS = [], CAPAS = [], MARC = [], sinc = false, anim = null, datos = null, tok = 0;
 
   const iso = d => d.toISOString().slice(0, 16) + ":00Z";
   const tiempo = (c, t) => { if (!c.paso) return t.toISOString().slice(0, 10); const d = new Date(t); d.setUTCMinutes(Math.floor(d.getUTCMinutes() / c.paso) * c.paso, 0, 0); return iso(d); };
@@ -72,9 +73,7 @@ window.SATF = (() => {
           <select id="sfZ" class="sctl">${Object.entries(ZONAS).map(([k, [t]]) => `<option value="${k}">${t}</option>`).join("")}</select>
           <div style="position:relative"><input id="sfQ" class="sctl" autocomplete="off" placeholder="Estación (opcional)" style="width:230px"><div id="sfL" hidden style="position:absolute;top:100%;left:0;width:300px;max-height:260px;overflow:auto;z-index:1000;margin-top:3px;background:var(--panel,#161b22);border:1px solid var(--bd);border-radius:8px"></div></div>
           <span style="flex:1"></span>
-          <span style="color:var(--mu);font-size:12.5px">¿Qué quiere revisar?</span>
-          ${Object.entries(GRUPOS).map(([k, [t]]) => `<button class="spill" data-sg="${k}">${t}</button>`).join("")}
-          <div id="sfGd" style="flex-basis:100%;text-align:right;color:var(--mu);font-size:12px"></div>
+          <button class="spill" id="sfRst" title="Volver a: color real, infrarrojo, lluvia y masas de aire">Paneles por defecto</button>
         </div>
         <div id="sfAviso"></div>
         <div id="sfP" class="sgrid"></div>
@@ -91,7 +90,7 @@ window.SATF = (() => {
       el.querySelector("#sfF").onchange = ev => { if (!ev.target.value) return; const d = new Date(ev.target.value + "T00:00Z"); st.t = new Date(+d + (st.t.getUTCHours() * 60 + st.t.getUTCMinutes()) * 6e4); cambio(); };
       H.onchange = ev => { const d = new Date(st.t.toISOString().slice(0, 10) + "T00:00Z"); st.t = new Date(+d + ev.target.value * 6e4); cambio(); };
       el.querySelector("#sfZ").onchange = ev => { st.z = ev.target.value; st.cod = null; el.querySelector("#sfQ").value = ""; encuadrar(); datosHora(); };
-      el.querySelectorAll("[data-sg]").forEach(b => b.onclick = () => { st.g = b.dataset.sg; armar(); });
+      el.querySelector("#sfRst").onclick = () => { st.pan = PANELES0.slice(); guardarPan(); armar(); };
       el.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => { parar(); st.t = new Date(+st.t + b.dataset.sp * 6e4); cambio(); });
       el.querySelector("#sfAn").onclick = animar;
       el.querySelector("#sfZ").value = st.z;
@@ -113,14 +112,11 @@ window.SATF = (() => {
 
   function armar(){                                              // (re)crea los 4 paneles del grupo
     parar(); MAPS.forEach(m => m.remove()); MAPS = []; CAPAS = []; MARC = [];
-    el.querySelectorAll("[data-sg]").forEach(b => b.classList.toggle("on", b.dataset.sg === st.g));
-    el.querySelector("#sfGd").textContent = {tor: "Para confirmar lluvia, chubascos y tormentas (TS): color real, topes de nube, lluvia estimada y masas de aire.",
-      nie: "Para revisar niebla, neblina y visibilidad baja (FG, BR): color real (de noche marca las nubes bajas), visible, infrarrojo y color real diario.",
-      humo: "Para revisar calima, humo y polvo (HZ, FU, DU): color real, polvo, temperatura de fuego y focos de incendio del día.",
-      nieve: "Para revisar nieve caída o en el suelo: color real, visible, cobertura de nieve y color real diario."}[st.g] + " Cambia los 4 paneles.";
-    const P = el.querySelector("#sfP"), ks = GRUPOS[st.g][1];
-    P.innerHTML = ks.map((k, i) => { const c = L_[k]; return `<div class="scard"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><b style="font-size:13.5px">${c.t}</b><small style="color:var(--mu)">${c.sub}</small></div>
+    const P = el.querySelector("#sfP"), ks = st.pan;
+    P.innerHTML = ks.map((k, i) => { const c = L_[k]; return `<div class="scard"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+      <select class="sctl" data-pi="${i}" style="font-weight:600;font-size:13px">${ORDEN.map(([kk, t]) => `<option value="${kk}"${kk === k ? " selected" : ""}>${t}</option>`).join("")}</select><small style="color:var(--mu)">${c.sub}</small></div>
       <div class="smap" id="sfM${i}" title="Clic en la imagen para ampliarla con su secuencia" style="cursor:zoom-in"></div>${c.leyTxt ? `<div class="sley">${c.leyTxt}</div>` : ""}${c.leyImg ? `<div class="sley"><img src="${c.leyImg}" alt="Escala de IMERG en mm/h" style="max-width:100%;height:34px;background:#fff;border-radius:4px;padding:2px"></div>` : ""}</div>`; }).join("");
+    P.querySelectorAll("[data-pi]").forEach(sl => sl.onchange = () => { st.pan[+sl.dataset.pi] = sl.value; guardarPan(); armar(); });
     ks.forEach((k, i) => {
       const m = L.map("sfM" + i, {zoomControl: i === 0, attributionControl: false, zoomSnap: .5, minZoom: 3, maxZoom: 10, scrollWheelZoom: false});
       const c = L_[k];
@@ -195,6 +191,7 @@ window.SATF = (() => {
     let tm = null; M.on("moveend", () => { clearTimeout(tm); tm = setTimeout(tira, 400); });
     setTimeout(() => { M.invalidateSize(); tira(); ir(0); }, 50);
   }
+  function guardarPan(){ try { localStorage.setItem("satPaneles", JSON.stringify(st.pan)); } catch (e) {} }
   function encuadrar(){
     if (!MAPS.length) return; const e = st.cod && est().find(x => x.codigo === st.cod);
     MAPS[0].invalidateSize(); if (e) MAPS[0].setView([e.lat, e.lon], 8); else MAPS[0].fitBounds(ZONAS[st.z][1]);
@@ -207,8 +204,8 @@ window.SATF = (() => {
     el.querySelector("#sfT").textContent = `${f.split("-").reverse().join("-")} ${p2(st.t.getUTCHours())}:${p2(st.t.getUTCMinutes())} UTC`;
     CAPAS.forEach(({capa, sb}) => { capa.ir(st.t); if (sb) sb.ir(st.t); });
     const av = [];
-    if (viejo() && GRUPOS[st.g][1].some(k => L_[k].paso === 10)) av.push("La NASA guarda las imágenes GOES solo ~90 días: para esta fecha los paneles GOES salen vacíos (IMERG y los productos diarios sí están). Para GOES antiguo use Precipitación → Verificar → «GOES original (NOAA)».");
-    if ((Date.now() - st.t) / 36e5 < 6 && GRUPOS[st.g][1].includes("imerg")) av.push("IMERG llega con ~5–6 h de atraso: para las últimas horas el panel de lluvia puede salir vacío.");
+    if (viejo() && st.pan.some(k => L_[k].paso === 10)) av.push("La NASA guarda las imágenes GOES solo ~90 días: para esta fecha los paneles GOES salen vacíos (IMERG y los productos diarios sí están). Para GOES antiguo use Precipitación → Verificar → «GOES original (NOAA)».");
+    if ((Date.now() - st.t) / 36e5 < 6 && st.pan.includes("imerg")) av.push("IMERG llega con ~5–6 h de atraso: para las últimas horas el panel de lluvia puede salir vacío.");
     el.querySelector("#sfAviso").innerHTML = av.map(t => `<div class="scard" style="color:#e3b341;font-size:13px">${esc(t)}</div>`).join("");
     datosHora();
   }
