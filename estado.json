@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-18T18:26:19+00:00",
+ "inicio": "2026-12-18T18:46:03+00:00",
  "errores": [],
  "estaciones": 129,
- "con_datos": 123,
- "registros": 5177,
- "desde": "2026-12-18 17:25:01",
- "hasta": "2026-12-18 18:19:00",
+ "con_datos": 119,
+ "registros": 4739,
+ "desde": "2026-12-18 17:45:01",
+ "hasta": "2026-12-18 18:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6192,
  "wrf": "sin corridas nuevas",
@@ -25,8 +25,8 @@
  ],
  "wrf_ref": 648,
  "satelite": {
-  "imagenes": 48,
-  "ultima": "2026-12-18T18:10Z"
+  "imagenes": 49,
+  "ultima": "2026-12-18T18:20Z"
  },
  "externas": {
   "estaciones": 272,
@@ -56,41 +56,10 @@
    {
     "codigo": "380013",
     "tipo": "frente",
-    "ini": "2026-12-18 15:39:00",
-    "fin": "2026-12-18 16:08:00",
+    "ini": "2026-12-18 15:43:00",
+    "fin": "2026-12-18 16:12:00",
     "caida": 4.3,
     "vecinas": [
-     "380033",
-     "380032",
-     "380029",
-     "390028",
-     "390056"
-    ]
-   },
-   {
-    "codigo": "380029",
-    "tipo": "frente",
-    "ini": "2026-12-18 15:22:00",
-    "fin": "2026-12-18 15:50:00",
-    "caida": 6.6,
-    "vecinas": [
-     "380033",
-     "380013",
-     "380032",
-     "390028",
-     "390056"
-    ]
-   },
-   {
-    "codigo": "380033",
-    "tipo": "frente",
-    "ini": "2026-12-18 15:20:00",
-    "fin": "2026-12-18 15:47:00",
-    "caida": 4.4,
-    "vecinas": [
-     "380013",
-     "380029",
-     "380032",
      "390028",
      "390056"
     ]
@@ -140,18 +109,18 @@
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 1
  },
- "consenso_quitados": 6,
+ "consenso_quitados": 2,
  "incendios_cerca": 3,
  "kv_incendios": "200",
- "ob_filas": 2428,
+ "ob_filas": 2467,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 533,
   "fallas": 0,
   "hallazgos": 356,
-  "kv": "200",
+  "kv": "sin cambios",
   "completitud": "sin cambios"
  },
  "diario": [
@@ -160,7 +129,7 @@
  ],
  "super": {
   "estaciones": 96,
-  "hallazgos": 46,
+  "hallazgos": 48,
   "kv": "200"
  },
  "historial": {
@@ -180,23 +149,23 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
-   "en_revision": 31,
-   "operativa": 94,
-   "verde": 38,
+   "en_revision": 30,
+   "operativa": 95,
+   "verde": 39,
    "amarillo": 66,
-   "rojo": 25,
+   "rojo": 24,
    "listas_para_aprobar": 1
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 34,
+ "alertas": 25,
  "resumen": {
   "bien": 108,
   "sospechoso": 12,
   "erróneo": 6,
   "sin datos": 3
  },
- "fin": "2026-12-18T18:34:38+00:00"
+ "fin": "2026-12-18T18:49:55+00:00"
 }
