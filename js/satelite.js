@@ -8,11 +8,11 @@ window.SATF = (() => {
   const L_ = {   // capas: paso = minutos entre imágenes (0 = diaria), fmt
     geo:   {id: "GOES-East_ABI_GeoColor", t: "Color real (GeoColor)", sub: "GOES-19 · cada 10 min · de noche, nubes bajas en celeste", paso: 10, fmt: "image/jpeg"},
     ir:    {id: "GOES-East_ABI_Band13_Clean_Infrared", t: "Topes de nube (IR banda 13)", sub: "GOES-19 · cada 10 min · temperatura del tope", paso: 10, fmt: "image/png",
-            ley: [["#8c8c8c", "> −10 °C"], ["#3fb6d9", "−20"], ["#2b5fd9", "−40"], ["#d63fd6", "< −60 °C (topes convectivos)"]]},
+            leyTxt: `<span style="display:inline-block;width:140px;height:9px;border-radius:2px;vertical-align:middle;background:linear-gradient(90deg,#111,#888,#fff)"></span> oscuro = cálido (suelo, nubes bajas) · blanco brillante = tope muy frío (nubes altas, tormentas)`},
     vis:   {id: "GOES-East_ABI_Band2_Red_Visible_1km", t: "Visible alta resolución (banda 2)", sub: "GOES-19 · cada 10 min · solo de día", paso: 10, fmt: "image/png"},
     air:   {id: "GOES-East_ABI_Air_Mass", t: "Masas de aire (Air Mass RGB)", sub: "GOES-19 · cada 10 min · rojo = aire seco en altura, verde = tropical, azul/morado = frío", paso: 10, fmt: "image/png"},
     imerg: {id: "IMERG_Precipitation_Rate", t: "Lluvia estimada (IMERG)", sub: "NASA GPM · cada 30 min · ~4 h de atraso · no es radar", paso: 30, fmt: "image/png",
-            ley: [["#3f8fd9", "0,5"], ["#3fd98a", "2"], ["#e8d03a", "5"], ["#e8783a", "10"], ["#d63f3f", "> 20 mm/h"]]},
+            leyImg: "https://gibs.earthdata.nasa.gov/legends/GPM_Precipitation_Rate_H.png"},
     fuego: {id: "VIIRS_NOAA20_Thermal_Anomalies_375m_All", t: "Focos de incendio (VIIRS)", sub: "NOAA-20 · diario · puntos de calor del día", paso: 0, fmt: "image/png", base: "VIIRS_NOAA20_CorrectedReflectance_TrueColor"},
     viirs: {id: "VIIRS_NOAA20_CorrectedReflectance_TrueColor", t: "Color real diario (VIIRS)", sub: "NOAA-20 · una pasada al día (~13–15 h local) · alta resolución", paso: 0, fmt: "image/jpeg"},
     polvo: {id: "GOES-East_ABI_Dust", t: "Polvo (Dust RGB)", sub: "GOES-19 · cada 10 min · polvo en magenta/rosado, nubes altas en rojo oscuro", paso: 10, fmt: "image/png"},
@@ -41,7 +41,7 @@ window.SATF = (() => {
         .spill.on{background:var(--oro);border-color:var(--oro);color:#fff}
         .sctl{padding:5px 8px;border-radius:7px;border:1px solid var(--bd);background:var(--panel,#171c21);color:inherit}
         .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:1000px){.sgrid{grid-template-columns:1fr}}
-        .smap{height:380px;border-radius:10px;overflow:hidden;background:#0b0e11}
+        .smap{height:380px;border-radius:10px;overflow:hidden;background:#141a22}
         .sley{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mu);margin-top:6px}
         .sley i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
       </style>
@@ -94,15 +94,13 @@ window.SATF = (() => {
     el.querySelectorAll("[data-sg]").forEach(b => b.classList.toggle("on", b.dataset.sg === st.g));
     const P = el.querySelector("#sfP"), ks = GRUPOS[st.g][1];
     P.innerHTML = ks.map((k, i) => { const c = L_[k]; return `<div class="scard"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><b style="font-size:13.5px">${c.t}</b><small style="color:var(--mu)">${c.sub}</small></div>
-      <div class="smap" id="sfM${i}"></div>${c.ley ? `<div class="sley">${c.ley.map(([col, t]) => `<span><i style="background:${col}"></i>${t}</span>`).join("")}</div>` : ""}</div>`; }).join("");
+      <div class="smap" id="sfM${i}"></div>${c.leyTxt ? `<div class="sley">${c.leyTxt}</div>` : ""}${c.leyImg ? `<div class="sley"><img src="${c.leyImg}" alt="Escala de IMERG en mm/h" style="max-width:100%;height:34px;background:#fff;border-radius:4px;padding:2px"></div>` : ""}</div>`; }).join("");
     ks.forEach((k, i) => {
       const m = L.map("sfM" + i, {zoomControl: i === 0, attributionControl: false, zoomSnap: .5, minZoom: 3, maxZoom: 10});
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", {maxZoom: 12}).addTo(m);
       const c = L_[k];
       if (c.base) L.tileLayer.wms(WMS, {layers: c.base, format: "image/jpeg", time: tiempo({paso: 0}, st.t), opacity: .9, tileSize: 512}).addTo(m)._base = true;
       const capa = L.tileLayer.wms(WMS, {layers: c.id, format: c.fmt, transparent: c.fmt === "image/png", time: tiempo(c, st.t), opacity: k === "imerg" ? .85 : 1, tileSize: 512}).addTo(m);
-      L.tileLayer.wms(WMS, {layers: "Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: .7}).addTo(m);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", {maxZoom: 12, opacity: .8}).addTo(m);
+      L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: .75}).addTo(m);
       m.on("move", () => { if (sinc) return; sinc = true; MAPS.forEach(o => o !== m && o.setView(m.getCenter(), m.getZoom(), {animate: false})); sinc = false; });
       MAPS.push(m); CAPAS.push({k, capa, m});
     });
