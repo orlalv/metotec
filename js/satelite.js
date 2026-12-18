@@ -144,9 +144,13 @@ window.SATF = (() => {
     F.innerHTML = `<div style="background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:14px;width:96vw;max-height:96vh;box-sizing:border-box;padding:12px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:15px">${c.t}</b><small style="color:var(--mu)">${c.sub}</small><span style="flex:1"></span>
         <b id="sxT" style="font-size:15px;margin-right:6px"></b>
+        <input type="date" id="sxD" title="Ir a un día (misma hora)" style="${bt};background:var(--panel,#171c21);padding:4px 8px">
+        ${c.paso ? `<button data-h="-1440" style="${bt}">◀◀ 1 día</button>` : ""}
         ${c.paso && c.paso < 60 ? `<button data-h="-60" style="${bt}">◀◀ 1 h</button>` : ""}
         <button data-x="-1" style="${bt}" id="sxA">◀ ${c.paso ? c.paso + " min" : "1 día"}</button><button id="sxAn" style="${bt}">▶ Animar</button><select id="sxV" title="Velocidad de la animación" style="${bt};background:var(--panel,#171c21)"><option value="800">lenta</option><option value="450" selected>normal</option><option value="220">rápida</option></select><button data-x="1" style="${bt}" id="sxB">${c.paso ? c.paso + " min" : "1 día"} ▶</button>
-        ${c.paso && c.paso < 60 ? `<button data-h="60" style="${bt}">1 h ▶▶</button>
+        ${c.paso && c.paso < 60 ? `<button data-h="60" style="${bt}">1 h ▶▶</button>` : ""}
+        ${c.paso ? `<button data-h="1440" style="${bt}">1 día ▶▶</button>` : ""}
+        ${c.paso && c.paso < 60 ? `
         <select id="sxI" title="Intervalo entre imágenes de la tira" style="${bt};background:var(--panel,#171c21)">${[10, 30, 60].filter(v => v >= c.paso).map(v => `<option value="${v}">cada ${v === 60 ? "1 h" : v + " min"}</option>`).join("")}</select>` : ""}
         <button id="sxC" style="${bt};margin-left:8px">✕ Cerrar</button></div>
       <div id="sxM" style="height:calc(96vh - 250px);min-height:300px;border-radius:10px;overflow:hidden;background:#141a22"></div>
@@ -173,10 +177,12 @@ window.SATF = (() => {
           <div style="font-size:12px;margin-top:2px;${i === off ? "font-weight:700;color:var(--oro)" : "color:var(--mu)"}">${i === 0 ? "● " : ""}${etq(t)}</div></div>`; }).join("");
       F.querySelectorAll("[data-i]").forEach(d => d.onclick = () => { parar_(); ir(+d.dataset.i); });
     };
-    const ir = i => { off = i; const t = tk(i); capa.ir(t); if (base) base.ir(t); marcasM(t);
+    const ir = i => { off = i; const t = tk(i); capa.ir(t); if (base) base.ir(t); marcasM(t); F.querySelector("#sxD").value = t.toISOString().slice(0, 10);
       F.querySelector("#sxT").textContent = `${t.toISOString().slice(0, 10).split("-").reverse().join("-")} ${c.paso ? etq(t) + " UTC" : ""}`;
       F.querySelectorAll("[data-i]").forEach(d => { const on = +d.dataset.i === off; d.style.borderColor = on ? "var(--oro)" : "transparent"; const e = d.lastElementChild; e.style.fontWeight = on ? 700 : 400; e.style.color = on ? "var(--oro)" : "var(--mu)"; }); };
     const parar_ = () => { if (an){ clearTimeout(an); an = null; F.querySelector("#sxAn").textContent = "▶ Animar"; } };
+    F.querySelector("#sxD").onchange = ev => { if (!ev.target.value) return; parar_(); const t = tk(off), d = new Date(ev.target.value + "T00:00Z");
+      t0.setTime(+d + (t.getUTCHours() * 60 + t.getUTCMinutes()) * 6e4); off = 0; tira(); ir(0); };
     F.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { parar_(); t0.setTime(+tk(off) + +b.dataset.h * 6e4); off = 0; tira(); ir(0); });
     const sel = F.querySelector("#sxI"); if (sel) sel.onchange = () => { parar_(); t0.setTime(+tk(off)); off = 0; paso = +sel.value;
       const e = paso === 60 ? "1 h" : paso + " min"; F.querySelector("#sxA").textContent = "◀ " + e; F.querySelector("#sxB").textContent = e + " ▶"; tira(); ir(0); };
