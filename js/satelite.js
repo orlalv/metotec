@@ -1,0 +1,178 @@
+/* Herramientas · Satélite en una fecha: imágenes GOES-19 (GOES-East), IMERG y productos diarios de la NASA (GIBS, WMS con TIME)
+   para un día y una hora UTC, en paneles sincronizados, con las estaciones DMC y sus datos de esa hora (archivo minutario).
+   GIBS guarda GOES ~90 días; IMERG y los productos diarios, años. Pantalla informativa: no guarda ni corrige nada. */
+window.SATF = (() => {
+  const WMS = "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi";
+  const p2 = n => String(n).padStart(2, "0");
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const L_ = {   // capas: paso = minutos entre imágenes (0 = diaria), fmt
+    geo:   {id: "GOES-East_ABI_GeoColor", t: "Color real (GeoColor)", sub: "GOES-19 · cada 10 min · de noche, nubes bajas en celeste", paso: 10, fmt: "image/jpeg"},
+    ir:    {id: "GOES-East_ABI_Band13_Clean_Infrared", t: "Topes de nube (IR banda 13)", sub: "GOES-19 · cada 10 min · temperatura del tope", paso: 10, fmt: "image/png",
+            ley: [["#8c8c8c", "> −10 °C"], ["#3fb6d9", "−20"], ["#2b5fd9", "−40"], ["#d63fd6", "< −60 °C (topes convectivos)"]]},
+    vis:   {id: "GOES-East_ABI_Band2_Red_Visible_1km", t: "Visible alta resolución (banda 2)", sub: "GOES-19 · cada 10 min · solo de día", paso: 10, fmt: "image/png"},
+    air:   {id: "GOES-East_ABI_Air_Mass", t: "Masas de aire (Air Mass RGB)", sub: "GOES-19 · cada 10 min · rojo = aire seco en altura, verde = tropical, azul/morado = frío", paso: 10, fmt: "image/png"},
+    imerg: {id: "IMERG_Precipitation_Rate", t: "Lluvia estimada (IMERG)", sub: "NASA GPM · cada 30 min · ~4 h de atraso · no es radar", paso: 30, fmt: "image/png",
+            ley: [["#3f8fd9", "0,5"], ["#3fd98a", "2"], ["#e8d03a", "5"], ["#e8783a", "10"], ["#d63f3f", "> 20 mm/h"]]},
+    fuego: {id: "VIIRS_NOAA20_Thermal_Anomalies_375m_All", t: "Focos de incendio (VIIRS)", sub: "NOAA-20 · diario · puntos de calor del día", paso: 0, fmt: "image/png", base: "VIIRS_NOAA20_CorrectedReflectance_TrueColor"},
+    viirs: {id: "VIIRS_NOAA20_CorrectedReflectance_TrueColor", t: "Color real diario (VIIRS)", sub: "NOAA-20 · una pasada al día (~13–15 h local) · alta resolución", paso: 0, fmt: "image/jpeg"},
+    polvo: {id: "GOES-East_ABI_Dust", t: "Polvo (Dust RGB)", sub: "GOES-19 · cada 10 min · polvo en magenta/rosado, nubes altas en rojo oscuro", paso: 10, fmt: "image/png"},
+    fuegoT:{id: "GOES-East_ABI_FireTemp", t: "Temperatura de fuego (Fire Temperature RGB)", sub: "GOES-19 · cada 10 min · incendios activos en amarillo-rojo intenso", paso: 10, fmt: "image/png"},
+    nieve: {id: "MODIS_Terra_NDSI_Snow_Cover", t: "Cobertura de nieve (MODIS)", sub: "Terra · diario · nieve en el suelo", paso: 0, fmt: "image/png", base: "VIIRS_NOAA20_CorrectedReflectance_TrueColor"},
+  };
+  const GRUPOS = {tor: ["Tormentas", ["geo", "ir", "imerg", "air"]], nie: ["Niebla y visibilidad", ["geo", "vis", "ir", "viirs"]],
+                  humo: ["Humo, polvo e incendios", ["geo", "polvo", "fuegoT", "fuego"]], nieve: ["Nieve", ["geo", "vis", "nieve", "viirs"]]};
+  const ZONAS = {chile: ["Todo Chile", [[-56, -76], [-17.5, -66]]], norte: ["Norte", [[-30, -72.5], [-17.5, -67]]], centro: ["Centro", [[-38.5, -74.5], [-29.5, -69.5]]],
+                 sur: ["Sur", [[-44.5, -75.5], [-37.5, -70.5]]], austral: ["Austral", [[-56, -76], [-44, -66]]]};
+  const ahora = () => { const t = new Date(Date.now() - 30 * 6e4); t.setUTCMinutes(Math.floor(t.getUTCMinutes() / 10) * 10, 0, 0); return t; };
+  let el, getR, st = {t: ahora(), g: "tor", z: "centro", cod: null}, MAPS = [], CAPAS = [], MARC = [], sinc = false, anim = null, datos = null, tok = 0;
+
+  const iso = d => d.toISOString().slice(0, 16) + ":00Z";
+  const tiempo = (c, t) => { if (!c.paso) return t.toISOString().slice(0, 10); const d = new Date(t); d.setUTCMinutes(Math.floor(d.getUTCMinutes() / c.paso) * c.paso, 0, 0); return iso(d); };
+  const est = () => ((getR() || {}).estaciones || []).filter(e => e.lat != null);
+  const viejo = () => (Date.now() - st.t) / 864e5 > 88;
+
+  function init(g, cont){
+    getR = g; el = cont;
+    if (!el.dataset.listo){
+      el.dataset.listo = 1;
+      el.innerHTML = `<style>
+        .scard{background:color-mix(in srgb,#7d8fa8 7%,color-mix(in srgb,var(--panel,#171c21) 80%,transparent));border:1px solid color-mix(in srgb,#7d8fa8 22%,var(--bd));border-radius:14px;padding:12px 14px;min-width:0}
+        .spill{font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--bd);background:none;color:var(--mu);cursor:pointer}
+        .spill.on{background:var(--oro);border-color:var(--oro);color:#fff}
+        .sctl{padding:5px 8px;border-radius:7px;border:1px solid var(--bd);background:var(--panel,#171c21);color:inherit}
+        .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:1000px){.sgrid{grid-template-columns:1fr}}
+        .smap{height:380px;border-radius:10px;overflow:hidden;background:#0b0e11}
+        .sley{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mu);margin-top:6px}
+        .sley i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
+      </style>
+      <div style="padding:14px 18px;display:flex;flex-direction:column;gap:14px">
+        <div class="scard" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <b style="font-size:15px;margin-right:6px">Satélite en una fecha</b>
+          <input type="date" id="sfF" class="sctl"><select id="sfH" class="sctl"></select><span style="color:var(--mu);font-size:12px">UTC <span id="sfLoc"></span></span>
+          <select id="sfZ" class="sctl">${Object.entries(ZONAS).map(([k, [t]]) => `<option value="${k}">${t}</option>`).join("")}</select>
+          <div style="position:relative"><input id="sfQ" class="sctl" autocomplete="off" placeholder="Estación (opcional)" style="width:230px"><div id="sfL" hidden style="position:absolute;top:100%;left:0;width:300px;max-height:260px;overflow:auto;z-index:1000;margin-top:3px;background:var(--panel,#161b22);border:1px solid var(--bd);border-radius:8px"></div></div>
+          <span style="flex:1"></span>
+          ${Object.entries(GRUPOS).map(([k, [t]]) => `<button class="spill" data-sg="${k}">${t}</button>`).join("")}
+        </div>
+        <div id="sfAviso"></div>
+        <div id="sfP" class="sgrid"></div>
+        <div class="scard" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button class="spill" data-sp="-60">◀◀ 1 h</button><button class="spill" data-sp="-10">◀ 10 min</button>
+          <button class="spill" id="sfAn">▶ Animar 2 h previas</button>
+          <button class="spill" data-sp="10">10 min ▶</button><button class="spill" data-sp="60">1 h ▶▶</button>
+          <span id="sfT" style="font-weight:600;margin-left:8px"></span><span style="flex:1"></span>
+          <small style="color:var(--mu)">Los paneles se mueven juntos. Imágenes: NASA GIBS (GOES-19, GPM IMERG, VIIRS NOAA-20, MODIS).</small>
+        </div>
+        <div id="sfD" class="scard"></div>
+      </div>`;
+      const H = el.querySelector("#sfH"); H.innerHTML = [...Array(144).keys()].map(i => `<option value="${i * 10}">${p2(Math.floor(i / 6))}:${p2(i % 6 * 10)}</option>`).join("");
+      el.querySelector("#sfF").onchange = ev => { if (!ev.target.value) return; const d = new Date(ev.target.value + "T00:00Z"); st.t = new Date(+d + (st.t.getUTCHours() * 60 + st.t.getUTCMinutes()) * 6e4); cambio(); };
+      H.onchange = ev => { const d = new Date(st.t.toISOString().slice(0, 10) + "T00:00Z"); st.t = new Date(+d + ev.target.value * 6e4); cambio(); };
+      el.querySelector("#sfZ").onchange = ev => { st.z = ev.target.value; st.cod = null; el.querySelector("#sfQ").value = ""; encuadrar(); datosHora(); };
+      el.querySelectorAll("[data-sg]").forEach(b => b.onclick = () => { st.g = b.dataset.sg; armar(); });
+      el.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => { parar(); st.t = new Date(+st.t + b.dataset.sp * 6e4); cambio(); });
+      el.querySelector("#sfAn").onclick = animar;
+      el.querySelector("#sfZ").value = st.z;
+      buscador();
+    }
+    armar();
+  }
+  function buscador(){
+    const q = el.querySelector("#sfQ"), L = el.querySelector("#sfL"), sin = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const hallar = () => { const v = sin(q.value.trim()); return v ? est().filter(x => x.codigo.startsWith(v) || sin(x.nombre || "").includes(v)).slice(0, 12) : []; };
+    const ver = () => { const H = hallar(); L.hidden = !H.length; L.innerHTML = H.map(x => `<div data-op="${x.codigo}" style="padding:6px 10px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--bd)"><b>${esc(x.nombre)}</b> <small style="color:var(--mu)">${x.codigo}</small></div>`).join(""); };
+    q.addEventListener("input", ver); q.addEventListener("focus", ver); q.addEventListener("blur", () => setTimeout(() => L.hidden = true, 150));
+    q.addEventListener("keydown", ev => { if (ev.key === "Enter"){ const H = hallar(); if (H.length) elegir(H[0].codigo); } });
+    L.addEventListener("mousedown", ev => { const o = ev.target.closest("[data-op]"); if (o){ ev.preventDefault(); elegir(o.dataset.op); } });
+  }
+  function elegir(cod){ const e = est().find(x => x.codigo === cod); if (!e) return; st.cod = cod; el.querySelector("#sfQ").value = e.nombre; el.querySelector("#sfL").hidden = true; encuadrar(); datosHora(); }
+  // abrir desde otra herramienta (p. ej. Vecinas): estación y fecha/hora
+  function abrir(cod, fecha, hora){ st.cod = cod || null; if (fecha) st.t = new Date(`${fecha}T${p2(hora ?? 18)}:00Z`); if (el){ const e = est().find(x => x.codigo === cod); el.querySelector("#sfQ").value = e ? e.nombre : ""; cambio(); encuadrar(); } }
+
+  function armar(){                                              // (re)crea los 4 paneles del grupo
+    parar(); MAPS.forEach(m => m.remove()); MAPS = []; CAPAS = []; MARC = [];
+    el.querySelectorAll("[data-sg]").forEach(b => b.classList.toggle("on", b.dataset.sg === st.g));
+    const P = el.querySelector("#sfP"), ks = GRUPOS[st.g][1];
+    P.innerHTML = ks.map((k, i) => { const c = L_[k]; return `<div class="scard"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><b style="font-size:13.5px">${c.t}</b><small style="color:var(--mu)">${c.sub}</small></div>
+      <div class="smap" id="sfM${i}"></div>${c.ley ? `<div class="sley">${c.ley.map(([col, t]) => `<span><i style="background:${col}"></i>${t}</span>`).join("")}</div>` : ""}</div>`; }).join("");
+    ks.forEach((k, i) => {
+      const m = L.map("sfM" + i, {zoomControl: i === 0, attributionControl: false, zoomSnap: .5, minZoom: 3, maxZoom: 10});
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", {maxZoom: 12}).addTo(m);
+      const c = L_[k];
+      if (c.base) L.tileLayer.wms(WMS, {layers: c.base, format: "image/jpeg", time: tiempo({paso: 0}, st.t), opacity: .9, tileSize: 512}).addTo(m)._base = true;
+      const capa = L.tileLayer.wms(WMS, {layers: c.id, format: c.fmt, transparent: c.fmt === "image/png", time: tiempo(c, st.t), opacity: k === "imerg" ? .85 : 1, tileSize: 512}).addTo(m);
+      L.tileLayer.wms(WMS, {layers: "Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: .7}).addTo(m);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", {maxZoom: 12, opacity: .8}).addTo(m);
+      m.on("move", () => { if (sinc) return; sinc = true; MAPS.forEach(o => o !== m && o.setView(m.getCenter(), m.getZoom(), {animate: false})); sinc = false; });
+      MAPS.push(m); CAPAS.push({k, capa, m});
+    });
+    encuadrar(); cambio();
+  }
+  function encuadrar(){
+    if (!MAPS.length) return; const e = st.cod && est().find(x => x.codigo === st.cod);
+    MAPS[0].invalidateSize(); if (e) MAPS[0].setView([e.lat, e.lon], 8); else MAPS[0].fitBounds(ZONAS[st.z][1]);
+    setTimeout(() => MAPS.forEach(m => m.invalidateSize()), 60);
+  }
+  function cambio(){                                             // nueva fecha/hora: actualiza capas, controles y datos
+    const f = st.t.toISOString().slice(0, 10), min = st.t.getUTCHours() * 60 + st.t.getUTCMinutes();
+    el.querySelector("#sfF").value = f; el.querySelector("#sfH").value = Math.floor(min / 10) * 10;
+    el.querySelector("#sfLoc").textContent = "· " + st.t.toLocaleString("es-CL", {timeZone: "America/Santiago", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}) + " hora de Chile";
+    el.querySelector("#sfT").textContent = `${f.split("-").reverse().join("-")} ${p2(st.t.getUTCHours())}:${p2(st.t.getUTCMinutes())} UTC`;
+    CAPAS.forEach(({k, capa}) => capa.setParams({time: tiempo(L_[k], st.t)}));
+    MAPS.forEach(m => m.eachLayer(l => l._base && l.setParams({time: tiempo({paso: 0}, st.t)})));
+    const av = [];
+    if (viejo() && GRUPOS[st.g][1].some(k => L_[k].paso === 10)) av.push("La NASA guarda las imágenes GOES solo ~90 días: para esta fecha los paneles GOES salen vacíos (IMERG y los productos diarios sí están). Para GOES antiguo use Precipitación → Verificar → «GOES original (NOAA)».");
+    if ((Date.now() - st.t) / 36e5 < 4.5 && GRUPOS[st.g][1].includes("imerg")) av.push("IMERG llega con ~4 h de atraso: para las últimas horas el panel de lluvia puede salir vacío.");
+    el.querySelector("#sfAviso").innerHTML = av.map(t => `<div class="scard" style="color:#e3b341;font-size:13px">${esc(t)}</div>`).join("");
+    datosHora();
+  }
+  function animar(){                                             // recorre las 2 h previas cada 10 min y vuelve a la hora elegida
+    if (anim){ parar(); return; }
+    const fin = new Date(st.t), fr = [...Array(13).keys()].map(i => new Date(+fin - (12 - i) * 6e5)); let i = 0;
+    el.querySelector("#sfAn").textContent = "■ Detener"; el.querySelector("#sfAn").classList.add("on");
+    const paso = () => { st.t = fr[i]; cambio(); i = (i + 1) % fr.length; anim = setTimeout(paso, i === 0 ? 2500 : 1300); };
+    paso();
+  }
+  function parar(){ if (anim){ clearTimeout(anim); anim = null; } const b = el && el.querySelector("#sfAn"); if (b){ b.textContent = "▶ Animar 2 h previas"; b.classList.remove("on"); } }
+
+  // ---------------------------------------- estaciones en los mapas con su dato de esa hora (archivo minutario, desde el 8-nov-2026)
+  async function datosHora(){
+    const t = ++tok, D = el.querySelector("#sfD"), f = st.t.toISOString().slice(0, 10), hh = st.t.getUTCHours();
+    const E = est(), e0 = st.cod && E.find(x => x.codigo === st.cod);
+    const B = MAPS.length ? MAPS[0].getBounds().pad(.05) : null;
+    let lista = e0 ? [e0, ...(e0.vecinas || []).map(c => E.find(x => x.codigo === c)).filter(Boolean)] : E.filter(x => B && B.contains([x.lat, x.lon]));
+    lista = lista.slice(0, 60);
+    if (f < "2026-11-08"){ pintarEst(lista, {}); D.innerHTML = `<small style="color:var(--mu)">Los datos de las estaciones por hora están desde el 8-nov-2026.</small>`; return; }
+    D.innerHTML = `<small style="color:var(--mu)">Leyendo datos de las estaciones…</small>`;
+    const a = new Date(+st.t - 3600e3).toISOString().slice(0, 13), b = st.t.toISOString().slice(0, 13), V = {};
+    try {
+      for (let i = 0; i < lista.length; i += 25){
+        const r = await fetch(`/api/minutarios?cod=${lista.slice(i, i + 25).map(x => x.codigo).join(",")}&desde=${a}&hasta=${b}`); const j = r.ok ? await r.json() : null; if (!j || !j.cab) continue;
+        const cab = j.cab.split(","), T0 = +st.t;
+        j.filas.forEach(l => { const v = l.split(","), o = {}; cab.forEach((c, k) => o[c] = v[k]); const tm = Date.parse(o.momento.replace(" ", "T") + "Z"), d = V[o.codigo] = V[o.codigo] || {pp: 0, npp: 0};
+          if (tm > T0 - 3600e3 && tm <= T0 && o.rr1m !== ""){ d.pp += +o.rr1m; d.npp++; }
+          const dif = Math.abs(tm - T0); if (dif <= 15 * 6e4 && (d.dif == null || dif < d.dif)){ d.dif = dif; d.T = o.T; d.HR = o.HR; d.ff = o.ff10; d.dd = o.dd10; d.Rad = o.Rad; } });
+      }
+    } catch (e) {}
+    if (t !== tok) return;
+    pintarEst(lista, V);
+    const n = (x, d = 1) => x === "" || x == null || !isFinite(+x) ? "—" : (+x).toFixed(d);
+    const filas = lista.filter(x => V[x.codigo]).sort((x, y) => (V[y.codigo].pp || 0) - (V[x.codigo].pp || 0));
+    D.innerHTML = `<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px"><b style="font-size:14px">Estaciones a las ${p2(hh)}:${p2(st.t.getUTCMinutes())} UTC</b>
+      <small style="color:var(--mu)">${e0 ? `${esc(e0.nombre)} y sus vecinas` : `las ${filas.length} estaciones DMC del encuadre, de más a menos lluvia`} · en el mapa, círculo azul = llovió en la última hora</small></div>
+      ${filas.length ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px">
+      <tr style="color:var(--mu);text-align:right"><th style="text-align:left;padding:4px 8px">Estación</th><th style="padding:4px 8px">Lluvia última hora mm</th><th style="padding:4px 8px">Ts °C</th><th style="padding:4px 8px">HR %</th><th style="padding:4px 8px">Viento kt</th><th style="padding:4px 8px">Radiación W/m²</th></tr>
+      ${filas.slice(0, 30).map(x => { const d = V[x.codigo]; return `<tr style="border-top:1px solid var(--bd)${x.codigo === st.cod ? ";background:color-mix(in srgb,var(--oro) 14%,transparent);font-weight:600" : ""}"><td style="padding:4px 8px"><a href="#" data-se="${x.codigo}" style="color:inherit">${esc(x.nombre)}</a></td>
+        <td style="text-align:right;padding:4px 8px${d.pp > 0 ? ";color:#58a6ff;font-weight:600" : ""}">${d.npp ? d.pp.toFixed(1) : "—"}</td><td style="text-align:right;padding:4px 8px">${n(d.T)}</td><td style="text-align:right;padding:4px 8px">${n(d.HR, 0)}</td>
+        <td style="text-align:right;padding:4px 8px">${n(d.ff, 0)}${d.dd != null && d.dd !== "" ? ` <small style="color:var(--mu)">${p2(Math.round(+d.dd / 10))}0°</small>` : ""}</td><td style="text-align:right;padding:4px 8px">${n(d.Rad, 0)}</td></tr>`; }).join("")}</table></div>` : `<small style="color:var(--mu)">Sin datos de estaciones para esa hora.</small>`}`;
+    D.querySelectorAll("[data-se]").forEach(a_ => a_.onclick = ev => { ev.preventDefault(); elegir(a_.dataset.se); });
+  }
+  function pintarEst(lista, V){
+    MARC.forEach(x => x.remove()); MARC = [];
+    MAPS.forEach(m => lista.forEach(x => { const d = V[x.codigo], yo = x.codigo === st.cod, llueve = d && d.pp > 0;
+      const c = L.circleMarker([x.lat, x.lon], {radius: yo ? 7 : llueve ? 6 : 4, color: yo ? "#E8783A" : "#fff", weight: yo ? 2.5 : 1, fillColor: llueve ? "#58a6ff" : yo ? "#E8783A" : "#1c2128", fillOpacity: .95})
+        .bindTooltip(`${esc(x.nombre)}${d ? ` · ${d.npp ? d.pp.toFixed(1) + " mm/h" : "—"} · ${d.T !== undefined && d.T !== "" ? (+d.T).toFixed(1) + " °C" : ""}` : ""}`).on("click", () => elegir(x.codigo)).addTo(m);
+      MARC.push(c); }));
+  }
+  return {init, abrir, pintar: () => el && el.dataset.listo && (MAPS.forEach(m => m.invalidateSize()), datosHora())};
+})();

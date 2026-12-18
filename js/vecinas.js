@@ -130,11 +130,13 @@ window.VECI = (() => {
       const c = el.querySelector("#veCmp");
       c.innerHTML = `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <b style="font-size:15px">Comparar en una fecha</b><span class="vpill"><i></i>UTC</span>
+        <button id="cmSat" title="Abrir las imágenes de satélite de esta estación y fecha" style="padding:5px 11px;border-radius:7px;border:1px solid var(--bd);background:transparent;color:inherit;cursor:pointer">🛰 Ver satélite</button>
         <input type="date" id="cmF" value="${st.fecha}" max="${new Date().toISOString().slice(0, 10)}" style="padding:5px 8px;border-radius:7px;border:1px solid var(--bd);background:transparent;color:inherit">
         <span class="cmT">${[["hor", "Datos horarios"], ["pp", "Precipitación"], ["ext", "Extremas"]].map(([k, t]) => `<button data-cv="${k}" style="margin-right:4px;padding:5px 11px;border-radius:7px;border:1px solid var(--bd);cursor:pointer;background:${st.vista === k ? "var(--oro)" : "transparent"};color:${st.vista === k ? "var(--on,#fff)" : "inherit"}">${t}</button>`).join("")}</span>
         <select id="cmV" style="padding:5px 8px;border-radius:7px;border:1px solid var(--bd);background:var(--panel);color:inherit${st.vista === "hor" ? "" : ";display:none"}">${VARS.map(([k, t]) => `<option value="${k}"${k === st.var ? " selected" : ""}>${t}</option>`).join("")}</select>
         <small style="color:var(--mu)">Horas en UTC. Se marca en rojo lo que se aparta de la mediana de la hora.</small></div>
         <div id="cmOut" style="margin-top:10px;overflow-x:auto"></div>`;
+      c.querySelector("#cmSat").onclick = () => { const b = document.querySelector('.modos button[data-m="sat"]'); if (b && window.SATF){ b.click(); setTimeout(() => SATF.abrir(est0.codigo, st.fecha, 18), 50); } };
       c.querySelector("#cmF").onchange = ev => { st.fecha = ev.target.value; cargar(); };
       c.querySelector("#cmV").onchange = ev => { st.var = ev.target.value; dibujar(); };
       c.querySelectorAll("[data-cv]").forEach(b => b.onclick = () => { st.vista = b.dataset.cv; montar(est0, V); });
