@@ -146,7 +146,8 @@ window.SATF = (() => {
     let base = c.base ? capaG(BASE, tk(0), {className: "sreal"}).addTo(M) : c.fondo ? capaG(L_[c.fondo], tk(0), {opacity: .75, className: "sfondo"}).addTo(M) : null;
     const capa = capaG(c, tk(0), {opacity: k === "imerg" ? .9 : 1, className: c.real ? "sreal" : ""}).addTo(M);
     L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: 1, className: "scosta"}).addTo(M);
-    MARC.filter(x => x._map === mOrig).forEach(x => L.circleMarker(x.getLatLng(), {...x.options, bubblingMouseEvents: false}).bindTooltip(x.getTooltip() ? x.getTooltip().getContent() : "").addTo(M));
+    const gM = L.layerGroup().addTo(M); let tv = null, tokM = 0;
+    const marcasM = t => { clearTimeout(tv); tv = setTimeout(async () => { const q = ++tokM, V = await valores(LISTA, t); if (q !== tokM) return; gM.clearLayers(); marcas(M, LISTA, V, gM); }, 250); };
     const tira = () => {                                          // 13 miniaturas (−6 … +6) del encuadre actual
       const b = M.getBounds(), sw = L.CRS.EPSG3857.project(b.getSouthWest()), ne = L.CRS.EPSG3857.project(b.getNorthEast());
       const w = Math.max(100, Math.floor((F.querySelector("#sxF").clientWidth - 13 * 10 - 12 * 6) / 13)), h = Math.max(70, Math.min(160, Math.round(w * (ne.y - sw.y) / (ne.x - sw.x)))), bb = `${sw.x},${sw.y},${ne.x},${ne.y}`;
@@ -162,7 +163,7 @@ window.SATF = (() => {
           <div style="font-size:12px;margin-top:2px;${i === off ? "font-weight:700;color:var(--oro)" : "color:var(--mu)"}">${i === 0 ? "● " : ""}${etq(t)}</div></div>`; }).join("");
       F.querySelectorAll("[data-i]").forEach(d => d.onclick = () => { parar_(); ir(+d.dataset.i); });
     };
-    const ir = i => { off = i; const t = tk(i); ponT(capa, t); if (base) ponT(base, t);
+    const ir = i => { off = i; const t = tk(i); ponT(capa, t); if (base) ponT(base, t); marcasM(t);
       F.querySelector("#sxT").textContent = `${t.toISOString().slice(0, 10).split("-").reverse().join("-")} ${c.paso ? etq(t) + " UTC" : ""}`;
       F.querySelectorAll("[data-i]").forEach(d => { const on = +d.dataset.i === off; d.style.borderColor = on ? "var(--oro)" : "transparent"; const e = d.lastElementChild; e.style.fontWeight = on ? 700 : 400; e.style.color = on ? "var(--oro)" : "var(--mu)"; }); };
     const parar_ = () => { if (an){ clearTimeout(an); an = null; F.querySelector("#sxAn").textContent = "▶ Animar"; } };
@@ -211,18 +212,10 @@ window.SATF = (() => {
     const B = MAPS.length ? MAPS[0].getBounds().pad(.05) : null;
     let lista = e0 ? [e0, ...(e0.vecinas || []).map(c => E.find(x => x.codigo === c)).filter(Boolean)] : E.filter(x => B && B.contains([x.lat, x.lon]));
     lista = lista.slice(0, 60);
+    LISTA = lista;
     if (f < "2026-11-08"){ pintarEst(lista, {}); D.innerHTML = `<small style="color:var(--mu)">Los datos de las estaciones por hora están desde el 8-nov-2026.</small>`; return; }
     D.innerHTML = `<small style="color:var(--mu)">Leyendo datos de las estaciones…</small>`;
-    const a = new Date(+st.t - 3600e3).toISOString().slice(0, 13), b = st.t.toISOString().slice(0, 13), V = {};
-    try {
-      for (let i = 0; i < lista.length; i += 25){
-        const r = await fetch(`/api/minutarios?cod=${lista.slice(i, i + 25).map(x => x.codigo).join(",")}&desde=${a}&hasta=${b}`); const j = r.ok ? await r.json() : null; if (!j || !j.cab) continue;
-        const cab = j.cab.split(","), T0 = +st.t;
-        j.filas.forEach(l => { const v = l.split(","), o = {}; cab.forEach((c, k) => o[c] = v[k]); const tm = Date.parse(o.momento.replace(" ", "T") + "Z"), d = V[o.codigo] = V[o.codigo] || {pp: 0, npp: 0};
-          if (tm > T0 - 3600e3 && tm <= T0 && o.rr1m !== ""){ d.pp += +o.rr1m; d.npp++; }
-          const dif = Math.abs(tm - T0); if (dif <= 15 * 6e4 && (d.dif == null || dif < d.dif)){ d.dif = dif; d.T = o.T; d.HR = o.HR; d.ff = o.ff10; d.dd = o.dd10; d.Rad = o.Rad; } });
-      }
-    } catch (e) {}
+    LISTA = lista; const V = await valores(lista, st.t);
     if (t !== tok) return;
     pintarEst(lista, V);
     const n = (x, d = 1) => x === "" || x == null || !isFinite(+x) ? "—" : (+x).toFixed(d);
@@ -236,12 +229,42 @@ window.SATF = (() => {
         <td style="text-align:right;padding:4px 8px">${n(d.ff, 0)}${d.dd != null && d.dd !== "" ? ` <small style="color:var(--mu)">${p2(Math.round(+d.dd / 10))}0°</small>` : ""}</td><td style="text-align:right;padding:4px 8px">${n(d.Rad, 0)}</td></tr>`; }).join("")}</table></div>` : `<small style="color:var(--mu)">Sin datos de estaciones para esa hora.</small>`}`;
     D.querySelectorAll("[data-se]").forEach(a_ => a_.onclick = ev => { ev.preventDefault(); elegir(a_.dataset.se); });
   }
+  let LISTA = [];
+  const CACHEV = new Map();
+  async function valores(lista, t){                              // lluvia de la hora previa y valores al minuto más cercano (±15 min) de cada estación
+    if (t.toISOString() < "2026-11-08") return {};
+    const key = +t + "|" + lista.map(x => x.codigo).join(","); if (CACHEV.has(key)) return CACHEV.get(key);
+    const a = new Date(+t - 3600e3).toISOString().slice(0, 13), b = t.toISOString().slice(0, 13), V = {}, T0 = +t;
+    try {
+      for (let i = 0; i < lista.length; i += 25){
+        const r = await fetch(`/api/minutarios?cod=${lista.slice(i, i + 25).map(x => x.codigo).join(",")}&desde=${a}&hasta=${b}`); const j = r.ok ? await r.json() : null; if (!j || !j.cab) continue;
+        const cab = j.cab.split(",");
+        j.filas.forEach(l => { const v = l.split(","), o = {}; cab.forEach((c, k) => o[c] = v[k]); const tm = Date.parse(o.momento.replace(" ", "T") + "Z"), d = V[o.codigo] = V[o.codigo] || {pp: 0, npp: 0};
+          if (tm > T0 - 3600e3 && tm <= T0 && o.rr1m !== ""){ d.pp += +o.rr1m; d.npp++; }
+          const dif = Math.abs(tm - T0); if (dif <= 15 * 6e4 && (d.dif == null || dif < d.dif)){ d.dif = dif; d.T = o.T; d.HR = o.HR; d.ff = o.ff10; d.dd = o.dd10; d.Rad = o.Rad; } });
+      }
+    } catch (e) { return V; }
+    CACHEV.set(key, V); if (CACHEV.size > 60) CACHEV.delete(CACHEV.keys().next().value);
+    return V;
+  }
+  // marcadores: estación elegida con anillos finos de 10 y 60 km; las demás, puntos pequeños (azules si llovió en la hora previa)
+  const texto = (x, d) => `<b>${esc(x.nombre)}</b>${d && (d.npp || d.T) ? `<br>${d.npp ? `lluvia hora previa: ${d.pp.toFixed(1)} mm` : "lluvia: —"}${d.T !== undefined && d.T !== "" ? ` · Ts ${(+d.T).toFixed(1)} °C` : ""}${d.HR !== undefined && d.HR !== "" ? ` · HR ${Math.round(+d.HR)} %` : ""}` : "<br><span style='opacity:.7'>sin dato a esta hora</span>"}`;
+  function marcas(m, lista, V, capa){
+    lista.forEach(x => { const d = V[x.codigo], yo = x.codigo === st.cod, llueve = d && d.pp > 0;
+      if (yo){
+        [[10000, "2 3", .75], [60000, "5 5", .55]].forEach(([R, da, op]) => {
+          L.circle([x.lat, x.lon], {radius: R, color: "#ffffff", weight: .8, opacity: op, fill: false, dashArray: da, interactive: false}).addTo(capa);
+          L.marker([x.lat + R / 111320, x.lon], {interactive: false, icon: L.divIcon({className: "", html: `<span style="font:600 10px system-ui;color:#fff;opacity:${op + .15};text-shadow:0 0 3px #000,0 0 2px #000;white-space:nowrap;transform:translate(-50%,-115%);display:inline-block">${R / 1000} km</span>`, iconSize: [0, 0]})}).addTo(capa); });
+        L.circleMarker([x.lat, x.lon], {radius: 10, color: "#E8783A", weight: 1, opacity: .55, fill: false, interactive: false}).addTo(capa);
+      }
+      L.circleMarker([x.lat, x.lon], {bubblingMouseEvents: false, radius: yo ? 5 : llueve ? 4.5 : 3.2, color: "#ffffff", weight: yo ? 1.6 : 1, opacity: .95,
+        fillColor: yo ? "#E8783A" : llueve ? "#58a6ff" : "#11161c", fillOpacity: 1})
+        .bindTooltip(texto(x, d), {direction: "top", offset: [0, -6], opacity: .95}).on("click", () => elegir(x.codigo)).addTo(capa);
+    });
+  }
   function pintarEst(lista, V){
     MARC.forEach(x => x.remove()); MARC = [];
-    MAPS.forEach(m => lista.forEach(x => { const d = V[x.codigo], yo = x.codigo === st.cod, llueve = d && d.pp > 0;
-      const c = L.circleMarker([x.lat, x.lon], {bubblingMouseEvents: false, radius: yo ? 7 : llueve ? 6 : 4, color: yo ? "#E8783A" : "#fff", weight: yo ? 2.5 : 1, fillColor: llueve ? "#58a6ff" : yo ? "#E8783A" : "#1c2128", fillOpacity: .95})
-        .bindTooltip(`${esc(x.nombre)}${d ? ` · ${d.npp ? d.pp.toFixed(1) + " mm/h" : "—"} · ${d.T !== undefined && d.T !== "" ? (+d.T).toFixed(1) + " °C" : ""}` : ""}`).on("click", () => elegir(x.codigo)).addTo(m);
-      MARC.push(c); }));
+    MAPS.forEach(m => { const g = L.layerGroup().addTo(m); marcas(m, lista, V, g); MARC.push(g); });
   }
   return {init, abrir, pintar: () => el && el.dataset.listo && (MAPS.forEach(m => m.invalidateSize()), datosHora())};
 })();
