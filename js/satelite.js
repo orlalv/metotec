@@ -29,6 +29,17 @@ window.SATF = (() => {
   const capaG = (c, t, o = {}) => Object.assign(c.niv ? L.tileLayer(urlT(c, t), {maxNativeZoom: c.niv, maxZoom: 11, ...o})
     : L.tileLayer.wms(WMS, {layers: c.id, format: c.fmt, transparent: c.fmt === "image/png", time: tiempo(c, t), tileSize: 512, ...o}), {_c: c});
   const ponT = (l, t) => l._c.niv ? l.setUrl(urlT(l._c, t)) : l.setParams({time: tiempo(l._c, t)});
+  // secuencia de imágenes de una capa en un mapa: cada hora es una capa propia; la nueva se carga invisible y solo
+  // al terminar reemplaza a la anterior (sin parpadeo a negro). Se guardan hasta 16 horas para animar sin recargar.
+  function secuencia(m, c, o){
+    const cache = new Map(), op = o.opacity ?? 1; let cur = null, want = null;
+    const ver = l => { l.setOpacity(op); if (cur && cur !== l) cur.setOpacity(0); cur = l; };
+    const crear = t => { const key = tiempo(c, t); let l = cache.get(key);
+      if (!l){ l = capaG(c, t, {...o, opacity: 0}); l._ok = false; l.on("load", () => { l._ok = true; if (want === key) ver(l); }); l.addTo(m); cache.set(key, l);
+        if (cache.size > 16) for (const [k0, l0] of cache){ if (l0 !== cur && k0 !== want){ m.removeLayer(l0); cache.delete(k0); break; } } }
+      return [key, l]; };
+    return {ir(t){ const [key, l] = crear(t); want = key; if (l._ok) ver(l); }, precargar(ts){ ts.forEach(crear); }};
+  }
   const ahora = () => { const t = new Date(Date.now() - 70 * 6e4); t.setUTCMinutes(Math.floor(t.getUTCMinutes() / 10) * 10, 0, 0); return t; };
   let el, getR, st = {t: ahora(), g: "tor", z: "centro", cod: null}, MAPS = [], CAPAS = [], MARC = [], sinc = false, anim = null, datos = null, tok = 0;
 
@@ -113,13 +124,12 @@ window.SATF = (() => {
     ks.forEach((k, i) => {
       const m = L.map("sfM" + i, {zoomControl: i === 0, attributionControl: false, zoomSnap: .5, minZoom: 3, maxZoom: 10, scrollWheelZoom: false});
       const c = L_[k];
-      if (c.base) capaG(BASE, st.t, {opacity: .9, className: "sreal"}).addTo(m)._base = true;
-      if (c.fondo) capaG(L_[c.fondo], st.t, {opacity: .75, className: "sfondo"}).addTo(m)._base = true;
-      const capa = capaG(c, st.t, {opacity: k === "imerg" ? .9 : 1, className: c.real ? "sreal" : ""}).addTo(m);
-      L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: 1, className: "scosta"}).addTo(m);
+      const sb = c.base ? secuencia(m, BASE, {opacity: .9, className: "sreal", zIndex: 1}) : c.fondo ? secuencia(m, L_[c.fondo], {opacity: .75, className: "sfondo", zIndex: 1}) : null;
+      const capa = secuencia(m, c, {opacity: k === "imerg" ? .9 : 1, className: c.real ? "sreal" : "", zIndex: 2});
+      L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: 1, className: "scosta", zIndex: 5}).addTo(m);
       m.on("click", () => ampliar(k, m));
       m.on("move", () => { if (sinc) return; sinc = true; MAPS.forEach(o => o !== m && o.setView(m.getCenter(), m.getZoom(), {animate: false})); sinc = false; });
-      MAPS.push(m); CAPAS.push({k, capa, m});
+      MAPS.push(m); CAPAS.push({k, capa, sb, m});
     });
     encuadrar(); cambio();
   }
@@ -143,9 +153,9 @@ window.SATF = (() => {
       <div id="sxF" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px"></div></div>`;
     document.body.appendChild(F);
     const M = L.map(F.querySelector("#sxM"), {attributionControl: false, zoomSnap: .5}).setView(mOrig.getCenter(), mOrig.getZoom() + .5, {animate: false});
-    let base = c.base ? capaG(BASE, tk(0), {className: "sreal"}).addTo(M) : c.fondo ? capaG(L_[c.fondo], tk(0), {opacity: .75, className: "sfondo"}).addTo(M) : null;
-    const capa = capaG(c, tk(0), {opacity: k === "imerg" ? .9 : 1, className: c.real ? "sreal" : ""}).addTo(M);
-    L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: 1, className: "scosta"}).addTo(M);
+    const base = c.base ? secuencia(M, BASE, {className: "sreal", zIndex: 1}) : c.fondo ? secuencia(M, L_[c.fondo], {opacity: .75, className: "sfondo", zIndex: 1}) : null;
+    const capa = secuencia(M, c, {opacity: k === "imerg" ? .9 : 1, className: c.real ? "sreal" : "", zIndex: 2});
+    L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: 1, className: "scosta", zIndex: 5}).addTo(M);
     const gM = L.layerGroup().addTo(M); let tv = null, tokM = 0;
     const marcasM = t => { clearTimeout(tv); tv = setTimeout(async () => { const q = ++tokM, V = await valores(LISTA, t); if (q !== tokM) return; gM.clearLayers(); marcas(M, LISTA, V, gM); }, 250); };
     const tira = () => {                                          // 13 miniaturas (−6 … +6) del encuadre actual
@@ -163,7 +173,7 @@ window.SATF = (() => {
           <div style="font-size:12px;margin-top:2px;${i === off ? "font-weight:700;color:var(--oro)" : "color:var(--mu)"}">${i === 0 ? "● " : ""}${etq(t)}</div></div>`; }).join("");
       F.querySelectorAll("[data-i]").forEach(d => d.onclick = () => { parar_(); ir(+d.dataset.i); });
     };
-    const ir = i => { off = i; const t = tk(i); ponT(capa, t); if (base) ponT(base, t); marcasM(t);
+    const ir = i => { off = i; const t = tk(i); capa.ir(t); if (base) base.ir(t); marcasM(t);
       F.querySelector("#sxT").textContent = `${t.toISOString().slice(0, 10).split("-").reverse().join("-")} ${c.paso ? etq(t) + " UTC" : ""}`;
       F.querySelectorAll("[data-i]").forEach(d => { const on = +d.dataset.i === off; d.style.borderColor = on ? "var(--oro)" : "transparent"; const e = d.lastElementChild; e.style.fontWeight = on ? 700 : 400; e.style.color = on ? "var(--oro)" : "var(--mu)"; }); };
     const parar_ = () => { if (an){ clearTimeout(an); an = null; F.querySelector("#sxAn").textContent = "▶ Animar"; } };
@@ -171,7 +181,8 @@ window.SATF = (() => {
     const sel = F.querySelector("#sxI"); if (sel) sel.onchange = () => { parar_(); t0.setTime(+tk(off)); off = 0; paso = +sel.value;
       const e = paso === 60 ? "1 h" : paso + " min"; F.querySelector("#sxA").textContent = "◀ " + e; F.querySelector("#sxB").textContent = e + " ▶"; tira(); ir(0); };
     F.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { parar_(); const n = off + +b.dataset.x; if (n < -6 || n > 6){ t0.setTime(+tk(n)); off = 0; tira(); ir(0); } else ir(n); });
-    F.querySelector("#sxAn").onclick = () => { if (an) return parar_(); F.querySelector("#sxAn").textContent = "■ Detener"; let i = -6; const go = () => { ir(i); i = i >= 6 ? -6 : i + 1; an = setTimeout(go, i === -6 ? 2200 : 1100); }; go(); };
+    F.querySelector("#sxAn").onclick = () => { if (an) return parar_(); F.querySelector("#sxAn").textContent = "■ Detener"; let i = -6;
+      const ts = [...Array(13).keys()].map(j => tk(j - 6)); capa.precargar(ts); if (base) base.precargar(ts); const go = () => { ir(i); i = i >= 6 ? -6 : i + 1; an = setTimeout(go, i === -6 ? 2200 : 1100); }; go(); };
     const cerrar = () => { parar_(); M.remove(); F.remove(); removeEventListener("keydown", tecla); };
     const tecla = ev => { if (ev.key === "Escape") cerrar(); else if (ev.key === "ArrowLeft") F.querySelector('[data-x="-1"]').click(); else if (ev.key === "ArrowRight") F.querySelector('[data-x="1"]').click(); };
     F.querySelector("#sxC").onclick = cerrar; F.addEventListener("click", ev => { if (ev.target === F) cerrar(); }); addEventListener("keydown", tecla);
@@ -188,8 +199,7 @@ window.SATF = (() => {
     el.querySelector("#sfF").value = f; el.querySelector("#sfH").value = Math.floor(min / 10) * 10;
     el.querySelector("#sfLoc").textContent = "· " + st.t.toLocaleString("es-CL", {timeZone: "America/Santiago", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}) + " hora de Chile";
     el.querySelector("#sfT").textContent = `${f.split("-").reverse().join("-")} ${p2(st.t.getUTCHours())}:${p2(st.t.getUTCMinutes())} UTC`;
-    CAPAS.forEach(({capa}) => ponT(capa, st.t));
-    MAPS.forEach(m => m.eachLayer(l => l._base && ponT(l, st.t)));
+    CAPAS.forEach(({capa, sb}) => { capa.ir(st.t); if (sb) sb.ir(st.t); });
     const av = [];
     if (viejo() && GRUPOS[st.g][1].some(k => L_[k].paso === 10)) av.push("La NASA guarda las imágenes GOES solo ~90 días: para esta fecha los paneles GOES salen vacíos (IMERG y los productos diarios sí están). Para GOES antiguo use Precipitación → Verificar → «GOES original (NOAA)».");
     if ((Date.now() - st.t) / 36e5 < 6 && GRUPOS[st.g][1].includes("imerg")) av.push("IMERG llega con ~5–6 h de atraso: para las últimas horas el panel de lluvia puede salir vacío.");
@@ -199,6 +209,7 @@ window.SATF = (() => {
   function animar(){                                             // recorre las 2 h previas cada 10 min y vuelve a la hora elegida
     if (anim){ parar(); return; }
     const fin = new Date(st.t), fr = [...Array(13).keys()].map(i => new Date(+fin - (12 - i) * 6e5)); let i = 0;
+    CAPAS.forEach(({capa, sb}) => { capa.precargar(fr); if (sb) sb.precargar(fr); });
     el.querySelector("#sfAn").textContent = "■ Detener"; el.querySelector("#sfAn").classList.add("on");
     const paso = () => { st.t = fr[i]; cambio(); i = (i + 1) % fr.length; anim = setTimeout(paso, i === 0 ? 2500 : 1300); };
     paso();
