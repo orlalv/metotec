@@ -125,7 +125,7 @@ window.SATF = (() => {
     const c = L_[k], paso = c.paso || 1440, t0 = new Date(tiempo(c, st.t).length === 10 ? tiempo(c, st.t) + "T00:00Z" : tiempo(c, st.t));
     let off = 0, an = null;
     const tk = i => new Date(+t0 + i * paso * 6e4), etq = t => c.paso ? `${p2(t.getUTCHours())}:${p2(t.getUTCMinutes())}` : t.toISOString().slice(5, 10).split("-").reverse().join("-");
-    const F = document.createElement("div");
+    const F = document.createElement("div"); F.className = "sfmodal";
     F.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:4000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;box-sizing:border-box";
     const bt = "background:none;border:1px solid var(--bd);color:inherit;border-radius:7px;padding:5px 12px;cursor:pointer;font-size:13px";
     F.innerHTML = `<div style="background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:14px;width:96vw;max-height:96vh;box-sizing:border-box;padding:12px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
