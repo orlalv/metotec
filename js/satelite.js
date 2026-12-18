@@ -48,7 +48,7 @@ window.SATF = (() => {
         .sctl{padding:5px 8px;border-radius:7px;border:1px solid var(--bd);background:var(--panel,#171c21);color:inherit}
         .sreal{filter:saturate(1.45) contrast(1.1) brightness(1.04)}
         .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:1000px){.sgrid{grid-template-columns:1fr}}
-        .smap{height:380px;border-radius:10px;overflow:hidden;background:#141a22}
+        .smap{height:300px;border-radius:10px;overflow:hidden;background:#141a22}
         .sley{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mu);margin-top:6px}
         .sley i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
       </style>
@@ -70,7 +70,7 @@ window.SATF = (() => {
           <button class="spill" id="sfAn">▶ Animar 2 h previas</button>
           <button class="spill" data-sp="10">10 min ▶</button><button class="spill" data-sp="60">1 h ▶▶</button>
           <span id="sfT" style="font-weight:600;margin-left:8px"></span><span style="flex:1"></span>
-          <small style="color:var(--mu)">Los paneles se mueven juntos. Imágenes: NASA GIBS (GOES-19, GPM IMERG, VIIRS NOAA-20, MODIS).</small>
+          <small style="color:var(--mu)">Los paneles se mueven juntos; acerque con los botones + y − del primer panel (la rueda del mouse solo baja la página). Imágenes: NASA GIBS (GOES-19, GPM IMERG, VIIRS NOAA-20, MODIS).</small>
         </div>
         <div id="sfD" class="scard"></div>
       </div>`;
@@ -109,7 +109,7 @@ window.SATF = (() => {
     P.innerHTML = ks.map((k, i) => { const c = L_[k]; return `<div class="scard"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><b style="font-size:13.5px">${c.t}</b><small style="color:var(--mu)">${c.sub}</small></div>
       <div class="smap" id="sfM${i}" title="Clic en la imagen para ampliarla con su secuencia" style="cursor:zoom-in"></div>${c.leyTxt ? `<div class="sley">${c.leyTxt}</div>` : ""}${c.leyImg ? `<div class="sley"><img src="${c.leyImg}" alt="Escala de IMERG en mm/h" style="max-width:100%;height:34px;background:#fff;border-radius:4px;padding:2px"></div>` : ""}</div>`; }).join("");
     ks.forEach((k, i) => {
-      const m = L.map("sfM" + i, {zoomControl: i === 0, attributionControl: false, zoomSnap: .5, minZoom: 3, maxZoom: 10});
+      const m = L.map("sfM" + i, {zoomControl: i === 0, attributionControl: false, zoomSnap: .5, minZoom: 3, maxZoom: 10, scrollWheelZoom: false});
       const c = L_[k];
       if (c.base) capaG(BASE, st.t, {opacity: .9, className: "sreal"}).addTo(m)._base = true;
       const capa = capaG(c, st.t, {opacity: k === "imerg" ? .85 : 1, className: c.real ? "sreal" : ""}).addTo(m);
