@@ -94,17 +94,65 @@ window.SATF = (() => {
     el.querySelectorAll("[data-sg]").forEach(b => b.classList.toggle("on", b.dataset.sg === st.g));
     const P = el.querySelector("#sfP"), ks = GRUPOS[st.g][1];
     P.innerHTML = ks.map((k, i) => { const c = L_[k]; return `<div class="scard"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><b style="font-size:13.5px">${c.t}</b><small style="color:var(--mu)">${c.sub}</small></div>
-      <div class="smap" id="sfM${i}"></div>${c.leyTxt ? `<div class="sley">${c.leyTxt}</div>` : ""}${c.leyImg ? `<div class="sley"><img src="${c.leyImg}" alt="Escala de IMERG en mm/h" style="max-width:100%;height:34px;background:#fff;border-radius:4px;padding:2px"></div>` : ""}</div>`; }).join("");
+      <div class="smap" id="sfM${i}" title="Clic en la imagen para ampliarla con su secuencia" style="cursor:zoom-in"></div>${c.leyTxt ? `<div class="sley">${c.leyTxt}</div>` : ""}${c.leyImg ? `<div class="sley"><img src="${c.leyImg}" alt="Escala de IMERG en mm/h" style="max-width:100%;height:34px;background:#fff;border-radius:4px;padding:2px"></div>` : ""}</div>`; }).join("");
     ks.forEach((k, i) => {
       const m = L.map("sfM" + i, {zoomControl: i === 0, attributionControl: false, zoomSnap: .5, minZoom: 3, maxZoom: 10});
       const c = L_[k];
       if (c.base) L.tileLayer.wms(WMS, {layers: c.base, format: "image/jpeg", time: tiempo({paso: 0}, st.t), opacity: .9, tileSize: 512}).addTo(m)._base = true;
       const capa = L.tileLayer.wms(WMS, {layers: c.id, format: c.fmt, transparent: c.fmt === "image/png", time: tiempo(c, st.t), opacity: k === "imerg" ? .85 : 1, tileSize: 512}).addTo(m);
       L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: .75}).addTo(m);
+      m.on("click", () => ampliar(k, m));
       m.on("move", () => { if (sinc) return; sinc = true; MAPS.forEach(o => o !== m && o.setView(m.getCenter(), m.getZoom(), {animate: false})); sinc = false; });
       MAPS.push(m); CAPAS.push({k, capa, m});
     });
     encuadrar(); cambio();
+  }
+  // ---------------------------------------- vista ampliada de un panel: imagen grande + 6 imágenes antes y 6 después, avanzar, retroceder y animar
+  function ampliar(k, mOrig){
+    const c = L_[k], paso = c.paso || 1440, t0 = new Date(tiempo(c, st.t).length === 10 ? tiempo(c, st.t) + "T00:00Z" : tiempo(c, st.t));
+    let off = 0, an = null;
+    const tk = i => new Date(+t0 + i * paso * 6e4), etq = t => c.paso ? `${p2(t.getUTCHours())}:${p2(t.getUTCMinutes())}` : t.toISOString().slice(5, 10).split("-").reverse().join("-");
+    const F = document.createElement("div");
+    F.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:4000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;box-sizing:border-box";
+    const bt = "background:none;border:1px solid var(--bd);color:inherit;border-radius:7px;padding:5px 12px;cursor:pointer;font-size:13px";
+    F.innerHTML = `<div style="background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:14px;width:96vw;max-height:96vh;box-sizing:border-box;padding:12px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:15px">${c.t}</b><small style="color:var(--mu)">${c.sub}</small><span style="flex:1"></span>
+        <b id="sxT" style="font-size:15px;margin-right:6px"></b>
+        <button data-x="-1" style="${bt}">◀ ${c.paso ? c.paso + " min" : "1 día"}</button><button id="sxAn" style="${bt}">▶ Animar</button><button data-x="1" style="${bt}">${c.paso ? c.paso + " min" : "1 día"} ▶</button>
+        <button id="sxC" style="${bt};margin-left:8px">✕ Cerrar</button></div>
+      <div id="sxM" style="height:calc(96vh - 250px);min-height:300px;border-radius:10px;overflow:hidden;background:#141a22"></div>
+      <div id="sxF" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px"></div></div>`;
+    document.body.appendChild(F);
+    const M = L.map(F.querySelector("#sxM"), {attributionControl: false, zoomSnap: .5}).setView(mOrig.getCenter(), mOrig.getZoom() + .5, {animate: false});
+    let base = c.base ? L.tileLayer.wms(WMS, {layers: c.base, format: "image/jpeg", time: tiempo({paso: 0}, tk(0)), tileSize: 512}).addTo(M) : null;
+    const capa = L.tileLayer.wms(WMS, {layers: c.id, format: c.fmt, transparent: c.fmt === "image/png", time: "", tileSize: 512, opacity: k === "imerg" ? .85 : 1}).addTo(M);
+    L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: .75}).addTo(M);
+    MARC.filter(x => x._map === mOrig).forEach(x => L.circleMarker(x.getLatLng(), {...x.options, bubblingMouseEvents: false}).bindTooltip(x.getTooltip() ? x.getTooltip().getContent() : "").addTo(M));
+    const tira = () => {                                          // 13 miniaturas (−6 … +6) del encuadre actual
+      const b = M.getBounds(), sw = L.CRS.EPSG3857.project(b.getSouthWest()), ne = L.CRS.EPSG3857.project(b.getNorthEast());
+      const w = Math.max(100, Math.floor((F.querySelector("#sxF").clientWidth - 13 * 10 - 12 * 6) / 13)), h = Math.max(70, Math.min(160, Math.round(w * (ne.y - sw.y) / (ne.x - sw.x)))), bb = `${sw.x},${sw.y},${ne.x},${ne.y}`;
+      const u = (lay, fmt, t) => `${WMS}?service=WMS&request=GetMap&version=1.1.1&srs=EPSG:3857&styles=&width=${w}&height=${h}&bbox=${bb}&layers=${lay}&format=${encodeURIComponent(fmt)}&transparent=true${t ? "&time=" + t : ""}`;
+      const costa = u("Reference_Features_15m,Coastlines_15m", "image/png");
+      F.querySelector("#sxF").innerHTML = [...Array(13).keys()].map(j => { const i = j - 6, t = tk(i), fut = t > Date.now();
+        return `<div data-i="${i}" style="flex:0 0 auto;cursor:pointer;text-align:center;border-radius:8px;padding:3px;border:2px solid ${i === off ? "var(--oro)" : "transparent"};opacity:${fut ? .35 : 1}">
+          <div style="position:relative;width:${w}px;height:${h}px;background:#141a22;border-radius:6px;overflow:hidden">
+            ${c.base ? `<img src="${u(c.base, "image/jpeg", tiempo({paso: 0}, t))}" style="position:absolute;inset:0;width:100%;height:100%">` : ""}
+            <img src="${u(c.id, c.fmt, tiempo(c, t))}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%">
+            <img src="${costa}" style="position:absolute;inset:0;width:100%;height:100%;opacity:.75"></div>
+          <div style="font-size:12px;margin-top:2px;${i === off ? "font-weight:700;color:var(--oro)" : "color:var(--mu)"}">${i === 0 ? "● " : ""}${etq(t)}</div></div>`; }).join("");
+      F.querySelectorAll("[data-i]").forEach(d => d.onclick = () => { parar_(); ir(+d.dataset.i); });
+    };
+    const ir = i => { off = i; const t = tk(i); capa.setParams({time: tiempo(c, t)}); if (base) base.setParams({time: tiempo({paso: 0}, t)});
+      F.querySelector("#sxT").textContent = `${t.toISOString().slice(0, 10).split("-").reverse().join("-")} ${c.paso ? etq(t) + " UTC" : ""}`;
+      F.querySelectorAll("[data-i]").forEach(d => { const on = +d.dataset.i === off; d.style.borderColor = on ? "var(--oro)" : "transparent"; const e = d.lastElementChild; e.style.fontWeight = on ? 700 : 400; e.style.color = on ? "var(--oro)" : "var(--mu)"; }); };
+    const parar_ = () => { if (an){ clearTimeout(an); an = null; F.querySelector("#sxAn").textContent = "▶ Animar"; } };
+    F.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { parar_(); const n = off + +b.dataset.x; if (n < -6 || n > 6){ t0.setTime(+tk(n)); off = 0; tira(); ir(0); } else ir(n); });
+    F.querySelector("#sxAn").onclick = () => { if (an) return parar_(); F.querySelector("#sxAn").textContent = "■ Detener"; let i = -6; const go = () => { ir(i); i = i >= 6 ? -6 : i + 1; an = setTimeout(go, i === -6 ? 2200 : 1100); }; go(); };
+    const cerrar = () => { parar_(); M.remove(); F.remove(); removeEventListener("keydown", tecla); };
+    const tecla = ev => { if (ev.key === "Escape") cerrar(); else if (ev.key === "ArrowLeft") F.querySelector('[data-x="-1"]').click(); else if (ev.key === "ArrowRight") F.querySelector('[data-x="1"]').click(); };
+    F.querySelector("#sxC").onclick = cerrar; F.addEventListener("click", ev => { if (ev.target === F) cerrar(); }); addEventListener("keydown", tecla);
+    let tm = null; M.on("moveend", () => { clearTimeout(tm); tm = setTimeout(tira, 400); });
+    setTimeout(() => { M.invalidateSize(); tira(); ir(0); }, 50);
   }
   function encuadrar(){
     if (!MAPS.length) return; const e = st.cod && est().find(x => x.codigo === st.cod);
@@ -168,7 +216,7 @@ window.SATF = (() => {
   function pintarEst(lista, V){
     MARC.forEach(x => x.remove()); MARC = [];
     MAPS.forEach(m => lista.forEach(x => { const d = V[x.codigo], yo = x.codigo === st.cod, llueve = d && d.pp > 0;
-      const c = L.circleMarker([x.lat, x.lon], {radius: yo ? 7 : llueve ? 6 : 4, color: yo ? "#E8783A" : "#fff", weight: yo ? 2.5 : 1, fillColor: llueve ? "#58a6ff" : yo ? "#E8783A" : "#1c2128", fillOpacity: .95})
+      const c = L.circleMarker([x.lat, x.lon], {bubblingMouseEvents: false, radius: yo ? 7 : llueve ? 6 : 4, color: yo ? "#E8783A" : "#fff", weight: yo ? 2.5 : 1, fillColor: llueve ? "#58a6ff" : yo ? "#E8783A" : "#1c2128", fillOpacity: .95})
         .bindTooltip(`${esc(x.nombre)}${d ? ` · ${d.npp ? d.pp.toFixed(1) + " mm/h" : "—"} · ${d.T !== undefined && d.T !== "" ? (+d.T).toFixed(1) + " °C" : ""}` : ""}`).on("click", () => elegir(x.codigo)).addTo(m);
       MARC.push(c); }));
   }
