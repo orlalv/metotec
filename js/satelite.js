@@ -145,7 +145,7 @@ window.SATF = (() => {
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:15px">${c.t}</b><small style="color:var(--mu)">${c.sub}</small><span style="flex:1"></span>
         <b id="sxT" style="font-size:15px;margin-right:6px"></b>
         ${c.paso && c.paso < 60 ? `<button data-h="-60" style="${bt}">◀◀ 1 h</button>` : ""}
-        <button data-x="-1" style="${bt}" id="sxA">◀ ${c.paso ? c.paso + " min" : "1 día"}</button><button id="sxAn" style="${bt}">▶ Animar</button><button data-x="1" style="${bt}" id="sxB">${c.paso ? c.paso + " min" : "1 día"} ▶</button>
+        <button data-x="-1" style="${bt}" id="sxA">◀ ${c.paso ? c.paso + " min" : "1 día"}</button><button id="sxAn" style="${bt}">▶ Animar</button><select id="sxV" title="Velocidad de la animación" style="${bt};background:var(--panel,#171c21)"><option value="800">lenta</option><option value="450" selected>normal</option><option value="220">rápida</option></select><button data-x="1" style="${bt}" id="sxB">${c.paso ? c.paso + " min" : "1 día"} ▶</button>
         ${c.paso && c.paso < 60 ? `<button data-h="60" style="${bt}">1 h ▶▶</button>
         <select id="sxI" title="Intervalo entre imágenes de la tira" style="${bt};background:var(--panel,#171c21)">${[10, 30, 60].filter(v => v >= c.paso).map(v => `<option value="${v}">cada ${v === 60 ? "1 h" : v + " min"}</option>`).join("")}</select>` : ""}
         <button id="sxC" style="${bt};margin-left:8px">✕ Cerrar</button></div>
@@ -182,7 +182,7 @@ window.SATF = (() => {
       const e = paso === 60 ? "1 h" : paso + " min"; F.querySelector("#sxA").textContent = "◀ " + e; F.querySelector("#sxB").textContent = e + " ▶"; tira(); ir(0); };
     F.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { parar_(); const n = off + +b.dataset.x; if (n < -6 || n > 6){ t0.setTime(+tk(n)); off = 0; tira(); ir(0); } else ir(n); });
     F.querySelector("#sxAn").onclick = () => { if (an) return parar_(); F.querySelector("#sxAn").textContent = "■ Detener"; let i = -6;
-      const ts = [...Array(13).keys()].map(j => tk(j - 6)); capa.precargar(ts); if (base) base.precargar(ts); const go = () => { ir(i); i = i >= 6 ? -6 : i + 1; an = setTimeout(go, i === -6 ? 2200 : 1100); }; go(); };
+      const ts = [...Array(13).keys()].map(j => tk(j - 6)); capa.precargar(ts); if (base) base.precargar(ts); const go = () => { ir(i); i = i >= 6 ? -6 : i + 1; an = setTimeout(go, i === -6 ? 1400 : +(F.querySelector("#sxV") || {value: 450}).value); }; go(); };
     const cerrar = () => { parar_(); M.remove(); F.remove(); removeEventListener("keydown", tecla); };
     const tecla = ev => { if (ev.key === "Escape") cerrar(); else if (ev.key === "ArrowLeft") F.querySelector('[data-x="-1"]').click(); else if (ev.key === "ArrowRight") F.querySelector('[data-x="1"]').click(); };
     F.querySelector("#sxC").onclick = cerrar; F.addEventListener("click", ev => { if (ev.target === F) cerrar(); }); addEventListener("keydown", tecla);
@@ -211,7 +211,7 @@ window.SATF = (() => {
     const fin = new Date(st.t), fr = [...Array(13).keys()].map(i => new Date(+fin - (12 - i) * 6e5)); let i = 0;
     CAPAS.forEach(({capa, sb}) => { capa.precargar(fr); if (sb) sb.precargar(fr); });
     el.querySelector("#sfAn").textContent = "■ Detener"; el.querySelector("#sfAn").classList.add("on");
-    const paso = () => { st.t = fr[i]; cambio(); i = (i + 1) % fr.length; anim = setTimeout(paso, i === 0 ? 2500 : 1300); };
+    const paso = () => { st.t = fr[i]; cambio(); i = (i + 1) % fr.length; anim = setTimeout(paso, i === 0 ? 1400 : 500); };
     paso();
   }
   function parar(){ if (anim){ clearTimeout(anim); anim = null; } const b = el && el.querySelector("#sfAn"); if (b){ b.textContent = "▶ Animar 2 h previas"; b.classList.remove("on"); } }
