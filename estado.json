@@ -1,24 +1,28 @@
 {
  "version": "0.1",
- "inicio": "2026-12-18T11:16:20+00:00",
+ "inicio": "2026-12-18T11:36:11+00:00",
  "errores": [],
- "estaciones": 105,
- "con_datos": 122,
- "registros": 4789,
- "desde": "2026-12-18 10:16:00",
- "hasta": "2026-12-18 11:10:00",
+ "estaciones": 131,
+ "con_datos": 124,
+ "registros": 4524,
+ "desde": "2026-12-18 10:36:00",
+ "hasta": "2026-12-18 11:30:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 1,
   "pendientes": 0,
-  "horas": 1
+  "horas": 2
  },
  "modelo": 6288,
- "wrf": "corridas nuevas",
- "nuevas": [
-  "2026121800_ecmwf"
+ "wrf": "sin corridas nuevas",
+ "corridas": [
+  "2026121700_ecmwf",
+  "2026121700_gfs",
+  "2026121712_ecmwf",
+  "2026121712_gfs",
+  "2026121800_ecmwf",
+  "2026121800_gfs"
  ],
- "fallas": 26,
  "wrf_ref": 648,
  "satelite": {
   "imagenes": 48,
@@ -32,7 +36,7 @@
   "pp_archivadas": 9013,
   "ta_archivadas": 9062,
   "desviadas": 7,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -52,17 +56,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 3,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1481,
+ "ob_filas": 1574,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 456,
   "fallas": 0,
   "hallazgos": 319,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-17",
@@ -96,23 +100,23 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 7,
-   "en_revision": 30,
-   "operativa": 94,
-   "verde": 38,
+   "en_revision": 29,
+   "operativa": 95,
+   "verde": 39,
    "amarillo": 66,
-   "rojo": 27,
+   "rojo": 26,
    "listas_para_aprobar": 1
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 45,
+ "alertas": 16,
  "resumen": {
-  "bien": 104,
-  "sospechoso": 14,
+  "bien": 112,
+  "sospechoso": 6,
   "erróneo": 7,
   "sin datos": 6
  },
- "fin": "2026-12-18T11:25:52+00:00"
+ "fin": "2026-12-18T11:42:38+00:00"
 }
