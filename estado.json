@@ -1,28 +1,33 @@
 {
  "version": "0.1",
- "inicio": "2026-12-18T19:27:22+00:00",
+ "inicio": "2026-12-18T19:46:48+00:00",
  "errores": [],
- "estaciones": 105,
- "con_datos": 124,
- "registros": 5287,
- "desde": "2026-12-18 18:26:00",
- "hasta": "2026-12-18 19:20:00",
+ "estaciones": 129,
+ "con_datos": 119,
+ "registros": 4726,
+ "desde": "2026-12-18 18:45:01",
+ "hasta": "2026-12-18 19:40:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 1,
   "pendientes": 0,
-  "horas": 1
+  "horas": 2
  },
  "modelo": 6192,
- "wrf": "corridas nuevas",
- "nuevas": [
+ "wrf": "sin corridas nuevas",
+ "corridas": [
+  "2026121700_ecmwf",
+  "2026121700_gfs",
+  "2026121712_ecmwf",
+  "2026121712_gfs",
+  "2026121800_ecmwf",
+  "2026121800_gfs",
   "2026121812_gfs"
  ],
- "fallas": 24,
  "wrf_ref": 648,
  "satelite": {
-  "imagenes": 48,
-  "ultima": "2026-12-18T19:10Z"
+  "imagenes": 47,
+  "ultima": "2026-12-18T19:30Z"
  },
  "externas": {
   "estaciones": 272,
@@ -32,7 +37,7 @@
   "pp_archivadas": 9444,
   "ta_archivadas": 9494,
   "desviadas": 8,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -59,7 +64,7 @@
     "enfria": 27.6,
     "rayos": 0,
     "senales": [
-     "HR +35 %",
+     "HR +36 %",
      "2.1 mm de agua"
     ]
    },
@@ -81,32 +86,32 @@
    {
     "codigo": "480002",
     "tipo": "real",
-    "ini": "2026-12-18 16:31:00",
-    "fin": "2026-12-18 17:01:00",
-    "caida": 5.6,
+    "ini": "2026-12-18 16:41:00",
+    "fin": "2026-12-18 17:09:00",
+    "caida": 5.0,
     "tope": -44.0,
     "enfria": 32.5,
     "rayos": 5,
     "senales": [
-     "HR +34 %",
+     "HR +31 %",
      "2.8 mm de agua"
     ]
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 1
  },
- "consenso_quitados": 4,
- "incendios_cerca": 3,
+ "consenso_quitados": 2,
+ "incendios_cerca": 2,
  "kv_incendios": "200",
- "ob_filas": 2558,
+ "ob_filas": 2590,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 539,
   "fallas": 0,
   "hallazgos": 360,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-17",
@@ -114,7 +119,7 @@
  ],
  "super": {
   "estaciones": 96,
-  "hallazgos": 51,
+  "hallazgos": 52,
   "kv": "200"
  },
  "historial": {
@@ -134,23 +139,23 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
-   "en_revision": 31,
-   "operativa": 94,
-   "verde": 38,
+   "en_revision": 30,
+   "operativa": 95,
+   "verde": 39,
    "amarillo": 66,
-   "rojo": 25,
+   "rojo": 24,
    "listas_para_aprobar": 1
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 38,
+ "alertas": 31,
  "resumen": {
-  "bien": 101,
-  "sospechoso": 19,
+  "bien": 103,
+  "sospechoso": 17,
   "erróneo": 6,
   "sin datos": 3
  },
- "fin": "2026-12-18T19:37:22+00:00"
+ "fin": "2026-12-18T19:54:23+00:00"
 }
