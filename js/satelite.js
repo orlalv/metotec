@@ -11,7 +11,7 @@ window.SATF = (() => {
             leyTxt: `<span style="display:inline-block;width:140px;height:9px;border-radius:2px;vertical-align:middle;background:linear-gradient(90deg,#111,#888,#fff)"></span> oscuro = cálido (suelo, nubes bajas) · blanco brillante = tope muy frío (nubes altas, tormentas)`},
     vis:   {niv: 7, ext: "png", id: "GOES-East_ABI_Band2_Red_Visible_1km", t: "Visible alta resolución (banda 2)", sub: "GOES-19 · cada 10 min · solo de día", paso: 10, fmt: "image/png"},
     air:   {niv: 6, ext: "png", id: "GOES-East_ABI_Air_Mass", t: "Masas de aire (Air Mass RGB)", sub: "GOES-19 · cada 10 min · rojo = aire seco en altura, verde = tropical, azul/morado = frío", paso: 10, fmt: "image/png"},
-    imerg: {niv: 6, ext: "png", id: "IMERG_Precipitation_Rate_30min", t: "Lluvia estimada (IMERG)", sub: "NASA GPM · cada 30 min · ~5–6 h de atraso · no es radar", paso: 30, fmt: "image/png",
+    imerg: {fondo: "geo", niv: 6, ext: "png", id: "IMERG_Precipitation_Rate_30min", t: "Lluvia estimada (IMERG)", sub: "NASA GPM · cada 30 min · ~5–6 h de atraso · no es radar · fondo: color real atenuado", paso: 30, fmt: "image/png",
             leyImg: "https://gibs.earthdata.nasa.gov/legends/GPM_Precipitation_Rate_H.png"},
     fuego: {id: "VIIRS_NOAA20_Thermal_Anomalies_375m_All", t: "Focos de incendio (VIIRS)", sub: "NOAA-20 · diario · puntos de calor del día", paso: 0, fmt: "image/png", base: "VIIRS_NOAA20_CorrectedReflectance_TrueColor"},
     viirs: {niv: 9, ext: "jpg", id: "VIIRS_NOAA20_CorrectedReflectance_TrueColor", t: "Color real diario (VIIRS)", sub: "NOAA-20 · una pasada al día (~13–15 h local) · alta resolución · color realzado", paso: 0, fmt: "image/jpeg", real: true},
@@ -46,6 +46,8 @@ window.SATF = (() => {
         .spill{font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--bd);background:none;color:var(--mu);cursor:pointer}
         .spill.on{background:var(--oro);border-color:var(--oro);color:#fff}
         .sctl{padding:5px 8px;border-radius:7px;border:1px solid var(--bd);background:var(--panel,#171c21);color:inherit}
+        .scosta{filter:brightness(2.2) drop-shadow(0 0 .6px #fff)}
+        .sfondo{filter:brightness(.72) saturate(1.2)}
         .sreal{filter:saturate(1.45) contrast(1.1) brightness(1.04)}
         .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:1000px){.sgrid{grid-template-columns:1fr}}
         .smap{height:300px;border-radius:10px;overflow:hidden;background:#141a22}
@@ -112,8 +114,9 @@ window.SATF = (() => {
       const m = L.map("sfM" + i, {zoomControl: i === 0, attributionControl: false, zoomSnap: .5, minZoom: 3, maxZoom: 10, scrollWheelZoom: false});
       const c = L_[k];
       if (c.base) capaG(BASE, st.t, {opacity: .9, className: "sreal"}).addTo(m)._base = true;
-      const capa = capaG(c, st.t, {opacity: k === "imerg" ? .85 : 1, className: c.real ? "sreal" : ""}).addTo(m);
-      L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: .75}).addTo(m);
+      if (c.fondo) capaG(L_[c.fondo], st.t, {opacity: .75, className: "sfondo"}).addTo(m)._base = true;
+      const capa = capaG(c, st.t, {opacity: k === "imerg" ? .9 : 1, className: c.real ? "sreal" : ""}).addTo(m);
+      L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: 1, className: "scosta"}).addTo(m);
       m.on("click", () => ampliar(k, m));
       m.on("move", () => { if (sinc) return; sinc = true; MAPS.forEach(o => o !== m && o.setView(m.getCenter(), m.getZoom(), {animate: false})); sinc = false; });
       MAPS.push(m); CAPAS.push({k, capa, m});
@@ -122,7 +125,7 @@ window.SATF = (() => {
   }
   // ---------------------------------------- vista ampliada de un panel: imagen grande + 6 imágenes antes y 6 después, avanzar, retroceder y animar
   function ampliar(k, mOrig){
-    const c = L_[k], paso = c.paso || 1440, t0 = new Date(tiempo(c, st.t).length === 10 ? tiempo(c, st.t) + "T00:00Z" : tiempo(c, st.t));
+    const c = L_[k]; let paso = c.paso || 1440; const t0 = new Date(tiempo(c, st.t).length === 10 ? tiempo(c, st.t) + "T00:00Z" : tiempo(c, st.t));
     let off = 0, an = null;
     const tk = i => new Date(+t0 + i * paso * 6e4), etq = t => c.paso ? `${p2(t.getUTCHours())}:${p2(t.getUTCMinutes())}` : t.toISOString().slice(5, 10).split("-").reverse().join("-");
     const F = document.createElement("div"); F.className = "sfmodal";
@@ -131,15 +134,18 @@ window.SATF = (() => {
     F.innerHTML = `<div style="background:var(--panel,#171c21);border:1px solid var(--bd);border-radius:14px;width:96vw;max-height:96vh;box-sizing:border-box;padding:12px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:15px">${c.t}</b><small style="color:var(--mu)">${c.sub}</small><span style="flex:1"></span>
         <b id="sxT" style="font-size:15px;margin-right:6px"></b>
-        <button data-x="-1" style="${bt}">◀ ${c.paso ? c.paso + " min" : "1 día"}</button><button id="sxAn" style="${bt}">▶ Animar</button><button data-x="1" style="${bt}">${c.paso ? c.paso + " min" : "1 día"} ▶</button>
+        ${c.paso && c.paso < 60 ? `<button data-h="-60" style="${bt}">◀◀ 1 h</button>` : ""}
+        <button data-x="-1" style="${bt}" id="sxA">◀ ${c.paso ? c.paso + " min" : "1 día"}</button><button id="sxAn" style="${bt}">▶ Animar</button><button data-x="1" style="${bt}" id="sxB">${c.paso ? c.paso + " min" : "1 día"} ▶</button>
+        ${c.paso && c.paso < 60 ? `<button data-h="60" style="${bt}">1 h ▶▶</button>
+        <select id="sxI" title="Intervalo entre imágenes de la tira" style="${bt};background:var(--panel,#171c21)">${[10, 30, 60].filter(v => v >= c.paso).map(v => `<option value="${v}">cada ${v === 60 ? "1 h" : v + " min"}</option>`).join("")}</select>` : ""}
         <button id="sxC" style="${bt};margin-left:8px">✕ Cerrar</button></div>
       <div id="sxM" style="height:calc(96vh - 250px);min-height:300px;border-radius:10px;overflow:hidden;background:#141a22"></div>
       <div id="sxF" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px"></div></div>`;
     document.body.appendChild(F);
     const M = L.map(F.querySelector("#sxM"), {attributionControl: false, zoomSnap: .5}).setView(mOrig.getCenter(), mOrig.getZoom() + .5, {animate: false});
-    let base = c.base ? capaG(BASE, tk(0), {className: "sreal"}).addTo(M) : null;
-    const capa = capaG(c, tk(0), {opacity: k === "imerg" ? .85 : 1, className: c.real ? "sreal" : ""}).addTo(M);
-    L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: .75}).addTo(M);
+    let base = c.base ? capaG(BASE, tk(0), {className: "sreal"}).addTo(M) : c.fondo ? capaG(L_[c.fondo], tk(0), {opacity: .75, className: "sfondo"}).addTo(M) : null;
+    const capa = capaG(c, tk(0), {opacity: k === "imerg" ? .9 : 1, className: c.real ? "sreal" : ""}).addTo(M);
+    L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: 1, className: "scosta"}).addTo(M);
     MARC.filter(x => x._map === mOrig).forEach(x => L.circleMarker(x.getLatLng(), {...x.options, bubblingMouseEvents: false}).bindTooltip(x.getTooltip() ? x.getTooltip().getContent() : "").addTo(M));
     const tira = () => {                                          // 13 miniaturas (−6 … +6) del encuadre actual
       const b = M.getBounds(), sw = L.CRS.EPSG3857.project(b.getSouthWest()), ne = L.CRS.EPSG3857.project(b.getNorthEast());
@@ -149,9 +155,10 @@ window.SATF = (() => {
       F.querySelector("#sxF").innerHTML = [...Array(13).keys()].map(j => { const i = j - 6, t = tk(i), fut = t > Date.now();
         return `<div data-i="${i}" style="flex:0 0 auto;cursor:pointer;text-align:center;border-radius:8px;padding:3px;border:2px solid ${i === off ? "var(--oro)" : "transparent"};opacity:${fut ? .35 : 1}">
           <div style="position:relative;width:${w}px;height:${h}px;background:#141a22;border-radius:6px;overflow:hidden">
+            ${c.fondo ? `<img src="${u(L_[c.fondo].id, "image/jpeg", tiempo(L_[c.fondo], t))}" class="sfondo" style="position:absolute;inset:0;width:100%;height:100%;opacity:.75">` : ""}
             ${c.base ? `<img src="${u(BASE.id, "image/jpeg", tiempo({paso: 0}, t))}" class="sreal" style="position:absolute;inset:0;width:100%;height:100%">` : ""}
             <img src="${u(c.id, c.fmt, tiempo(c, t))}" loading="lazy" class="${c.real ? "sreal" : ""}" style="position:absolute;inset:0;width:100%;height:100%">
-            <img src="${costa}" style="position:absolute;inset:0;width:100%;height:100%;opacity:.75"></div>
+            <img src="${costa}" class="scosta" style="position:absolute;inset:0;width:100%;height:100%"></div>
           <div style="font-size:12px;margin-top:2px;${i === off ? "font-weight:700;color:var(--oro)" : "color:var(--mu)"}">${i === 0 ? "● " : ""}${etq(t)}</div></div>`; }).join("");
       F.querySelectorAll("[data-i]").forEach(d => d.onclick = () => { parar_(); ir(+d.dataset.i); });
     };
@@ -159,6 +166,9 @@ window.SATF = (() => {
       F.querySelector("#sxT").textContent = `${t.toISOString().slice(0, 10).split("-").reverse().join("-")} ${c.paso ? etq(t) + " UTC" : ""}`;
       F.querySelectorAll("[data-i]").forEach(d => { const on = +d.dataset.i === off; d.style.borderColor = on ? "var(--oro)" : "transparent"; const e = d.lastElementChild; e.style.fontWeight = on ? 700 : 400; e.style.color = on ? "var(--oro)" : "var(--mu)"; }); };
     const parar_ = () => { if (an){ clearTimeout(an); an = null; F.querySelector("#sxAn").textContent = "▶ Animar"; } };
+    F.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { parar_(); t0.setTime(+tk(off) + +b.dataset.h * 6e4); off = 0; tira(); ir(0); });
+    const sel = F.querySelector("#sxI"); if (sel) sel.onchange = () => { parar_(); t0.setTime(+tk(off)); off = 0; paso = +sel.value;
+      const e = paso === 60 ? "1 h" : paso + " min"; F.querySelector("#sxA").textContent = "◀ " + e; F.querySelector("#sxB").textContent = e + " ▶"; tira(); ir(0); };
     F.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { parar_(); const n = off + +b.dataset.x; if (n < -6 || n > 6){ t0.setTime(+tk(n)); off = 0; tira(); ir(0); } else ir(n); });
     F.querySelector("#sxAn").onclick = () => { if (an) return parar_(); F.querySelector("#sxAn").textContent = "■ Detener"; let i = -6; const go = () => { ir(i); i = i >= 6 ? -6 : i + 1; an = setTimeout(go, i === -6 ? 2200 : 1100); }; go(); };
     const cerrar = () => { parar_(); M.remove(); F.remove(); removeEventListener("keydown", tecla); };
