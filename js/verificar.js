@@ -10,11 +10,11 @@ const n1 = v => (Math.round(v * 10) / 10).toLocaleString("es-CL");
 const p2 = n => String(n).padStart(2, "0");
 const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
 const CAPAS = [
-  {k: "imerg", t: "Lluvia · NASA IMERG", id: "IMERG_Precipitation_Rate", niv: [["GoogleMapsCompatible_Level6", 6]], ext: "png", op: .85},
+  {k: "imerg", t: "Lluvia · NASA IMERG", id: "IMERG_Precipitation_Rate_30min", niv: [["GoogleMapsCompatible_Level6", 6]], ext: "png", op: .85},
   {k: "ir", t: "GOES · infrarrojo", id: "GOES-East_ABI_Band13_Clean_Infrared", niv: [["GoogleMapsCompatible_Level6", 6], ["GoogleMapsCompatible_Level7", 7], ["GoogleMapsCompatible_Level8", 8]], ext: "png", op: .75,
     dia: [["MODIS_Terra_Brightness_Temp_Band31_Day", "MODIS Terra · temperatura de nubes (día)"], ["MODIS_Terra_Brightness_Temp_Band31_Night", "MODIS Terra · temperatura de nubes (noche)"], ["MODIS_Aqua_Brightness_Temp_Band31_Day", "MODIS Aqua · temperatura de nubes (día)"], ["MODIS_Aqua_Brightness_Temp_Band31_Night", "MODIS Aqua · temperatura de nubes (noche)"]], diaNiv: [["GoogleMapsCompatible_Level7", 7], ["GoogleMapsCompatible_Level6", 6]], diaExt: "png", diaOp: .8},
   {k: "goes", t: "GOES · color real", id: "GOES-East_ABI_GeoColor", niv: [["GoogleMapsCompatible_Level7", 7]], ext: "jpeg", op: .9,
-    dia: [["VIIRS_SNPP_CorrectedReflectance_TrueColor", "VIIRS Suomi NPP · color real"], ["MODIS_Terra_CorrectedReflectance_TrueColor", "MODIS Terra · color real"], ["MODIS_Aqua_CorrectedReflectance_TrueColor", "MODIS Aqua · color real"]], diaNiv: [["GoogleMapsCompatible_Level9", 9]], diaExt: "jpeg", diaOp: 1}];
+    dia: [["VIIRS_NOAA20_CorrectedReflectance_TrueColor", "VIIRS NOAA-20 · color real"], ["VIIRS_SNPP_CorrectedReflectance_TrueColor", "VIIRS Suomi NPP · color real"], ["MODIS_Terra_CorrectedReflectance_TrueColor", "MODIS Terra · color real"], ["MODIS_Aqua_CorrectedReflectance_TrueColor", "MODIS Aqua · color real"]], diaNiv: [["GoogleMapsCompatible_Level9", 9]], diaExt: "jpeg", diaOp: 1}];
 const COL = ["#58a6ff", "#3fb950", "#d29922", "#bc8cff", "#39c5cf", "#ff7b72"];
 const RADIO_KM = 60, MAX_VEC = 6, MIN_FILAS_H = 3;
 const hoyUTC = () => new Date().toISOString().slice(0, 10);

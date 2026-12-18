@@ -6,23 +6,29 @@ window.SATF = (() => {
   const p2 = n => String(n).padStart(2, "0");
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const L_ = {   // capas: paso = minutos entre imágenes (0 = diaria), fmt
-    geo:   {id: "GOES-East_ABI_GeoColor", t: "Color real (GeoColor)", sub: "GOES-19 · cada 10 min · color realzado · de noche, nubes bajas en celeste", paso: 10, fmt: "image/jpeg", real: true},
-    ir:    {id: "GOES-East_ABI_Band13_Clean_Infrared", t: "Topes de nube (IR banda 13)", sub: "GOES-19 · cada 10 min · temperatura del tope", paso: 10, fmt: "image/png",
+    geo:   {niv: 7, ext: "png", id: "GOES-East_ABI_GeoColor", t: "Color real (GeoColor)", sub: "GOES-19 · cada 10 min · color realzado · de noche, nubes bajas en celeste", paso: 10, fmt: "image/jpeg", real: true},
+    ir:    {niv: 6, ext: "png", id: "GOES-East_ABI_Band13_Clean_Infrared", t: "Topes de nube (IR banda 13)", sub: "GOES-19 · cada 10 min · temperatura del tope", paso: 10, fmt: "image/png",
             leyTxt: `<span style="display:inline-block;width:140px;height:9px;border-radius:2px;vertical-align:middle;background:linear-gradient(90deg,#111,#888,#fff)"></span> oscuro = cálido (suelo, nubes bajas) · blanco brillante = tope muy frío (nubes altas, tormentas)`},
-    vis:   {id: "GOES-East_ABI_Band2_Red_Visible_1km", t: "Visible alta resolución (banda 2)", sub: "GOES-19 · cada 10 min · solo de día", paso: 10, fmt: "image/png"},
-    air:   {id: "GOES-East_ABI_Air_Mass", t: "Masas de aire (Air Mass RGB)", sub: "GOES-19 · cada 10 min · rojo = aire seco en altura, verde = tropical, azul/morado = frío", paso: 10, fmt: "image/png"},
-    imerg: {id: "IMERG_Precipitation_Rate", t: "Lluvia estimada (IMERG)", sub: "NASA GPM · cada 30 min · ~4 h de atraso · no es radar", paso: 30, fmt: "image/png",
+    vis:   {niv: 7, ext: "png", id: "GOES-East_ABI_Band2_Red_Visible_1km", t: "Visible alta resolución (banda 2)", sub: "GOES-19 · cada 10 min · solo de día", paso: 10, fmt: "image/png"},
+    air:   {niv: 6, ext: "png", id: "GOES-East_ABI_Air_Mass", t: "Masas de aire (Air Mass RGB)", sub: "GOES-19 · cada 10 min · rojo = aire seco en altura, verde = tropical, azul/morado = frío", paso: 10, fmt: "image/png"},
+    imerg: {niv: 6, ext: "png", id: "IMERG_Precipitation_Rate_30min", t: "Lluvia estimada (IMERG)", sub: "NASA GPM · cada 30 min · ~5–6 h de atraso · no es radar", paso: 30, fmt: "image/png",
             leyImg: "https://gibs.earthdata.nasa.gov/legends/GPM_Precipitation_Rate_H.png"},
     fuego: {id: "VIIRS_NOAA20_Thermal_Anomalies_375m_All", t: "Focos de incendio (VIIRS)", sub: "NOAA-20 · diario · puntos de calor del día", paso: 0, fmt: "image/png", base: "VIIRS_NOAA20_CorrectedReflectance_TrueColor"},
-    viirs: {id: "VIIRS_NOAA20_CorrectedReflectance_TrueColor", t: "Color real diario (VIIRS)", sub: "NOAA-20 · una pasada al día (~13–15 h local) · alta resolución · color realzado", paso: 0, fmt: "image/jpeg", real: true},
-    polvo: {id: "GOES-East_ABI_Dust", t: "Polvo (Dust RGB)", sub: "GOES-19 · cada 10 min · polvo en magenta/rosado, nubes altas en rojo oscuro", paso: 10, fmt: "image/png"},
-    fuegoT:{id: "GOES-East_ABI_FireTemp", t: "Temperatura de fuego (Fire Temperature RGB)", sub: "GOES-19 · cada 10 min · incendios activos en amarillo-rojo intenso", paso: 10, fmt: "image/png"},
-    nieve: {id: "MODIS_Terra_NDSI_Snow_Cover", t: "Cobertura de nieve (MODIS)", sub: "Terra · diario · nieve en el suelo", paso: 0, fmt: "image/png", base: "VIIRS_NOAA20_CorrectedReflectance_TrueColor"},
+    viirs: {niv: 9, ext: "jpg", id: "VIIRS_NOAA20_CorrectedReflectance_TrueColor", t: "Color real diario (VIIRS)", sub: "NOAA-20 · una pasada al día (~13–15 h local) · alta resolución · color realzado", paso: 0, fmt: "image/jpeg", real: true},
+    polvo: {niv: 7, ext: "png", id: "GOES-East_ABI_Dust", t: "Polvo (Dust RGB)", sub: "GOES-19 · cada 10 min · polvo en magenta/rosado, nubes altas en rojo oscuro", paso: 10, fmt: "image/png"},
+    fuegoT:{niv: 7, ext: "png", id: "GOES-East_ABI_FireTemp", t: "Temperatura de fuego (Fire Temperature RGB)", sub: "GOES-19 · cada 10 min · incendios activos en amarillo-rojo intenso", paso: 10, fmt: "image/png"},
+    nieve: {niv: 8, ext: "png", id: "MODIS_Terra_NDSI_Snow_Cover", t: "Cobertura de nieve (MODIS)", sub: "Terra · diario · nieve en el suelo", paso: 0, fmt: "image/png", base: "VIIRS_NOAA20_CorrectedReflectance_TrueColor"},
   };
   const GRUPOS = {tor: ["Tormentas", ["geo", "ir", "imerg", "air"]], nie: ["Niebla y visibilidad", ["geo", "vis", "ir", "viirs"]],
                   humo: ["Humo, polvo e incendios", ["geo", "polvo", "fuegoT", "fuego"]], nieve: ["Nieve", ["geo", "vis", "nieve", "viirs"]]};
   const ZONAS = {chile: ["Todo Chile", [[-56, -76], [-17.5, -66]]], norte: ["Norte", [[-30, -72.5], [-17.5, -67]]], centro: ["Centro", [[-38.5, -74.5], [-29.5, -69.5]]],
                  sur: ["Sur", [[-44.5, -75.5], [-37.5, -70.5]]], austral: ["Austral", [[-56, -76], [-44, -66]]]};
+  const WMTS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
+  const BASE = {niv: 9, ext: "jpg", id: "VIIRS_NOAA20_CorrectedReflectance_TrueColor", paso: 0, fmt: "image/jpeg"};
+  const urlT = (c, t) => `${WMTS}${c.id}/default/${tiempo(c, t)}/GoogleMapsCompatible_Level${c.niv}/{z}/{y}/{x}.${c.ext}`;
+  const capaG = (c, t, o = {}) => Object.assign(c.niv ? L.tileLayer(urlT(c, t), {maxNativeZoom: c.niv, maxZoom: 11, ...o})
+    : L.tileLayer.wms(WMS, {layers: c.id, format: c.fmt, transparent: c.fmt === "image/png", time: tiempo(c, t), tileSize: 512, ...o}), {_c: c});
+  const ponT = (l, t) => l._c.niv ? l.setUrl(urlT(l._c, t)) : l.setParams({time: tiempo(l._c, t)});
   const ahora = () => { const t = new Date(Date.now() - 70 * 6e4); t.setUTCMinutes(Math.floor(t.getUTCMinutes() / 10) * 10, 0, 0); return t; };
   let el, getR, st = {t: ahora(), g: "tor", z: "centro", cod: null}, MAPS = [], CAPAS = [], MARC = [], sinc = false, anim = null, datos = null, tok = 0;
 
@@ -105,8 +111,8 @@ window.SATF = (() => {
     ks.forEach((k, i) => {
       const m = L.map("sfM" + i, {zoomControl: i === 0, attributionControl: false, zoomSnap: .5, minZoom: 3, maxZoom: 10});
       const c = L_[k];
-      if (c.base) L.tileLayer.wms(WMS, {layers: c.base, format: "image/jpeg", time: tiempo({paso: 0}, st.t), opacity: .9, tileSize: 512}).addTo(m)._base = true;
-      const capa = L.tileLayer.wms(WMS, {layers: c.id, format: c.fmt, transparent: c.fmt === "image/png", time: tiempo(c, st.t), opacity: k === "imerg" ? .85 : 1, tileSize: 512, className: c.real ? "sreal" : ""}).addTo(m);
+      if (c.base) capaG(BASE, st.t, {opacity: .9, className: "sreal"}).addTo(m)._base = true;
+      const capa = capaG(c, st.t, {opacity: k === "imerg" ? .85 : 1, className: c.real ? "sreal" : ""}).addTo(m);
       L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: .75}).addTo(m);
       m.on("click", () => ampliar(k, m));
       m.on("move", () => { if (sinc) return; sinc = true; MAPS.forEach(o => o !== m && o.setView(m.getCenter(), m.getZoom(), {animate: false})); sinc = false; });
@@ -131,8 +137,8 @@ window.SATF = (() => {
       <div id="sxF" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px"></div></div>`;
     document.body.appendChild(F);
     const M = L.map(F.querySelector("#sxM"), {attributionControl: false, zoomSnap: .5}).setView(mOrig.getCenter(), mOrig.getZoom() + .5, {animate: false});
-    let base = c.base ? L.tileLayer.wms(WMS, {layers: c.base, format: "image/jpeg", time: tiempo({paso: 0}, tk(0)), tileSize: 512}).addTo(M) : null;
-    const capa = L.tileLayer.wms(WMS, {layers: c.id, format: c.fmt, transparent: c.fmt === "image/png", time: "", tileSize: 512, opacity: k === "imerg" ? .85 : 1, className: c.real ? "sreal" : ""}).addTo(M);
+    let base = c.base ? capaG(BASE, tk(0), {className: "sreal"}).addTo(M) : null;
+    const capa = capaG(c, tk(0), {opacity: k === "imerg" ? .85 : 1, className: c.real ? "sreal" : ""}).addTo(M);
     L.tileLayer.wms(WMS, {layers: "Reference_Features_15m,Coastlines_15m", format: "image/png", transparent: true, tileSize: 512, opacity: .75}).addTo(M);
     MARC.filter(x => x._map === mOrig).forEach(x => L.circleMarker(x.getLatLng(), {...x.options, bubblingMouseEvents: false}).bindTooltip(x.getTooltip() ? x.getTooltip().getContent() : "").addTo(M));
     const tira = () => {                                          // 13 miniaturas (−6 … +6) del encuadre actual
@@ -143,13 +149,13 @@ window.SATF = (() => {
       F.querySelector("#sxF").innerHTML = [...Array(13).keys()].map(j => { const i = j - 6, t = tk(i), fut = t > Date.now();
         return `<div data-i="${i}" style="flex:0 0 auto;cursor:pointer;text-align:center;border-radius:8px;padding:3px;border:2px solid ${i === off ? "var(--oro)" : "transparent"};opacity:${fut ? .35 : 1}">
           <div style="position:relative;width:${w}px;height:${h}px;background:#141a22;border-radius:6px;overflow:hidden">
-            ${c.base ? `<img src="${u(c.base, "image/jpeg", tiempo({paso: 0}, t))}" style="position:absolute;inset:0;width:100%;height:100%">` : ""}
+            ${c.base ? `<img src="${u(BASE.id, "image/jpeg", tiempo({paso: 0}, t))}" class="sreal" style="position:absolute;inset:0;width:100%;height:100%">` : ""}
             <img src="${u(c.id, c.fmt, tiempo(c, t))}" loading="lazy" class="${c.real ? "sreal" : ""}" style="position:absolute;inset:0;width:100%;height:100%">
             <img src="${costa}" style="position:absolute;inset:0;width:100%;height:100%;opacity:.75"></div>
           <div style="font-size:12px;margin-top:2px;${i === off ? "font-weight:700;color:var(--oro)" : "color:var(--mu)"}">${i === 0 ? "● " : ""}${etq(t)}</div></div>`; }).join("");
       F.querySelectorAll("[data-i]").forEach(d => d.onclick = () => { parar_(); ir(+d.dataset.i); });
     };
-    const ir = i => { off = i; const t = tk(i); capa.setParams({time: tiempo(c, t)}); if (base) base.setParams({time: tiempo({paso: 0}, t)});
+    const ir = i => { off = i; const t = tk(i); ponT(capa, t); if (base) ponT(base, t);
       F.querySelector("#sxT").textContent = `${t.toISOString().slice(0, 10).split("-").reverse().join("-")} ${c.paso ? etq(t) + " UTC" : ""}`;
       F.querySelectorAll("[data-i]").forEach(d => { const on = +d.dataset.i === off; d.style.borderColor = on ? "var(--oro)" : "transparent"; const e = d.lastElementChild; e.style.fontWeight = on ? 700 : 400; e.style.color = on ? "var(--oro)" : "var(--mu)"; }); };
     const parar_ = () => { if (an){ clearTimeout(an); an = null; F.querySelector("#sxAn").textContent = "▶ Animar"; } };
@@ -171,11 +177,11 @@ window.SATF = (() => {
     el.querySelector("#sfF").value = f; el.querySelector("#sfH").value = Math.floor(min / 10) * 10;
     el.querySelector("#sfLoc").textContent = "· " + st.t.toLocaleString("es-CL", {timeZone: "America/Santiago", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}) + " hora de Chile";
     el.querySelector("#sfT").textContent = `${f.split("-").reverse().join("-")} ${p2(st.t.getUTCHours())}:${p2(st.t.getUTCMinutes())} UTC`;
-    CAPAS.forEach(({k, capa}) => capa.setParams({time: tiempo(L_[k], st.t)}));
-    MAPS.forEach(m => m.eachLayer(l => l._base && l.setParams({time: tiempo({paso: 0}, st.t)})));
+    CAPAS.forEach(({capa}) => ponT(capa, st.t));
+    MAPS.forEach(m => m.eachLayer(l => l._base && ponT(l, st.t)));
     const av = [];
     if (viejo() && GRUPOS[st.g][1].some(k => L_[k].paso === 10)) av.push("La NASA guarda las imágenes GOES solo ~90 días: para esta fecha los paneles GOES salen vacíos (IMERG y los productos diarios sí están). Para GOES antiguo use Precipitación → Verificar → «GOES original (NOAA)».");
-    if ((Date.now() - st.t) / 36e5 < 4.5 && GRUPOS[st.g][1].includes("imerg")) av.push("IMERG llega con ~4 h de atraso: para las últimas horas el panel de lluvia puede salir vacío.");
+    if ((Date.now() - st.t) / 36e5 < 6 && GRUPOS[st.g][1].includes("imerg")) av.push("IMERG llega con ~5–6 h de atraso: para las últimas horas el panel de lluvia puede salir vacío.");
     el.querySelector("#sfAviso").innerHTML = av.map(t => `<div class="scard" style="color:#e3b341;font-size:13px">${esc(t)}</div>`).join("");
     datosHora();
   }
