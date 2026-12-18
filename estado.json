@@ -1,26 +1,21 @@
 {
  "version": "0.1",
- "inicio": "2026-12-17T23:57:17+00:00",
- "errores": [
-  "modelo: lote 1: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}; lote 2: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}; lote 3: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}"
- ],
+ "inicio": "2026-12-18T00:06:31+00:00",
+ "errores": [],
  "estaciones": 134,
- "con_datos": 124,
- "registros": 5219,
- "desde": "2026-12-17 22:56:00",
+ "con_datos": 121,
+ "registros": 4147,
+ "desde": "2026-12-17 23:06:00",
  "hasta": "2026-12-17 23:50:00",
- "horas_archivadas": 2,
+ "horas_archivadas": 1,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 1
  },
+ "modelo": 6432,
  "wrf": "sin corridas nuevas",
  "corridas": [
-  "2026121600_ecmwf",
-  "2026121600_gfs",
-  "2026121612_ecmwf",
-  "2026121612_gfs",
   "2026121700_ecmwf",
   "2026121700_gfs",
   "2026121712_ecmwf",
@@ -29,7 +24,7 @@
  "wrf_ref": 648,
  "satelite": {
   "imagenes": 54,
-  "ultima": "2026-12-17T23:40Z"
+  "ultima": "2026-12-17T23:50Z"
  },
  "externas": {
   "estaciones": 310,
@@ -39,7 +34,7 @@
   "pp_archivadas": 8909,
   "ta_archivadas": 8960,
   "desviadas": 9,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -47,7 +42,11 @@
   "activa": true
  },
  "fantasma": {
-  "estado": "sin datos"
+  "momento": "2026-12-17 23:00:00",
+  "obs": 21.6,
+  "fantasma": 20.8,
+  "dif": 0.8,
+  "umbral": 4.09
  },
  "vecina_virtual": 22,
  "tormentas": {
@@ -55,7 +54,7 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
  "ob_filas": 3126,
@@ -63,7 +62,7 @@
   "estaciones": 63,
   "observaciones": 551,
   "fallas": 0,
-  "hallazgos": 306,
+  "hallazgos": 315,
   "kv": "200",
   "completitud": "200"
  },
@@ -72,7 +71,7 @@
  ],
  "super": {
   "estaciones": 102,
-  "hallazgos": 58,
+  "hallazgos": 70,
   "kv": "200"
  },
  "historial": {
@@ -103,12 +102,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 39,
+ "alertas": 43,
  "resumen": {
-  "bien": 109,
-  "sospechoso": 9,
+  "bien": 106,
+  "sospechoso": 12,
   "erróneo": 8,
   "sin datos": 8
  },
- "fin": "2026-12-18T00:03:43+00:00"
+ "fin": "2026-12-18T00:13:32+00:00"
 }
