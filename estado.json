@@ -1,19 +1,19 @@
 {
  "version": "0.1",
- "inicio": "2026-12-19T00:16:47+00:00",
+ "inicio": "2026-12-19T00:36:41+00:00",
  "errores": [],
- "estaciones": 128,
- "con_datos": 121,
- "registros": 4734,
- "desde": "2026-12-18 23:15:01",
- "hasta": "2026-12-19 00:10:00",
+ "estaciones": 129,
+ "con_datos": 124,
+ "registros": 4650,
+ "desde": "2026-12-18 23:36:00",
+ "hasta": "2026-12-19 00:30:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 1,
   "pendientes": 0,
   "horas": 2
  },
- "modelo": 6144,
+ "modelo": 6192,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026121800_ecmwf",
@@ -28,13 +28,13 @@
  },
  "externas": {
   "estaciones": 272,
-  "con_vecinas": 103,
+  "con_vecinas": 104,
   "desactivadas": 0,
   "generado": "2026-12-19T00:16:27Z",
   "pp_archivadas": 9452,
   "ta_archivadas": 9501,
   "desviadas": 7,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -63,27 +63,27 @@
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 1
+  "catalogados": 0
  },
- "consenso_quitados": 4,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3100,
+ "ob_filas": 3199,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 528,
   "fallas": 0,
   "hallazgos": 360,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-18",
   "2026-12-19"
  ],
  "super": {
-  "estaciones": 95,
-  "hallazgos": 58,
+  "estaciones": 96,
+  "hallazgos": 63,
   "kv": "200"
  },
  "historial": {
@@ -105,8 +105,8 @@
   "resumen": {
    "cuarentena": 4,
    "en_revision": 30,
-   "operativa": 94,
-   "verde": 38,
+   "operativa": 95,
+   "verde": 39,
    "amarillo": 66,
    "rojo": 24,
    "listas_para_aprobar": 1
@@ -115,12 +115,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 60,
+ "alertas": 19,
  "resumen": {
-  "bien": 101,
-  "sospechoso": 20,
+  "bien": 112,
+  "sospechoso": 10,
   "erróneo": 5,
   "sin datos": 2
  },
- "fin": "2026-12-19T00:24:07+00:00"
+ "fin": "2026-12-19T00:40:36+00:00"
 }
