@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-19T15:06:16+00:00",
+ "inicio": "2026-12-19T15:16:46+00:00",
  "errores": [],
  "estaciones": 131,
- "con_datos": 123,
- "registros": 4472,
- "desde": "2026-12-19 14:06:00",
- "hasta": "2026-12-19 15:00:00",
+ "con_datos": 122,
+ "registros": 4707,
+ "desde": "2026-12-19 14:16:00",
+ "hasta": "2026-12-19 15:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6288,
  "wrf": "sin corridas nuevas",
@@ -23,7 +23,7 @@
   "2026121900_ecmwf",
   "2026121900_gfs"
  ],
- "wrf_ref": 749,
+ "wrf_ref": 642,
  "satelite": {
   "imagenes": 3,
   "ultima": "2026-12-19T13:40Z"
@@ -32,9 +32,9 @@
   "estaciones": 272,
   "con_vecinas": 103,
   "desactivadas": 0,
-  "generado": "2026-12-19T14:16:11Z",
-  "pp_archivadas": 9203,
-  "ta_archivadas": 9252,
+  "generado": "2026-12-19T15:16:25Z",
+  "pp_archivadas": 9368,
+  "ta_archivadas": 9420,
   "desviadas": 5,
   "kv_desvio": "200"
  },
@@ -56,15 +56,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 10,
+ "consenso_quitados": 12,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1995,
+ "ob_filas": 1998,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 502,
+  "observaciones": 498,
   "fallas": 0,
-  "hallazgos": 365,
+  "hallazgos": 373,
   "kv": "200",
   "completitud": "200"
  },
@@ -74,7 +74,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 51,
+  "hallazgos": 50,
   "kv": "200"
  },
  "historial": {
@@ -101,23 +101,23 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 6,
-   "en_revision": 28,
-   "operativa": 97,
+   "en_revision": 29,
+   "operativa": 96,
    "verde": 94,
-   "amarillo": 13,
-   "rojo": 24,
+   "amarillo": 12,
+   "rojo": 25,
    "listas_para_aprobar": 1
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 27,
+ "alertas": 28,
  "resumen": {
-  "bien": 112,
-  "sospechoso": 10,
+  "bien": 113,
+  "sospechoso": 9,
   "erróneo": 4,
   "sin datos": 5
  },
- "fin": "2026-12-19T15:10:35+00:00"
+ "fin": "2026-12-19T15:23:50+00:00"
 }
