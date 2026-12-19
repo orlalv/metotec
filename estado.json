@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-19T17:46:21+00:00",
+ "inicio": "2026-12-19T18:06:57+00:00",
  "errores": [],
  "estaciones": 131,
- "con_datos": 119,
- "registros": 4687,
- "desde": "2026-12-19 16:46:00",
- "hasta": "2026-12-19 17:40:00",
+ "con_datos": 122,
+ "registros": 4249,
+ "desde": "2026-12-19 17:06:00",
+ "hasta": "2026-12-19 18:00:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 1,
   "pendientes": 0,
-  "horas": 2
+  "horas": 1
  },
  "modelo": 6288,
  "wrf": "sin corridas nuevas",
@@ -23,20 +23,20 @@
   "2026121900_ecmwf",
   "2026121900_gfs"
  ],
- "wrf_ref": 642,
+ "wrf_ref": 749,
  "satelite": {
   "imagenes": 3,
-  "ultima": "2026-12-19T15:50Z"
+  "ultima": "2026-12-19T17:50Z"
  },
  "externas": {
   "estaciones": 273,
   "con_vecinas": 103,
   "desactivadas": 0,
   "generado": "2026-12-19T17:34:37Z",
-  "pp_archivadas": 9312,
-  "ta_archivadas": 9363,
+  "pp_archivadas": 9133,
+  "ta_archivadas": 9183,
   "desviadas": 5,
-  "kv_desvio": "sin cambios"
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -56,17 +56,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 16,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2363,
+ "ob_filas": 2368,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 507,
+  "observaciones": 516,
   "fallas": 0,
-  "hallazgos": 369,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "hallazgos": 368,
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-18",
@@ -74,7 +74,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 61,
+  "hallazgos": 68,
   "kv": "200"
  },
  "historial": {
@@ -95,23 +95,23 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 6,
-   "en_revision": 28,
-   "operativa": 97,
-   "verde": 97,
+   "en_revision": 29,
+   "operativa": 96,
+   "verde": 96,
    "amarillo": 10,
-   "rojo": 24,
+   "rojo": 25,
    "listas_para_aprobar": 1
   },
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 16,
+ "alertas": 49,
  "resumen": {
-  "bien": 111,
-  "sospechoso": 11,
-  "erróneo": 4,
+  "bien": 99,
+  "sospechoso": 18,
+  "erróneo": 9,
   "sin datos": 5
  },
- "fin": "2026-12-19T17:52:54+00:00"
+ "fin": "2026-12-19T18:14:33+00:00"
 }
