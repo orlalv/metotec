@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-19T01:56:29+00:00",
+ "inicio": "2026-12-19T02:06:28+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 125,
- "registros": 5299,
- "desde": "2026-12-19 00:55:01",
- "hasta": "2026-12-19 01:50:00",
+ "con_datos": 122,
+ "registros": 4293,
+ "desde": "2026-12-19 01:05:01",
+ "hasta": "2026-12-19 02:00:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 1
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -21,19 +21,19 @@
   "2026121812_ecmwf",
   "2026121812_gfs"
  ],
- "wrf_ref": 646,
+ "wrf_ref": 753,
  "satelite": {
   "imagenes": 34,
   "ultima": "2026-12-19T01:30Z"
  },
  "externas": {
-  "estaciones": 272,
+  "estaciones": 271,
   "con_vecinas": 104,
   "desactivadas": 0,
   "generado": "2026-12-19T01:36:49Z",
-  "pp_archivadas": 9430,
-  "ta_archivadas": 9480,
-  "desviadas": 7,
+  "pp_archivadas": 9354,
+  "ta_archivadas": 9403,
+  "desviadas": 6,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -60,7 +60,7 @@
  "ob_filas": 3347,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 533,
+  "observaciones": 539,
   "fallas": 0,
   "hallazgos": 351,
   "kv": "200",
@@ -104,12 +104,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 55,
+ "alertas": 49,
  "resumen": {
-  "bien": 103,
-  "sospechoso": 18,
+  "bien": 112,
+  "sospechoso": 9,
   "erróneo": 6,
   "sin datos": 3
  },
- "fin": "2026-12-19T02:02:57+00:00"
+ "fin": "2026-12-19T02:14:23+00:00"
 }
