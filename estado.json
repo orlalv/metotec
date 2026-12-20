@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-20T12:06:38+00:00",
+ "inicio": "2026-12-20T12:26:48+00:00",
  "errores": [],
  "estaciones": 132,
- "con_datos": 123,
- "registros": 4413,
- "desde": "2026-12-20 11:05:01",
- "hasta": "2026-12-20 12:00:00",
+ "con_datos": 124,
+ "registros": 5218,
+ "desde": "2026-12-20 11:26:00",
+ "hasta": "2026-12-20 12:20:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6336,
  "wrf": "sin corridas nuevas",
@@ -23,7 +23,7 @@
   "2026122000_ecmwf",
   "2026122000_gfs"
  ],
- "wrf_ref": 742,
+ "wrf_ref": 636,
  "satelite": {
   "imagenes": 6,
   "ultima": "2026-12-20T06:30Z"
@@ -32,9 +32,9 @@
   "estaciones": 272,
   "con_vecinas": 103,
   "desactivadas": 0,
-  "generado": "2026-12-20T11:36:04Z",
-  "pp_archivadas": 9081,
-  "ta_archivadas": 9131,
+  "generado": "2026-12-20T12:26:30Z",
+  "pp_archivadas": 9306,
+  "ta_archivadas": 9358,
   "desviadas": 5,
   "kv_desvio": "200"
  },
@@ -44,10 +44,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-20 11:00:00",
-  "obs": 18.6,
+  "momento": "2026-12-20 12:00:00",
+  "obs": 17.8,
   "fantasma": 17.4,
-  "dif": 1.2,
+  "dif": 0.4,
   "umbral": 4.09
  },
  "vecina_virtual": 22,
@@ -56,15 +56,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 3,
+ "consenso_quitados": 4,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1618,
+ "ob_filas": 1698,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 490,
+  "observaciones": 478,
   "fallas": 0,
-  "hallazgos": 380,
+  "hallazgos": 385,
   "kv": "200",
   "completitud": "200"
  },
@@ -74,7 +74,7 @@
  ],
  "super": {
   "estaciones": 99,
-  "hallazgos": 51,
+  "hallazgos": 52,
   "kv": "200"
  },
  "historial": {
@@ -96,7 +96,7 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "sin cambios"
+  "lluvia_obs": "200"
  },
  "reputacion": {
   "resumen": {
@@ -112,12 +112,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 36,
+ "alertas": 15,
  "resumen": {
-  "bien": 110,
-  "sospechoso": 10,
+  "bien": 116,
+  "sospechoso": 4,
   "erróneo": 6,
   "sin datos": 6
  },
- "fin": "2026-12-20T12:13:50+00:00"
+ "fin": "2026-12-20T12:34:09+00:00"
 }
