@@ -15,9 +15,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-20 10:45",
-"visto": "2026-12-20 10:58",
+"visto": "2026-12-20 11:09",
 "detalle": [
-"HR · rango: 406 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 346 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-20 05:05",
-"visto": "2026-12-20 10:58",
+"visto": "2026-12-20 11:09",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.5)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.4)",
@@ -55,12 +55,12 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-20 04:47",
-"visto": "2026-12-20 10:58",
+"fin": "2026-12-20 05:47",
+"visto": "2026-12-20 11:09",
 "detalle": [
-"QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 522.0)",
-"QFE · rango: 6 valores fuera de lo habitual para la zona centro [936, 1016] (valor 502.7)",
-"QFE · salto: meseta: de 04:47 a 05:45 (59 min) quedó desplazada +477.0 y volvió a 502.6; valor esperado ≈ 502.7 (valor 980.3)"
+"QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 521.9)",
+"QFE · rango: 5 valores fuera de lo habitual para la zona centro [936, 1016] (valor 502.6)",
+"QFE · salto: meseta: de 05:47 a 06:45 (59 min) quedó desplazada +476.5 y volvió a 502.7; valor esperado ≈ 502.6 (valor 979.1)"
 ]
 },
 "370036|piranómetro (radiación)": {
@@ -74,10 +74,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-20 04:59",
-"visto": "2026-12-20 10:58",
+"fin": "2026-12-20 05:59",
+"visto": "2026-12-20 11:09",
 "detalle": [
-"radiación · rango: 388 valores fuera de rango físico [0, 1600] (valor 6619.49)"
+"radiación · rango: 328 valores fuera de rango físico [0, 1600] (valor 7603.33)"
 ]
 },
 "550001|piranómetro (radiación)": {
@@ -91,10 +91,27 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-20 04:59",
-"visto": "2026-12-20 10:58",
+"fin": "2026-12-20 05:59",
+"visto": "2026-12-20 11:09",
 "detalle": [
-"radiación · rango: 229 valores fuera de rango físico [0, 1600] (valor -1.1)"
+"radiación · rango: 169 valores fuera de rango físico [0, 1600] (valor -1.1)"
+]
+},
+"400060|barómetro": {
+"codigo": "400060",
+"sensor": "barómetro",
+"inicio": "2026-12-20 07:40",
+"vars": [
+"P_est"
+],
+"pruebas": [
+"pegado"
+],
+"nivel": 1,
+"fin": "2026-12-20 10:40",
+"visto": "2026-12-20 11:09",
+"detalle": [
+"QFE · pegado: sin cambio durante 3 h (valor 968.0)"
 ]
 }
 }
