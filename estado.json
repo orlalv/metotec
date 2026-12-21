@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-21T17:06:17+00:00",
+ "inicio": "2026-12-21T17:16:48+00:00",
  "errores": [],
  "estaciones": 129,
  "con_datos": 124,
- "registros": 4286,
- "desde": "2026-12-21 16:05:01",
- "hasta": "2026-12-21 17:00:00",
+ "registros": 4839,
+ "desde": "2026-12-21 16:16:00",
+ "hasta": "2026-12-21 17:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6192,
  "wrf": "sin corridas nuevas",
@@ -23,7 +23,7 @@
   "2026122100_ecmwf",
   "2026122100_gfs"
  ],
- "wrf_ref": 735,
+ "wrf_ref": 630,
  "satelite": {
   "imagenes": 18,
   "ultima": "2026-12-21T14:40Z"
@@ -32,9 +32,9 @@
   "estaciones": 271,
   "con_vecinas": 104,
   "desactivadas": 0,
-  "generado": "2026-12-21T16:26:27Z",
-  "pp_archivadas": 8961,
-  "ta_archivadas": 9010,
+  "generado": "2026-12-21T17:16:26Z",
+  "pp_archivadas": 9065,
+  "ta_archivadas": 9116,
   "desviadas": 9,
   "kv_desvio": "200"
  },
@@ -44,10 +44,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-21 16:00:00",
-  "obs": 21.7,
-  "fantasma": 20.8,
-  "dif": 0.9,
+  "momento": "2026-12-21 17:00:00",
+  "obs": 22.2,
+  "fantasma": 21.4,
+  "dif": 0.8,
   "umbral": 4.09
  },
  "vecina_virtual": 21,
@@ -59,12 +59,12 @@
  "consenso_quitados": 3,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2255,
+ "ob_filas": 2258,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 527,
+  "observaciones": 531,
   "fallas": 0,
-  "hallazgos": 388,
+  "hallazgos": 390,
   "kv": "200",
   "completitud": "200"
  },
@@ -74,7 +74,7 @@
  ],
  "super": {
   "estaciones": 96,
-  "hallazgos": 56,
+  "hallazgos": 63,
   "kv": "200"
  },
  "historial": {
@@ -106,12 +106,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 39,
+ "alertas": 51,
  "resumen": {
-  "bien": 109,
-  "sospechoso": 12,
+  "bien": 101,
+  "sospechoso": 20,
   "erróneo": 6,
   "sin datos": 2
  },
- "fin": "2026-12-21T17:12:10+00:00"
+ "fin": "2026-12-21T17:24:11+00:00"
 }
