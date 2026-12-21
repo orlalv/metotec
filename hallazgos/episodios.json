@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-21 18:45",
-"visto": "2026-12-21 19:06",
+"fin": "2026-12-21 19:00",
+"visto": "2026-12-21 19:22",
 "detalle": [
-"HR · rango: 346 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-21 15:05",
-"visto": "2026-12-21 19:06",
+"visto": "2026-12-21 19:22",
 "detalle": [
 "QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 517.2)",
 "QFE · rango: 6 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.4)",
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-21 13:21",
-"visto": "2026-12-21 19:06",
+"visto": "2026-12-21 19:22",
 "detalle": [
 "QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 522.4)",
 "QFE · rango: 6 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.5)",
@@ -75,9 +75,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-21 13:58",
-"visto": "2026-12-21 19:06",
+"visto": "2026-12-21 19:22",
 "detalle": [
-"radiación · rango: 250 valores fuera de rango físico [0, 1600] (valor 10057.8)"
+"radiación · rango: 264 valores fuera de rango físico [0, 1600] (valor 10057.8)"
 ]
 },
 "300034|termohigrómetro": {
@@ -109,7 +109,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-21 14:59",
-"visto": "2026-12-21 19:06",
+"visto": "2026-12-21 19:22",
 "detalle": [
 "radiación · rango: 225 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1398.88)"
 ]
@@ -126,27 +126,10 @@
 ],
 "nivel": 2,
 "fin": "2026-12-21 15:39",
-"visto": "2026-12-21 19:06",
+"visto": "2026-12-21 19:22",
 "detalle": [
 "radiación · rango: 2 valores fuera de rango físico [0, 1600] (valor 1640.03)",
-"radiación · rango: 51 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1407.71)"
-]
-},
-"400060|barómetro": {
-"codigo": "400060",
-"sensor": "barómetro",
-"inicio": "2026-12-21 12:40",
-"vars": [
-"P_est"
-],
-"pruebas": [
-"pegado"
-],
-"nivel": 1,
-"fin": "2026-12-21 17:40",
-"visto": "2026-12-21 18:09",
-"detalle": [
-"QFE · pegado: sin cambio durante 3 h (valor 963.0)"
+"radiación · rango: 53 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1407.71)"
 ]
 },
 "520030|piranómetro (radiación)": {
@@ -161,7 +144,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-21 15:59",
-"visto": "2026-12-21 19:06",
+"visto": "2026-12-21 19:22",
 "detalle": [
 "radiación · rango: 15 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1431.18)"
 ]
@@ -178,9 +161,9 @@
 ],
 "nivel": 1,
 "fin": "2026-12-21 16:59",
-"visto": "2026-12-21 19:06",
+"visto": "2026-12-21 19:22",
 "detalle": [
-"Ts · rango: 143 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.6)"
+"Ts · rango: 158 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.6)"
 ]
 },
 "240005|termohigrómetro": {
@@ -193,11 +176,11 @@
 "pruebas": [
 "salto"
 ],
-"nivel": 1,
-"fin": "2026-12-21 18:26",
-"visto": "2026-12-21 19:06",
+"nivel": 2,
+"fin": "2026-12-21 18:29",
+"visto": "2026-12-21 19:22",
 "detalle": [
-"Td · salto: meseta: de 18:26 a 18:27 (2 min) quedó desplazada +8.4 y volvió a -17.9; valor esperado ≈ -20.2 (valor -14.0)"
+"Td · salto: meseta: de 18:29 a 18:46 (18 min) quedó desplazada +14.0 y volvió a -19.3; valor esperado ≈ -17.9 (valor -9.2)"
 ]
 }
 }
