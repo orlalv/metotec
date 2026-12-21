@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-21T23:06:48+00:00",
+ "inicio": "2026-12-21T23:26:25+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 123,
- "registros": 4318,
- "desde": "2026-12-21 22:06:00",
- "hasta": "2026-12-21 23:00:00",
+ "con_datos": 126,
+ "registros": 5283,
+ "desde": "2026-12-21 22:25:01",
+ "hasta": "2026-12-21 23:20:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 1
+  "horas": 0
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -24,7 +24,7 @@
   "2026122100_gfs",
   "2026122112_gfs"
  ],
- "wrf_ref": 735,
+ "wrf_ref": 630,
  "satelite": {
   "imagenes": 10,
   "ultima": "2026-12-21T22:30Z"
@@ -33,10 +33,10 @@
   "estaciones": 272,
   "con_vecinas": 104,
   "desactivadas": 0,
-  "generado": "2026-12-21T22:16:22Z",
-  "pp_archivadas": 8448,
-  "ta_archivadas": 8496,
-  "desviadas": 9,
+  "generado": "2026-12-21T23:16:33Z",
+  "pp_archivadas": 8527,
+  "ta_archivadas": 8578,
+  "desviadas": 8,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -45,10 +45,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-21 22:00:00",
-  "obs": 22.2,
-  "fantasma": 22.1,
-  "dif": 0.1,
+  "momento": "2026-12-21 23:00:00",
+  "obs": 21.7,
+  "fantasma": 21.8,
+  "dif": -0.1,
   "umbral": 4.09
  },
  "vecina_virtual": 21,
@@ -57,17 +57,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 2,
+ "consenso_quitados": 3,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3012,
+ "ob_filas": 3099,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 560,
+  "observaciones": 552,
   "fallas": 0,
-  "hallazgos": 384,
+  "hallazgos": 385,
   "kv": "200",
-  "completitud": "sin cambios"
+  "completitud": "200"
  },
  "diario": [
   "2026-12-20",
@@ -75,18 +75,18 @@
  ],
  "super": {
   "estaciones": 97,
-  "hallazgos": 66,
+  "hallazgos": 64,
   "kv": "200"
  },
  "historial": {
   "2026-11-22": "200",
   "2026-12-12": "200",
   "2026-12-14": "200",
-  "2026-12-17": "200",
   "2026-12-18": "200",
   "2026-12-19": "200",
   "2026-12-20": "200",
-  "2026-12-21": "200"
+  "2026-12-21": "200",
+  "2026-12-22": "200"
  },
  "boletin": "fuera de horario",
  "productos": {
@@ -107,12 +107,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 63,
+ "alertas": 43,
  "resumen": {
-  "bien": 106,
+  "bien": 105,
   "sospechoso": 14,
-  "erróneo": 7,
+  "erróneo": 8,
   "sin datos": 3
  },
- "fin": "2026-12-21T23:12:57+00:00"
+ "fin": "2026-12-21T23:33:33+00:00"
 }
