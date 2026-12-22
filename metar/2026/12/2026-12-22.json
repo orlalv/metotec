@@ -24,7 +24,7 @@
 "oaci": "SCAR",
 "red": "SCAR 221500Z VRB03KT 9999 FEW025 BKN043 28/19 Q1008",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCAR 221500Z VRB03KT 9999 FEW025 BKN043 28/19 Q1008=",
+"saclim": null,
 "t": "2026-12-22 15:00",
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
@@ -399,7 +399,7 @@
 "oaci": "SCEL",
 "red": "SCEL 221500Z VRB04KT 9999 FEW170 BKN180 22/14 Q1012 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCEL 221500Z VRB04KT 9999 FEW170 BKN180 22/14 Q1012 NOSIG=",
+"saclim": null,
 "t": "2026-12-22 15:00",
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
@@ -448,6 +448,21 @@
 "t": "2026-12-22 18:00",
 "tipo": "METAR",
 "visto": "2026-12-22 18:03"
+},
+"SCEL|2026-12-22 20:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "330021",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCEL 222000Z 19009KT 140V240 9999 FEW050 SCT200 29/14 Q1010 NOSIG=",
+"t": "2026-12-22 20:00",
+"tipo": "METAR",
+"visto": "2026-12-22 21:04"
 },
 "SCFA|2026-12-22 13:00|METAR|No llegó a la red": {
 "auto": false,
@@ -778,6 +793,21 @@
 "t": "2026-12-22 18:00",
 "tipo": "METAR",
 "visto": "2026-12-22 18:03"
+},
+"SCNT|2026-12-22 21:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "510005",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCNT 222100Z VRB04KT 9999 VCSH FEW030TCU SCT040 BKN060 18/09 Q0990=",
+"t": "2026-12-22 21:00",
+"tipo": "METAR",
+"visto": "2026-12-22 21:04"
 },
 "SCON|2026-12-22 20:00|METAR|Racha sin informar": {
 "auto": false,
@@ -1224,7 +1254,7 @@
 "oaci": "SCVM",
 "red": "SCVM 221500Z VRB04KT CAVOK 24/13 Q1012",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCVM 221500Z VRB04KT CAVOK 24/13 Q1012=",
+"saclim": null,
 "t": "2026-12-22 15:00",
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
