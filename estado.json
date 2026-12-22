@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2026-12-22T10:46:33+00:00",
+ "inicio": "2026-12-22T11:06:42+00:00",
  "errores": [],
  "estaciones": 129,
- "con_datos": 118,
- "registros": 4674,
- "desde": "2026-12-22 09:45:01",
- "hasta": "2026-12-22 10:40:00",
+ "con_datos": 122,
+ "registros": 4377,
+ "desde": "2026-12-22 10:06:00",
+ "hasta": "2026-12-22 11:00:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 1,
@@ -21,20 +21,20 @@
   "2026122112_gfs",
   "2026122200_gfs"
  ],
- "wrf_ref": 630,
+ "wrf_ref": 735,
  "satelite": {
-  "imagenes": 8,
-  "ultima": "2026-12-22T09:50Z"
+  "imagenes": 7,
+  "ultima": "2026-12-22T10:40Z"
  },
  "externas": {
   "estaciones": 272,
   "con_vecinas": 103,
   "desactivadas": 0,
   "generado": "2026-12-22T10:16:16Z",
-  "pp_archivadas": 9200,
-  "ta_archivadas": 9250,
-  "desviadas": 10,
-  "kv_desvio": "sin cambios"
+  "pp_archivadas": 9022,
+  "ta_archivadas": 9071,
+  "desviadas": 9,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -42,10 +42,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-22 10:00:00",
-  "obs": 19.6,
-  "fantasma": 18.4,
-  "dif": 1.2,
+  "momento": "2026-12-22 11:00:00",
+  "obs": 19.2,
+  "fantasma": 18.1,
+  "dif": 1.1,
   "umbral": 4.09
  },
  "vecina_virtual": 21,
@@ -54,17 +54,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1488,
+ "ob_filas": 1495,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 460,
+  "observaciones": 483,
   "fallas": 0,
-  "hallazgos": 415,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "hallazgos": 394,
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-21",
@@ -72,7 +72,7 @@
  ],
  "super": {
   "estaciones": 96,
-  "hallazgos": 64,
+  "hallazgos": 61,
   "kv": "200"
  },
  "historial": {
@@ -88,8 +88,8 @@
  "boletin": {
   "dia": "2026-12-22",
   "estaciones": 26,
-  "hallazgos": 7,
-  "cambios": 0,
+  "hallazgos": 2,
+  "cambios": 6,
   "kv": "200"
  },
  "productos": {
@@ -108,14 +108,14 @@
   },
   "kv": "200"
  },
- "marcas_archivadas": 0,
+ "marcas_archivadas": 1,
  "kv": "200",
- "alertas": 9,
+ "alertas": 56,
  "resumen": {
-  "bien": 116,
-  "sospechoso": 4,
+  "bien": 113,
+  "sospechoso": 7,
   "erróneo": 5,
   "sin datos": 4
  },
- "fin": "2026-12-22T10:54:50+00:00"
+ "fin": "2026-12-22T11:14:01+00:00"
 }
