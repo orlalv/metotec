@@ -1,0 +1,38 @@
+name: METAR distribuidos (archivo IEM)
+# Baja los METAR/SPECI tal como se distribuyeron por la red internacional (copia NOAA del archivo IEM, Iowa State) y los
+# guarda en la rama datos (metar_iem/{OACI}/{año}.csv.gz). Independiente de SACLIM: es el mensaje emitido.
+on:
+  workflow_dispatch:
+    inputs:
+      oaci:
+        description: "Códigos OACI separados por coma"
+        default: "SCAR,SCAS,SCAT,SCBA,SCCF,SCCH,SCCI,SCCY,SCDA,SCEL,SCFA,SCFM,SCFT,SCGE,SCGZ,SCIC,SCIE,SCIP,SCMK,SCNT,SCOY,SCPD,SCQK,SCQN,SCQP,SCRD,SCRM,SCSE,SCSN,SCTB,SCTC,SCTE,SCTN,SCVD,SCVM"
+      desde:
+        default: "2016"
+      hasta:
+        default: "2026"
+permissions:
+  contents: write
+concurrency:
+  group: metar-iem
+  cancel-in-progress: false
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Descargar
+        run: python qc/metar_iem.py out --oaci "${{ inputs.oaci }}" --desde "${{ inputs.desde }}" --hasta "${{ inputs.hasta }}"
+      - name: Guardar en datos
+        if: always()
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
+          cd datos && git sparse-checkout set metar_iem && mkdir -p metar_iem && cp -r ../out/metar_iem/* metar_iem/ 2>/dev/null || true
+          git config user.name qc-metotec; git config user.email contacto.metotec@gmail.com
+          git add metar_iem && git commit -qm "metar_iem ${{ inputs.desde }}-${{ inputs.hasta }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin datos && git push -q origin datos && break; sleep $((RANDOM % 20 + 5)); done
