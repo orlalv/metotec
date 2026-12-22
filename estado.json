@@ -1,39 +1,37 @@
 {
  "version": "0.1",
- "inicio": "2026-12-22T16:06:22+00:00",
+ "inicio": "2026-12-22T16:26:56+00:00",
  "errores": [],
- "estaciones": 129,
+ "estaciones": 105,
  "con_datos": 124,
- "registros": 4509,
- "desde": "2026-12-22 15:05:01",
- "hasta": "2026-12-22 16:00:00",
+ "registros": 5228,
+ "desde": "2026-12-22 15:25:01",
+ "hasta": "2026-12-22 16:19:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6192,
- "wrf": "sin corridas nuevas",
- "corridas": [
-  "2026122100_ecmwf",
-  "2026122100_gfs",
-  "2026122112_gfs",
-  "2026122200_gfs"
+ "wrf": "corridas nuevas",
+ "nuevas": [
+  "2026122200_ecmwf"
  ],
- "wrf_ref": 735,
+ "fallas": 24,
+ "wrf_ref": 630,
  "satelite": {
-  "imagenes": 18,
-  "ultima": "2026-12-22T15:50Z"
+  "imagenes": 19,
+  "ultima": "2026-12-22T16:00Z"
  },
  "externas": {
-  "estaciones": 311,
+  "estaciones": 312,
   "con_vecinas": 110,
   "desactivadas": 0,
-  "generado": "2026-12-22T15:16:07Z",
-  "pp_archivadas": 8834,
-  "ta_archivadas": 8885,
-  "desviadas": 10,
+  "generado": "2026-12-22T16:26:32Z",
+  "pp_archivadas": 9060,
+  "ta_archivadas": 9111,
+  "desviadas": 12,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -54,13 +52,13 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 3,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 2120,
+ "ob_filas": 2197,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 523,
+  "observaciones": 527,
   "fallas": 0,
   "hallazgos": 413,
   "kv": "200",
@@ -72,7 +70,7 @@
  ],
  "super": {
   "estaciones": 96,
-  "hallazgos": 47,
+  "hallazgos": 44,
   "kv": "200"
  },
  "historial": {
@@ -89,24 +87,6 @@
  "productos": {
   "extremas": "200",
   "lluvia_obs": "sin cambios"
- },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 9,
-   "revisar": 26,
-   "sin_dato_con_lluvia": 16,
-   "ok": 76
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 434,
-   "imerg_pasos_nuevos": 13,
-   "externas": 349
-  },
-  "kv": "200"
  },
  "reputacion": {
   "resumen": {
@@ -126,18 +106,18 @@
   "errores": [],
   "red": 578,
   "saclim": 176,
-  "casos": 66,
-  "nuevos": 3,
+  "casos": 70,
+  "nuevos": 4,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 54,
+ "alertas": 19,
  "resumen": {
-  "bien": 110,
-  "sospechoso": 12,
+  "bien": 113,
+  "sospechoso": 9,
   "erróneo": 4,
   "sin datos": 3
  },
- "fin": "2026-12-22T16:15:56+00:00"
+ "fin": "2026-12-22T16:37:06+00:00"
 }
