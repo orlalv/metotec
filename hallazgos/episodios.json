@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-22 19:00",
-"visto": "2026-12-22 19:22",
+"fin": "2026-12-22 19:15",
+"visto": "2026-12-22 19:39",
 "detalle": [
-"HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 376 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-22 13:38",
-"visto": "2026-12-22 19:22",
+"visto": "2026-12-22 19:39",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.9)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 504.1)",
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-22 13:38",
-"visto": "2026-12-22 19:22",
+"visto": "2026-12-22 19:39",
 "detalle": [
 "QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 523.2)",
 "QFE · rango: 6 valores fuera de lo habitual para la zona centro [936, 1016] (valor 504.3)",
@@ -75,9 +75,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-22 14:52",
-"visto": "2026-12-22 19:22",
+"visto": "2026-12-22 19:39",
 "detalle": [
-"radiación · rango: 336 valores fuera de rango físico [0, 1600] (valor 6534.99)",
+"radiación · rango: 350 valores fuera de rango físico [0, 1600] (valor 6534.99)",
 "radiación · rango: 10 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1487.19)"
 ]
 },
@@ -93,7 +93,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-22 14:59",
-"visto": "2026-12-22 19:22",
+"visto": "2026-12-22 19:39",
 "detalle": [
 "radiación · rango: 217 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1385.94)"
 ]
@@ -110,9 +110,9 @@
 ],
 "nivel": 1,
 "fin": "2026-12-22 15:59",
-"visto": "2026-12-22 19:22",
+"visto": "2026-12-22 19:39",
 "detalle": [
-"Ts · rango: 185 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.5)"
+"Ts · rango: 215 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.5)"
 ]
 },
 "220002|termohigrómetro": {
@@ -127,9 +127,9 @@
 ],
 "nivel": 1,
 "fin": "2026-12-22 17:58",
-"visto": "2026-12-22 19:22",
+"visto": "2026-12-22 19:39",
 "detalle": [
-"Ts · rango: 10 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.1)"
+"Ts · rango: 29 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.1)"
 ]
 },
 "260010|barómetro": {
@@ -147,6 +147,23 @@
 "visto": "2026-12-22 18:59",
 "detalle": [
 "QFE · pegado: sin cambio durante 3 h (valor 838.0)"
+]
+},
+"220026|termohigrómetro": {
+"codigo": "220026",
+"sensor": "termohigrómetro",
+"inicio": "2026-12-22 19:29",
+"vars": [
+"T"
+],
+"pruebas": [
+"rango"
+],
+"nivel": 1,
+"fin": "2026-12-22 19:29",
+"visto": "2026-12-22 19:39",
+"detalle": [
+"Ts · rango: 9 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.1)"
 ]
 }
 }
