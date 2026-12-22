@@ -279,7 +279,7 @@
 "oaci": "SCCH",
 "red": "SCCH 221600Z VRB04KT 9999 FEW040 22/08 Q1012",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCH 221600Z VRB04KT 9999 FEW040 22/08 Q1012=",
+"saclim": null,
 "t": "2026-12-22 16:00",
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
@@ -684,7 +684,7 @@
 "oaci": "SCIE",
 "red": "SCIE 221600Z 29008KT 270V330 9999 SCT035 20/10 Q1013",
 "regla": "Dirección no calza con la EMA",
-"saclim": "METAR SCIE 221600Z 29008KT 270V330 9999 SCT035 20/10 Q1013=",
+"saclim": null,
 "t": "2026-12-22 16:00",
 "tipo": "METAR",
 "visto": "2026-12-22 16:36"
@@ -838,6 +838,21 @@
 "t": "2026-12-22 21:00",
 "tipo": "METAR",
 "visto": "2026-12-22 21:04"
+},
+"SCNT|2026-12-22 22:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "-SHRA con pluviómetro en 0 y HR 72 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCNT 222200Z 22016KT 9999 -SHRA FEW025 OVC060 14/10 Q0991=",
+"t": "2026-12-22 22:00",
+"tipo": "METAR",
+"visto": "2026-12-22 22:05"
 },
 "SCON|2026-12-22 20:00|METAR|Racha sin informar": {
 "auto": false,
