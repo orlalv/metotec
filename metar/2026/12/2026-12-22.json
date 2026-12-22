@@ -224,6 +224,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 22:43"
 },
+"SCBA|2026-12-22 22:59|METAR|Racha sin informar": {
+"auto": true,
+"cod": "450005",
+"detalle": "EMA racha 31 kt con media 19 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 222259Z AUTO 29021KT 9999 BKN049/// 13/07 Q0997",
+"regla": "Racha sin informar",
+"saclim": null,
+"t": "2026-12-22 22:59",
+"tipo": "METAR",
+"visto": "2026-12-22 23:26"
+},
 "SCCF|2026-12-22 10:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -328,6 +343,21 @@
 "t": "2026-12-22 18:00",
 "tipo": "METAR",
 "visto": "2026-12-22 18:03"
+},
+"SCCI|2026-12-22 23:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "520006",
+"detalle": "EMA racha 20 kt con media 7 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 222300Z 04005KT 8000 3000W -RA BKN020 12/09 Q0991 NOSIG",
+"regla": "Racha sin informar",
+"saclim": "METAR SCCI 222300Z 04005KT 8000 3000W -RA BKN020 12/09 Q0991 NOSIG=",
+"t": "2026-12-22 23:00",
+"tipo": "METAR",
+"visto": "2026-12-22 23:26"
 },
 "SCCY|2026-12-22 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
@@ -448,6 +478,21 @@
 "t": "2026-12-22 22:00",
 "tipo": "METAR",
 "visto": "2026-12-22 22:24"
+},
+"SCCY|2026-12-22 23:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "450004",
+"detalle": "-SHRA con pluviómetro en 0 y HR 65 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCCY 222300Z 25005KT 160V310 9999 -SHRA FEW030 SCT040 OVC080 14/08 Q0998=",
+"t": "2026-12-22 23:00",
+"tipo": "METAR",
+"visto": "2026-12-22 23:26"
 },
 "SCDA|2026-12-22 23:00|METAR|SACLIM y red distintos": {
 "auto": false,
@@ -1033,6 +1078,36 @@
 "t": "2026-12-22 19:00",
 "tipo": "METAR",
 "visto": "2026-12-22 19:42"
+},
+"SCRD|2026-12-22 23:00|METAR|Lectura de otra hora": {
+"auto": false,
+"cod": "330007",
+"detalle": "T calza con la EMA de una hora antes",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Lectura de otra hora",
+"saclim": "METAR SCRD 222300Z 19012KT CAVOK 22/11 Q1012=",
+"t": "2026-12-22 23:00",
+"tipo": "METAR",
+"visto": "2026-12-22 23:26"
+},
+"SCRD|2026-12-22 23:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 22 °C; EMA en la ventana 19.9–20.0 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCRD 222300Z 19012KT CAVOK 22/11 Q1012=",
+"t": "2026-12-22 23:00",
+"tipo": "METAR",
+"visto": "2026-12-22 23:26"
 },
 "SCRM|2026-12-22 03:00|METAR|Dirección no calza con la EMA": {
 "auto": false,
