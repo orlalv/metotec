@@ -212,7 +212,7 @@
 "SCCY|2026-12-22 17:00|METAR|VRB con viento firme en la EMA": {
 "auto": false,
 "cod": "450004",
-"detalle": "METAR VRB07; EMA 7 kt de 336°",
+"detalle": "METAR VRB07; EMA 7 kt de 331°",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Teniente Vidal, Coyhaique Ad.",
@@ -583,6 +583,21 @@
 "t": "2026-12-22 13:00",
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
+},
+"SCRD|2026-12-22 17:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 10 kt; EMA media 10 min 4.6 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 221700Z 20010KT 130V260 CAVOK 27/13 Q1012=",
+"t": "2026-12-22 17:00",
+"tipo": "METAR",
+"visto": "2026-12-22 17:44"
 },
 "SCRM|2026-12-22 03:00|METAR|Dirección no calza con la EMA": {
 "auto": false,
