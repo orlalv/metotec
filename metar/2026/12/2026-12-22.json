@@ -419,6 +419,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
 },
+"SCGE|2026-12-22 19:00|METAR|SACLIM y red distintos": {
+"auto": false,
+"cod": "370033",
+"detalle": "SACLIM: 29011KT 230V340 SCT030 25/09 Q1011 · red: 30011KT SCT020 25/08 Q1012",
+"grupo": "red",
+"nivel": 2,
+"nombre": "María Dolores, Los Angeles Ad.",
+"oaci": "SCGE",
+"red": "SCGE 221900Z 30011KT 9999 SCT020 25/08 Q1012",
+"regla": "SACLIM y red distintos",
+"saclim": "METAR SCGE 221900Z 29011KT 230V340 9999 SCT030 25/09 Q1011=",
+"t": "2026-12-22 19:00",
+"tipo": "METAR",
+"visto": "2026-12-22 19:26"
+},
 "SCGZ|2026-12-22 02:00|METAR|Lluvia sin señal en la EMA": {
 "auto": true,
 "cod": "550001",
@@ -598,6 +613,21 @@
 "t": "2026-12-22 15:00",
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
+},
+"SCMK|2026-12-22 19:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "430009",
+"detalle": "EMA racha 26 kt con media 12 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Melinka Ad.",
+"oaci": "SCMK",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCMK 221900Z 30011KT 250V350 9999 BKN030 17/11 Q1001=",
+"t": "2026-12-22 19:00",
+"tipo": "METAR",
+"visto": "2026-12-22 19:26"
 },
 "SCNT|2026-12-22 11:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
