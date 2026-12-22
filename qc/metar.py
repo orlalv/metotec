@@ -374,6 +374,12 @@ def revisar(AER, R, S, A):
                 tm = hora_msg(o, t)
                 M.setdefault((tm, o["tipo"]), {})[fuente] = msg
         if not M: continue
+        # un mismo mensaje puede venir con hora distinta en cada fuente (ej. AUTO 0959Z en la red y 10:00 en SACLIM): se juntan si están a ≤ 5 min
+        for k in sorted(M):
+            if k not in M or set(M[k]) != {"red"}: continue
+            par = [j for j in M if j != k and j[1] == k[1] and set(M[j]) == {"saclim"} and abs(j[0] - k[0]) <= pd.Timedelta(minutes=5)]
+            if par: M[par[0]]["red"] = M.pop(k)["red"]
+        ult_red = max((k[0] for k, d in M.items() if "red" in d), default=None)
         claves = sorted(M)
         serie = []
         for (tm, tipo) in claves:
@@ -395,7 +401,8 @@ def revisar(AER, R, S, A):
                     da, db = normal(a).split(), normal(b).split()
                     dif = [x for x in da if x not in db]; dif2 = [x for x in db if x not in da]
                     L.append(("red", "SACLIM y red distintos", 2, f"SACLIM: {' '.join(dif) or '—'} · red: {' '.join(dif2) or '—'}"))
-                elif a and not b: L.append(("red", "No llegó a la red", 1, "está en SACLIM pero no en la copia internacional"))
+                elif a and not b and ult_red is not None and ult_red > tm:   # solo si la red ya trae mensajes posteriores (evita el atraso de la copia)
+                    L.append(("red", "No llegó a la red", 1, "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores"))
                 elif b and not a: L.append(("red", "No está en SACLIM", 1, "circuló por la red pero no está en el historial de SACLIM"))
             for grupo, regla, nivel, det in L:
                 casos.append(dict(cod=cod, oaci=oaci, nombre=nombre, t=tm.strftime("%Y-%m-%d %H:%M"), tipo=tipo, auto=o["auto"], grupo=grupo,
@@ -437,9 +444,13 @@ def correr(E, raiz, A, subir=None, horas=26):
     nuevos = 0
     por_dia = {}
     for c in casos: por_dia.setdefault(c["t"][:10], []).append(c)
+    for d_ in {ahora.strftime("%Y-%m-%d"), ini[:10]}: por_dia.setdefault(d_, [])
     for dia, g in por_dia.items():
         f = Path(raiz) / "metar" / dia[:4] / dia[5:7] / f"{dia}.json"; f.parent.mkdir(parents=True, exist_ok=True)
         prev = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        vivos = {f"{c['oaci']}|{c['t']}|{c['tipo']}|{c['regla']}" for c in g}
+        for k in [k for k, v in prev.items() if v.get("grupo") == "red" and v["t"] >= ini and k not in vivos]:
+            del prev[k]
         for c in g:
             k = f"{c['oaci']}|{c['t']}|{c['tipo']}|{c['regla']}"
             if k not in prev: prev[k] = dict(c, visto=ahora.strftime("%Y-%m-%d %H:%M")); nuevos += 1
