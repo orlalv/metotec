@@ -1,30 +1,26 @@
 {
  "version": "0.1",
- "inicio": "2026-12-21T23:46:55+00:00",
+ "inicio": "2026-12-22T00:06:33+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 120,
- "registros": 4747,
- "desde": "2026-12-21 22:46:00",
- "hasta": "2026-12-21 23:40:00",
+ "con_datos": 123,
+ "registros": 4332,
+ "desde": "2026-12-21 23:06:00",
+ "hasta": "2026-12-22 00:00:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 1
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
  "corridas": [
-  "2026122000_ecmwf",
-  "2026122000_gfs",
-  "2026122012_ecmwf",
-  "2026122012_gfs",
   "2026122100_ecmwf",
   "2026122100_gfs",
   "2026122112_gfs"
  ],
- "wrf_ref": 630,
+ "wrf_ref": 735,
  "satelite": {
   "imagenes": 10,
   "ultima": "2026-12-21T22:30Z"
@@ -34,10 +30,10 @@
   "con_vecinas": 104,
   "desactivadas": 0,
   "generado": "2026-12-21T23:39:29Z",
-  "pp_archivadas": 8527,
-  "ta_archivadas": 8578,
-  "desviadas": 8,
-  "kv_desvio": "sin cambios"
+  "pp_archivadas": 8346,
+  "ta_archivadas": 8396,
+  "desviadas": 7,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -60,22 +56,22 @@
  "consenso_quitados": 3,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3133,
+ "ob_filas": 3138,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 552,
+  "observaciones": 559,
   "fallas": 0,
-  "hallazgos": 385,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "hallazgos": 384,
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
-  "2026-12-20",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-22"
  ],
  "super": {
   "estaciones": 97,
-  "hallazgos": 64,
+  "hallazgos": 66,
   "kv": "200"
  },
  "historial": {
@@ -107,12 +103,12 @@
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 27,
+ "alertas": 71,
  "resumen": {
-  "bien": 105,
-  "sospechoso": 14,
-  "erróneo": 8,
+  "bien": 99,
+  "sospechoso": 21,
+  "erróneo": 7,
   "sin datos": 3
  },
- "fin": "2026-12-21T23:53:53+00:00"
+ "fin": "2026-12-22T00:10:59+00:00"
 }
