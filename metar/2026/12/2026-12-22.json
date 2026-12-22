@@ -194,6 +194,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 20:22"
 },
+"SCBA|2026-12-22 21:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450005",
+"detalle": "EMA racha 36 kt con media 25 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 222100Z 29024KT 9999 SCT040 SCT100 16/07 Q0996",
+"regla": "Racha sin informar",
+"saclim": "METAR SCBA 222100Z 29024KT 9999 SCT040 SCT100 16/07 Q0996=",
+"t": "2026-12-22 21:00",
+"tipo": "METAR",
+"visto": "2026-12-22 21:22"
+},
 "SCCF|2026-12-22 10:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -1078,6 +1093,21 @@
 "t": "2026-12-22 20:42",
 "tipo": "METAR",
 "visto": "2026-12-22 20:52"
+},
+"SCTE|2026-12-22 20:42|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 222042Z 03010KT 5000 SHRA BKN031 17/14 Q1005 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-22 20:42",
+"tipo": "METAR",
+"visto": "2026-12-22 21:22"
 },
 "SCTN|2026-12-22 01:00|METAR|Racha sin informar": {
 "auto": true,
