@@ -122,7 +122,7 @@
 "SCBA|2026-12-22 18:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "450005",
-"detalle": "-SHRA con pluviómetro en 0 y HR 62 %",
+"detalle": "-SHRA con pluviómetro en 0 y HR 60 %",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Balmaceda Ad.",
@@ -179,6 +179,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 16:15"
 },
+"SCCF|2026-12-22 18:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "220002",
+"detalle": "EMA racha 37 kt con media 26 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 221800Z 27026KT CAVOK 30/04 Q1021",
+"regla": "Racha sin informar",
+"saclim": "METAR SCCF 221800Z 27026KT CAVOK 30/04 Q1021=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:22"
+},
 "SCCH|2026-12-22 16:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "360011",
@@ -217,7 +232,7 @@
 "nivel": 1,
 "nombre": "General Bernardo O'Higgins, Chillán Ad.",
 "oaci": "SCCH",
-"red": null,
+"red": "SCCH 221800Z VRB06KT 9999 FEW040 25/08 Q1011",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCCH 221800Z VRB06KT 9999 FEW040 25/08 Q1011=",
 "t": "2026-12-22 18:00",
@@ -602,7 +617,7 @@
 "SCNT|2026-12-22 18:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "510005",
-"detalle": "-SHRA con pluviómetro en 0 y HR 57 %",
+"detalle": "-SHRA con pluviómetro en 0 y HR 58 %",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Teniente Gallardo, Puerto Natales Ad.",
@@ -794,6 +809,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 16:36"
 },
+"SCTE|2026-12-22 17:37|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 221737Z 30007KT 260V360 9999 SCT032 BKN038 17/13 Q1006 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-22 17:37",
+"tipo": "METAR",
+"visto": "2026-12-22 18:22"
+},
 "SCTE|2026-12-22 17:37|METAR|Racha sin informar": {
 "auto": false,
 "cod": "410005",
@@ -913,6 +943,21 @@
 "t": "2026-12-22 16:00",
 "tipo": "METAR",
 "visto": "2026-12-22 16:36"
+},
+"SCTN|2026-12-22 18:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "420015",
+"detalle": "EMA racha 21 kt con media 10 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Nueva Chaitén",
+"oaci": "SCTN",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCTN 221800Z 33010KT 300V360 3000 +RA OVC025 14/13 Q1003=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:22"
 },
 "SCVD|2026-12-22 10:00|METAR|No está en SACLIM": {
 "auto": true,
