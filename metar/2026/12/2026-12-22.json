@@ -224,6 +224,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 22:43"
 },
+"SCBA|2026-12-22 22:59|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 222259Z AUTO 29021KT 9999 BKN049/// 13/07 Q0997",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-22 22:59",
+"tipo": "METAR",
+"visto": "2026-12-22 23:43"
+},
 "SCBA|2026-12-22 22:59|METAR|Racha sin informar": {
 "auto": true,
 "cod": "450005",
@@ -1097,7 +1112,7 @@
 "SCRD|2026-12-22 23:00|METAR|T no calza con la EMA": {
 "auto": false,
 "cod": "330007",
-"detalle": "METAR 22 °C; EMA en la ventana 19.9–20.0 °C",
+"detalle": "METAR 22 °C; EMA en la ventana 19.3–20.0 °C",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Rodelillo, Ad.",
@@ -1108,6 +1123,21 @@
 "t": "2026-12-22 23:00",
 "tipo": "METAR",
 "visto": "2026-12-22 23:26"
+},
+"SCRD|2026-12-22 23:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 12 kt; EMA media 10 min 6.6 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 222300Z 19012KT CAVOK 22/11 Q1012=",
+"t": "2026-12-22 23:00",
+"tipo": "METAR",
+"visto": "2026-12-22 23:43"
 },
 "SCRM|2026-12-22 03:00|METAR|Dirección no calza con la EMA": {
 "auto": false,
@@ -1423,6 +1453,21 @@
 "t": "2026-12-22 17:00",
 "tipo": "METAR",
 "visto": "2026-12-22 17:23"
+},
+"SCVD|2026-12-22 23:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 222300Z AUTO 35010KT 330V030 9999 BKN022 OVC028 17/13 Q1009",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-22 23:00",
+"tipo": "METAR",
+"visto": "2026-12-22 23:43"
 },
 "SCVM|2026-12-22 15:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
