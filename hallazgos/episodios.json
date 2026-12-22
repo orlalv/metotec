@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-22 02:45",
-"visto": "2026-12-22 03:09",
+"fin": "2026-12-22 03:00",
+"visto": "2026-12-22 03:19",
 "detalle": [
-"HR · rango: 346 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-22 00:57",
-"visto": "2026-12-22 03:09",
+"visto": "2026-12-22 03:19",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.9)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 504.2)",
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-22 01:21",
-"visto": "2026-12-22 03:09",
+"visto": "2026-12-22 03:19",
 "detalle": [
 "QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 523.5)",
 "QFE · rango: 6 valores fuera de lo habitual para la zona centro [936, 1016] (valor 505.0)",
@@ -75,7 +75,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-21 21:56",
-"visto": "2026-12-22 03:09",
+"visto": "2026-12-22 03:19",
 "detalle": [
 "radiación · rango: 278 valores fuera de rango físico [0, 1600] (valor 1852.4)",
 "radiación · rango: 25 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1578.29)"
@@ -93,7 +93,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-21 21:59",
-"visto": "2026-12-22 03:09",
+"visto": "2026-12-22 03:19",
 "detalle": [
 "Ts · rango: 126 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 31.9)"
 ]
@@ -127,26 +127,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-22 01:59",
-"visto": "2026-12-22 03:09",
+"visto": "2026-12-22 03:19",
 "detalle": [
-"radiación · rango: 80 valores fuera de rango físico [0, 1600] (valor -1.7)"
-]
-},
-"400060|barómetro": {
-"codigo": "400060",
-"sensor": "barómetro",
-"inicio": "2026-12-21 22:40",
-"vars": [
-"P_est"
-],
-"pruebas": [
-"pegado"
-],
-"nivel": 1,
-"fin": "2026-12-22 01:40",
-"visto": "2026-12-22 02:09",
-"detalle": [
-"QFE · pegado: sin cambio durante 3 h (valor 965.0)"
+"radiación · rango: 95 valores fuera de rango físico [0, 1600] (valor -1.7)"
 ]
 }
 }
