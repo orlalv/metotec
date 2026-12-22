@@ -44,6 +44,36 @@
 "tipo": "METAR",
 "visto": "2026-12-22 16:54"
 },
+"SCAS|2026-12-22 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450001",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCAS 221800Z VRB03KT 9999 -SHRA FEW015 BKN033 15/13 Q1000=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
+},
+"SCAT|2026-12-22 18:00|METAR|QNH no calza con la EMA": {
+"auto": false,
+"cod": "270008",
+"detalle": "METAR 1019 hPa; EMA en la ventana 1009.3 hPa",
+"grupo": "ema",
+"nivel": 2,
+"nombre": "Desierto de Atacama, Caldera  Ad.",
+"oaci": "SCAT",
+"red": null,
+"regla": "QNH no calza con la EMA",
+"saclim": "METAR SCAT 221800Z 33013KT 300V010 9999 FEW030 27/18 Q1019=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
+},
 "SCBA|2026-12-22 09:59|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "450005",
@@ -88,6 +118,21 @@
 "t": "2026-12-22 11:00",
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
+},
+"SCBA|2026-12-22 18:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "450005",
+"detalle": "-SHRA con pluviómetro en 0 y HR 62 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 221800Z 29021KT 9999 -SHRA BKN035 16/08 Q0996",
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCBA 221800Z 29021KT 9999 -SHRA BKN035 16/08 Q0996=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
 },
 "SCCF|2026-12-22 10:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -164,6 +209,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 16:54"
 },
+"SCCH|2026-12-22 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "360011",
+"detalle": "VRB06KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Bernardo O'Higgins, Chillán Ad.",
+"oaci": "SCCH",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCH 221800Z VRB06KT 9999 FEW040 25/08 Q1011=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
+},
 "SCCY|2026-12-22 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "450004",
@@ -224,6 +284,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 17:23"
 },
+"SCCY|2026-12-22 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450004",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCY 221800Z VRB05KT 9999 SCT030 BKN040 16/09 Q0998=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
+},
 "SCEL|2026-12-22 15:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "330021",
@@ -268,6 +343,21 @@
 "t": "2026-12-22 17:00",
 "tipo": "METAR",
 "visto": "2026-12-22 16:54"
+},
+"SCEL|2026-12-22 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330021",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 221800Z VRB05KT CAVOK 27/13 Q1011 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCEL 221800Z VRB05KT CAVOK 27/13 Q1011 NOSIG=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
 },
 "SCFA|2026-12-22 13:00|METAR|No llegó a la red": {
 "auto": false,
@@ -374,6 +464,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 17:12"
 },
+"SCIC|2026-12-22 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 221800Z VRB04KT CAVOK 27/12 Q1010 RMK CU EN CORD=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
+},
 "SCIE|2026-12-22 12:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "360019",
@@ -384,7 +489,7 @@
 "oaci": "SCIE",
 "red": "SCIE 221200Z VRB03KT 9999 SCT035 19/13 Q1013",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCIE 221200Z VRB03KT 9999 SCT035 19/13 Q1013=",
+"saclim": null,
 "t": "2026-12-22 12:00",
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
@@ -493,6 +598,21 @@
 "t": "2026-12-22 17:00",
 "tipo": "METAR",
 "visto": "2026-12-22 16:54"
+},
+"SCNT|2026-12-22 18:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "-SHRA con pluviómetro en 0 y HR 57 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCNT 221800Z 19007KT 9999 -SHRA BKN040 17/09 Q0992=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
 },
 "SCPD|2026-12-22 12:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
@@ -629,6 +749,21 @@
 "tipo": "METAR",
 "visto": "2026-12-22 15:53"
 },
+"SCTB|2026-12-22 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330019",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTB 221800Z VRB03KT 7000 BKN150 26/12 Q1012=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
+},
 "SCTE|2026-12-22 15:21|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "410005",
@@ -658,6 +793,36 @@
 "t": "2026-12-22 15:43",
 "tipo": "METAR",
 "visto": "2026-12-22 16:36"
+},
+"SCTE|2026-12-22 17:37|METAR|Racha sin informar": {
+"auto": false,
+"cod": "410005",
+"detalle": "EMA racha 22 kt con media 7 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 221737Z 30007KT 260V360 9999 SCT032 BKN038 17/13 Q1006 NOSIG",
+"regla": "Racha sin informar",
+"saclim": null,
+"t": "2026-12-22 17:37",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
+},
+"SCTE|2026-12-22 18:00|METAR|SACLIM y red distintos": {
+"auto": false,
+"cod": "410005",
+"detalle": "SACLIM: 16/12 · red: 16/ 12",
+"grupo": "red",
+"nivel": 2,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 221800Z 28008KT 250V320 9999 VCSH SCT029 BKN036 BKN053 16/ 12 Q1006 NOSIG",
+"regla": "SACLIM y red distintos",
+"saclim": "METAR SCTE 221800Z 28008KT 250V320 9999 VCSH SCT029 BKN036 BKN053 16/12 Q1006 NOSIG=",
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-22 18:03"
 },
 "SCTN|2026-12-22 01:00|METAR|Racha sin informar": {
 "auto": true,
