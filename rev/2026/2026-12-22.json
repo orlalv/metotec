@@ -34,6 +34,13 @@
 "v": "resuelto",
 "valor": "03:56"
 },
+"b|2026-12-22|Carriel Sur, Concepción Ap.|rr24": {
+"msg": "Agua caída 24 h del boletín S/P; el pluviómetro automático sumó 0.2 mm de 12 a 12 UTC. Debería ir: 0.2 mm (según la estación automática).",
+"quien": "José Robles",
+"t": "2026-12-22T13:11:27",
+"v": "resuelto",
+"valor": "0.0"
+},
 "b|2026-12-22|Carriel Sur, Concepción Ap.|tn_h": {
 "msg": "Hora de la mínima 06:36: a esa hora la automática marcaba 13.4 °C; su mínimo (13.4 °C) fue a las 06:32 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:32 (13.4 °C, según la estación automática).",
 "quien": "José Robles",
@@ -77,16 +84,24 @@
 "valor": "18:02"
 },
 "b|2026-12-22|El Tepual Puerto Montt Ap.|rr24": {
-"msg": "Agua caída 24 h del boletín 5.2 mm; el pluviómetro automático sumó 5.4 mm de 12 a 12 UTC. Debería ir: 5.4 mm (según la estación automática).",
+"msg": "Agua caída 24 h del boletín 5.4; la suma de los RRR6 del observador (18, 00, 06 y 12 UTC) es 5.2 mm. Probable: 5.2 mm (según lo ingresado por el observador; sin minutario completo para confirmarlo).",
+"msgs": [
+"Agua caída 24 h del boletín 5.2 mm; el pluviómetro automático sumó 5.4 mm de 12 a 12 UTC. Debería ir: 5.4 mm (según la estación automática).",
+"Agua caída 24 h del boletín 5.4; la suma de los RRR6 del observador (18, 00, 06 y 12 UTC) es 5.2 mm. Probable: 5.2 mm (según lo ingresado por el observador; sin minutario completo para confirmarlo)."
+],
 "quien": "José Robles",
-"t": "2026-12-22T12:51:25",
+"t": "2026-12-22T13:10:42",
 "v": "resuelto",
 "valor": "5.4"
 },
 "b|2026-12-22|El Tepual Puerto Montt Ap.|tn_h": {
-"msg": "Hora de la mínima 05:52: a esa hora la automática marcaba 12.3 °C; su mínimo (12.3 °C) fue a las 05:38 según el resumen diario de la estación (con todos sus decimales). Debería ir: 05:38 (12.3 °C, según la estación automática).",
+"msg": "Hora de la mínima 05:38; el observador la ingresó a las 05:52 (TnAM). Debería ir: 05:38 (12.3 °C, según la estación automática).",
+"msgs": [
+"Hora de la mínima 05:52: a esa hora la automática marcaba 12.3 °C; su mínimo (12.3 °C) fue a las 05:38 según el resumen diario de la estación (con todos sus decimales). Debería ir: 05:38 (12.3 °C, según la estación automática).",
+"Hora de la mínima 05:38; el observador la ingresó a las 05:52 (TnAM). Debería ir: 05:38 (12.3 °C, según la estación automática)."
+],
 "quien": "José Robles",
-"t": "2026-12-22T12:51:28",
+"t": "2026-12-22T13:04:24",
 "v": "resuelto",
 "valor": "05:38"
 },
@@ -166,6 +181,13 @@
 "t": "2026-12-22T12:50:22",
 "v": "resuelto",
 "valor": "06:27"
+},
+"b|2026-12-22|Teniente Vidal, Coyhaique Ad.|rr24": {
+"msg": "Agua caída 24 h del boletín 14.6 mm; el pluviómetro automático sumó 14.4 mm de 12 a 12 UTC. Debería ir: 14.4 mm (según la estación automática).",
+"quien": "José Robles",
+"t": "2026-12-22T13:04:45",
+"v": "resuelto",
+"valor": "14.4"
 },
 "b|2026-12-22|Teniente Vidal, Coyhaique Ad.|tn_h": {
 "msg": "Hora de la mínima 06:09: a esa hora la automática marcaba 10.1 °C; su mínimo (10.1 °C) fue a las 06:08 según el resumen diario de la estación (con todos sus decimales). Debería ir: 06:08 (10.1 °C, según la estación automática).",
