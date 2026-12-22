@@ -608,6 +608,14 @@ def main():
             estado["reputacion"] = REP.correr(a.datos, subir=subir_kv)
         except Exception:
             estado["errores"].append(f"reputacion: {traceback.format_exc(limit=2)}")
+    if not a.json:   # control de los METAR/SPECI de los aeródromos (pestaña oculta «METAR»); no genera alertas en vivo
+        try:
+            import metar as MET
+            A26 = leer_archivo(a.datos, fin, horas=27)
+            A26 = A26[A26["codigo"].isin(set(E.loc[E["oaci"].notna(), "codigo"]))]
+            estado["metar"] = MET.correr(E, a.datos, A26, subir=subir_kv)
+        except Exception:
+            estado["errores"].append(f"metar: {traceback.format_exc(limit=2)}")
     try:   # nivel 9 · archivo de las marcas del equipo (Resuelto, Falsa alarma, Omitir, Real) para medir el desempeño de cada regla
         hoy = datetime.now(timezone.utc).date(); n = 0
         atras = 4 if (Path(a.datos) / "rev").exists() else 30      # la primera vez se recupera el último mes

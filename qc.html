@@ -109,7 +109,7 @@ main[hidden]{display:none}
 #det .exp{color:var(--mu);font-size:13.5px}#det .exp b{color:var(--tx)}
 #hist{flex:1;overflow:auto;padding:14px 20px}#hist[hidden]{display:none}
 #minu{flex:1;overflow:auto;padding:14px 20px}#minu[hidden]{display:none}
-#vec{flex:1;overflow:auto;min-width:0}#vec[hidden]{display:none}
+#vec{flex:1;overflow:auto;min-width:0}#vec[hidden]{display:none}#met{flex:1;overflow:auto;min-width:0}#met[hidden]{display:none}.grupos button[hidden]{display:none}
 #sat{flex:1;overflow:auto;min-width:0}#sat[hidden]{display:none}
 #minu .htools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 #minu .htools input,#minu .htools select,#minu .htools button{background:var(--panel);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font:600 13px inherit}#minu .htools button{cursor:pointer}
@@ -218,8 +218,8 @@ main[hidden]{display:none}
  <button id="gear" title="Gestión: equipo y mis alertas">⚙<b id="gearN" class="cnt"></b></button>
  <div class="svcw"><button id="svc" title="Estado de los servicios"><i></i><span>Servicios</span></button><div id="svcP" hidden></div></div>
  <div class="salto"></div>
- <div class="bloques"><div class="grupos"><button data-g="real" class="on">Tiempo real</button><button data-g="super">Super automático</button><button data-g="prod">Productos</button><button data-g="her">Herramientas</button><button data-g="hist">Históricos</button></div>
- <div class="modos"><button data-m="ema" data-g="real" class="on">Estaciones automáticas</button><button data-m="obs" data-g="real">Observaciones</button><button data-m="obs_esp" data-g="real" style="display:none!important">Observaciones · control espacial</button><button data-m="obs_six" data-g="real">Desviación respecto de vecinas (σ)</button><button data-m="pp" data-g="real">Precipitación</button><button data-m="tem" data-g="real">Temperaturas</button><button data-m="ext" data-g="real">Extremas</button><button data-m="rec" data-g="real">Récord histórico</button><button data-m="bol" data-g="real">Boletín diario</button><button data-m="mod" data-g="real">Contraste con modelos</button><button data-m="agro" data-g="real">Agro</button><button data-m="mis" data-g="gestion" hidden>Mis alertas<b id="misN" class="cnt"></b></button><button data-m="est" data-g="real">Estado de estaciones</button><button data-m="equ" data-g="gestion" hidden>Equipo</button><button data-m="vex" data-g="gestion" hidden>Vecinas externas</button><button data-m="sup" data-g="super" hidden>Estaciones</button><button data-m="sup_esp" data-g="super" hidden>Control espacial</button><button data-m="sup_six" data-g="super" hidden>Desviación respecto de vecinas (σ)</button><button data-m="sup_pp" data-g="super" hidden>Agua caída</button><button data-m="sup_prc" data-g="super" hidden>Precipitación</button><button data-m="sup_ext" data-g="super" hidden>Extremas</button><button data-m="sup_pre" data-g="super" hidden>Presiones</button><button data-m="sup_tem" data-g="super" hidden>Temperaturas</button><button data-m="sup_vie" data-g="super" hidden>Viento</button><button data-m="sup_bol" data-g="super" hidden>Boletín automático</button><button data-m="sup_est" data-g="super" hidden>Estación</button><button data-m="comp" data-g="prod" hidden>Completitud</button><button data-m="inf" data-g="prod" hidden>Informe de la red</button><button data-m="vec" data-g="her" hidden>Vecinas de una estación</button><button data-m="sat" data-g="her" hidden>Satélite en una fecha</button><button data-m="minu" data-g="her" hidden>Datos minutarios</button><button data-m="hist" data-g="hist" hidden>Historial</button><button data-m="ser" data-g="hist" hidden>Series de temperatura</button><button data-m="serh" data-g="hist" hidden>Series horarias</button><button data-m="reg" data-g="hist" hidden>Reglas</button></div></div>
+ <div class="bloques"><div class="grupos"><button data-g="real" class="on">Tiempo real</button><button data-g="super">Super automático</button><button data-g="prod">Productos</button><button data-g="her">Herramientas</button><button data-g="hist">Históricos</button><button data-g="met" hidden>METAR</button></div>
+ <div class="modos"><button data-m="ema" data-g="real" class="on">Estaciones automáticas</button><button data-m="obs" data-g="real">Observaciones</button><button data-m="obs_esp" data-g="real" style="display:none!important">Observaciones · control espacial</button><button data-m="obs_six" data-g="real">Desviación respecto de vecinas (σ)</button><button data-m="pp" data-g="real">Precipitación</button><button data-m="tem" data-g="real">Temperaturas</button><button data-m="ext" data-g="real">Extremas</button><button data-m="rec" data-g="real">Récord histórico</button><button data-m="bol" data-g="real">Boletín diario</button><button data-m="mod" data-g="real">Contraste con modelos</button><button data-m="agro" data-g="real">Agro</button><button data-m="mis" data-g="gestion" hidden>Mis alertas<b id="misN" class="cnt"></b></button><button data-m="est" data-g="real">Estado de estaciones</button><button data-m="equ" data-g="gestion" hidden>Equipo</button><button data-m="vex" data-g="gestion" hidden>Vecinas externas</button><button data-m="sup" data-g="super" hidden>Estaciones</button><button data-m="sup_esp" data-g="super" hidden>Control espacial</button><button data-m="sup_six" data-g="super" hidden>Desviación respecto de vecinas (σ)</button><button data-m="sup_pp" data-g="super" hidden>Agua caída</button><button data-m="sup_prc" data-g="super" hidden>Precipitación</button><button data-m="sup_ext" data-g="super" hidden>Extremas</button><button data-m="sup_pre" data-g="super" hidden>Presiones</button><button data-m="sup_tem" data-g="super" hidden>Temperaturas</button><button data-m="sup_vie" data-g="super" hidden>Viento</button><button data-m="sup_bol" data-g="super" hidden>Boletín automático</button><button data-m="sup_est" data-g="super" hidden>Estación</button><button data-m="comp" data-g="prod" hidden>Completitud</button><button data-m="inf" data-g="prod" hidden>Informe de la red</button><button data-m="vec" data-g="her" hidden>Vecinas de una estación</button><button data-m="sat" data-g="her" hidden>Satélite en una fecha</button><button data-m="minu" data-g="her" hidden>Datos minutarios</button><button data-m="hist" data-g="hist" hidden>Historial</button><button data-m="ser" data-g="hist" hidden>Series de temperatura</button><button data-m="serh" data-g="hist" hidden>Series horarias</button><button data-m="reg" data-g="hist" hidden>Reglas</button><button data-m="met" data-g="met" hidden>Control METAR</button></div></div>
  <div class="salto" id="salto2" hidden></div><div id="ppSub" class="ppsub" hidden></div>
  <div class="chips" id="chips"></div>
 </header>
@@ -244,6 +244,7 @@ main[hidden]{display:none}
 <section id="hist" hidden></section>
 <section id="minu" hidden></section>
 <section id="vec" hidden></section>
+<section id="met" hidden></section>
 <section id="sat" hidden></section>
 <section id="agro" hidden></section>
 <section id="bol" hidden></section>
@@ -283,6 +284,7 @@ main[hidden]{display:none}
 <script src="js/servicios.js?v=202611241430"></script>
 <script src="js/vendor/chart.umd.js" defer></script>
 <script src="js/vecinas.js?v=202612180100"></script>
+<script src="js/metar.js?v=202612221500"></script>
 <script src="js/satelite.js?v=202612181400"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -518,6 +520,7 @@ function visibles(){
 function pintar(){
   if (modo === "vec") return VECI.pintar();
   if (modo === "sat") return SATF.pintar();
+  if (modo === "met") return;
   if (modo === "hist" || modo === "reg" || modo === "minu" || modo === "agro" || modo === "bol" || modo === "est" || modo === "plu") return;
   if (modo === "equ" || modo === "mis" || modo === "comp") return EQ.pagina(modo);
   if (modo === "pp"){ if (R && window.EXT) ppContar("alertas", EXT.contar(R, "pp")); if (ppSub !== "alertas") return; }
@@ -743,9 +746,9 @@ function cambiarModo(m){
   if (modo !== m){ sel = null; const gp = $("#sgPanel"); if (gp) gp.hidden = true; try { mapa.closePopup(); } catch (e) {} }     // al cambiar de pestaña se cierran el gráfico y lo abierto en el mapa
   modo = m; $("#det").style.display = "none"; $("#supIzq").classList.remove("on"); if (typeof supIzqPos === "function") supIzqPos(); ppBarra(); if (m !== "pp"){ $("#minu").classList.remove("solo"); if (window.HUECOS) HUECOS.solo(false); }
   document.querySelectorAll(".modos button").forEach(x => x.classList.toggle("on", x === mb));
-  const h = !MAPA_MODOS.has(m), sec = {hist: "hist", minu: "minu", agro: "agro", bol: "bol", pp: "ext", tem: "ext", ext: "ext", rec: "ext", ser: "ser", serh: "ser", inf: "inf", est: "est", plu: "plu", reg: "reg", equ: "equ", vex: "vex", mis: "mis", comp: "comp", sup_pp: "sup", sup_prc: "sup", sup_est: "sup", sup_ext: "sup", sup_pre: "sup", sup_tem: "sup", sup_vie: "sup", sup_esp: "sup", sup_bol: "sup", obs_esp: "sup", sup_six: "sup", obs_six: "sup", vec: "vec", sat: "sat"}[m];
+  const h = !MAPA_MODOS.has(m), sec = {hist: "hist", minu: "minu", agro: "agro", bol: "bol", pp: "ext", tem: "ext", ext: "ext", rec: "ext", ser: "ser", serh: "ser", inf: "inf", est: "est", plu: "plu", reg: "reg", equ: "equ", vex: "vex", mis: "mis", comp: "comp", sup_pp: "sup", sup_prc: "sup", sup_est: "sup", sup_ext: "sup", sup_pre: "sup", sup_tem: "sup", sup_vie: "sup", sup_esp: "sup", sup_bol: "sup", obs_esp: "sup", sup_six: "sup", obs_six: "sup", vec: "vec", sat: "sat", met: "met"}[m];
   document.querySelector("main").hidden = h;
-  ["hist", "minu", "agro", "bol", "ext", "ser", "inf", "est", "plu", "reg", "equ", "vex", "mis", "comp", "sup", "ppx", "vec", "sat"].forEach(i => $("#" + i).hidden = i !== sec);
+  ["hist", "minu", "agro", "bol", "ext", "ser", "inf", "est", "plu", "reg", "equ", "vex", "mis", "comp", "sup", "ppx", "vec", "sat", "met"].forEach(i => $("#" + i).hidden = i !== sec);
   $("#chips").style.display = h ? "none" : "";
   $("#mvar").hidden = $("#mref").hidden = m !== "mod"; leyenda(m === "mod");
   $("#sub").hidden = $("#grupo").hidden = $("#vars").hidden = m !== "ema"; $("#gobs").hidden = true; obsBarra(); supBarra();
@@ -759,6 +762,7 @@ function cambiarModo(m){
     else if (sec === "vex") EXTV.pagina($("#vex"));
     else if (m === "vec") VECI.init(() => R, $("#vec"));
     else if (m === "sat") SATF.init(() => R, $("#sat"));
+    else if (m === "met") METARQ.init(clave, $("#met"));
     else if (sec === "sup") SUPER.init(() => R, m);
     else if (m === "est") EST.init(clave);
     else if (m === "plu") PLU.init(clave);
