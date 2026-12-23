@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-23 18:45",
-"visto": "2026-12-23 19:06",
+"fin": "2026-12-23 19:00",
+"visto": "2026-12-23 19:23",
 "detalle": [
-"HR · rango: 346 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 14:39",
-"visto": "2026-12-23 19:06",
+"visto": "2026-12-23 19:23",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.6)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.7)",
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 17:12",
-"visto": "2026-12-23 19:06",
+"visto": "2026-12-23 19:23",
 "detalle": [
 "QFF · rango: 9 valores fuera de rango físico [900, 1080] (valor 523.6)",
 "QFE · rango: 9 valores fuera de lo habitual para la zona centro [936, 1016] (valor 504.5)",
@@ -75,9 +75,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 13:59",
-"visto": "2026-12-23 19:06",
+"visto": "2026-12-23 19:23",
 "detalle": [
-"radiación · rango: 342 valores fuera de rango físico [0, 1600] (valor 4578.75)"
+"radiación · rango: 357 valores fuera de rango físico [0, 1600] (valor 4578.75)"
 ]
 },
 "200007|piranómetro (radiación)": {
@@ -92,7 +92,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-23 14:57",
-"visto": "2026-12-23 19:06",
+"visto": "2026-12-23 19:23",
 "detalle": [
 "radiación · rango: 181 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1411.22)"
 ]
@@ -109,26 +109,9 @@
 ],
 "nivel": 1,
 "fin": "2026-12-23 16:59",
-"visto": "2026-12-23 19:06",
+"visto": "2026-12-23 19:23",
 "detalle": [
-"Ts · rango: 122 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.2)"
-]
-},
-"260010|barómetro": {
-"codigo": "260010",
-"sensor": "barómetro",
-"inicio": "2026-12-23 13:40",
-"vars": [
-"P_est"
-],
-"pruebas": [
-"pegado"
-],
-"nivel": 1,
-"fin": "2026-12-23 17:40",
-"visto": "2026-12-23 17:59",
-"detalle": [
-"QFE · pegado: sin cambio durante 3 h (valor 841.0)"
+"Ts · rango: 137 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.2)"
 ]
 },
 "380018|piranómetro (radiación)": {
@@ -143,7 +126,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-23 15:02",
-"visto": "2026-12-23 19:06",
+"visto": "2026-12-23 19:23",
 "detalle": [
 "radiación · rango: 10 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1404.76)"
 ]

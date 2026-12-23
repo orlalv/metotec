@@ -59,6 +59,36 @@
 "tipo": "METAR",
 "visto": "2026-12-23 18:03"
 },
+"SCAS|2026-12-23 19:00|METAR|Lectura de otra hora": {
+"auto": false,
+"cod": "450001",
+"detalle": "Td calza con la EMA de una hora antes",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "Lectura de otra hora",
+"saclim": "METAR SCAS 231900Z 25006KT 200V340 9999 -SHRA OVC030 16/13 Q1002=",
+"t": "2026-12-23 19:00",
+"tipo": "METAR",
+"visto": "2026-12-23 19:27"
+},
+"SCAS|2026-12-23 19:00|METAR|Td no calza con la EMA": {
+"auto": false,
+"cod": "450001",
+"detalle": "METAR 13 °C; EMA en la ventana 10.2–10.8 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "Td no calza con la EMA",
+"saclim": "METAR SCAS 231900Z 25006KT 200V340 9999 -SHRA OVC030 16/13 Q1002=",
+"t": "2026-12-23 19:00",
+"tipo": "METAR",
+"visto": "2026-12-23 19:27"
+},
 "SCAT|2026-12-23 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "270008",
@@ -838,6 +868,21 @@
 "t": "2026-12-23 18:00",
 "tipo": "METAR",
 "visto": "2026-12-23 18:03"
+},
+"SCNT|2026-12-23 19:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "METAR 18 kt; EMA media 10 min 11.2 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCNT 231900Z 22018KT 9999 SCT030 SCT200 14/05 Q0990=",
+"t": "2026-12-23 19:00",
+"tipo": "METAR",
+"visto": "2026-12-23 19:27"
 },
 "SCRD|2026-12-23 12:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
