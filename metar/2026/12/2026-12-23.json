@@ -377,7 +377,7 @@
 "SCCY|2026-12-23 12:00|METAR|VRB con viento firme en la EMA": {
 "auto": false,
 "cod": "450004",
-"detalle": "METAR VRB07; EMA 8 kt de 239°",
+"detalle": "METAR VRB07; EMA 8 kt de 237°",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Teniente Vidal, Coyhaique Ad.",
@@ -539,6 +539,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 06:00"
 },
+"SCRD|2026-12-23 12:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 8 kt; EMA media 10 min 2.9 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 231200Z 18008KT CAVOK 16/10 Q1014=",
+"t": "2026-12-23 12:00",
+"tipo": "METAR",
+"visto": "2026-12-23 12:43"
+},
 "SCRM|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "950001",
@@ -557,7 +572,7 @@
 "SCRM|2026-12-23 12:00|METAR|Dirección no calza con la EMA": {
 "auto": false,
 "cod": "950001",
-"detalle": "METAR 300°; EMA 356° (diferencia 51°)",
+"detalle": "METAR 300°; EMA 355° (diferencia 51°)",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
