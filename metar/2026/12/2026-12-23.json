@@ -929,6 +929,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 21:03"
 },
+"SCIE|2026-12-23 23:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "360019",
+"detalle": "-SHRA con pluviómetro en 0 y HR 73 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 232300Z 31008KT 280V350 7000 -SHRA SCT030 BKN080 18/13 Q1013",
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCIE 232300Z 31008KT 280V350 7000 -SHRA SCT030 BKN080 18/13 Q1013=",
+"t": "2026-12-23 23:00",
+"tipo": "METAR",
+"visto": "2026-12-23 23:12"
+},
 "SCIP|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "270001",
@@ -1194,7 +1209,7 @@
 "oaci": "SCRM",
 "red": "SCRM 231700Z 30014KT 0400 FG VV001 03/03 Q0985 NOSIG",
 "regla": "Dirección no calza con la EMA",
-"saclim": "METAR SCRM 231700Z 30014KT 0400 FG VV001 03/03 Q0985 NOSIG=",
+"saclim": null,
 "t": "2026-12-23 17:00",
 "tipo": "METAR",
 "visto": "2026-12-23 17:24"
