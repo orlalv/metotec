@@ -1,4 +1,19 @@
 {
+"SCCF|2026-12-23 03:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "220002",
+"detalle": "METAR 4 kt; EMA media 10 min 9.0 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 230300Z 01004KT 320V110 CAVOK 17/M03 Q1026",
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCCF 230300Z 01004KT 320V110 CAVOK 17/M03 Q1026=",
+"t": "2026-12-23 03:00",
+"tipo": "METAR",
+"visto": "2026-12-23 03:41"
+},
 "SCCI|2026-12-23 01:36|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "520006",
@@ -58,5 +73,20 @@
 "t": "2026-12-23 02:00",
 "tipo": "METAR",
 "visto": "2026-12-23 02:53"
+},
+"SCVD|2026-12-23 03:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 230300Z AUTO 24004KT 210V280 9999 RA SCT026 BKN031 14/13 Q1010",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-23 03:00",
+"tipo": "METAR",
+"visto": "2026-12-23 03:41"
 }
 }
