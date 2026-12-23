@@ -1,12 +1,13 @@
 {
  "version": "metar-1 (2026-12-22)",
  "aerodromos": 36,
- "errores": [],
- "red": 520,
+ "errores": [
+  "red: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Max retries exceeded with url: /cgi-bin/request/asos.py?station=SCAR&station=SCDA&station=SCOY&station=SCCF&station=SCFA&station=SCIP&station=SCAT&station=SCSE&station=SCVM&station=SCRD&station=SCTB&station=SCQN&station=SCEL&station=SCSN&station=SCPD&station=SCIC&station=SCCH&station=SCIE&station=SCGE&station=SCTC&station=SCQP&station=SCQK&station=SCVD&station=SCTE&station=SCTN&station=SCON&station=SCFT&station=SCMK&station=SCAS&station=SCCY&station=SCBA&station=SCNT&station=SCCI&station=SCFM&station=SCGZ&station=SCRM&data=metar&tz=Etc%2FUTC&format=onlycomma&latlon=no&missing=empty&direct=no&report_type=3&report_type=4&year1=2026&month1=12&day1=22&hour1=18&year2=2026&month2=12&day2=23&hour2=20&minute2=59 (Caused by NewConnectionError(\"HTTPSConnection(host='mesonet.agron.iastate.edu', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+ ],
  "saclim": 207,
- "casos": 62,
- "nuevos": 4,
+ "casos": 26,
+ "nuevos": 0,
  "synop": 135,
  "kv": "200",
- "generado": "2026-12-23T20:24:32+00:00"
+ "generado": "2026-12-23T20:44:38+00:00"
 }
