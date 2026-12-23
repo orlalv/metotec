@@ -174,7 +174,7 @@
 "oaci": "SCBA",
 "red": "SCBA 221800Z 29021KT 9999 -SHRA BKN035 16/08 Q0996",
 "regla": "Lluvia sin señal en la EMA",
-"saclim": "METAR SCBA 221800Z 29021KT 9999 -SHRA BKN035 16/08 Q0996=",
+"saclim": null,
 "t": "2026-12-22 18:00",
 "tipo": "METAR",
 "visto": "2026-12-22 18:03"
@@ -309,7 +309,7 @@
 "oaci": "SCCF",
 "red": "SCCF 221800Z 27026KT CAVOK 30/04 Q1021",
 "regla": "Racha sin informar",
-"saclim": "METAR SCCF 221800Z 27026KT CAVOK 30/04 Q1021=",
+"saclim": null,
 "t": "2026-12-22 18:00",
 "tipo": "METAR",
 "visto": "2026-12-22 18:22"
@@ -354,7 +354,7 @@
 "oaci": "SCCH",
 "red": "SCCH 221800Z VRB06KT 9999 FEW040 25/08 Q1011",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCH 221800Z VRB06KT 9999 FEW040 25/08 Q1011=",
+"saclim": null,
 "t": "2026-12-22 18:00",
 "tipo": "METAR",
 "visto": "2026-12-22 18:03"
@@ -579,7 +579,7 @@
 "oaci": "SCEL",
 "red": "SCEL 221800Z VRB05KT CAVOK 27/13 Q1011 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCEL 221800Z VRB05KT CAVOK 27/13 Q1011 NOSIG=",
+"saclim": null,
 "t": "2026-12-22 18:00",
 "tipo": "METAR",
 "visto": "2026-12-22 18:03"
@@ -1243,6 +1243,21 @@
 "t": "2026-12-22 17:37",
 "tipo": "METAR",
 "visto": "2026-12-22 18:03"
+},
+"SCTE|2026-12-22 18:00|METAR|Grupo no reconocido": {
+"auto": false,
+"cod": "410005",
+"detalle": "«12»",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 221800Z 28008KT 250V320 9999 VCSH SCT029 BKN036 BKN053 16/ 12 Q1006 NOSIG",
+"regla": "Grupo no reconocido",
+"saclim": null,
+"t": "2026-12-22 18:00",
+"tipo": "METAR",
+"visto": "2026-12-23 00:03"
 },
 "SCTE|2026-12-22 18:00|METAR|SACLIM y red distintos": {
 "auto": false,
