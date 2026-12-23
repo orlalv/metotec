@@ -494,6 +494,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 16:54"
 },
+"SCCY|2026-12-23 19:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450004",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCY 231900Z VRB05KT 9999 VCSH SCT025 BKN033 14/06 Q0999=",
+"t": "2026-12-23 19:00",
+"tipo": "METAR",
+"visto": "2026-12-23 19:02"
+},
 "SCDA|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "200006",
@@ -879,7 +894,7 @@
 "oaci": "SCRM",
 "red": "SCRM 231300Z 30014KT 0200 FG VV000 01/01 Q0987 NOSIG",
 "regla": "Dirección no calza con la EMA",
-"saclim": "METAR SCRM 231300Z 30014KT 0200 FG VV000 01/01 Q0987 NOSIG=",
+"saclim": null,
 "t": "2026-12-23 13:00",
 "tipo": "METAR",
 "visto": "2026-12-23 13:32"
