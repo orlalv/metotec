@@ -419,6 +419,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 12:23"
 },
+"SCCY|2026-12-23 16:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450004",
+"detalle": "EMA racha 20 kt con media 9 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCCY 231600Z 28009KT 230V010 9999 BKN045 14/04 Q1000=",
+"t": "2026-12-23 16:00",
+"tipo": "METAR",
+"visto": "2026-12-23 16:22"
+},
 "SCDA|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "200006",
@@ -733,6 +748,21 @@
 "t": "2026-12-23 15:00",
 "tipo": "METAR",
 "visto": "2026-12-23 15:24"
+},
+"SCRM|2026-12-23 16:00|METAR|Dirección no calza con la EMA": {
+"auto": false,
+"cod": "950001",
+"detalle": "METAR 300°; EMA 358° (diferencia 58°)",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": "SCRM 231600Z 30014KT 0600 FG -RA OVC002 02/02 Q0985 NOSIG",
+"regla": "Dirección no calza con la EMA",
+"saclim": "METAR SCRM 231600Z 30014KT 0600 FG -RA OVC002 02/02 Q0985 NOSIG=",
+"t": "2026-12-23 16:00",
+"tipo": "METAR",
+"visto": "2026-12-23 16:22"
 },
 "SCSE|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
