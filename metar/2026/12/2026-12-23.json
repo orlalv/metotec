@@ -89,6 +89,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 19:27"
 },
+"SCAS|2026-12-23 20:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450001",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCAS 232000Z VRB03KT 9999 -SHRA OVC040 13/11 Q1002=",
+"t": "2026-12-23 20:00",
+"tipo": "METAR",
+"visto": "2026-12-23 20:03"
+},
 "SCAT|2026-12-23 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "270008",
@@ -954,7 +969,7 @@
 "oaci": "SCRM",
 "red": "SCRM 231400Z 30014KT 1500 BR OVC002 02/02 Q0986 NOSIG",
 "regla": "Dirección no calza con la EMA",
-"saclim": "METAR SCRM 231400Z 30014KT 1500 BR OVC002 02/02 Q0986 NOSIG=",
+"saclim": null,
 "t": "2026-12-23 14:00",
 "tipo": "METAR",
 "visto": "2026-12-23 14:21"
