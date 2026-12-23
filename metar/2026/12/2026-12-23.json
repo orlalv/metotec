@@ -14,6 +14,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 06:00"
 },
+"SCAS|2026-12-23 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450001",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCAS 231500Z VRB03KT 9999 FEW020 BKN046 13/09 Q1002=",
+"t": "2026-12-23 15:00",
+"tipo": "METAR",
+"visto": "2026-12-23 15:03"
+},
 "SCAT|2026-12-23 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "270008",
@@ -479,6 +494,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 13:03"
 },
+"SCGZ|2026-12-23 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "550001",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCGZ 231500Z VRB05KT 9999 FEW023 BKN033 OVC043 11/08 Q0986=",
+"t": "2026-12-23 15:00",
+"tipo": "METAR",
+"visto": "2026-12-23 15:03"
+},
 "SCIC|2026-12-23 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "340031",
@@ -583,6 +613,21 @@
 "t": "2026-12-23 14:00",
 "tipo": "METAR",
 "visto": "2026-12-23 14:21"
+},
+"SCNT|2026-12-23 15:00|METAR|T repetido": {
+"auto": false,
+"cod": "510005",
+"detalle": "14 °C igual que el METAR anterior; la EMA cambió +1.8 °C",
+"grupo": "serie",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "T repetido",
+"saclim": "METAR SCNT 231500Z 28017KT 9999 BKN050 SCT070 14/04 Q0991=",
+"t": "2026-12-23 15:00",
+"tipo": "METAR",
+"visto": "2026-12-23 15:03"
 },
 "SCRD|2026-12-23 12:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
@@ -718,6 +763,21 @@
 "t": "2026-12-23 09:00",
 "tipo": "METAR",
 "visto": "2026-12-23 12:03"
+},
+"SCSN|2026-12-23 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330030",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Santo Domingo, Ad.",
+"oaci": "SCSN",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCSN 231500Z VRB03KT CAVOK 20/12 Q1014=",
+"t": "2026-12-23 15:00",
+"tipo": "METAR",
+"visto": "2026-12-23 15:03"
 },
 "SCTE|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
@@ -883,6 +943,21 @@
 "t": "2026-12-23 11:00",
 "tipo": "METAR",
 "visto": "2026-12-23 12:03"
+},
+"SCVD|2026-12-23 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "390006",
+"detalle": "VRB08KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVD 231500Z VRB08KT 8000 VCSH SCT020 BKN026 BKN070 17/13 Q1008 RESHRA=",
+"t": "2026-12-23 15:00",
+"tipo": "METAR",
+"visto": "2026-12-23 15:03"
 },
 "SCVM|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
