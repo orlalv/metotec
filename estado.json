@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-23T04:46:42+00:00",
+ "inicio": "2026-12-23T05:06:30+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 119,
- "registros": 4710,
- "desde": "2026-12-23 03:46:00",
- "hasta": "2026-12-23 04:40:00",
- "horas_archivadas": 2,
+ "con_datos": 122,
+ "registros": 4175,
+ "desde": "2026-12-23 04:05:01",
+ "hasta": "2026-12-23 04:55:00",
+ "horas_archivadas": 1,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -23,8 +23,8 @@
  ],
  "wrf_ref": 630,
  "satelite": {
-  "imagenes": 35,
-  "ultima": "2026-12-23T04:30Z"
+  "imagenes": 36,
+  "ultima": "2026-12-23T04:50Z"
  },
  "externas": {
   "estaciones": 314,
@@ -34,7 +34,7 @@
   "pp_archivadas": 9027,
   "ta_archivadas": 9074,
   "desviadas": 11,
-  "kv_desvio": "sin cambios"
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -60,19 +60,19 @@
    }
   ],
   "saltos_explicados": 0,
-  "catalogados": 1
+  "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3750,
+ "ob_filas": 3755,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 498,
+  "observaciones": 520,
   "fallas": 0,
-  "hallazgos": 390,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "hallazgos": 389,
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-22",
@@ -80,7 +80,7 @@
  ],
  "super": {
   "estaciones": 97,
-  "hallazgos": 57,
+  "hallazgos": 61,
   "kv": "200"
  },
  "historial": {
@@ -114,20 +114,20 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 36,
   "errores": [],
-  "red": 449,
-  "saclim": 108,
-  "casos": 34,
+  "red": 440,
+  "saclim": 83,
+  "casos": 28,
   "nuevos": 0,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 18,
+ "alertas": 38,
  "resumen": {
-  "bien": 110,
-  "sospechoso": 12,
+  "bien": 106,
+  "sospechoso": 16,
   "erróneo": 5,
   "sin datos": 3
  },
- "fin": "2026-12-23T04:56:12+00:00"
+ "fin": "2026-12-23T05:12:42+00:00"
 }
