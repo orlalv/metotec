@@ -459,7 +459,7 @@
 "oaci": "SCFA",
 "red": "SCFA 230800Z VRB03KT 9999 FEW030 BKN048 23/19 Q1010 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCFA 230800Z VRB03KT 9999 FEW030 BKN048 23/19 Q1010 NOSIG=",
+"saclim": null,
 "t": "2026-12-23 08:00",
 "tipo": "METAR",
 "visto": "2026-12-23 08:01"
@@ -523,6 +523,21 @@
 "t": "2026-12-23 09:00",
 "tipo": "METAR",
 "visto": "2026-12-23 12:03"
+},
+"SCIC|2026-12-23 14:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 231400Z VRB03KT 8000 FEW040 BKN130 18/11 Q1013=",
+"t": "2026-12-23 14:00",
+"tipo": "METAR",
+"visto": "2026-12-23 14:10"
 },
 "SCIE|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
