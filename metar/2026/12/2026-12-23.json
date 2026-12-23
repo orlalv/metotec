@@ -164,6 +164,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 02:11"
 },
+"SCCY|2026-12-23 11:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450004",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCY 231100Z VRB03KT 9999 FEW025 BKN040 11/09 Q0995=",
+"t": "2026-12-23 11:00",
+"tipo": "METAR",
+"visto": "2026-12-23 11:04"
+},
 "SCDA|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "200006",
@@ -373,5 +388,35 @@
 "t": "2026-12-23 07:00",
 "tipo": "METAR",
 "visto": "2026-12-23 07:02"
+},
+"SCVM|2026-12-23 09:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "320041",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCVM 230900Z 14004KT CAVOK 13/10 Q1011=",
+"t": "2026-12-23 09:00",
+"tipo": "METAR",
+"visto": "2026-12-23 11:04"
+},
+"SCVM|2026-12-23 10:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "320041",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCVM 231000Z 11004KT 090V230 9999 FEW090 SCT200 13/10 Q1012=",
+"t": "2026-12-23 10:00",
+"tipo": "METAR",
+"visto": "2026-12-23 11:04"
 }
 }
