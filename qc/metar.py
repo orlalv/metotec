@@ -330,10 +330,14 @@ def red(oacis, desde, hasta):
     return pd.DataFrame([(x["station"], pd.Timestamp(x["valid"]), x["metar"]) for x in F], columns=["oaci", "t", "msg"])
 
 
+SYNOP = []      # SYNOP de la última descarga (cod, 'AAAA-MM-DD HH:MM', mensaje): se guardan para las reglas de nieve
+
+
 def saclim(cods, dias, pausa=0.2):
-    """METAR/SPECI ingresados en SACLIM (historial de codificación). → DataFrame cod, t, msg."""
+    """METAR/SPECI ingresados en SACLIM (historial de codificación). → DataFrame cod, t, msg. Deja los SYNOP en SYNOP."""
     import periodo as PE
     filas = []
+    SYNOP.clear()
     for c in cods:
         for d in dias:
             for k in range(2):
@@ -343,6 +347,8 @@ def saclim(cods, dias, pausa=0.2):
                     m = None; time.sleep(3)
             for hh, msg in (m or {}).get("metar", []):
                 filas.append((c, pd.Timestamp(f"{d.isoformat()} {hh}"), msg.strip()))
+            for hh, msg in (m or {}).get("synop", []):
+                SYNOP.append((c, f"{d.isoformat()} {hh}", msg.strip()))
             time.sleep(pausa)
     return pd.DataFrame(filas, columns=["cod", "t", "msg"])
 
@@ -413,6 +419,38 @@ def revisar(AER, R, S, A):
     return casos, ult
 
 
+# ------------------------------------------------------------------ sonda única: ¿publica el portal la nieve por variable?
+NIEVE_VARS = ["NieveFresca", "Nieve", "NieveAcumulada", "EspesorNieve", "AlturaNieve", "NieveFrescaDiaria", "EstadoSuelo"]
+
+
+def sonda_nieve(raiz, cod="950001"):
+    """Una sola vez (si no existe metar/sonda_nieve.json): prueba nombres de variable de nieve en getDatosSaclim (portal
+    público, sin clave) y la página del producto RE1014 «Nieve Fresca Diaria». Guarda el estado HTTP y el tamaño."""
+    f = Path(raiz) / "metar" / "sonda_nieve.json"
+    if f.exists(): return
+    import zipfile
+    a = datetime.now(timezone.utc).year
+    out = {"cod": cod, "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"), "variables": {}}
+    for v in NIEVE_VARS:
+        try:
+            r = requests.get(f"https://climatologia.meteochile.gob.cl/application/datos/getDatosSaclim/{cod}_{a}_{v}_", headers=UA, timeout=60)
+            x = {"http": r.status_code, "bytes": len(r.content), "tipo": r.headers.get("content-type", "")}
+            if r.ok and r.content[:2] == b"PK":
+                z = zipfile.ZipFile(io.BytesIO(r.content)); n = z.namelist()[0]
+                x["archivo"] = n; x["cabecera"] = z.read(n)[:400].decode("utf-8", "replace")
+            out["variables"][v] = x
+        except Exception as e:
+            out["variables"][v] = {"error": str(e)}
+        time.sleep(0.5)
+    try:
+        r = requests.get("https://climatologia.meteochile.gob.cl/application/requerimiento/producto/RE1014", headers=UA, timeout=60)
+        out["RE1014"] = {"http": r.status_code, "enlaces": sorted(set(re.findall(r'href="([^"]*(?:ieve|RE1014|diario)[^"]*)"', r.text)))[:40]}
+    except Exception as e:
+        out["RE1014"] = {"error": str(e)}
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 # ------------------------------------------------------------------ pasada en vivo
 def aerodromos(E):
     E = E[E["oaci"].notna() & (E["oaci"].astype(str).str.len() == 4)]
@@ -457,6 +495,21 @@ def correr(E, raiz, A, subir=None, horas=26):
             else: prev[k].update(saclim=c["saclim"], red=c["red"], detalle=c["detalle"])
         f.write_text(json.dumps(prev, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     est["casos"], est["nuevos"] = len(casos), nuevos
+    try:   # SYNOP de los aeródromos (mensajes públicos del historial de codificación), un archivo por día
+        sd = {}
+        for c, t, msg in SYNOP: sd.setdefault(t[:10], {}).setdefault(c, {})[t[11:]] = msg
+        for dia, g in sd.items():
+            f = Path(raiz) / "metar" / "synop" / dia[:4] / dia[5:7] / f"{dia}.json"; f.parent.mkdir(parents=True, exist_ok=True)
+            prev = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+            for c, hs in g.items(): prev.setdefault(c, {}).update(hs)
+            f.write_text(json.dumps(prev, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+        est["synop"] = len(SYNOP)
+    except Exception as e:
+        est["errores"].append(f"synop: {e}")
+    try:
+        sonda_nieve(raiz)
+    except Exception as e:
+        est["errores"].append(f"sonda nieve: {e}")
     sem = {}
     for c in casos:
         if c["t"] >= (ahora - pd.Timedelta(hours=3)).strftime("%Y-%m-%d %H:%M"):
