@@ -269,6 +269,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 10:44"
 },
+"SCCF|2026-12-23 11:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "220002",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCCF 231100Z 13015KT CAVOK 16/M00 Q1024=",
+"t": "2026-12-23 11:00",
+"tipo": "METAR",
+"visto": "2026-12-23 12:23"
+},
 "SCCI|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "520006",
@@ -329,6 +344,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 11:04"
 },
+"SCCY|2026-12-23 12:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450004",
+"detalle": "EMA racha 22 kt con media 8 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCCY 231200Z VRB07KT 9999 FEW025 BKN040 14/06 Q0999=",
+"t": "2026-12-23 12:00",
+"tipo": "METAR",
+"visto": "2026-12-23 12:23"
+},
 "SCCY|2026-12-23 12:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "450004",
@@ -343,6 +373,21 @@
 "t": "2026-12-23 12:00",
 "tipo": "METAR",
 "visto": "2026-12-23 12:03"
+},
+"SCCY|2026-12-23 12:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "450004",
+"detalle": "METAR VRB07; EMA 8 kt de 239°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCCY 231200Z VRB07KT 9999 FEW025 BKN040 14/06 Q0999=",
+"t": "2026-12-23 12:00",
+"tipo": "METAR",
+"visto": "2026-12-23 12:23"
 },
 "SCDA|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
@@ -508,6 +553,21 @@
 "t": "2026-12-23 00:00",
 "tipo": "METAR",
 "visto": "2026-12-23 06:00"
+},
+"SCRM|2026-12-23 12:00|METAR|Dirección no calza con la EMA": {
+"auto": false,
+"cod": "950001",
+"detalle": "METAR 300°; EMA 356° (diferencia 51°)",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": "SCRM 231200Z 30014KT 0200 FG VV000 01/01 Q0987 NOSIG",
+"regla": "Dirección no calza con la EMA",
+"saclim": "METAR SCRM 231200Z 30014KT 0200 FG VV000 01/01 Q0987 NOSIG=",
+"t": "2026-12-23 12:00",
+"tipo": "METAR",
+"visto": "2026-12-23 12:23"
 },
 "SCSE|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
