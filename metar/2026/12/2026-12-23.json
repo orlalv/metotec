@@ -149,6 +149,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 06:00"
 },
+"SCFA|2026-12-23 07:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "230001",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Cerro Moreno Antofagasta Ap.",
+"oaci": "SCFA",
+"red": "SCFA 230700Z VRB03KT 9999 BKN045 23/19 Q1011 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCFA 230700Z VRB03KT 9999 BKN045 23/19 Q1011 NOSIG=",
+"t": "2026-12-23 07:00",
+"tipo": "METAR",
+"visto": "2026-12-23 07:02"
+},
 "SCIE|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "360019",
@@ -238,5 +253,20 @@
 "t": "2026-12-23 00:00",
 "tipo": "METAR",
 "visto": "2026-12-23 06:00"
+},
+"SCVM|2026-12-23 07:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "320041",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": "SCVM 230700Z VRB04KT CAVOK 15/10 Q1011",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVM 230700Z VRB04KT CAVOK 15/10 Q1011=",
+"t": "2026-12-23 07:00",
+"tipo": "METAR",
+"visto": "2026-12-23 07:02"
 }
 }
