@@ -569,6 +569,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 06:00"
 },
+"SCNT|2026-12-23 14:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "METAR 11 kt; EMA media 10 min 6.0 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCNT 231400Z 27011KT 220V300 9999 SCT030 BKN070 14/04 Q0991=",
+"t": "2026-12-23 14:00",
+"tipo": "METAR",
+"visto": "2026-12-23 14:21"
+},
 "SCRD|2026-12-23 12:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
 "cod": "330007",
@@ -628,6 +643,21 @@
 "t": "2026-12-23 13:00",
 "tipo": "METAR",
 "visto": "2026-12-23 13:32"
+},
+"SCRM|2026-12-23 14:00|METAR|Dirección no calza con la EMA": {
+"auto": false,
+"cod": "950001",
+"detalle": "METAR 300°; EMA 360° (diferencia 59°)",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": "SCRM 231400Z 30014KT 1500 BR OVC002 02/02 Q0986 NOSIG",
+"regla": "Dirección no calza con la EMA",
+"saclim": "METAR SCRM 231400Z 30014KT 1500 BR OVC002 02/02 Q0986 NOSIG=",
+"t": "2026-12-23 14:00",
+"tipo": "METAR",
+"visto": "2026-12-23 14:21"
 },
 "SCSE|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
