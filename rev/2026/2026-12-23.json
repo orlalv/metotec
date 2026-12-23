@@ -146,5 +146,40 @@
 "t": "2026-12-23T12:31:28",
 "v": "resuelto",
 "valor": "07:05"
+},
+"o|330021|2026-12-23 12:00|1844": {
+"msg": "para Octas Nubes Bajas o Medias CERO (Nh = 0) , sólo Ingresar  (NsChshshs)  Capa de Nubes  ALTAS  Ci, Cs o Cc",
+"t": "2026-12-23T12:52:16",
+"v": "resuelto"
+},
+"o|330021|2026-12-23 12:00|1954": {
+"msg": "ALERTA : Rango de Altura (hshshs) de Nubes Medias As, Ac :  2000 metros <= hshshs <= 5500 metros",
+"t": "2026-12-23T12:52:27",
+"v": "resuelto"
+},
+"o|330021|2026-12-23 12:00|3059": {
+"msg": "para Capa de Nubes Medias (Ac,As o Ns),  Descripción de Nubosidad Media  ( Cm )  debe ser Mayor que  Cero (0)",
+"t": "2026-12-23T12:52:25",
+"v": "resuelto"
+},
+"o|330021|2026-12-23 12:00|3083": {
+"msg": "para  Descripción de Nubosidad Alta  ( Ch > 0 ) , debe ingresar grupos de Nubosidad NsChshshs = Ci, Cc o Cs",
+"t": "2026-12-23T12:52:23",
+"v": "resuelto"
+},
+"o|330031|2026-12-23 00:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-23T12:54:27",
+"v": "omitir"
+},
+"o|330031|2026-12-23 09:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-23T12:54:28",
+"v": "omitir"
+},
+"o|450004|2026-12-23 10:00|2043": {
+"msg": "Visibilidad Vertical  debe ser  SIN DATO, existe(n) Ingreso(s) de Capa de Nube(s) NsChshshs",
+"t": "2026-12-23T12:55:32",
+"v": "omitir"
 }
 }

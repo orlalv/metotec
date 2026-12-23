@@ -444,7 +444,7 @@
 "oaci": "SCFA",
 "red": "SCFA 230700Z VRB03KT 9999 BKN045 23/19 Q1011 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCFA 230700Z VRB03KT 9999 BKN045 23/19 Q1011 NOSIG=",
+"saclim": null,
 "t": "2026-12-23 07:00",
 "tipo": "METAR",
 "visto": "2026-12-23 07:02"
@@ -463,6 +463,21 @@
 "t": "2026-12-23 08:00",
 "tipo": "METAR",
 "visto": "2026-12-23 08:01"
+},
+"SCGZ|2026-12-23 13:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "550001",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCGZ 231300Z VRB03KT 9999 FEW016 BKN036 OVC043 11/09 Q0987=",
+"t": "2026-12-23 13:00",
+"tipo": "METAR",
+"visto": "2026-12-23 13:03"
 },
 "SCIC|2026-12-23 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -834,7 +849,7 @@
 "oaci": "SCVM",
 "red": "SCVM 230700Z VRB04KT CAVOK 15/10 Q1011",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCVM 230700Z VRB04KT CAVOK 15/10 Q1011=",
+"saclim": null,
 "t": "2026-12-23 07:00",
 "tipo": "METAR",
 "visto": "2026-12-23 07:02"
