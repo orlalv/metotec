@@ -419,6 +419,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 20:23"
 },
+"SCCH|2026-12-23 21:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "360011",
+"detalle": "-RA con pluviómetro en 0 y HR 74 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "General Bernardo O'Higgins, Chillán Ad.",
+"oaci": "SCCH",
+"red": "SCCH 232100Z 32011KT 7000 -RA BKN040 OVC070 17/12 Q1013",
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCCH 232100Z 32011KT 7000 -RA BKN040 OVC070 17/12 Q1013=",
+"t": "2026-12-23 21:00",
+"tipo": "METAR",
+"visto": "2026-12-23 21:23"
+},
 "SCCI|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "520006",
@@ -857,7 +872,7 @@
 "SCIE|2026-12-23 21:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "360019",
-"detalle": "-SHRA con pluviómetro en 0 y HR 62 %",
+"detalle": "-SHRA con pluviómetro en 0 y HR 65 %",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Carriel Sur, Concepción Ap.",
@@ -898,6 +913,21 @@
 "t": "2026-12-23 21:00",
 "tipo": "METAR",
 "visto": "2026-12-23 21:03"
+},
+"SCMK|2026-12-23 21:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "430009",
+"detalle": "METAR VRB05; EMA 8 kt de 218°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Melinka Ad.",
+"oaci": "SCMK",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCMK 232100Z VRB05KT 9999 SCT041 OVC065 14/09 Q1004=",
+"t": "2026-12-23 21:00",
+"tipo": "METAR",
+"visto": "2026-12-23 21:23"
 },
 "SCNT|2026-12-23 14:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
@@ -1447,7 +1477,7 @@
 "nivel": 1,
 "nombre": "Pichoy, Valdivia Ad.",
 "oaci": "SCVD",
-"red": null,
+"red": "SCVD 232100Z 31004KT 270V360 4000 TS SHRA SCT026 BKN033 BKN070 13/13 Q1009",
 "regla": "TS sin CB",
 "saclim": "METAR SCVD 232100Z 31004KT 270V360 4000 TS SHRA SCT026 BKN033 BKN070 13/13 Q1009=",
 "t": "2026-12-23 21:00",
