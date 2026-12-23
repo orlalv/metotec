@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-23 15:00",
-"visto": "2026-12-23 15:19",
+"fin": "2026-12-23 15:15",
+"visto": "2026-12-23 15:39",
 "detalle": [
-"HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 376 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 12:11",
-"visto": "2026-12-23 15:19",
+"visto": "2026-12-23 15:39",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.2)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.2)",
@@ -55,12 +55,12 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-23 13:55",
-"visto": "2026-12-23 15:19",
+"fin": "2026-12-23 14:12",
+"visto": "2026-12-23 15:39",
 "detalle": [
-"QFF · rango: 7 valores fuera de rango físico [900, 1080] (valor 522.7)",
-"QFE · rango: 7 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.2)",
-"QFE · salto: meseta: de 13:55 a 14:53 (59 min) quedó desplazada +474.2 y volvió a 504.7; valor esperado ≈ 504.5 (valor 978.3)"
+"QFF · rango: 8 valores fuera de rango físico [900, 1080] (valor 522.7)",
+"QFE · rango: 8 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.2)",
+"QFE · salto: meseta: de 14:12 a 15:10 (59 min) quedó desplazada +475.6 y volvió a 503.6; valor esperado ≈ 503.2 (valor 978.3)"
 ]
 },
 "370036|piranómetro (radiación)": {
@@ -75,9 +75,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 09:59",
-"visto": "2026-12-23 15:19",
+"visto": "2026-12-23 15:39",
 "detalle": [
-"radiación · rango: 283 valores fuera de rango físico [0, 1600] (valor 8948.75)"
+"radiación · rango: 298 valores fuera de rango físico [0, 1600] (valor 8948.75)"
 ]
 },
 "400060|barómetro": {
@@ -95,6 +95,23 @@
 "visto": "2026-12-23 14:58",
 "detalle": [
 "QFE · pegado: sin cambio durante 3 h (valor 962.0)"
+]
+},
+"200007|piranómetro (radiación)": {
+"codigo": "200007",
+"sensor": "piranómetro (radiación)",
+"inicio": "2026-12-23 14:57",
+"vars": [
+"Rad"
+],
+"pruebas": [
+"rango"
+],
+"nivel": 1,
+"fin": "2026-12-23 14:57",
+"visto": "2026-12-23 15:39",
+"detalle": [
+"radiación · rango: 50 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1411.22)"
 ]
 }
 }
