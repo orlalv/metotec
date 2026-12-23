@@ -179,6 +179,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 12:03"
 },
+"SCBA|2026-12-23 15:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450005",
+"detalle": "EMA racha 30 kt con media 19 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 231500Z 29020KT 9999 SCT050 15/06 Q0998",
+"regla": "Racha sin informar",
+"saclim": "METAR SCBA 231500Z 29020KT 9999 SCT050 15/06 Q0998=",
+"t": "2026-12-23 15:00",
+"tipo": "METAR",
+"visto": "2026-12-23 15:24"
+},
 "SCCF|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "220002",
@@ -704,6 +719,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 14:21"
 },
+"SCRM|2026-12-23 15:00|METAR|Dirección no calza con la EMA": {
+"auto": false,
+"cod": "950001",
+"detalle": "METAR 300°; EMA 359° (diferencia 59°)",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": "SCRM 231500Z 30014KT 8000 VCFG OVC003 02/02 Q0986 NOSIG",
+"regla": "Dirección no calza con la EMA",
+"saclim": "METAR SCRM 231500Z 30014KT 8000 VCFG OVC003 02/02 Q0986 NOSIG=",
+"t": "2026-12-23 15:00",
+"tipo": "METAR",
+"visto": "2026-12-23 15:24"
+},
 "SCSE|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "290004",
@@ -793,6 +823,21 @@
 "t": "2026-12-23 00:00",
 "tipo": "METAR",
 "visto": "2026-12-23 06:00"
+},
+"SCTE|2026-12-23 14:48|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 231448Z 35011KT 9999 VCSH SCT020CB BKN090 16/11 Q1006 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-23 14:48",
+"tipo": "METAR",
+"visto": "2026-12-23 15:24"
 },
 "SCTN|2026-12-23 05:00|METAR|Racha sin informar": {
 "auto": true,
@@ -944,6 +989,21 @@
 "tipo": "METAR",
 "visto": "2026-12-23 12:03"
 },
+"SCVD|2026-12-23 15:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "390006",
+"detalle": "EMA racha 21 kt con media 9 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 231500Z VRB08KT 8000 VCSH SCT020 BKN026 BKN070 17/13 Q1008 RESHRA",
+"regla": "Racha sin informar",
+"saclim": "METAR SCVD 231500Z VRB08KT 8000 VCSH SCT020 BKN026 BKN070 17/13 Q1008 RESHRA=",
+"t": "2026-12-23 15:00",
+"tipo": "METAR",
+"visto": "2026-12-23 15:24"
+},
 "SCVD|2026-12-23 15:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "390006",
@@ -952,12 +1012,27 @@
 "nivel": 1,
 "nombre": "Pichoy, Valdivia Ad.",
 "oaci": "SCVD",
-"red": null,
+"red": "SCVD 231500Z VRB08KT 8000 VCSH SCT020 BKN026 BKN070 17/13 Q1008 RESHRA",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCVD 231500Z VRB08KT 8000 VCSH SCT020 BKN026 BKN070 17/13 Q1008 RESHRA=",
 "t": "2026-12-23 15:00",
 "tipo": "METAR",
 "visto": "2026-12-23 15:03"
+},
+"SCVD|2026-12-23 15:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "390006",
+"detalle": "METAR VRB08; EMA 9 kt de 315°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 231500Z VRB08KT 8000 VCSH SCT020 BKN026 BKN070 17/13 Q1008 RESHRA",
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCVD 231500Z VRB08KT 8000 VCSH SCT020 BKN026 BKN070 17/13 Q1008 RESHRA=",
+"t": "2026-12-23 15:00",
+"tipo": "METAR",
+"visto": "2026-12-23 15:24"
 },
 "SCVM|2026-12-23 00:00|METAR|No está en SACLIM": {
 "auto": false,
