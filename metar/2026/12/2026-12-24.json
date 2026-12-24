@@ -44,6 +44,21 @@
 "tipo": "METAR",
 "visto": "2026-12-24 14:04"
 },
+"SCAS|2026-12-24 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450001",
+"detalle": "VRB09KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCAS 241500Z VRB09KT 9999 -SHRA OVC030 13/10 Q1002=",
+"t": "2026-12-24 15:00",
+"tipo": "METAR",
+"visto": "2026-12-24 14:54"
+},
 "SCAT|2026-12-24 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "270008",
@@ -808,6 +823,21 @@
 "t": "2026-12-24 07:36",
 "tipo": "METAR",
 "visto": "2026-12-24 08:12"
+},
+"SCTE|2026-12-24 14:11|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 241411Z 01013KT 6000 -SHRA FEW006 OVC035 13/12 Q1011 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-24 14:11",
+"tipo": "METAR",
+"visto": "2026-12-24 14:54"
 },
 "SCTN|2026-12-24 07:00|METAR|No está en SACLIM": {
 "auto": true,
