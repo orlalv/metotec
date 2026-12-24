@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-24 01:30",
-"visto": "2026-12-24 01:48",
+"fin": "2026-12-24 01:45",
+"visto": "2026-12-24 01:59",
 "detalle": [
-"HR · rango: 391 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 406 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 23:38",
-"visto": "2026-12-24 01:48",
+"visto": "2026-12-24 01:59",
 "detalle": [
 "QFF · rango: 8 valores fuera de rango físico [900, 1080] (valor 518.0)",
 "QFE · rango: 8 valores fuera de lo habitual para la zona sur [946, 1026] (valor 504.1)",
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-24 00:12",
-"visto": "2026-12-24 01:48",
+"visto": "2026-12-24 01:59",
 "detalle": [
 "QFF · rango: 7 valores fuera de rango físico [900, 1080] (valor 522.5)",
 "QFE · rango: 7 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.7)",
@@ -75,26 +75,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 19:59",
-"visto": "2026-12-24 01:48",
+"visto": "2026-12-24 01:59",
 "detalle": [
-"radiación · rango: 300 valores fuera de rango físico [0, 1600] (valor 9196.07)"
-]
-},
-"200007|piranómetro (radiación)": {
-"codigo": "200007",
-"sensor": "piranómetro (radiación)",
-"inicio": "2026-12-23 14:57",
-"vars": [
-"Rad"
-],
-"pruebas": [
-"rango"
-],
-"nivel": 1,
-"fin": "2026-12-23 18:32",
-"visto": "2026-12-24 00:39",
-"detalle": [
-"radiación · rango: 14 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1362.84)"
+"radiación · rango: 301 valores fuera de rango físico [0, 1600] (valor 9196.07)"
 ]
 },
 "230004|termohigrómetro": {
@@ -109,7 +92,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-23 19:59",
-"visto": "2026-12-24 01:48",
+"visto": "2026-12-24 01:59",
 "detalle": [
 "Ts · rango: 143 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 32.5)"
 ]
@@ -129,7 +112,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 22:55",
-"visto": "2026-12-24 01:48",
+"visto": "2026-12-24 01:59",
 "detalle": [
 "HR · rango: 70 valores fuera de rango físico [1, 100] (valor 0.0)",
 "Ts · rango: 1 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor -49.2)",
@@ -150,10 +133,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-24 01:30",
-"visto": "2026-12-24 01:48",
+"fin": "2026-12-24 01:45",
+"visto": "2026-12-24 01:59",
 "detalle": [
-"radiación · rango: 16 valores fuera de rango físico [0, 1600] (valor -0.5)"
+"radiación · rango: 31 valores fuera de rango físico [0, 1600] (valor -1.1)"
 ]
 }
 }
