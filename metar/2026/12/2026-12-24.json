@@ -1274,6 +1274,21 @@
 "tipo": "METAR",
 "visto": "2026-12-24 18:33"
 },
+"SCRD|2026-12-24 19:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 15 kt; EMA media 10 min 9.1 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 241900Z 21015KT CAVOK 26/14 Q1014=",
+"t": "2026-12-24 19:00",
+"tipo": "METAR",
+"visto": "2026-12-24 19:36"
+},
 "SCRM|2026-12-24 13:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "950001",
@@ -1753,6 +1768,21 @@
 "t": "2026-12-24 17:00",
 "tipo": "METAR",
 "visto": "2026-12-24 17:01"
+},
+"SCVD|2026-12-24 19:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "390006",
+"detalle": "EMA racha 26 kt con media 14 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 241900Z 30014KT 270V340 9999 BKN038 BKN160 18/12 Q1012",
+"regla": "Racha sin informar",
+"saclim": "METAR SCVD 241900Z 30014KT 270V340 9999 BKN038 BKN160 18/12 Q1012=",
+"t": "2026-12-24 19:00",
+"tipo": "METAR",
+"visto": "2026-12-24 19:36"
 },
 "SCVM|2026-12-24 06:00|METAR|No llegó a la red": {
 "auto": false,
