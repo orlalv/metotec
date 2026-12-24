@@ -29,6 +29,36 @@
 "tipo": "METAR",
 "visto": "2026-12-24 02:43"
 },
+"SCFA|2026-12-24 03:00|METAR|Grupo no reconocido": {
+"auto": false,
+"cod": "230001",
+"detalle": "«RWY»",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Cerro Moreno Antofagasta Ap.",
+"oaci": "SCFA",
+"red": "SCFA 240300Z 19008KT 9999 FEW012 23/21 Q1012 NOSIG",
+"regla": "Grupo no reconocido",
+"saclim": "METAR SCFA 240300Z 19008KT 9999 FEW012 23/21 Q1012 WS ALL RWY NOSIG=",
+"t": "2026-12-24 03:00",
+"tipo": "METAR",
+"visto": "2026-12-24 03:01"
+},
+"SCFA|2026-12-24 03:00|METAR|SACLIM y red distintos": {
+"auto": false,
+"cod": "230001",
+"detalle": "SACLIM: WS ALL RWY · red: —",
+"grupo": "red",
+"nivel": 2,
+"nombre": "Cerro Moreno Antofagasta Ap.",
+"oaci": "SCFA",
+"red": "SCFA 240300Z 19008KT 9999 FEW012 23/21 Q1012 NOSIG",
+"regla": "SACLIM y red distintos",
+"saclim": "METAR SCFA 240300Z 19008KT 9999 FEW012 23/21 Q1012 WS ALL RWY NOSIG=",
+"t": "2026-12-24 03:00",
+"tipo": "METAR",
+"visto": "2026-12-24 03:01"
+},
 "SCIE|2026-12-24 00:00|METAR|SACLIM y red distintos": {
 "auto": false,
 "cod": "360019",
