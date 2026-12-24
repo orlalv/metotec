@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-24 09:15",
-"visto": "2026-12-24 09:39",
+"fin": "2026-12-24 09:45",
+"visto": "2026-12-24 09:59",
 "detalle": [
-"HR · rango: 376 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 406 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -34,12 +34,12 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-24 04:34",
-"visto": "2026-12-24 09:39",
+"fin": "2026-12-24 08:16",
+"visto": "2026-12-24 09:59",
 "detalle": [
-"QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.1)",
-"QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.0)",
-"QFE · salto: meseta: de 04:34 a 05:46 (73 min) quedó desplazada +482.2 y volvió a 503.2; valor esperado ≈ 503.1 (valor 985.3)"
+"QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 517.1)",
+"QFE · rango: 6 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.0)",
+"QFE · salto: meseta: de 08:16 a 09:28 (73 min) quedó desplazada +482.2 y volvió a 503.4; valor esperado ≈ 503.4 (valor 985.4)"
 ]
 },
 "340048|barómetro": {
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-24 03:12",
-"visto": "2026-12-24 09:39",
+"visto": "2026-12-24 09:59",
 "detalle": [
 "QFF · rango: 10 valores fuera de rango físico [900, 1080] (valor 522.9)",
 "QFE · rango: 10 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.6)",
@@ -75,7 +75,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-24 05:17",
-"visto": "2026-12-24 09:39",
+"visto": "2026-12-24 09:59",
 "detalle": [
 "radiación · rango: 1 valores fuera de rango físico [0, 1600] (valor 9152.36)"
 ]
@@ -92,7 +92,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-24 03:59",
-"visto": "2026-12-24 09:39",
+"visto": "2026-12-24 09:59",
 "detalle": [
 "radiación · rango: 271 valores fuera de rango físico [0, 1600] (valor -2.7)"
 ]
@@ -125,10 +125,27 @@
 "pegado"
 ],
 "nivel": 1,
-"fin": "2026-12-24 08:40",
-"visto": "2026-12-24 09:07",
+"fin": "2026-12-24 09:40",
+"visto": "2026-12-24 09:59",
 "detalle": [
 "QFE · pegado: sin cambio durante 3 h (valor 839.0)"
+]
+},
+"280010|barómetro": {
+"codigo": "280010",
+"sensor": "barómetro",
+"inicio": "2026-12-24 06:40",
+"vars": [
+"P_est"
+],
+"pruebas": [
+"pegado"
+],
+"nivel": 1,
+"fin": "2026-12-24 09:40",
+"visto": "2026-12-24 09:59",
+"detalle": [
+"QFE · pegado: sin cambio durante 3 h (valor 992.0)"
 ]
 }
 }

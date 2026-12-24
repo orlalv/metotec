@@ -9,7 +9,7 @@
 "oaci": "SCCF",
 "red": "SCCF 240400Z VRB04KT CAVOK 15/11 Q1027",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCF 240400Z VRB04KT CAVOK 15/11 Q1027=",
+"saclim": null,
 "t": "2026-12-24 04:00",
 "tipo": "METAR",
 "visto": "2026-12-24 03:52"
@@ -73,6 +73,21 @@
 "t": "2026-12-24 09:00",
 "tipo": "METAR",
 "visto": "2026-12-24 09:44"
+},
+"SCEL|2026-12-24 10:00|METAR|Litometeoro con aire saturado": {
+"auto": false,
+"cod": "330021",
+"detalle": "FU con T−Td 1 °C (sería BR)",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 241000Z VRB02KT 5000 FU NSC 09/08 Q1016 TEMPO 4000 FU",
+"regla": "Litometeoro con aire saturado",
+"saclim": "METAR SCEL 241000Z VRB02KT 5000 FU NSC 09/08 Q1016 TEMPO 4000 FU=",
+"t": "2026-12-24 10:00",
+"tipo": "METAR",
+"visto": "2026-12-24 10:05"
 },
 "SCFA|2026-12-24 03:00|METAR|Grupo no reconocido": {
 "auto": false,
