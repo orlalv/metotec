@@ -179,6 +179,21 @@
 "tipo": "METAR",
 "visto": "2026-12-24 12:24"
 },
+"SCBA|2026-12-24 13:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450005",
+"detalle": "EMA racha 32 kt con media 20 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 241300Z 31018KT 270V330 9999 FEW030 SCT050 12/04 Q0999",
+"regla": "Racha sin informar",
+"saclim": "METAR SCBA 241300Z 31018KT 270V330 9999 FEW030 SCT050 12/04 Q0999=",
+"t": "2026-12-24 13:00",
+"tipo": "METAR",
+"visto": "2026-12-24 13:24"
+},
 "SCCF|2026-12-24 04:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "220002",
@@ -283,6 +298,21 @@
 "t": "2026-12-24 11:00",
 "tipo": "METAR",
 "visto": "2026-12-24 12:24"
+},
+"SCCH|2026-12-24 13:00|METAR|QNH no calza con la EMA": {
+"auto": false,
+"cod": "360011",
+"detalle": "METAR 1013 hPa; EMA en la ventana 1016.3–1016.4 hPa",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "General Bernardo O'Higgins, Chillán Ad.",
+"oaci": "SCCH",
+"red": "SCCH 241300Z VRB04KT 9999 SCT020 BKN040 18/14 Q1013",
+"regla": "QNH no calza con la EMA",
+"saclim": "METAR SCCH 241300Z VRB04KT 9999 SCT020 BKN040 18/14 Q1013=",
+"t": "2026-12-24 13:00",
+"tipo": "METAR",
+"visto": "2026-12-24 13:24"
 },
 "SCCH|2026-12-24 13:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
