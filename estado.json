@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-24T21:26:47+00:00",
+ "inicio": "2026-12-24T21:46:27+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 126,
- "registros": 5237,
- "desde": "2026-12-24 20:25:01",
- "hasta": "2026-12-24 21:20:00",
+ "con_datos": 121,
+ "registros": 4851,
+ "desde": "2026-12-24 20:46:00",
+ "hasta": "2026-12-24 21:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -26,13 +26,13 @@
  "wrf_ref": 630,
  "satelite": {
   "imagenes": 72,
-  "ultima": "2026-12-24T21:10Z"
+  "ultima": "2026-12-24T21:30Z"
  },
  "externas": {
   "estaciones": 319,
   "con_vecinas": 111,
   "desactivadas": 0,
-  "generado": "2026-12-24T21:16:37Z",
+  "generado": "2026-12-24T21:39:30Z",
   "pp_archivadas": 9860,
   "ta_archivadas": 9909,
   "desviadas": 11,
@@ -100,16 +100,16 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 6,
+ "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2853,
+ "ob_filas": 2893,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 546,
   "fallas": 0,
   "hallazgos": 468,
-  "kv": "200",
+  "kv": "sin cambios",
   "completitud": "sin cambios"
  },
  "diario": [
@@ -118,7 +118,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 89,
+  "hallazgos": 88,
   "kv": "200"
  },
  "historial": {
@@ -151,23 +151,22 @@
  "metar": {
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
-  "errores": [
-   "red: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Max retries exceeded with url: /cgi-bin/request/asos.py?station=SCAR&station=SCOY&station=SCCF&station=SCFA&station=SCIP&station=SCAT&station=SCSE&station=SCVM&station=SCRD&station=SCTB&station=SCQN&station=SCEL&station=SCSN&station=SCPD&station=SCIC&station=SCCH&station=SCIE&station=SCGE&station=SCTC&station=SCQP&station=SCQK&station=SCVD&station=SCTE&station=SCTN&station=SCON&station=SCFT&station=SCMK&station=SCAS&station=SCCY&station=SCBA&station=SCNT&station=SCCI&station=SCFM&station=SCGZ&station=SCRM&data=metar&tz=Etc%2FUTC&format=onlycomma&latlon=no&missing=empty&direct=no&report_type=3&report_type=4&year1=2026&month1=12&day1=23&hour1=19&year2=2026&month2=12&day2=24&hour2=21&minute2=59 (Caused by NewConnectionError(\"HTTPSConnection(host='mesonet.agron.iastate.edu', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
-  ],
-  "saclim": 198,
-  "casos": 39,
-  "nuevos": 1,
+  "errores": [],
+  "red": 490,
+  "saclim": 205,
+  "casos": 58,
+  "nuevos": 2,
   "synop": 157,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 31,
+ "alertas": 26,
  "resumen": {
-  "bien": 109,
-  "sospechoso": 13,
-  "erróneo": 5,
+  "bien": 105,
+  "sospechoso": 16,
+  "erróneo": 6,
   "sin datos": 3
  },
- "fin": "2026-12-24T21:33:48+00:00"
+ "fin": "2026-12-24T21:52:12+00:00"
 }
