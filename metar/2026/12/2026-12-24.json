@@ -474,10 +474,25 @@
 "oaci": "SCEL",
 "red": "SCEL 241000Z VRB02KT 5000 FU NSC 09/08 Q1016 TEMPO 4000 FU",
 "regla": "Litometeoro con aire saturado",
-"saclim": "METAR SCEL 241000Z VRB02KT 5000 FU NSC 09/08 Q1016 TEMPO 4000 FU=",
+"saclim": null,
 "t": "2026-12-24 10:00",
 "tipo": "METAR",
 "visto": "2026-12-24 10:05"
+},
+"SCEL|2026-12-24 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330021",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 241600Z VRB05KT CAVOK 22/06 Q1015 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCEL 241600Z VRB05KT CAVOK 22/06 Q1015 NOSIG=",
+"t": "2026-12-24 16:00",
+"tipo": "METAR",
+"visto": "2026-12-24 16:01"
 },
 "SCFA|2026-12-24 03:00|METAR|Grupo no reconocido": {
 "auto": false,
@@ -584,6 +599,21 @@
 "tipo": "METAR",
 "visto": "2026-12-24 14:04"
 },
+"SCGZ|2026-12-24 16:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "METAR 16 °C; EMA en la ventana 13.7–13.9 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCGZ 241600Z 30011KT 9999 FEW043 BKN060 BKN200 16/05 Q0980=",
+"t": "2026-12-24 16:00",
+"tipo": "METAR",
+"visto": "2026-12-24 16:01"
+},
 "SCIC|2026-12-24 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "340031",
@@ -674,6 +704,21 @@
 "tipo": "METAR",
 "visto": "2026-12-24 15:12"
 },
+"SCIC|2026-12-24 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 241600Z VRB05KT CAVOK 24/08 Q1014=",
+"t": "2026-12-24 16:00",
+"tipo": "METAR",
+"visto": "2026-12-24 16:01"
+},
 "SCIE|2026-12-24 00:00|METAR|SACLIM y red distintos": {
 "auto": false,
 "cod": "360019",
@@ -703,6 +748,21 @@
 "t": "2026-12-24 07:05",
 "tipo": "METAR",
 "visto": "2026-12-24 07:40"
+},
+"SCIP|2026-12-24 16:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "270001",
+"detalle": "METAR 22 °C; EMA en la ventana 20.2–20.4 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 241600Z 12017KT 9999 SCT017 SCT073 22/18 Q1022 NOSIG",
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCIP 241600Z 12017KT 9999 SCT017 SCT073 22/18 Q1022 NOSIG=",
+"t": "2026-12-24 16:00",
+"tipo": "METAR",
+"visto": "2026-12-24 16:01"
 },
 "SCMK|2026-12-24 14:00|METAR|Racha sin informar": {
 "auto": false,
@@ -748,6 +808,21 @@
 "t": "2026-12-24 15:00",
 "tipo": "METAR",
 "visto": "2026-12-24 15:12"
+},
+"SCPD|2026-12-24 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330163",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCPD 241600Z VRB03KT 9999 BKN170 22/09 Q1015=",
+"t": "2026-12-24 16:00",
+"tipo": "METAR",
+"visto": "2026-12-24 16:01"
 },
 "SCQP|2026-12-24 08:00|METAR|No llegó a la red": {
 "auto": false,
@@ -853,6 +928,21 @@
 "t": "2026-12-24 14:00",
 "tipo": "METAR",
 "visto": "2026-12-24 14:04"
+},
+"SCTB|2026-12-24 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330019",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTB 241600Z VRB03KT 9999 BKN150 21/08 Q1016=",
+"t": "2026-12-24 16:00",
+"tipo": "METAR",
+"visto": "2026-12-24 16:01"
 },
 "SCTE|2026-12-24 07:00|METAR|No llegó a la red": {
 "auto": false,
