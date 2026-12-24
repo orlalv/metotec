@@ -629,6 +629,21 @@
 "tipo": "METAR",
 "visto": "2026-12-24 13:12"
 },
+"SCIC|2026-12-24 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 241500Z VRB05KT CAVOK 22/09 Q1014=",
+"t": "2026-12-24 15:00",
+"tipo": "METAR",
+"visto": "2026-12-24 15:12"
+},
 "SCIE|2026-12-24 00:00|METAR|SACLIM y red distintos": {
 "auto": false,
 "cod": "360019",
@@ -688,6 +703,21 @@
 "t": "2026-12-24 13:00",
 "tipo": "METAR",
 "visto": "2026-12-24 13:12"
+},
+"SCPD|2026-12-24 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330163",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCPD 241500Z VRB04KT 9999 BKN170 21/10 Q1015=",
+"t": "2026-12-24 15:00",
+"tipo": "METAR",
+"visto": "2026-12-24 15:12"
 },
 "SCQP|2026-12-24 08:00|METAR|No llegó a la red": {
 "auto": false,
@@ -838,6 +868,21 @@
 "t": "2026-12-24 14:11",
 "tipo": "METAR",
 "visto": "2026-12-24 14:54"
+},
+"SCTE|2026-12-24 14:31|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 241431Z 02011KT 9999 -RA FEW006 BKN017 OVC060 14/13 Q1010 RERA NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-24 14:31",
+"tipo": "METAR",
+"visto": "2026-12-24 15:12"
 },
 "SCTN|2026-12-24 07:00|METAR|No está en SACLIM": {
 "auto": true,
