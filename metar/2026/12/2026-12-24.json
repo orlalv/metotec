@@ -434,6 +434,21 @@
 "tipo": "METAR",
 "visto": "2026-12-24 16:12"
 },
+"SCCF|2026-12-24 19:00|METAR|Racha no calza con la EMA": {
+"auto": false,
+"cod": "220002",
+"detalle": "METAR G31; EMA 43 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 241900Z 27021G31KT CAVOK 28/08 Q1023",
+"regla": "Racha no calza con la EMA",
+"saclim": "METAR SCCF 241900Z 27021G31KT CAVOK 28/08 Q1023=",
+"t": "2026-12-24 19:00",
+"tipo": "METAR",
+"visto": "2026-12-24 19:14"
+},
 "SCCH|2026-12-24 13:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "360011",
@@ -682,7 +697,7 @@
 "nivel": 1,
 "nombre": "Pudahuel Santiago ",
 "oaci": "SCEL",
-"red": null,
+"red": "SCEL 241900Z VRB05KT CAVOK 27/04 Q1013 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCEL 241900Z VRB05KT CAVOK 27/04 Q1013 NOSIG=",
 "t": "2026-12-24 19:00",
