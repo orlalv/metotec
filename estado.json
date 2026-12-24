@@ -1,19 +1,19 @@
 {
  "version": "0.1",
- "inicio": "2026-12-24T22:16:27+00:00",
+ "inicio": "2026-12-24T22:36:54+00:00",
  "errores": [],
- "estaciones": 130,
- "con_datos": 124,
+ "estaciones": 131,
+ "con_datos": 126,
  "registros": 4769,
- "desde": "2026-12-24 21:16:00",
- "hasta": "2026-12-24 22:10:00",
+ "desde": "2026-12-24 21:36:00",
+ "hasta": "2026-12-24 22:30:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 1,
   "pendientes": 0,
-  "horas": 1
+  "horas": 2
  },
- "modelo": 6240,
+ "modelo": 6288,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026122300_ecmwf",
@@ -26,7 +26,7 @@
  "wrf_ref": 630,
  "satelite": {
   "imagenes": 72,
-  "ultima": "2026-12-24T22:00Z"
+  "ultima": "2026-12-24T22:20Z"
  },
  "externas": {
   "estaciones": 319,
@@ -36,7 +36,7 @@
   "pp_archivadas": 9883,
   "ta_archivadas": 9933,
   "desviadas": 11,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -69,20 +69,6 @@
     ]
    },
    {
-    "codigo": "520015",
-    "tipo": "real",
-    "ini": "2026-12-24 19:11:00",
-    "fin": "2026-12-24 19:41:00",
-    "caida": 6.3,
-    "tope": -35.1,
-    "enfria": 24.6,
-    "rayos": 0,
-    "senales": [
-     "HR +31 %",
-     "presión +1.0 hPa"
-    ]
-   },
-   {
     "codigo": "540008",
     "tipo": "real",
     "ini": "2026-12-24 20:13:00",
@@ -101,24 +87,24 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 12,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2901,
+ "ob_filas": 3002,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 551,
   "fallas": 0,
-  "hallazgos": 471,
+  "hallazgos": 472,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-23",
   "2026-12-24"
  ],
  "super": {
-  "estaciones": 98,
+  "estaciones": 99,
   "hallazgos": 83,
   "kv": "200"
  },
@@ -139,12 +125,12 @@
  },
  "reputacion": {
   "resumen": {
-   "cuarentena": 6,
+   "cuarentena": 7,
    "en_revision": 28,
    "operativa": 96,
    "verde": 101,
    "amarillo": 9,
-   "rojo": 20,
+   "rojo": 21,
    "listas_para_aprobar": 1
   },
   "kv": "200"
@@ -155,19 +141,19 @@
   "errores": [],
   "red": 480,
   "saclim": 187,
-  "casos": 53,
-  "nuevos": 0,
+  "casos": 55,
+  "nuevos": 2,
   "synop": 157,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 48,
+ "alertas": 32,
  "resumen": {
-  "bien": 102,
-  "sospechoso": 18,
-  "erróneo": 7,
-  "sin datos": 3
+  "bien": 100,
+  "sospechoso": 21,
+  "erróneo": 6,
+  "sin datos": 4
  },
- "fin": "2026-12-24T22:24:26+00:00"
+ "fin": "2026-12-24T22:42:22+00:00"
 }
