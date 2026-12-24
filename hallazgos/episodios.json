@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-24 04:15",
-"visto": "2026-12-24 04:39",
+"fin": "2026-12-24 04:45",
+"visto": "2026-12-24 04:59",
 "detalle": [
-"HR · rango: 376 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 406 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-24 02:06",
-"visto": "2026-12-24 04:39",
+"visto": "2026-12-24 04:59",
 "detalle": [
 "QFF · rango: 7 valores fuera de rango físico [900, 1080] (valor 516.8)",
 "QFE · rango: 7 valores fuera de lo habitual para la zona sur [946, 1026] (valor 502.8)",
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-24 02:12",
-"visto": "2026-12-24 04:39",
+"visto": "2026-12-24 04:59",
 "detalle": [
 "QFF · rango: 7 valores fuera de rango físico [900, 1080] (valor 522.7)",
 "QFE · rango: 7 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.7)",
@@ -75,26 +75,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 22:56",
-"visto": "2026-12-24 04:39",
+"visto": "2026-12-24 04:59",
 "detalle": [
 "radiación · rango: 133 valores fuera de rango físico [0, 1600] (valor 8842.82)"
-]
-},
-"230004|termohigrómetro": {
-"codigo": "230004",
-"sensor": "termohigrómetro",
-"inicio": "2026-12-23 16:45",
-"vars": [
-"T"
-],
-"pruebas": [
-"rango"
-],
-"nivel": 1,
-"fin": "2026-12-23 21:46",
-"visto": "2026-12-24 03:48",
-"detalle": [
-"Ts · rango: 38 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.1)"
 ]
 },
 "180017|termohigrómetro": {
@@ -112,7 +95,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-23 22:55",
-"visto": "2026-12-24 04:39",
+"visto": "2026-12-24 04:59",
 "detalle": [
 "HR · rango: 8 valores fuera de rango físico [1, 100] (valor 0.0)",
 "Ts · salto: valor aislado: 10.8 → -4.5 → 10.6 (se aleja 15.3 y vuelve); valor esperado ≈ 10.7 (valor -4.5)",
@@ -132,9 +115,26 @@
 ],
 "nivel": 2,
 "fin": "2026-12-24 01:59",
-"visto": "2026-12-24 04:39",
+"visto": "2026-12-24 04:59",
 "detalle": [
-"radiación · rango: 181 valores fuera de rango físico [0, 1600] (valor -1.4)"
+"radiación · rango: 211 valores fuera de rango físico [0, 1600] (valor -1.4)"
+]
+},
+"400060|barómetro": {
+"codigo": "400060",
+"sensor": "barómetro",
+"inicio": "2026-12-24 01:40",
+"vars": [
+"P_est"
+],
+"pruebas": [
+"pegado"
+],
+"nivel": 1,
+"fin": "2026-12-24 04:40",
+"visto": "2026-12-24 04:59",
+"detalle": [
+"QFE · pegado: sin cambio durante 3 h (valor 964.0)"
 ]
 }
 }
