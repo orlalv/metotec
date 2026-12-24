@@ -234,7 +234,7 @@
 "oaci": "SCBA",
 "red": "SCBA 241200Z 31012KT 9999 FEW025 BKN040 10/05 Q0999",
 "regla": "Racha sin informar",
-"saclim": "METAR SCBA 241200Z 31012KT 9999 FEW025 BKN040 10/05 Q0999=",
+"saclim": null,
 "t": "2026-12-24 12:00",
 "tipo": "METAR",
 "visto": "2026-12-24 12:24"
@@ -449,6 +449,21 @@
 "tipo": "METAR",
 "visto": "2026-12-24 14:22"
 },
+"SCCI|2026-12-24 12:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "520006",
+"detalle": "METAR 10 kt; EMA media 10 min 17.1 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 241200Z 32010KT 9999 FEW045 BKN100 12/04 Q0986 NOSIG",
+"regla": "Velocidad no calza con la EMA",
+"saclim": null,
+"t": "2026-12-24 12:00",
+"tipo": "METAR",
+"visto": "2026-12-24 18:02"
+},
 "SCCY|2026-12-24 12:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "450004",
@@ -538,6 +553,21 @@
 "t": "2026-12-24 16:00",
 "tipo": "METAR",
 "visto": "2026-12-24 16:01"
+},
+"SCEL|2026-12-24 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330021",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 241800Z VRB04KT CAVOK 25/05 Q1014 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCEL 241800Z VRB04KT CAVOK 25/05 Q1014 NOSIG=",
+"t": "2026-12-24 18:00",
+"tipo": "METAR",
+"visto": "2026-12-24 18:02"
 },
 "SCFA|2026-12-24 03:00|METAR|Grupo no reconocido": {
 "auto": false,
@@ -794,6 +824,21 @@
 "tipo": "METAR",
 "visto": "2026-12-24 17:01"
 },
+"SCIC|2026-12-24 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 241800Z VRB04KT CAVOK 27/08 Q1013=",
+"t": "2026-12-24 18:00",
+"tipo": "METAR",
+"visto": "2026-12-24 18:02"
+},
 "SCIE|2026-12-24 00:00|METAR|SACLIM y red distintos": {
 "auto": false,
 "cod": "360019",
@@ -913,6 +958,36 @@
 "t": "2026-12-24 17:00",
 "tipo": "METAR",
 "visto": "2026-12-24 17:01"
+},
+"SCPD|2026-12-24 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330163",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCPD 241800Z VRB03KT CAVOK 26/09 Q1015=",
+"t": "2026-12-24 18:00",
+"tipo": "METAR",
+"visto": "2026-12-24 18:02"
+},
+"SCPD|2026-12-24 18:00|METAR|Viento repetido": {
+"auto": false,
+"cod": "330163",
+"detalle": "VRB03KT en 3 METAR seguidos; la EMA varió 1 kt y 123°",
+"grupo": "serie",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "Viento repetido",
+"saclim": "METAR SCPD 241800Z VRB03KT CAVOK 26/09 Q1015=",
+"t": "2026-12-24 18:00",
+"tipo": "METAR",
+"visto": "2026-12-24 18:02"
 },
 "SCQP|2026-12-24 08:00|METAR|No llegó a la red": {
 "auto": false,
@@ -1063,6 +1138,21 @@
 "t": "2026-12-24 17:00",
 "tipo": "METAR",
 "visto": "2026-12-24 16:52"
+},
+"SCTB|2026-12-24 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330019",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTB 241800Z VRB04KT 8000 NSC 26/06 Q1015=",
+"t": "2026-12-24 18:00",
+"tipo": "METAR",
+"visto": "2026-12-24 18:02"
 },
 "SCTE|2026-12-24 07:00|METAR|No llegó a la red": {
 "auto": false,
