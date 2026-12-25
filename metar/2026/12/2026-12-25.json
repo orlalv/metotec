@@ -359,6 +359,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 15:13"
 },
+"SCCI|2026-12-25 21:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "520006",
+"detalle": "EMA racha 36 kt con media 24 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 252100Z 27025KT 9999 SCT035 SCT100 13/05 Q0986 NOSIG",
+"regla": "Racha sin informar",
+"saclim": "METAR SCCI 252100Z 27025KT 9999 SCT035 SCT100 13/05 Q0986 NOSIG=",
+"t": "2026-12-25 21:00",
+"tipo": "METAR",
+"visto": "2026-12-25 21:43"
+},
 "SCCY|2026-12-25 11:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
 "cod": "450004",
@@ -1124,6 +1139,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 20:34"
 },
+"SCMK|2026-12-25 21:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "430009",
+"detalle": "EMA racha 25 kt con media 12 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Melinka Ad.",
+"oaci": "SCMK",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCMK 252100Z 22012KT 2000 -RA OVC006 13/12 Q1009=",
+"t": "2026-12-25 21:00",
+"tipo": "METAR",
+"visto": "2026-12-25 21:43"
+},
 "SCNT|2026-12-25 15:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "510005",
@@ -1303,6 +1333,21 @@
 "t": "2026-12-25 20:00",
 "tipo": "METAR",
 "visto": "2026-12-25 20:34"
+},
+"SCRD|2026-12-25 21:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 21 kt; EMA media 10 min 10.1 kt",
+"grupo": "ema",
+"nivel": 2,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 252100Z 22021KT CAVOK 22/10 Q1019=",
+"t": "2026-12-25 21:00",
+"tipo": "METAR",
+"visto": "2026-12-25 21:43"
 },
 "SCRM|2026-12-25 11:00|METAR|No está en SACLIM": {
 "auto": false,
