@@ -464,6 +464,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 12:03"
 },
+"SCIC|2026-12-25 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 251600Z VRB04KT 9999 FEW040 SCT045 21/07 Q1017=",
+"t": "2026-12-25 16:00",
+"tipo": "METAR",
+"visto": "2026-12-25 16:16"
+},
 "SCIE|2026-12-25 04:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "360019",
@@ -989,6 +1004,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 14:53"
 },
+"SCTB|2026-12-25 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330019",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTB 251600Z VRB05KT 9999 BKN090 21/09 Q1018=",
+"t": "2026-12-25 16:00",
+"tipo": "METAR",
+"visto": "2026-12-25 16:16"
+},
 "SCTE|2026-12-25 01:41|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "410005",
@@ -1048,6 +1078,36 @@
 "t": "2026-12-25 13:29",
 "tipo": "METAR",
 "visto": "2026-12-25 14:11"
+},
+"SCTE|2026-12-25 15:49|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "410005",
+"detalle": "-SHRA con pluviómetro en 0 y HR 67 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 251549Z 26013KT 6000 -SHRA SCT020 BKN050 16/11 Q1012 NOSIG",
+"regla": "Lluvia sin señal en la EMA",
+"saclim": null,
+"t": "2026-12-25 15:49",
+"tipo": "METAR",
+"visto": "2026-12-25 16:16"
+},
+"SCTE|2026-12-25 16:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "410005",
+"detalle": "-SHRA con pluviómetro en 0 y HR 67 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 251600Z 26013KT 9999 -SHRA SCT030 BKN050 16/11 Q1012 NOSIG",
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCTE 251600Z 26013KT 9999 -SHRA SCT030 BKN050 16/11 Q1012 NOSIG=",
+"t": "2026-12-25 16:00",
+"tipo": "METAR",
+"visto": "2026-12-25 16:16"
 },
 "SCTN|2026-12-25 02:00|METAR|Racha sin informar": {
 "auto": true,
