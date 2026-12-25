@@ -1824,7 +1824,7 @@
 "oaci": "SCTE",
 "red": "SCTE 242200Z 35013KT 9999 -SHRA FEW050 BKN060 OVC070 16/11 Q1007 NOSIG",
 "regla": "Lluvia sin señal en la EMA",
-"saclim": "METAR SCTE 242200Z 35013KT 9999 -SHRA FEW050 BKN060 OVC070 16/11 Q1007 NOSIG=",
+"saclim": null,
 "t": "2026-12-24 22:00",
 "tipo": "METAR",
 "visto": "2026-12-24 22:05"
@@ -2053,21 +2053,6 @@
 "t": "2026-12-24 19:00",
 "tipo": "METAR",
 "visto": "2026-12-24 19:36"
-},
-"SCVD|2026-12-24 23:00|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "390006",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Pichoy, Valdivia Ad.",
-"oaci": "SCVD",
-"red": "SCVD 242300Z AUTO 30016KT 9999 FEW042 17/11 Q1011",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-24 23:00",
-"tipo": "METAR",
-"visto": "2026-12-24 23:44"
 },
 "SCVM|2026-12-24 06:00|METAR|No llegó a la red": {
 "auto": false,
