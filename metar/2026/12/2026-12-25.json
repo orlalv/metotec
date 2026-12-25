@@ -179,6 +179,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 12:03"
 },
+"SCBA|2026-12-25 21:59|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 252159Z AUTO 30027G37KT 9999 FEW068/// 14/07 Q1000",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-25 21:59",
+"tipo": "METAR",
+"visto": "2026-12-25 22:44"
+},
 "SCCF|2026-12-25 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -1423,6 +1438,21 @@
 "t": "2026-12-25 21:00",
 "tipo": "METAR",
 "visto": "2026-12-25 21:43"
+},
+"SCRD|2026-12-25 22:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 17 kt; EMA media 10 min 8.6 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 252200Z 19017KT 160V220 CAVOK 21/09 Q1019=",
+"t": "2026-12-25 22:00",
+"tipo": "METAR",
+"visto": "2026-12-25 22:44"
 },
 "SCRM|2026-12-25 11:00|METAR|No está en SACLIM": {
 "auto": false,
