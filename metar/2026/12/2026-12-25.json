@@ -1169,6 +1169,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 14:42"
 },
+"SCRD|2026-12-25 19:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 18 kt; EMA media 10 min 12.8 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 251900Z 21018KT 180V260 9999 FEW025 23/10 Q1019=",
+"t": "2026-12-25 19:00",
+"tipo": "METAR",
+"visto": "2026-12-25 19:41"
+},
 "SCRM|2026-12-25 11:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "950001",
@@ -1543,6 +1558,21 @@
 "t": "2026-12-25 10:00",
 "tipo": "METAR",
 "visto": "2026-12-25 12:03"
+},
+"SCTN|2026-12-25 19:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "420015",
+"detalle": "-RA con pluviómetro en 0 y HR 66 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Nueva Chaitén",
+"oaci": "SCTN",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCTN 251900Z 30005KT 250V340 8000 -RA SCT030 OVC065 14/11 Q1013=",
+"t": "2026-12-25 19:00",
+"tipo": "METAR",
+"visto": "2026-12-25 19:41"
 },
 "SCVD|2026-12-25 07:00|METAR|No está en SACLIM": {
 "auto": true,
