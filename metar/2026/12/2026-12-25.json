@@ -314,6 +314,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 11:26"
 },
+"SCCY|2026-12-25 15:00|METAR|Racha no calza con la EMA": {
+"auto": false,
+"cod": "450004",
+"detalle": "METAR G22; EMA 31 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "Racha no calza con la EMA",
+"saclim": "METAR SCCY 251500Z 31007G22KT 9999 BKN030 13/06 Q1000=",
+"t": "2026-12-25 15:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:32"
+},
 "SCEL|2026-12-25 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "330021",
@@ -752,7 +767,7 @@
 "SCMK|2026-12-25 15:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "430009",
-"detalle": "-SHRA con pluviómetro en 0 y HR 65 %",
+"detalle": "-SHRA con pluviómetro en 0 y HR 66 %",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Melinka Ad.",
@@ -778,6 +793,21 @@
 "t": "2026-12-25 15:00",
 "tipo": "METAR",
 "visto": "2026-12-25 15:13"
+},
+"SCMK|2026-12-25 15:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "430009",
+"detalle": "METAR VRB07; EMA 11 kt de 236°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Melinka Ad.",
+"oaci": "SCMK",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCMK 251500Z VRB07KT 9999 -SHRA SCT041 OVC091 14/07 Q1008=",
+"t": "2026-12-25 15:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:32"
 },
 "SCNT|2026-12-25 15:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
