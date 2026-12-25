@@ -59,6 +59,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 09:42"
 },
+"SCCF|2026-12-25 10:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "220002",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 251000Z AUTO 12015KT 9999 BKN160/// 11/06 Q1026",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-25 10:00",
+"tipo": "METAR",
+"visto": "2026-12-25 10:54"
+},
 "SCIE|2026-12-25 04:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "360019",
@@ -223,6 +238,21 @@
 "t": "2026-12-25 01:41",
 "tipo": "METAR",
 "visto": "2026-12-25 02:21"
+},
+"SCTN|2026-12-25 02:00|METAR|Racha sin informar": {
+"auto": true,
+"cod": "420015",
+"detalle": "EMA racha 22 kt con media 11 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Nueva Chaitén",
+"oaci": "SCTN",
+"red": "SCTN 250200Z AUTO 32011KT 280V360 //// R/////// // OVC009 13/12 Q1006",
+"regla": "Racha sin informar",
+"saclim": null,
+"t": "2026-12-25 02:00",
+"tipo": "METAR",
+"visto": "2026-12-25 10:54"
 },
 "SCVM|2026-12-25 06:00|METAR|Td no calza con la EMA": {
 "auto": false,
