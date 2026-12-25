@@ -29,6 +29,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 02:53"
 },
+"SCIE|2026-12-25 03:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "360019",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 250300Z AUTO 27004KT 9999 FEW032/// SCT078/// 17/12 Q1014",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-25 03:00",
+"tipo": "METAR",
+"visto": "2026-12-25 03:54"
+},
 "SCTE|2026-12-25 01:41|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "410005",
@@ -88,5 +103,20 @@
 "t": "2026-12-25 02:00",
 "tipo": "METAR",
 "visto": "2026-12-25 02:53"
+},
+"SCVD|2026-12-25 03:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 250300Z AUTO 35010KT 9999 RA OVC030 15/13 Q1011",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-25 03:00",
+"tipo": "METAR",
+"visto": "2026-12-25 03:54"
 }
 }
