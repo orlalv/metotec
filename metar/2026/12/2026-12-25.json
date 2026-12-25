@@ -419,6 +419,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 19:10"
 },
+"SCCY|2026-12-25 19:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "450004",
+"detalle": "METAR VRB07; EMA 7 kt de 270°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCCY 251900Z VRB07G17KT 9999 BKN030 15/07 Q1001=",
+"t": "2026-12-25 19:00",
+"tipo": "METAR",
+"visto": "2026-12-25 19:26"
+},
 "SCEL|2026-12-25 11:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "330021",
@@ -478,6 +493,21 @@
 "t": "2026-12-25 11:00",
 "tipo": "METAR",
 "visto": "2026-12-25 17:00"
+},
+"SCGE|2026-12-25 18:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "370033",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "María Dolores, Los Angeles Ad.",
+"oaci": "SCGE",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCGE 251800Z 36009KT 9999 SCT020 BKN053 17/14 Q1018=",
+"t": "2026-12-25 18:00",
+"tipo": "METAR",
+"visto": "2026-12-25 19:26"
 },
 "SCGZ|2026-12-25 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -823,6 +853,21 @@
 "t": "2026-12-25 19:00",
 "tipo": "METAR",
 "visto": "2026-12-25 19:10"
+},
+"SCIE|2026-12-25 19:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "360019",
+"detalle": "METAR VRB08; EMA 11 kt de 331°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 251900Z VRB08KT 9999 SCT013 BKN020 18/14 Q1018",
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCIE 251900Z VRB08KT 9999 SCT013 BKN020 18/14 Q1018=",
+"t": "2026-12-25 19:00",
+"tipo": "METAR",
+"visto": "2026-12-25 19:26"
 },
 "SCIP|2026-12-25 11:00|METAR|No está en SACLIM": {
 "auto": false,
@@ -1288,6 +1333,21 @@
 "t": "2026-12-25 19:00",
 "tipo": "METAR",
 "visto": "2026-12-25 18:53"
+},
+"SCTB|2026-12-25 19:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "330019",
+"detalle": "METAR VRB05; EMA 7 kt de 255°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCTB 251900Z VRB05KT 9999 SCT090 23/08 Q1018=",
+"t": "2026-12-25 19:00",
+"tipo": "METAR",
+"visto": "2026-12-25 19:26"
 },
 "SCTE|2026-12-25 01:41|METAR|No está en SACLIM": {
 "auto": false,
