@@ -464,6 +464,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 19:26"
 },
+"SCCY|2026-12-25 22:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "450004",
+"detalle": "-SHRA con pluviómetro en 0 y HR 71 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCCY 252200Z 23005KT 9999 -SHRA BKN030 15/08 Q1002=",
+"t": "2026-12-25 22:00",
+"tipo": "METAR",
+"visto": "2026-12-25 22:23"
+},
 "SCEL|2026-12-25 11:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "330021",
@@ -1262,7 +1277,7 @@
 "SCNT|2026-12-25 22:00|METAR|T repetido": {
 "auto": false,
 "cod": "510005",
-"detalle": "12 °C igual que el METAR anterior; la EMA cambió +1.7 °C",
+"detalle": "12 °C igual que el METAR anterior; la EMA cambió +1.6 °C",
 "grupo": "serie",
 "nivel": 1,
 "nombre": "Teniente Gallardo, Puerto Natales Ad.",
@@ -1277,7 +1292,7 @@
 "SCNT|2026-12-25 22:00|METAR|Td repetido": {
 "auto": false,
 "cod": "510005",
-"detalle": "6 °C igual que el METAR anterior; la EMA cambió -2.3 °C",
+"detalle": "6 °C igual que el METAR anterior; la EMA cambió -1.8 °C",
 "grupo": "serie",
 "nivel": 1,
 "nombre": "Teniente Gallardo, Puerto Natales Ad.",
@@ -1588,6 +1603,21 @@
 "t": "2026-12-25 19:00",
 "tipo": "METAR",
 "visto": "2026-12-25 19:26"
+},
+"SCTB|2026-12-25 22:00|METAR|QNH no calza con la EMA": {
+"auto": false,
+"cod": "330019",
+"detalle": "METAR 1016 hPa; EMA en la ventana 1018.0–1019.0 hPa",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "QNH no calza con la EMA",
+"saclim": "METAR SCTB 252200Z 23010KT 9999 FEW100 22/07 Q1016=",
+"t": "2026-12-25 22:00",
+"tipo": "METAR",
+"visto": "2026-12-25 22:23"
 },
 "SCTE|2026-12-25 01:41|METAR|No está en SACLIM": {
 "auto": false,
