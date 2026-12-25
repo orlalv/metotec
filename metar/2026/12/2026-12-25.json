@@ -569,6 +569,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 11:12"
 },
+"SCGZ|2026-12-25 22:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "-RA con pluviómetro en 0 y HR 66 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCGZ 252200Z 27007KT 210V300 9999 -RA BKN043 BKN053 11/05 Q0983=",
+"t": "2026-12-25 22:00",
+"tipo": "METAR",
+"visto": "2026-12-25 22:06"
+},
 "SCIC|2026-12-25 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "340031",
@@ -959,6 +974,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 18:02"
 },
+"SCIP|2026-12-25 22:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "270001",
+"detalle": "VRB07KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 252200Z VRB07G17KT 9999 SCT007 SCT015 OVC030 21/19 Q1020 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIP 252200Z VRB07G17KT 9999 SCT007 SCT015 OVC030 21/19 Q1020 NOSIG=",
+"t": "2026-12-25 22:00",
+"tipo": "METAR",
+"visto": "2026-12-25 22:06"
+},
 "SCMK|2026-12-25 12:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "430009",
@@ -1228,6 +1258,36 @@
 "t": "2026-12-25 20:00",
 "tipo": "METAR",
 "visto": "2026-12-25 20:34"
+},
+"SCNT|2026-12-25 22:00|METAR|T repetido": {
+"auto": false,
+"cod": "510005",
+"detalle": "12 °C igual que el METAR anterior; la EMA cambió +1.7 °C",
+"grupo": "serie",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "T repetido",
+"saclim": "METAR SCNT 252200Z 25014KT 220V320 9999 VCSH BKN030 12/06 Q0990=",
+"t": "2026-12-25 22:00",
+"tipo": "METAR",
+"visto": "2026-12-25 22:06"
+},
+"SCNT|2026-12-25 22:00|METAR|Td repetido": {
+"auto": false,
+"cod": "510005",
+"detalle": "6 °C igual que el METAR anterior; la EMA cambió -2.3 °C",
+"grupo": "serie",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Td repetido",
+"saclim": "METAR SCNT 252200Z 25014KT 220V320 9999 VCSH BKN030 12/06 Q0990=",
+"t": "2026-12-25 22:00",
+"tipo": "METAR",
+"visto": "2026-12-25 22:06"
 },
 "SCPD|2026-12-25 15:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,

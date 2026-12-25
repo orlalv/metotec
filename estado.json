@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-25T21:36:38+00:00",
+ "inicio": "2026-12-25T21:56:34+00:00",
  "errores": [],
  "estaciones": 128,
- "con_datos": 124,
- "registros": 4320,
- "desde": "2026-12-25 20:36:00",
- "hasta": "2026-12-25 21:30:00",
+ "con_datos": 125,
+ "registros": 5281,
+ "desde": "2026-12-25 20:56:00",
+ "hasta": "2026-12-25 21:50:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6144,
  "wrf": "sin corridas nuevas",
@@ -27,7 +27,7 @@
  "wrf_ref": 630,
  "satelite": {
   "imagenes": 72,
-  "ultima": "2026-12-25T21:20Z"
+  "ultima": "2026-12-25T21:40Z"
  },
  "externas": {
   "estaciones": 319,
@@ -53,17 +53,31 @@
  },
  "vecina_virtual": 20,
  "tormentas": {
-  "eventos": [],
+  "eventos": [
+   {
+    "codigo": "520030",
+    "tipo": "dudoso",
+    "ini": "2026-12-25 20:56:00",
+    "fin": "2026-12-25 21:26:00",
+    "caida": 4.1,
+    "tope": -33.8,
+    "enfria": 11.1,
+    "rayos": 0,
+    "senales": [
+     "HR +21 %"
+    ]
+   }
+  ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 1
  },
- "consenso_quitados": 2,
- "incendios_cerca": 1,
+ "consenso_quitados": 7,
+ "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2838,
+ "ob_filas": 2871,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 517,
+  "observaciones": 530,
   "fallas": 0,
   "hallazgos": 475,
   "kv": "200",
@@ -75,7 +89,7 @@
  ],
  "super": {
   "estaciones": 96,
-  "hallazgos": 62,
+  "hallazgos": 63,
   "kv": "200"
  },
  "historial": {
@@ -93,13 +107,31 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
+ "pluviometros": {
+  "resumen": {
+   "sospecha_obstruccion": 14,
+   "revisar": 28,
+   "sin_dato_con_lluvia": 16,
+   "ok": 69
+  },
+  "fuentes": {
+   "vecinas": true,
+   "modelo": true,
+   "satelite": true,
+   "imerg": true,
+   "satelite_horas": 450,
+   "imerg_pasos_nuevos": 11,
+   "externas": 349
+  },
+  "kv": "200"
+ },
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
-   "en_revision": 28,
-   "operativa": 96,
-   "verde": 102,
-   "amarillo": 9,
+   "en_revision": 29,
+   "operativa": 95,
+   "verde": 103,
+   "amarillo": 8,
    "rojo": 17,
    "listas_para_aprobar": 1
   },
@@ -109,21 +141,21 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
   "errores": [],
-  "red": 492,
-  "saclim": 173,
-  "casos": 62,
-  "nuevos": 3,
+  "red": 478,
+  "saclim": 168,
+  "casos": 51,
+  "nuevos": 4,
   "synop": 147,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 29,
+ "alertas": 34,
  "resumen": {
-  "bien": 102,
-  "sospechoso": 19,
+  "bien": 106,
+  "sospechoso": 15,
   "erróneo": 5,
   "sin datos": 2
  },
- "fin": "2026-12-25T21:44:16+00:00"
+ "fin": "2026-12-25T22:07:37+00:00"
 }
