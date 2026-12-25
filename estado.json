@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-25T13:06:31+00:00",
+ "inicio": "2026-12-25T13:16:36+00:00",
  "errores": [],
  "estaciones": 130,
  "con_datos": 122,
- "registros": 4260,
- "desde": "2026-12-25 12:05:01",
- "hasta": "2026-12-25 12:50:00",
- "horas_archivadas": 1,
+ "registros": 4744,
+ "desde": "2026-12-25 12:16:00",
+ "hasta": "2026-12-25 13:10:00",
+ "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -26,17 +26,17 @@
  "wrf_ref": 630,
  "satelite": {
   "imagenes": 71,
-  "ultima": "2026-12-25T12:50Z"
+  "ultima": "2026-12-25T13:00Z"
  },
  "externas": {
   "estaciones": 320,
   "con_vecinas": 111,
   "desactivadas": 0,
-  "generado": "2026-12-25T12:16:18Z",
-  "pp_archivadas": 10154,
-  "ta_archivadas": 10207,
-  "desviadas": 7,
-  "kv_desvio": "sin cambios"
+  "generado": "2026-12-25T13:16:12Z",
+  "pp_archivadas": 10174,
+  "ta_archivadas": 10226,
+  "desviadas": 8,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -44,10 +44,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-25 12:00:00",
-  "obs": 18.2,
-  "fantasma": 18.8,
-  "dif": -0.6,
+  "momento": "2026-12-25 13:00:00",
+  "obs": 19.7,
+  "fantasma": 19.0,
+  "dif": 0.7,
   "umbral": 4.09
  },
  "vecina_virtual": 20,
@@ -56,15 +56,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 1,
+ "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "sin cambios",
- "ob_filas": 1741,
+ "ob_filas": 1744,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 497,
+  "observaciones": 495,
   "fallas": 0,
-  "hallazgos": 497,
+  "hallazgos": 495,
   "kv": "200",
   "completitud": "200"
  },
@@ -74,7 +74,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 53,
+  "hallazgos": 54,
   "kv": "200"
  },
  "historial": {
@@ -96,7 +96,7 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "200"
+  "lluvia_obs": "sin cambios"
  },
  "reputacion": {
   "resumen": {
@@ -116,19 +116,19 @@
   "errores": [],
   "red": 575,
   "saclim": 112,
-  "casos": 105,
-  "nuevos": 0,
+  "casos": 107,
+  "nuevos": 2,
   "synop": 77,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 29,
+ "alertas": 27,
  "resumen": {
-  "bien": 110,
-  "sospechoso": 10,
+  "bien": 111,
+  "sospechoso": 9,
   "erróneo": 7,
   "sin datos": 3
  },
- "fin": "2026-12-25T13:13:28+00:00"
+ "fin": "2026-12-25T13:25:38+00:00"
 }

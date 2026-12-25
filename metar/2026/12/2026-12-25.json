@@ -584,6 +584,36 @@
 "tipo": "METAR",
 "visto": "2026-12-25 13:02"
 },
+"SCMK|2026-12-25 13:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "430009",
+"detalle": "METAR VRB04; EMA 12 kt de 219°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Melinka Ad.",
+"oaci": "SCMK",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCMK 251300Z VRB04KT 9999 -SHRA SCT020 BKN056 OVC140 14/10 Q1007=",
+"t": "2026-12-25 13:00",
+"tipo": "METAR",
+"visto": "2026-12-25 13:25"
+},
+"SCMK|2026-12-25 13:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "430009",
+"detalle": "METAR 4 kt; EMA media 10 min 11.8 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Melinka Ad.",
+"oaci": "SCMK",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCMK 251300Z VRB04KT 9999 -SHRA SCT020 BKN056 OVC140 14/10 Q1007=",
+"t": "2026-12-25 13:00",
+"tipo": "METAR",
+"visto": "2026-12-25 13:25"
+},
 "SCSN|2026-12-25 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "330030",
