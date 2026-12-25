@@ -239,6 +239,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 10:54"
 },
+"SCCF|2026-12-25 14:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "220002",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCCF 251400Z VRB03KT CAVOK 23/07 Q1027=",
+"t": "2026-12-25 14:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:13"
+},
 "SCCF|2026-12-25 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "220002",
@@ -269,6 +284,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 14:11"
 },
+"SCCI|2026-12-25 15:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "520006",
+"detalle": "-SHRA con pluviómetro en 0 y HR 68 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 251500Z 29023KT 9999 -SHRA SCT040 BKN080 11/05 Q0983 NOSIG",
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCCI 251500Z 29023KT 9999 -SHRA SCT040 BKN080 11/05 Q0983 NOSIG=",
+"t": "2026-12-25 15:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:13"
+},
 "SCCY|2026-12-25 11:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
 "cod": "450004",
@@ -298,6 +328,21 @@
 "t": "2026-12-25 14:00",
 "tipo": "METAR",
 "visto": "2026-12-25 14:02"
+},
+"SCEL|2026-12-25 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330021",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 251500Z VRB04KT 9999 FEW050 21/09 Q1017 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCEL 251500Z VRB04KT 9999 FEW050 21/09 Q1017 NOSIG=",
+"t": "2026-12-25 15:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:13"
 },
 "SCGZ|2026-12-25 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -584,6 +629,21 @@
 "tipo": "METAR",
 "visto": "2026-12-25 13:02"
 },
+"SCIE|2026-12-25 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "360019",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 251500Z VRB04KT 9999 BKN015 BKN070 17/14 Q1015",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIE 251500Z VRB04KT 9999 BKN015 BKN070 17/14 Q1015=",
+"t": "2026-12-25 15:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:13"
+},
 "SCMK|2026-12-25 12:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "430009",
@@ -688,6 +748,66 @@
 "t": "2026-12-25 14:00",
 "tipo": "METAR",
 "visto": "2026-12-25 14:23"
+},
+"SCMK|2026-12-25 15:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "430009",
+"detalle": "-SHRA con pluviómetro en 0 y HR 65 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Melinka Ad.",
+"oaci": "SCMK",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCMK 251500Z VRB07KT 9999 -SHRA SCT041 OVC091 14/07 Q1008=",
+"t": "2026-12-25 15:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:13"
+},
+"SCMK|2026-12-25 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "430009",
+"detalle": "VRB07KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Melinka Ad.",
+"oaci": "SCMK",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCMK 251500Z VRB07KT 9999 -SHRA SCT041 OVC091 14/07 Q1008=",
+"t": "2026-12-25 15:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:13"
+},
+"SCNT|2026-12-25 15:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "-SHRA con pluviómetro en 0 y HR 66 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCNT 251500Z VRB02KT 9999 -SHRA BKN040 12/06 Q0986=",
+"t": "2026-12-25 15:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:13"
+},
+"SCPD|2026-12-25 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330163",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCPD 251500Z VRB05KT 9999 FEW060 SCT081 22/11 Q1017=",
+"t": "2026-12-25 15:00",
+"tipo": "METAR",
+"visto": "2026-12-25 15:13"
 },
 "SCRD|2026-12-25 14:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
@@ -1044,7 +1164,7 @@
 "oaci": "SCVM",
 "red": "SCVM 250900Z VRB02KT CAVOK 15/14 Q1013",
 "regla": "Td no calza con la EMA",
-"saclim": "METAR SCVM 250900Z VRB02KT CAVOK 15/14 Q1013=",
+"saclim": null,
 "t": "2026-12-25 09:00",
 "tipo": "METAR",
 "visto": "2026-12-25 09:13"
