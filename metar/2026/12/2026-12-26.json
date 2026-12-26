@@ -1,19 +1,4 @@
 {
-"SCCI|2026-12-26 05:00|METAR|SACLIM y red distintos": {
-"auto": false,
-"cod": "520006",
-"detalle": "SACLIM: 26020KT SCT040 12/05 · red: 27023KT SCT045 09/03",
-"grupo": "red",
-"nivel": 2,
-"nombre": "Carlos Ibañez, Punta Arenas Ap.",
-"oaci": "SCCI",
-"red": "SCCI 260500Z 27023KT 9999 SCT045 09/03 Q0994 NOSIG",
-"regla": "SACLIM y red distintos",
-"saclim": "METAR SCCI 260500Z 26020KT 9999 SCT040 12/05 Q0994 NOSIG=",
-"t": "2026-12-26 05:00",
-"tipo": "METAR",
-"visto": "2026-12-26 05:03"
-},
 "SCCI|2026-12-26 05:00|METAR|T no calza con la EMA": {
 "auto": false,
 "cod": "520006",
@@ -104,6 +89,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 05:42"
 },
+"SCIP|2026-12-26 00:00|METAR|Grupo no reconocido": {
+"auto": false,
+"cod": "270001",
+"detalle": "«19»",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 260000Z 02007KT 310V100 9000 -RA SCT011 BKN038 OVC050 21/ 19 Q1021 NOSIG",
+"regla": "Grupo no reconocido",
+"saclim": null,
+"t": "2026-12-26 00:00",
+"tipo": "METAR",
+"visto": "2026-12-26 06:02"
+},
 "SCIP|2026-12-26 00:00|METAR|SACLIM y red distintos": {
 "auto": false,
 "cod": "270001",
@@ -193,5 +193,20 @@
 "t": "2026-12-26 04:00",
 "tipo": "METAR",
 "visto": "2026-12-26 04:01"
+},
+"SCVM|2026-12-26 06:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "320041",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": "SCVM 260600Z VRB04KT CAVOK 17/11 Q1017",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVM 260600Z VRB04KT CAVOK 17/11 Q1017=",
+"t": "2026-12-26 06:00",
+"tipo": "METAR",
+"visto": "2026-12-26 06:02"
 }
 }
