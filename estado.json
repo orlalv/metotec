@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-26T14:06:35+00:00",
+ "inicio": "2026-12-26T14:26:36+00:00",
  "errores": [],
  "estaciones": 132,
  "con_datos": 122,
- "registros": 4305,
- "desde": "2026-12-26 13:06:00",
- "hasta": "2026-12-26 14:00:00",
+ "registros": 5069,
+ "desde": "2026-12-26 13:25:01",
+ "hasta": "2026-12-26 14:15:01",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 1
+  "horas": 0
  },
  "modelo": 6336,
  "wrf": "sin corridas nuevas",
@@ -23,19 +23,19 @@
   "2026122600_ecmwf",
   "2026122600_gfs"
  ],
- "wrf_ref": 735,
+ "wrf_ref": 630,
  "satelite": {
   "imagenes": 71,
-  "ultima": "2026-12-26T13:50Z"
+  "ultima": "2026-12-26T14:10Z"
  },
  "externas": {
   "estaciones": 317,
   "con_vecinas": 110,
   "desactivadas": 0,
-  "generado": "2026-12-26T13:16:30Z",
-  "pp_archivadas": 10532,
-  "ta_archivadas": 10582,
-  "desviadas": 4,
+  "generado": "2026-12-26T14:26:17Z",
+  "pp_archivadas": 10749,
+  "ta_archivadas": 10799,
+  "desviadas": 7,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -44,27 +44,35 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-26 13:00:00",
-  "obs": 20.0,
-  "fantasma": 18.9,
-  "dif": 1.1,
+  "momento": "2026-12-26 14:00:00",
+  "obs": 19.4,
+  "fantasma": 20.3,
+  "dif": -0.9,
   "umbral": 4.09
  },
  "vecina_virtual": 20,
  "tormentas": {
-  "eventos": [],
+  "eventos": [
+   {
+    "codigo": "270022",
+    "tipo": "sensor",
+    "ini": "2026-12-26 13:16:00",
+    "fin": "2026-12-26 13:31:00",
+    "caida": 4.2
+   }
+  ],
   "saltos_explicados": 0,
-  "catalogados": 0
+  "catalogados": 1
  },
- "consenso_quitados": 3,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1864,
+ "ob_filas": 1941,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 492,
+  "observaciones": 489,
   "fallas": 0,
-  "hallazgos": 462,
+  "hallazgos": 463,
   "kv": "200",
   "completitud": "200"
  },
@@ -74,7 +82,7 @@
  ],
  "super": {
   "estaciones": 100,
-  "hallazgos": 47,
+  "hallazgos": 54,
   "kv": "200"
  },
  "historial": {
@@ -117,18 +125,18 @@
   "red": 552,
   "saclim": 124,
   "casos": 81,
-  "nuevos": 2,
+  "nuevos": 1,
   "synop": 76,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 33,
+ "alertas": 24,
  "resumen": {
-  "bien": 109,
-  "sospechoso": 13,
-  "erróneo": 4,
+  "bien": 107,
+  "sospechoso": 14,
+  "erróneo": 5,
   "sin datos": 6
  },
- "fin": "2026-12-26T14:14:02+00:00"
+ "fin": "2026-12-26T14:33:56+00:00"
 }
