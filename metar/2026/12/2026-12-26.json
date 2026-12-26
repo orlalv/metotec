@@ -62,7 +62,7 @@
 "SCCI|2026-12-26 07:00|METAR|T no calza con la EMA": {
 "auto": false,
 "cod": "520006",
-"detalle": "METAR 12 °C; EMA en la ventana 8.5 °C",
+"detalle": "METAR 12 °C; EMA en la ventana 8.5–8.6 °C",
 "grupo": "ema",
 "nivel": 2,
 "nombre": "Carlos Ibañez, Punta Arenas Ap.",
@@ -73,6 +73,21 @@
 "t": "2026-12-26 07:00",
 "tipo": "METAR",
 "visto": "2026-12-26 07:02"
+},
+"SCCI|2026-12-26 07:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "520006",
+"detalle": "METAR 20 kt; EMA media 10 min 13.2 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 260700Z 26018KT 9999 SCT045 09/04 Q0995 NOSIG",
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCCI 260700Z 26020KT 9999 SCT040 12/05 Q0994 NOSIG=",
+"t": "2026-12-26 07:00",
+"tipo": "METAR",
+"visto": "2026-12-26 07:26"
 },
 "SCCY|2026-12-26 05:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
