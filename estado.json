@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-26T22:36:42+00:00",
+ "inicio": "2026-12-26T22:56:24+00:00",
  "errores": [],
  "estaciones": 129,
- "con_datos": 124,
- "registros": 4253,
- "desde": "2026-12-26 21:35:01",
- "hasta": "2026-12-26 22:30:00",
+ "con_datos": 125,
+ "registros": 5246,
+ "desde": "2026-12-26 21:56:00",
+ "hasta": "2026-12-26 22:50:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 2,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 4
+  "horas": 0
  },
  "modelo": 6192,
  "wrf": "sin corridas nuevas",
@@ -26,14 +26,14 @@
  ],
  "wrf_ref": 630,
  "satelite": {
-  "imagenes": 72,
-  "ultima": "2026-12-26T22:10Z"
+  "imagenes": 71,
+  "ultima": "2026-12-26T22:40Z"
  },
  "externas": {
   "estaciones": 317,
   "con_vecinas": 109,
   "desactivadas": 0,
-  "generado": "2026-12-26T22:36:23Z",
+  "generado": "2026-12-26T22:43:30Z",
   "pp_archivadas": 10533,
   "ta_archivadas": 10584,
   "desviadas": 5,
@@ -72,15 +72,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 2,
+ "consenso_quitados": 7,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2955,
+ "ob_filas": 2987,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 513,
+  "observaciones": 521,
   "fallas": 0,
-  "hallazgos": 450,
+  "hallazgos": 449,
   "kv": "200",
   "completitud": "200"
  },
@@ -90,7 +90,7 @@
  ],
  "super": {
   "estaciones": 97,
-  "hallazgos": 71,
+  "hallazgos": 67,
   "kv": "200"
  },
  "historial": {
@@ -108,24 +108,6 @@
   "extremas": "200",
   "lluvia_obs": "sin cambios"
  },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 11,
-   "revisar": 28,
-   "sin_dato_con_lluvia": 16,
-   "ok": 70
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 471,
-   "imerg_pasos_nuevos": 13,
-   "externas": 324
-  },
-  "kv": "200"
- },
  "reputacion": {
   "resumen": {
    "cuarentena": 6,
@@ -142,21 +124,21 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
   "errores": [],
-  "red": 473,
-  "saclim": 156,
-  "casos": 56,
-  "nuevos": 4,
+  "red": 458,
+  "saclim": 149,
+  "casos": 50,
+  "nuevos": 0,
   "synop": 146,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 22,
+ "alertas": 26,
  "resumen": {
-  "bien": 106,
-  "sospechoso": 14,
-  "erróneo": 5,
+  "bien": 108,
+  "sospechoso": 11,
+  "erróneo": 6,
   "sin datos": 4
  },
- "fin": "2026-12-26T22:46:54+00:00"
+ "fin": "2026-12-26T23:04:02+00:00"
 }
