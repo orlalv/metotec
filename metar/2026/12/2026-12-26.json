@@ -789,7 +789,7 @@
 "oaci": "SCIP",
 "red": "SCIP 261200Z VRB03KT 9999 FEW012 BKN060 OVC090 20/19 Q1017 RESHRA NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCIP 261200Z VRB03KT 9999 FEW012 BKN060 OVC090 20/19 Q1017 RESHRA NOSIG=",
+"saclim": null,
 "t": "2026-12-26 12:00",
 "tipo": "METAR",
 "visto": "2026-12-26 12:11"
@@ -853,6 +853,36 @@
 "t": "2026-12-26 16:00",
 "tipo": "METAR",
 "visto": "2026-12-26 15:51"
+},
+"SCPD|2026-12-26 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330163",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCPD 261800Z VRB04KT CAVOK 29/07 Q1013=",
+"t": "2026-12-26 18:00",
+"tipo": "METAR",
+"visto": "2026-12-26 18:01"
+},
+"SCQP|2026-12-26 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "380029",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "La Araucanía Ad.",
+"oaci": "SCQP",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCQP 261800Z VRB03KT 9999 SCT041 BKN048 19/14 Q1021=",
+"t": "2026-12-26 18:00",
+"tipo": "METAR",
+"visto": "2026-12-26 18:01"
 },
 "SCRD|2026-12-26 12:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
@@ -1094,6 +1124,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 12:11"
 },
+"SCTN|2026-12-26 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "420015",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Nueva Chaitén",
+"oaci": "SCTN",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTN 261800Z VRB05KT 9999 FEW015 BKN045 17/13 Q1022=",
+"t": "2026-12-26 18:00",
+"tipo": "METAR",
+"visto": "2026-12-26 18:01"
+},
 "SCVD|2026-12-26 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "390006",
@@ -1199,6 +1244,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 15:51"
 },
+"SCVD|2026-12-26 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "390006",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVD 261800Z VRB03KT 9999 SCT035 BKN045 21/14 Q1021=",
+"t": "2026-12-26 18:00",
+"tipo": "METAR",
+"visto": "2026-12-26 18:01"
+},
 "SCVM|2026-12-26 03:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "320041",
@@ -1269,7 +1329,7 @@
 "oaci": "SCVM",
 "red": "SCVM 261200Z VRB04KT CAVOK 20/11 Q1015",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCVM 261200Z VRB04KT CAVOK 20/11 Q1015=",
+"saclim": null,
 "t": "2026-12-26 12:00",
 "tipo": "METAR",
 "visto": "2026-12-26 11:54"
