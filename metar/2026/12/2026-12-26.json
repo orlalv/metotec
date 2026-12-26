@@ -239,6 +239,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 22:46"
 },
+"SCBA|2026-12-26 22:59|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 262259Z AUTO 29027KT 9999 NCD 17/08 Q1014",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-26 22:59",
+"tipo": "METAR",
+"visto": "2026-12-26 23:42"
+},
 "SCCF|2026-12-26 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -1169,6 +1184,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 22:46"
 },
+"SCRD|2026-12-26 23:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 15 kt; EMA media 10 min 5.7 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 262300Z 20015KT CAVOK 25/12 Q1011=",
+"t": "2026-12-26 23:00",
+"tipo": "METAR",
+"visto": "2026-12-26 23:42"
+},
 "SCRM|2026-12-26 17:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "950001",
@@ -1483,6 +1513,21 @@
 "t": "2026-12-26 18:00",
 "tipo": "METAR",
 "visto": "2026-12-26 18:01"
+},
+"SCVD|2026-12-26 23:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 262300Z AUTO 23006KT CAVOK 21/15 Q1019",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-26 23:00",
+"tipo": "METAR",
+"visto": "2026-12-26 23:42"
 },
 "SCVM|2026-12-26 03:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
