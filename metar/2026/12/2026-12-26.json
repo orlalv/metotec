@@ -209,6 +209,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 02:13"
 },
+"SCIP|2026-12-26 03:00|METAR|Grupo no reconocido": {
+"auto": false,
+"cod": "270001",
+"detalle": "«19»",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 260300Z 08008KT 050V110 9999 -RA SCT009 SCT036 OVC120 20/ 19 Q1021 NOSIG",
+"regla": "Grupo no reconocido",
+"saclim": null,
+"t": "2026-12-26 03:00",
+"tipo": "METAR",
+"visto": "2026-12-26 09:03"
+},
 "SCIP|2026-12-26 03:00|METAR|SACLIM y red distintos": {
 "auto": false,
 "cod": "270001",
@@ -264,7 +279,7 @@
 "oaci": "SCVM",
 "red": "SCVM 260300Z VRB03KT CAVOK 17/10 Q1019",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCVM 260300Z VRB03KT CAVOK 17/10 Q1019=",
+"saclim": null,
 "t": "2026-12-26 03:00",
 "tipo": "METAR",
 "visto": "2026-12-26 03:02"
