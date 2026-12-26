@@ -554,6 +554,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 10:05"
 },
+"SCIE|2026-12-26 12:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "360019",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCIE 261200Z 15006KT CAVOK 17/10 Q1021=",
+"t": "2026-12-26 12:00",
+"tipo": "METAR",
+"visto": "2026-12-26 13:04"
+},
 "SCIP|2026-12-26 00:00|METAR|Grupo no reconocido": {
 "auto": false,
 "cod": "270001",
@@ -644,6 +659,36 @@
 "tipo": "METAR",
 "visto": "2026-12-26 03:02"
 },
+"SCIP|2026-12-26 07:00|METAR|Falta T/Td": {
+"auto": false,
+"cod": "270001",
+"detalle": "sin grupo de temperatura",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 260700Z 07007KT 340V110 7000 -SHRA SCT018 SCT028 OVC066 20 /18 Q1020 NOSIG",
+"regla": "Falta T/Td",
+"saclim": null,
+"t": "2026-12-26 07:00",
+"tipo": "METAR",
+"visto": "2026-12-26 13:04"
+},
+"SCIP|2026-12-26 07:00|METAR|Grupo no reconocido": {
+"auto": false,
+"cod": "270001",
+"detalle": "«/18»",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 260700Z 07007KT 340V110 7000 -SHRA SCT018 SCT028 OVC066 20 /18 Q1020 NOSIG",
+"regla": "Grupo no reconocido",
+"saclim": null,
+"t": "2026-12-26 07:00",
+"tipo": "METAR",
+"visto": "2026-12-26 13:04"
+},
 "SCIP|2026-12-26 07:00|METAR|SACLIM y red distintos": {
 "auto": false,
 "cod": "270001",
@@ -673,6 +718,21 @@
 "t": "2026-12-26 12:00",
 "tipo": "METAR",
 "visto": "2026-12-26 12:11"
+},
+"SCIP|2026-12-26 13:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "270001",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 261300Z VRB05KT 9999 FEW015 SCT028 OVC066 20/18 Q1017 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIP 261300Z VRB05KT 9999 FEW015 SCT028 OVC066 20/18 Q1017 NOSIG=",
+"t": "2026-12-26 13:00",
+"tipo": "METAR",
+"visto": "2026-12-26 13:04"
 },
 "SCRD|2026-12-26 12:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
@@ -988,5 +1048,20 @@
 "t": "2026-12-26 12:00",
 "tipo": "METAR",
 "visto": "2026-12-26 11:54"
+},
+"SCVM|2026-12-26 13:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "320041",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": "SCVM 261300Z VRB04KT CAVOK 22/11 Q1014",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVM 261300Z VRB04KT CAVOK 22/11 Q1014=",
+"t": "2026-12-26 13:00",
+"tipo": "METAR",
+"visto": "2026-12-26 13:04"
 }
 }
