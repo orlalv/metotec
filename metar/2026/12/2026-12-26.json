@@ -209,6 +209,66 @@
 "tipo": "METAR",
 "visto": "2026-12-26 06:24"
 },
+"SCGZ|2026-12-26 06:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "550001",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": "SCGZ 260600Z AUTO 27014KT 9999 BKN054/// BKN230/// 09/05 Q0988",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-26 06:00",
+"tipo": "METAR",
+"visto": "2026-12-26 11:02"
+},
+"SCGZ|2026-12-26 07:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "550001",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": "SCGZ 260700Z AUTO 26007KT 9999 FEW050/// SCT073/// BKN220/// 08/03 Q0989",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-26 07:00",
+"tipo": "METAR",
+"visto": "2026-12-26 11:02"
+},
+"SCGZ|2026-12-26 08:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "550001",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": "SCGZ 260800Z AUTO 24010KT 9999 FEW058/// BKN220/// 09/02 Q0990",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-26 08:00",
+"tipo": "METAR",
+"visto": "2026-12-26 11:02"
+},
+"SCGZ|2026-12-26 09:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "550001",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": "SCGZ 260900Z AUTO 27012KT 9999 FEW057/// BKN087/// 08/04 Q0991",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-26 09:00",
+"tipo": "METAR",
+"visto": "2026-12-26 11:02"
+},
 "SCIE|2026-12-26 05:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "360019",
@@ -389,6 +449,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 07:02"
 },
+"SCSE|2026-12-26 11:00|METAR|QNH no calza con la EMA": {
+"auto": false,
+"cod": "290004",
+"detalle": "METAR 1001 hPa; EMA en la ventana 1012.0 hPa",
+"grupo": "ema",
+"nivel": 2,
+"nombre": "La Florida, La Serena Ad.",
+"oaci": "SCSE",
+"red": "SCSE 261100Z 08004KT CAVOK 17/12 Q1001",
+"regla": "QNH no calza con la EMA",
+"saclim": "METAR SCSE 261100Z 08004KT CAVOK 17/12 Q1001=",
+"t": "2026-12-26 11:00",
+"tipo": "METAR",
+"visto": "2026-12-26 11:02"
+},
 "SCTE|2026-12-26 02:14|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "410005",
@@ -463,5 +538,20 @@
 "t": "2026-12-26 06:00",
 "tipo": "METAR",
 "visto": "2026-12-26 06:02"
+},
+"SCVM|2026-12-26 11:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "320041",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": "SCVM 261100Z VRB03KT CAVOK 17/11 Q1015",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVM 261100Z VRB03KT CAVOK 17/11 Q1015=",
+"t": "2026-12-26 11:00",
+"tipo": "METAR",
+"visto": "2026-12-26 11:02"
 }
 }
