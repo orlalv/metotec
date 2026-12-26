@@ -479,6 +479,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 14:12"
 },
+"SCGZ|2026-12-26 15:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "-RA con pluviómetro en 0 y HR 70 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCGZ 261500Z 28015KT 9999 -RA FEW030 SCT036 OVC050 10/06 Q0994=",
+"t": "2026-12-26 15:00",
+"tipo": "METAR",
+"visto": "2026-12-26 15:04"
+},
 "SCIC|2026-12-26 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "340031",
@@ -794,6 +809,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 13:54"
 },
+"SCIP|2026-12-26 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "270001",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 261500Z VRB04KT 5000 -RABR BKN010 BKN050 OVC063 20/19 Q1018 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIP 261500Z VRB04KT 5000 -RABR BKN010 BKN050 OVC063 20/19 Q1018 NOSIG=",
+"t": "2026-12-26 15:00",
+"tipo": "METAR",
+"visto": "2026-12-26 15:04"
+},
 "SCRD|2026-12-26 12:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
 "cod": "330007",
@@ -898,6 +928,21 @@
 "t": "2026-12-26 09:00",
 "tipo": "METAR",
 "visto": "2026-12-26 12:11"
+},
+"SCTB|2026-12-26 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330019",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTB 261500Z VRB05KT CAVOK 22/08 Q1015=",
+"t": "2026-12-26 15:00",
+"tipo": "METAR",
+"visto": "2026-12-26 15:04"
 },
 "SCTE|2026-12-26 02:14|METAR|No está en SACLIM": {
 "auto": false,
