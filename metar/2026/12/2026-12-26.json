@@ -1,4 +1,19 @@
 {
+"SCCF|2026-12-26 06:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "220002",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 260600Z AUTO 10015KT 9999 NCD 11/06 Q1025",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-26 06:00",
+"tipo": "METAR",
+"visto": "2026-12-26 06:42"
+},
 "SCCI|2026-12-26 05:00|METAR|T no calza con la EMA": {
 "auto": false,
 "cod": "520006",
@@ -103,6 +118,21 @@
 "t": "2026-12-26 05:00",
 "tipo": "METAR",
 "visto": "2026-12-26 05:42"
+},
+"SCIE|2026-12-26 06:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "360019",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 260600Z AUTO 16004KT 9999 SCT100/// 13/11 Q1022",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-26 06:00",
+"tipo": "METAR",
+"visto": "2026-12-26 06:42"
 },
 "SCIP|2026-12-26 00:00|METAR|Grupo no reconocido": {
 "auto": false,
