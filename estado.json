@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-26T21:06:08+00:00",
+ "inicio": "2026-12-26T21:16:19+00:00",
  "errores": [],
  "estaciones": 130,
  "con_datos": 122,
- "registros": 4239,
- "desde": "2026-12-26 20:06:00",
- "hasta": "2026-12-26 21:00:00",
+ "registros": 4862,
+ "desde": "2026-12-26 20:16:00",
+ "hasta": "2026-12-26 21:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -24,19 +24,19 @@
   "2026122600_gfs",
   "2026122612_gfs"
  ],
- "wrf_ref": 735,
+ "wrf_ref": 630,
  "satelite": {
   "imagenes": 72,
-  "ultima": "2026-12-26T20:50Z"
+  "ultima": "2026-12-26T21:00Z"
  },
  "externas": {
   "estaciones": 317,
   "con_vecinas": 110,
   "desactivadas": 0,
-  "generado": "2026-12-26T20:16:16Z",
-  "pp_archivadas": 10491,
-  "ta_archivadas": 10540,
-  "desviadas": 4,
+  "generado": "2026-12-26T21:16:00Z",
+  "pp_archivadas": 10663,
+  "ta_archivadas": 10715,
+  "desviadas": 5,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -45,10 +45,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-26 20:00:00",
-  "obs": 19.9,
-  "fantasma": 22.3,
-  "dif": -2.4,
+  "momento": "2026-12-26 21:00:00",
+  "obs": 20.2,
+  "fantasma": 22.2,
+  "dif": -2.0,
   "umbral": 4.09
  },
  "vecina_virtual": 20,
@@ -72,15 +72,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 12,
+ "consenso_quitados": 13,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2738,
+ "ob_filas": 2741,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 515,
+  "observaciones": 513,
   "fallas": 0,
-  "hallazgos": 454,
+  "hallazgos": 452,
   "kv": "200",
   "completitud": "200"
  },
@@ -90,7 +90,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 75,
+  "hallazgos": 73,
   "kv": "200"
  },
  "historial": {
@@ -129,16 +129,16 @@
   "casos": 58,
   "nuevos": 0,
   "synop": 146,
-  "kv": "200"
+  "kv": "sin cambios"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 31,
+ "alertas": 36,
  "resumen": {
-  "bien": 107,
+  "bien": 106,
   "sospechoso": 13,
-  "erróneo": 5,
+  "erróneo": 6,
   "sin datos": 5
  },
- "fin": "2026-12-26T21:12:30+00:00"
+ "fin": "2026-12-26T21:22:41+00:00"
 }
