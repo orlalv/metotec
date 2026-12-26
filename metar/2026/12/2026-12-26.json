@@ -284,6 +284,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 10:44"
 },
+"SCCF|2026-12-26 16:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "220002",
+"detalle": "EMA racha 29 kt con media 19 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 261600Z 27019KT CAVOK 22/11 Q1024",
+"regla": "Racha sin informar",
+"saclim": "METAR SCCF 261600Z 27019KT CAVOK 22/11 Q1024=",
+"t": "2026-12-26 16:00",
+"tipo": "METAR",
+"visto": "2026-12-26 16:22"
+},
 "SCCI|2026-12-26 05:00|METAR|T no calza con la EMA": {
 "auto": false,
 "cod": "520006",
@@ -1162,7 +1177,7 @@
 "nivel": 1,
 "nombre": "Pichoy, Valdivia Ad.",
 "oaci": "SCVD",
-"red": null,
+"red": "SCVD 261600Z VRB03KT 9999 FEW020 BKN045 19/14 Q1021",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCVD 261600Z VRB03KT 9999 FEW020 BKN045 19/14 Q1021=",
 "t": "2026-12-26 16:00",
