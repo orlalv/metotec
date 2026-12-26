@@ -29,6 +29,21 @@
 "tipo": "METAR",
 "visto": "2026-12-26 00:03"
 },
+"SCIP|2026-12-26 02:00|METAR|SACLIM y red distintos": {
+"auto": false,
+"cod": "270001",
+"detalle": "SACLIM: 20/18 · red: 20/ 18",
+"grupo": "red",
+"nivel": 2,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 260200Z 09005KT 040V120 9999 -RA SCT013 SCT040 OVC096 20/ 18 Q1021 NOSIG",
+"regla": "SACLIM y red distintos",
+"saclim": "METAR SCIP 260200Z 09005KT 040V120 9999 -RA SCT013 SCT040 OVC096 20/18 Q1021 NOSIG=",
+"t": "2026-12-26 02:00",
+"tipo": "METAR",
+"visto": "2026-12-26 02:13"
+},
 "SCVD|2026-12-26 00:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "390006",
