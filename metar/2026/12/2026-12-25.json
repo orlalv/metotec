@@ -1029,7 +1029,7 @@
 "oaci": "SCIP",
 "red": "SCIP 252200Z VRB07G17KT 9999 SCT007 SCT015 OVC030 21/19 Q1020 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCIP 252200Z VRB07G17KT 9999 SCT007 SCT015 OVC030 21/19 Q1020 NOSIG=",
+"saclim": null,
 "t": "2026-12-25 22:00",
 "tipo": "METAR",
 "visto": "2026-12-25 22:06"
@@ -1963,21 +1963,6 @@
 "t": "2026-12-25 11:00",
 "tipo": "METAR",
 "visto": "2026-12-25 12:03"
-},
-"SCVD|2026-12-25 23:00|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "390006",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Pichoy, Valdivia Ad.",
-"oaci": "SCVD",
-"red": "SCVD 252300Z AUTO 26008KT 230V300 9999 SCT033 17/10 Q1019",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-25 23:00",
-"tipo": "METAR",
-"visto": "2026-12-25 23:39"
 },
 "SCVM|2026-12-25 06:00|METAR|Td no calza con la EMA": {
 "auto": false,
