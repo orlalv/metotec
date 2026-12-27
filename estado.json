@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-27T08:06:22+00:00",
+ "inicio": "2026-12-27T08:17:00+00:00",
  "errores": [],
  "estaciones": 127,
  "con_datos": 122,
- "registros": 4348,
- "desde": "2026-12-27 07:06:00",
- "hasta": "2026-12-27 08:00:00",
+ "registros": 4749,
+ "desde": "2026-12-27 07:16:00",
+ "hasta": "2026-12-27 08:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6096,
  "wrf": "sin corridas nuevas",
@@ -22,19 +22,19 @@
   "2026122612_gfs",
   "2026122700_gfs"
  ],
- "wrf_ref": 728,
+ "wrf_ref": 624,
  "satelite": {
   "imagenes": 71,
-  "ultima": "2026-12-27T07:50Z"
+  "ultima": "2026-12-27T08:00Z"
  },
  "externas": {
   "estaciones": 317,
   "con_vecinas": 110,
   "desactivadas": 0,
-  "generado": "2026-12-27T07:26:09Z",
-  "pp_archivadas": 10245,
-  "ta_archivadas": 10294,
-  "desviadas": 10,
+  "generado": "2026-12-27T08:16:38Z",
+  "pp_archivadas": 10459,
+  "ta_archivadas": 10508,
+  "desviadas": 11,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -43,9 +43,9 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-27 07:00:00",
-  "obs": 19.7,
-  "fantasma": 18.4,
+  "momento": "2026-12-27 08:00:00",
+  "obs": 19.5,
+  "fantasma": 18.2,
   "dif": 1.3,
   "umbral": 4.09
  },
@@ -55,15 +55,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 5,
- "incendios_cerca": 0,
+ "consenso_quitados": 3,
+ "incendios_cerca": 1,
  "kv_incendios": "200",
- "ob_filas": 1113,
+ "ob_filas": 1116,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 482,
+  "observaciones": 459,
   "fallas": 0,
-  "hallazgos": 432,
+  "hallazgos": 434,
   "kv": "200",
   "completitud": "200"
  },
@@ -73,7 +73,7 @@
  ],
  "super": {
   "estaciones": 95,
-  "hallazgos": 61,
+  "hallazgos": 65,
   "kv": "200"
  },
  "historial": {
@@ -109,8 +109,8 @@
   "errores": [],
   "red": 391,
   "saclim": 70,
-  "casos": 38,
-  "nuevos": 1,
+  "casos": 37,
+  "nuevos": 0,
   "synop": 40,
   "kv": "200"
  },
@@ -123,5 +123,5 @@
   "erróneo": 5,
   "sin datos": 2
  },
- "fin": "2026-12-27T08:13:06+00:00"
+ "fin": "2026-12-27T08:25:08+00:00"
 }
