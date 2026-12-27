@@ -344,6 +344,21 @@
 "tipo": "METAR",
 "visto": "2026-12-27 16:54"
 },
+"SCCH|2026-12-27 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "360011",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Bernardo O'Higgins, Chillán Ad.",
+"oaci": "SCCH",
+"red": "SCCH 271800Z VRB03KT 9999 SCT090 28/16 Q1011 RMK EMISION VA VOLCAN 357070 DIR S",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCH 271800Z VRB03KT 9999 SCT090 28/16 Q1011 RMK EMISION VA VOLCAN 357070 DIR S=",
+"t": "2026-12-27 18:00",
+"tipo": "METAR",
+"visto": "2026-12-27 18:12"
+},
 "SCCI|2026-12-27 01:00|METAR|Racha sin informar": {
 "auto": false,
 "cod": "520006",
@@ -539,6 +554,21 @@
 "tipo": "METAR",
 "visto": "2026-12-27 17:33"
 },
+"SCCY|2026-12-27 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450004",
+"detalle": "VRB11KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCY 271800Z VRB11G22KT 9999 SCT040 20/07 Q1012=",
+"t": "2026-12-27 18:00",
+"tipo": "METAR",
+"visto": "2026-12-27 18:12"
+},
 "SCEL|2026-12-27 05:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "330021",
@@ -622,7 +652,7 @@
 "nivel": 1,
 "nombre": "María Dolores, Los Angeles Ad.",
 "oaci": "SCGE",
-"red": null,
+"red": "SCGE 271800Z VRB06KT CAVOK 27/14 Q1012",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCGE 271800Z VRB06KT CAVOK 27/14 Q1012=",
 "t": "2026-12-27 18:00",
@@ -779,6 +809,21 @@
 "tipo": "METAR",
 "visto": "2026-12-27 17:13"
 },
+"SCIC|2026-12-27 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 271800Z VRB05KT CAVOK 29/15 Q1011=",
+"t": "2026-12-27 18:00",
+"tipo": "METAR",
+"visto": "2026-12-27 18:12"
+},
 "SCIE|2026-12-27 15:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "360019",
@@ -864,7 +909,7 @@
 "oaci": "SCSE",
 "red": "SCSE 271200Z VRB03KT 9999 FEW017 20/15 Q1014",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCSE 271200Z VRB03KT 9999 FEW017 20/15 Q1014=",
+"saclim": null,
 "t": "2026-12-27 12:00",
 "tipo": "METAR",
 "visto": "2026-12-27 12:01"
@@ -1134,7 +1179,7 @@
 "oaci": "SCVM",
 "red": "SCVM 271200Z 28005KT 230V330 4000 HZ BKN008 17/16 Q1014",
 "regla": "Litometeoro con aire saturado",
-"saclim": "METAR SCVM 271200Z 28005KT 230V330 4000 HZ BKN008 17/16 Q1014=",
+"saclim": null,
 "t": "2026-12-27 12:00",
 "tipo": "METAR",
 "visto": "2026-12-27 12:01"
