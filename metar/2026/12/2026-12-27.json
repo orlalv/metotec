@@ -369,7 +369,7 @@
 "oaci": "SCCH",
 "red": "SCCH 271600Z VRB04KT CAVOK 24/15 Q1012 RMK EMISION VA VOLCAN 357070 DIR S",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCH 271600Z VRB04KT CAVOK 24/15 Q1012 RMK EMISION VA VOLCAN 357070 DIR S=",
+"saclim": null,
 "t": "2026-12-27 16:00",
 "tipo": "METAR",
 "visto": "2026-12-27 15:53"
@@ -1468,5 +1468,20 @@
 "t": "2026-12-27 20:00",
 "tipo": "METAR",
 "visto": "2026-12-27 20:03"
+},
+"SCVM|2026-12-27 21:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "320041",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCVM 272100Z 27010KT CAVOK 22/15 Q1013=",
+"t": "2026-12-27 21:00",
+"tipo": "METAR",
+"visto": "2026-12-27 22:15"
 }
 }
