@@ -29,6 +29,21 @@
 "tipo": "METAR",
 "visto": "2026-12-27 01:23"
 },
+"SCCI|2026-12-27 01:28|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "520006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 270128Z 29021G32KT CAVOK 13/06 Q0999 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-27 01:28",
+"tipo": "METAR",
+"visto": "2026-12-27 02:11"
+},
 "SCIP|2026-12-27 02:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "270001",
@@ -37,7 +52,7 @@
 "nivel": 1,
 "nombre": "Mataveri  Isla de Pascua Ap.",
 "oaci": "SCIP",
-"red": null,
+"red": "SCIP 270200Z VRB04KT 9999 SCT011 BKN110 20/18 Q1016 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCIP 270200Z VRB04KT 9999 SCT011 BKN110 20/18 Q1016 NOSIG=",
 "t": "2026-12-27 02:00",
