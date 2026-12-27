@@ -569,6 +569,21 @@
 "tipo": "METAR",
 "visto": "2026-12-27 18:12"
 },
+"SCCY|2026-12-27 18:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "450004",
+"detalle": "METAR VRB11; EMA 11 kt de 275°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCCY 271800Z VRB11G22KT 9999 SCT040 20/07 Q1012=",
+"t": "2026-12-27 18:00",
+"tipo": "METAR",
+"visto": "2026-12-27 18:30"
+},
 "SCEL|2026-12-27 05:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "330021",
@@ -658,6 +673,21 @@
 "t": "2026-12-27 18:00",
 "tipo": "METAR",
 "visto": "2026-12-27 17:53"
+},
+"SCGE|2026-12-27 18:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "370033",
+"detalle": "METAR VRB06; EMA 7 kt de 179°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "María Dolores, Los Angeles Ad.",
+"oaci": "SCGE",
+"red": "SCGE 271800Z VRB06KT CAVOK 27/14 Q1012",
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCGE 271800Z VRB06KT CAVOK 27/14 Q1012=",
+"t": "2026-12-27 18:00",
+"tipo": "METAR",
+"visto": "2026-12-27 18:30"
 },
 "SCGZ|2026-12-27 06:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -868,6 +898,21 @@
 "t": "2026-12-27 14:00",
 "tipo": "METAR",
 "visto": "2026-12-27 14:03"
+},
+"SCPD|2026-12-27 18:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "330163",
+"detalle": "EMA racha 21 kt con media 9 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCPD 271800Z 18009KT 110V260 CAVOK 34/10 Q1012=",
+"t": "2026-12-27 18:00",
+"tipo": "METAR",
+"visto": "2026-12-27 18:30"
 },
 "SCQP|2026-12-27 05:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
