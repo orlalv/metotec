@@ -324,7 +324,7 @@
 "oaci": "SCCH",
 "red": "SCCH 271500Z VRB05KT CAVOK 23/14 Q1012 RMK EMISION VA VOLCAN 357070 DIR SE",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCH 271500Z VRB05KT CAVOK 23/14 Q1012 RMK EMISION VA VOLCAN 357070 DIR SE=",
+"saclim": null,
 "t": "2026-12-27 15:00",
 "tipo": "METAR",
 "visto": "2026-12-27 14:53"
@@ -729,7 +729,7 @@
 "oaci": "SCEL",
 "red": "SCEL 271500Z VRB06KT CAVOK 28/10 Q1012 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCEL 271500Z VRB06KT CAVOK 28/10 Q1012 NOSIG=",
+"saclim": null,
 "t": "2026-12-27 15:00",
 "tipo": "METAR",
 "visto": "2026-12-27 14:53"
@@ -999,7 +999,7 @@
 "oaci": "SCIE",
 "red": "SCIE 271500Z VRB03KT CAVOK 24/12 Q1012",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCIE 271500Z VRB03KT CAVOK 24/12 Q1012=",
+"saclim": null,
 "t": "2026-12-27 15:00",
 "tipo": "METAR",
 "visto": "2026-12-27 14:53"
@@ -1093,6 +1093,21 @@
 "t": "2026-12-27 20:00",
 "tipo": "METAR",
 "visto": "2026-12-27 20:52"
+},
+"SCRM|2026-12-27 21:00|METAR|SACLIM y red distintos": {
+"auto": false,
+"cod": "950001",
+"detalle": "SACLIM: -SHSN · red: VCSH",
+"grupo": "red",
+"nivel": 2,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": "SCRM 272100Z 10025KT 4000 VCSH OVC033 00/M02 Q0973 NOSIG",
+"regla": "SACLIM y red distintos",
+"saclim": "METAR SCRM 272100Z 10025KT 4000 -SHSN OVC033 00/M02 Q0973 NOSIG=",
+"t": "2026-12-27 21:00",
+"tipo": "METAR",
+"visto": "2026-12-27 21:02"
 },
 "SCSE|2026-12-27 12:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
