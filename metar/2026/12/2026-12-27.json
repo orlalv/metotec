@@ -224,6 +224,21 @@
 "tipo": "METAR",
 "visto": "2026-12-27 20:52"
 },
+"SCBA|2026-12-27 21:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450005",
+"detalle": "EMA racha 41 kt con media 31 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 272100Z 29029KT 9999 FEW050 BKN220 17/08 Q1008",
+"regla": "Racha sin informar",
+"saclim": "METAR SCBA 272100Z 29029KT 9999 FEW050 BKN220 17/08 Q1008=",
+"t": "2026-12-27 21:00",
+"tipo": "METAR",
+"visto": "2026-12-27 21:22"
+},
 "SCCF|2026-12-27 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -748,6 +763,21 @@
 "t": "2026-12-27 15:00",
 "tipo": "METAR",
 "visto": "2026-12-27 14:53"
+},
+"SCEL|2026-12-27 21:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330021",
+"detalle": "METAR 7 kt; EMA media 10 min 16.2 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 272100Z 18007KT CAVOK 29/14 Q1010 NOSIG",
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCEL 272100Z 18007KT CAVOK 29/14 Q1010 NOSIG=",
+"t": "2026-12-27 21:00",
+"tipo": "METAR",
+"visto": "2026-12-27 21:22"
 },
 "SCFA|2026-12-27 04:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
