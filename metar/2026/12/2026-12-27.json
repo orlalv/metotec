@@ -209,6 +209,21 @@
 "tipo": "METAR",
 "visto": "2026-12-27 17:33"
 },
+"SCBA|2026-12-27 20:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450005",
+"detalle": "EMA racha 40 kt con media 26 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 272000Z 29027KT 9999 FEW050 BKN250 18/08 Q1009",
+"regla": "Racha sin informar",
+"saclim": "METAR SCBA 272000Z 29027KT 9999 FEW050 BKN250 18/08 Q1009=",
+"t": "2026-12-27 20:00",
+"tipo": "METAR",
+"visto": "2026-12-27 20:52"
+},
 "SCCF|2026-12-27 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -367,7 +382,7 @@
 "nivel": 1,
 "nombre": "General Bernardo O'Higgins, Chillán Ad.",
 "oaci": "SCCH",
-"red": null,
+"red": "SCCH 272000Z VRB04KT CAVOK 30/14 Q1011 RMK TCU EN CORD",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCCH 272000Z VRB04KT CAVOK 30/14 Q1011 RMK TCU EN CORD=",
 "t": "2026-12-27 20:00",
@@ -448,6 +463,36 @@
 "t": "2026-12-27 13:00",
 "tipo": "METAR",
 "visto": "2026-12-27 13:22"
+},
+"SCCI|2026-12-27 20:00|METAR|Racha no calza con la EMA": {
+"auto": false,
+"cod": "520006",
+"detalle": "METAR G38; EMA 47 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 272000Z 28024G38KT 240V310 9999 BKN040 14/05 Q0989 NOSIG",
+"regla": "Racha no calza con la EMA",
+"saclim": "METAR SCCI 272000Z 28024G38KT 240V310 9999 BKN040 14/05 Q0989 NOSIG=",
+"t": "2026-12-27 20:00",
+"tipo": "METAR",
+"visto": "2026-12-27 20:52"
+},
+"SCCI|2026-12-27 20:02|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "520006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 272002Z 29035G47KT 9999 BKN040 BKN200 15/04 Q0989 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-27 20:02",
+"tipo": "METAR",
+"visto": "2026-12-27 20:52"
 },
 "SCCY|2026-12-27 11:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
@@ -643,6 +688,21 @@
 "t": "2026-12-27 20:00",
 "tipo": "METAR",
 "visto": "2026-12-27 20:03"
+},
+"SCCY|2026-12-27 20:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "450004",
+"detalle": "METAR VRB10; EMA 8 kt de 287°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCCY 272000Z VRB10G20KT 9999 BKN040 19/08 Q1011=",
+"t": "2026-12-27 20:00",
+"tipo": "METAR",
+"visto": "2026-12-27 20:52"
 },
 "SCEL|2026-12-27 05:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
@@ -1018,6 +1078,21 @@
 "t": "2026-12-27 13:00",
 "tipo": "METAR",
 "visto": "2026-12-27 12:52"
+},
+"SCRD|2026-12-27 20:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 14 kt; EMA media 10 min 7.3 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 272000Z 22014KT CAVOK 25/15 Q1014=",
+"t": "2026-12-27 20:00",
+"tipo": "METAR",
+"visto": "2026-12-27 20:52"
 },
 "SCSE|2026-12-27 12:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
