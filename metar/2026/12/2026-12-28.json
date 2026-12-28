@@ -74,6 +74,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 17:04"
 },
+"SCAR|2026-12-28 22:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "180005",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Chacalluta, Arica Ap.",
+"oaci": "SCAR",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCAR 282200Z 21013KT 9999 OVC040 27/21 Q1008=",
+"t": "2026-12-28 22:00",
+"tipo": "METAR",
+"visto": "2026-12-28 23:11"
+},
 "SCAS|2026-12-28 15:00|METAR|Td repetido": {
 "auto": false,
 "cod": "450001",
@@ -583,6 +598,21 @@
 "t": "2026-12-28 22:28",
 "tipo": "METAR",
 "visto": "2026-12-28 22:33"
+},
+"SCBA|2026-12-28 22:28|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 282228Z AUTO 29026KT 8000 RA FEW014/// OVC037/// 08/06 Q1002",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-28 22:28",
+"tipo": "METAR",
+"visto": "2026-12-28 23:11"
 },
 "SCBA|2026-12-28 22:28|METAR|Racha sin informar": {
 "auto": true,
@@ -1464,7 +1494,7 @@
 "oaci": "SCIP",
 "red": "SCIP 281700Z 19007KT 150V230 9999 SCT028 22/14 Q1017 NOSIG",
 "regla": "Racha sin informar",
-"saclim": "METAR SCIP 281700Z 19007KT 150V230 9999 SCT028 22/14 Q1017 NOSIG=",
+"saclim": null,
 "t": "2026-12-28 17:00",
 "tipo": "METAR",
 "visto": "2026-12-28 17:23"
