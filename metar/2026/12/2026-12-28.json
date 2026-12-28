@@ -824,6 +824,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 14:55"
 },
+"SCPD|2026-12-28 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330163",
+"detalle": "VRB07KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCPD 281600Z VRB07KT CAVOK 29/14 Q1013=",
+"t": "2026-12-28 16:00",
+"tipo": "METAR",
+"visto": "2026-12-28 15:54"
+},
 "SCRD|2026-12-28 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "330007",
@@ -883,6 +898,21 @@
 "t": "2026-12-28 15:00",
 "tipo": "METAR",
 "visto": "2026-12-28 14:55"
+},
+"SCRM|2026-12-28 16:00|METAR|Descriptor SH mal usado": {
+"auto": false,
+"cod": "950001",
+"detalle": "«-SHSG»: SH solo con RA, SN, GS, GR, PL o UP",
+"grupo": "clave",
+"nivel": 2,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": null,
+"regla": "Descriptor SH mal usado",
+"saclim": "METAR SCRM 281600Z 11034KT 3000 -SHSG SCT011 OVC018 M00/M02 Q0974 NOSIG=",
+"t": "2026-12-28 16:00",
+"tipo": "METAR",
+"visto": "2026-12-28 15:54"
 },
 "SCSE|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
@@ -1213,6 +1243,21 @@
 "t": "2026-12-28 13:00",
 "tipo": "METAR",
 "visto": "2026-12-28 12:51"
+},
+"SCVD|2026-12-28 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "390006",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVD 281600Z VRB03KT 9999 BKN028 19/12 Q1016=",
+"t": "2026-12-28 16:00",
+"tipo": "METAR",
+"visto": "2026-12-28 15:54"
 },
 "SCVM|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
