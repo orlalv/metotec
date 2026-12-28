@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-28T05:56:32+00:00",
+ "inicio": "2026-12-28T06:06:19+00:00",
  "errores": [],
  "estaciones": 133,
- "con_datos": 124,
- "registros": 5337,
- "desde": "2026-12-28 04:55:01",
- "hasta": "2026-12-28 05:50:00",
- "horas_archivadas": 2,
+ "con_datos": 122,
+ "registros": 4220,
+ "desde": "2026-12-28 05:05:01",
+ "hasta": "2026-12-28 05:55:00",
+ "horas_archivadas": 1,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6384,
  "wrf": "sin corridas nuevas",
@@ -24,13 +24,13 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-28T05:40Z"
+  "ultima": "2026-12-28T05:50Z"
  },
  "externas": {
   "estaciones": 317,
   "con_vecinas": 111,
   "desactivadas": 0,
-  "generado": "2026-12-28T05:26:07Z",
+  "generado": "2026-12-28T05:59:10Z",
   "pp_archivadas": 10368,
   "ta_archivadas": 10419,
   "desviadas": 13,
@@ -60,7 +60,7 @@
  "ob_filas": 3876,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 484,
+  "observaciones": 496,
   "fallas": 0,
   "hallazgos": 389,
   "kv": "200",
@@ -95,8 +95,8 @@
    "cuarentena": 7,
    "en_revision": 28,
    "operativa": 98,
-   "verde": 102,
-   "amarillo": 9,
+   "verde": 101,
+   "amarillo": 10,
    "rojo": 22,
    "listas_para_aprobar": 1
   },
@@ -106,10 +106,10 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
   "errores": [],
-  "red": 386,
+  "red": 399,
   "saclim": 69,
-  "casos": 45,
-  "nuevos": 11,
+  "casos": 34,
+  "nuevos": 0,
   "synop": 37,
   "kv": "200"
  },
@@ -122,5 +122,5 @@
   "erróneo": 5,
   "sin datos": 7
  },
- "fin": "2026-12-28T06:01:17+00:00"
+ "fin": "2026-12-28T06:13:55+00:00"
 }
