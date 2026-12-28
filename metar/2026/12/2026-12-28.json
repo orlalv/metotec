@@ -224,6 +224,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 19:44"
 },
+"SCAS|2026-12-28 20:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "450001",
+"detalle": "-SHRA con pluviómetro en 0 y HR 68 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCAS 282000Z VRB10G23KT 9999 -SHRA BKN040 15/09 Q1006=",
+"t": "2026-12-28 20:00",
+"tipo": "METAR",
+"visto": "2026-12-28 20:22"
+},
 "SCAS|2026-12-28 20:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "450001",
@@ -947,7 +962,7 @@
 "SCGZ|2026-12-28 20:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "550001",
-"detalle": "-RA con pluviómetro en 0 y HR 55 %",
+"detalle": "-RA con pluviómetro en 0 y HR 56 %",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
@@ -1127,7 +1142,7 @@
 "SCMK|2026-12-28 20:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "430009",
-"detalle": "-SHRA con pluviómetro en 0 y HR 70 %",
+"detalle": "-SHRA con pluviómetro en 0 y HR 69 %",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Melinka Ad.",
@@ -1762,12 +1777,27 @@
 "nivel": 1,
 "nombre": "Pichoy, Valdivia Ad.",
 "oaci": "SCVD",
-"red": null,
+"red": "SCVD 282000Z VRB08KT 9999 SCT032 21/13 Q1015",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCVD 282000Z VRB08KT 9999 SCT032 21/13 Q1015=",
 "t": "2026-12-28 20:00",
 "tipo": "METAR",
 "visto": "2026-12-28 20:02"
+},
+"SCVD|2026-12-28 20:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "390006",
+"detalle": "METAR VRB08; EMA 9 kt de 252°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 282000Z VRB08KT 9999 SCT032 21/13 Q1015",
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCVD 282000Z VRB08KT 9999 SCT032 21/13 Q1015=",
+"t": "2026-12-28 20:00",
+"tipo": "METAR",
+"visto": "2026-12-28 20:22"
 },
 "SCVM|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
