@@ -399,7 +399,7 @@
 "oaci": "SCCY",
 "red": null,
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCY 281300Z VRB13KT 9999 BKN040 15/05 Q1002=",
+"saclim": "METAR SCCY 281300Z VRB13G26KT 9999 BKN040 15/05 Q1002=",
 "t": "2026-12-28 13:00",
 "tipo": "METAR",
 "visto": "2026-12-28 12:51"
@@ -599,6 +599,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 12:03"
 },
+"SCIC|2026-12-28 13:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 281300Z VRB03KT 8000 NSC 21/14 Q1013=",
+"t": "2026-12-28 13:00",
+"tipo": "METAR",
+"visto": "2026-12-28 13:03"
+},
 "SCIE|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "360019",
@@ -748,6 +763,21 @@
 "t": "2026-12-28 10:00",
 "tipo": "METAR",
 "visto": "2026-12-28 12:03"
+},
+"SCTB|2026-12-28 13:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330019",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTB 281300Z VRB03KT CAVOK 22/12 Q1015=",
+"t": "2026-12-28 13:00",
+"tipo": "METAR",
+"visto": "2026-12-28 13:03"
 },
 "SCTE|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
