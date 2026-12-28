@@ -1,21 +1,19 @@
 {
  "version": "0.1",
- "inicio": "2026-12-28T13:16:14+00:00",
- "errores": [
-  "modelo_parcial: 1 lotes sin respuesta (lote 5: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=60))"
- ],
- "estaciones": 130,
- "con_datos": 124,
- "registros": 4878,
- "desde": "2026-12-28 12:16:00",
- "hasta": "2026-12-28 13:10:00",
+ "inicio": "2026-12-28T13:36:35+00:00",
+ "errores": [],
+ "estaciones": 131,
+ "con_datos": 127,
+ "registros": 4746,
+ "desde": "2026-12-28 12:36:00",
+ "hasta": "2026-12-28 13:30:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 0,
   "pendientes": 0,
   "horas": 0
  },
- "modelo": 5040,
+ "modelo": 6288,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026122700_ecmwf",
@@ -28,7 +26,7 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2026-12-28T13:00Z"
+  "ultima": "2026-12-28T13:20Z"
  },
  "externas": {
   "estaciones": 316,
@@ -48,8 +46,8 @@
  "fantasma": {
   "momento": "2026-12-28 13:00:00",
   "obs": 18.8,
-  "fantasma": 18.3,
-  "dif": 0.5,
+  "fantasma": 18.1,
+  "dif": 0.7,
   "umbral": 4.09
  },
  "vecina_virtual": 20,
@@ -61,22 +59,22 @@
  "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1758,
+ "ob_filas": 1859,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 502,
   "fallas": 0,
-  "hallazgos": 375,
+  "hallazgos": 374,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-27",
   "2026-12-28"
  ],
  "super": {
-  "estaciones": 98,
-  "hallazgos": 49,
+  "estaciones": 99,
+  "hallazgos": 48,
   "kv": "200"
  },
  "historial": {
@@ -98,16 +96,16 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "200"
+  "lluvia_obs": "sin cambios"
  },
  "reputacion": {
   "resumen": {
    "cuarentena": 5,
-   "en_revision": 26,
+   "en_revision": 27,
    "operativa": 99,
    "verde": 102,
    "amarillo": 10,
-   "rojo": 18,
+   "rojo": 19,
    "listas_para_aprobar": 1
   },
   "kv": "200"
@@ -119,18 +117,18 @@
   "red": 555,
   "saclim": 120,
   "casos": 81,
-  "nuevos": 1,
+  "nuevos": 0,
   "synop": 75,
-  "kv": "200"
+  "kv": "sin cambios"
  },
- "marcas_archivadas": 1,
+ "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 29,
+ "alertas": 11,
  "resumen": {
-  "bien": 114,
-  "sospechoso": 8,
+  "bien": 117,
+  "sospechoso": 5,
   "erróneo": 5,
-  "sin datos": 3
+  "sin datos": 4
  },
- "fin": "2026-12-28T13:26:21+00:00"
+ "fin": "2026-12-28T13:44:50+00:00"
 }
