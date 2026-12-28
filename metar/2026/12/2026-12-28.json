@@ -164,6 +164,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 09:41"
 },
+"SCCF|2026-12-28 10:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "220002",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 281000Z AUTO 09012KT 9999 NCD 10/09 Q1023",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-28 10:00",
+"tipo": "METAR",
+"visto": "2026-12-28 10:43"
+},
 "SCCI|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "520006",
@@ -223,6 +238,21 @@
 "t": "2026-12-28 00:00",
 "tipo": "METAR",
 "visto": "2026-12-28 06:00"
+},
+"SCGZ|2026-12-28 01:00|METAR|VRB con viento de 3 kt o más": {
+"auto": true,
+"cod": "550001",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": "SCGZ 280100Z AUTO VRB04KT 9999 OVC058/// 10/07 Q0979",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": null,
+"t": "2026-12-28 01:00",
+"tipo": "METAR",
+"visto": "2026-12-28 10:43"
 },
 "SCIE|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
