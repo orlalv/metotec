@@ -944,6 +944,36 @@
 "tipo": "METAR",
 "visto": "2026-12-28 16:32"
 },
+"SCGE|2026-12-28 21:00|METAR|Calma con viento en la EMA": {
+"auto": false,
+"cod": "370033",
+"detalle": "METAR calma; EMA 10 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "María Dolores, Los Angeles Ad.",
+"oaci": "SCGE",
+"red": null,
+"regla": "Calma con viento en la EMA",
+"saclim": "METAR SCGE 282100Z 00000KT 9999 FEW040 28/09 Q1013=",
+"t": "2026-12-28 21:00",
+"tipo": "METAR",
+"visto": "2026-12-28 21:24"
+},
+"SCGE|2026-12-28 21:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "370033",
+"detalle": "METAR 0 kt; EMA media 10 min 10.3 kt",
+"grupo": "ema",
+"nivel": 2,
+"nombre": "María Dolores, Los Angeles Ad.",
+"oaci": "SCGE",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCGE 282100Z 00000KT 9999 FEW040 28/09 Q1013=",
+"t": "2026-12-28 21:00",
+"tipo": "METAR",
+"visto": "2026-12-28 21:24"
+},
 "SCGZ|2026-12-28 01:00|METAR|VRB con viento de 3 kt o más": {
 "auto": true,
 "cod": "550001",
@@ -1322,7 +1352,7 @@
 "SCMK|2026-12-28 21:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "430009",
-"detalle": "-SHRA con pluviómetro en 0 y HR 65 %",
+"detalle": "-SHRA con pluviómetro en 0 y HR 73 %",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Melinka Ad.",
