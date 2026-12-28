@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-28 01:15",
-"visto": "2026-12-28 01:29",
+"fin": "2026-12-28 01:30",
+"visto": "2026-12-28 01:47",
 "detalle": [
-"HR · rango: 376 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 391 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-27 23:07",
-"visto": "2026-12-28 01:29",
+"visto": "2026-12-28 01:47",
 "detalle": [
 "QFF · rango: 7 valores fuera de rango físico [900, 1080] (valor 518.9)",
 "QFE · rango: 7 valores fuera de lo habitual para la zona sur [946, 1026] (valor 505.4)",
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-27 23:54",
-"visto": "2026-12-28 01:29",
+"visto": "2026-12-28 01:47",
 "detalle": [
 "QFF · rango: 9 valores fuera de rango físico [900, 1080] (valor 523.9)",
 "QFE · rango: 9 valores fuera de lo habitual para la zona centro [936, 1016] (valor 505.7)",
@@ -75,9 +75,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-27 19:59",
-"visto": "2026-12-28 01:29",
+"visto": "2026-12-28 01:47",
 "detalle": [
-"radiación · rango: 376 valores fuera de rango físico [0, 1600] (valor 3829.43)"
+"radiación · rango: 391 valores fuera de rango físico [0, 1600] (valor 3829.43)"
 ]
 },
 "950001|barómetro": {
@@ -92,7 +92,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-27 19:48",
-"visto": "2026-12-28 01:29",
+"visto": "2026-12-28 01:47",
 "detalle": [
 "QFE · rango: 31 valores fuera de lo habitual para la zona Antártica [968, 1048] (valor 967.8)"
 ]
@@ -109,7 +109,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-27 19:48",
-"visto": "2026-12-28 01:29",
+"visto": "2026-12-28 01:47",
 "detalle": [
 "radiación · rango: 22 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1365.94)"
 ]
@@ -126,9 +126,26 @@
 ],
 "nivel": 1,
 "fin": "2026-12-27 19:53",
-"visto": "2026-12-28 01:29",
+"visto": "2026-12-28 01:47",
 "detalle": [
 "Ts · rango: 2 valores fuera de lo habitual para la zona cordillera/altiplano [-30, 30] (valor 30.1)"
+]
+},
+"550001|piranómetro (radiación)": {
+"codigo": "550001",
+"sensor": "piranómetro (radiación)",
+"inicio": "2026-12-28 01:30",
+"vars": [
+"Rad"
+],
+"pruebas": [
+"rango"
+],
+"nivel": 2,
+"fin": "2026-12-28 01:30",
+"visto": "2026-12-28 01:47",
+"detalle": [
+"radiación · rango: 15 valores fuera de rango físico [0, 1600] (valor -0.9)"
 ]
 }
 }

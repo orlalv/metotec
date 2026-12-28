@@ -1,4 +1,19 @@
 {
+"SCBA|2026-12-28 00:59|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 280059Z AUTO 29023KT 9999 NCD 14/08 Q1007",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-28 00:59",
+"tipo": "METAR",
+"visto": "2026-12-28 01:51"
+},
 "SCCF|2026-12-28 00:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "220002",
@@ -28,5 +43,20 @@
 "t": "2026-12-28 00:00",
 "tipo": "METAR",
 "visto": "2026-12-28 00:53"
+},
+"SCVD|2026-12-28 01:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 280100Z AUTO 14006KT CAVOK 19/13 Q1013",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-28 01:00",
+"tipo": "METAR",
+"visto": "2026-12-28 01:51"
 }
 }
