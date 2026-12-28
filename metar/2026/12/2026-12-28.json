@@ -1,34 +1,4 @@
 {
-"SCBA|2026-12-28 00:59|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "450005",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Balmaceda Ad.",
-"oaci": "SCBA",
-"red": "SCBA 280059Z AUTO 29023KT 9999 NCD 14/08 Q1007",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-28 00:59",
-"tipo": "METAR",
-"visto": "2026-12-28 01:51"
-},
-"SCBA|2026-12-28 01:59|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "450005",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Balmaceda Ad.",
-"oaci": "SCBA",
-"red": "SCBA 280159Z AUTO 29027KT 9999 NCD 13/07 Q1006",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-28 01:59",
-"tipo": "METAR",
-"visto": "2026-12-28 02:43"
-},
 "SCCF|2026-12-28 00:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "220002",
@@ -43,6 +13,21 @@
 "t": "2026-12-28 00:00",
 "tipo": "METAR",
 "visto": "2026-12-28 00:33"
+},
+"SCCF|2026-12-28 03:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "220002",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCF 280300Z VRB03KT CAVOK 14/13 Q1026=",
+"t": "2026-12-28 03:00",
+"tipo": "METAR",
+"visto": "2026-12-28 03:03"
 },
 "SCVD|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": true,
