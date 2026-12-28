@@ -674,6 +674,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 23:28"
 },
+"SCBA|2026-12-28 22:59|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 282259Z AUTO 29023KT 9999 -RA FEW007/// BKN020/// 09/06 Q1002 RERA",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-28 22:59",
+"tipo": "METAR",
+"visto": "2026-12-28 23:42"
+},
 "SCCF|2026-12-28 00:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "220002",
@@ -977,7 +992,7 @@
 "SCCY|2026-12-28 23:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "450004",
-"detalle": "-SHRA con pluviómetro en 0 y HR 60 %",
+"detalle": "-SHRA con pluviómetro en 0 y HR 59 %",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Teniente Vidal, Coyhaique Ad.",
@@ -1739,6 +1754,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 14:04"
 },
+"SCRD|2026-12-28 23:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 12 kt; EMA media 10 min 4.5 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 282300Z 16012KT CAVOK 22/15 Q1012=",
+"t": "2026-12-28 23:00",
+"tipo": "METAR",
+"visto": "2026-12-28 23:42"
+},
 "SCRM|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "950001",
@@ -2308,6 +2338,21 @@
 "t": "2026-12-28 20:00",
 "tipo": "METAR",
 "visto": "2026-12-28 20:22"
+},
+"SCVD|2026-12-28 23:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 282300Z AUTO 25009KT 230V290 9999 FEW048 18/12 Q1015",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-28 23:00",
+"tipo": "METAR",
+"visto": "2026-12-28 23:42"
 },
 "SCVM|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
