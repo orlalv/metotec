@@ -219,7 +219,7 @@
 "oaci": "SCBA",
 "red": "SCBA 272000Z 29027KT 9999 FEW050 BKN250 18/08 Q1009",
 "regla": "Racha sin informar",
-"saclim": "METAR SCBA 272000Z 29027KT 9999 FEW050 BKN250 18/08 Q1009=",
+"saclim": null,
 "t": "2026-12-27 20:00",
 "tipo": "METAR",
 "visto": "2026-12-27 20:52"
@@ -459,7 +459,7 @@
 "oaci": "SCCH",
 "red": "SCCH 272000Z VRB04KT CAVOK 30/14 Q1011 RMK TCU EN CORD",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCH 272000Z VRB04KT CAVOK 30/14 Q1011 RMK TCU EN CORD=",
+"saclim": null,
 "t": "2026-12-27 20:00",
 "tipo": "METAR",
 "visto": "2026-12-27 19:51"
@@ -549,7 +549,7 @@
 "oaci": "SCCI",
 "red": "SCCI 272000Z 28024G38KT 240V310 9999 BKN040 14/05 Q0989 NOSIG",
 "regla": "Racha no calza con la EMA",
-"saclim": "METAR SCCI 272000Z 28024G38KT 240V310 9999 BKN040 14/05 Q0989 NOSIG=",
+"saclim": null,
 "t": "2026-12-27 20:00",
 "tipo": "METAR",
 "visto": "2026-12-27 20:52"
@@ -1513,6 +1513,21 @@
 "t": "2026-12-27 12:00",
 "tipo": "METAR",
 "visto": "2026-12-27 12:01"
+},
+"SCVM|2026-12-27 20:00|METAR|Dirección no calza con la EMA": {
+"auto": false,
+"cod": "320041",
+"detalle": "METAR 310°; EMA 255° (diferencia 55°)",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": "SCVM 272000Z 31011KT 230V350 CAVOK 23/14 Q1014",
+"regla": "Dirección no calza con la EMA",
+"saclim": null,
+"t": "2026-12-27 20:00",
+"tipo": "METAR",
+"visto": "2026-12-28 02:02"
 },
 "SCVM|2026-12-27 20:00|METAR|SACLIM y red distintos": {
 "auto": false,
