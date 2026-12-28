@@ -659,6 +659,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 22:33"
 },
+"SCBA|2026-12-28 22:51|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 282251Z AUTO 29024KT 9999 -RA FEW007/// BKN020/// 09/07 Q1002 RERA",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-28 22:51",
+"tipo": "METAR",
+"visto": "2026-12-28 23:28"
+},
 "SCCF|2026-12-28 00:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "220002",
@@ -958,6 +973,36 @@
 "t": "2026-12-28 18:00",
 "tipo": "METAR",
 "visto": "2026-12-28 18:23"
+},
+"SCCY|2026-12-28 23:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "450004",
+"detalle": "-SHRA con pluviómetro en 0 y HR 60 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCCY 282300Z 21009KT 140V280 9999 -SHRA SCT015 BKN030 11/04 Q1005=",
+"t": "2026-12-28 23:00",
+"tipo": "METAR",
+"visto": "2026-12-28 23:28"
+},
+"SCCY|2026-12-28 23:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450004",
+"detalle": "EMA racha 21 kt con media 10 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCCY 282300Z 21009KT 140V280 9999 -SHRA SCT015 BKN030 11/04 Q1005=",
+"t": "2026-12-28 23:00",
+"tipo": "METAR",
+"visto": "2026-12-28 23:28"
 },
 "SCEL|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
