@@ -59,6 +59,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 15:33"
 },
+"SCAS|2026-12-28 16:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "450001",
+"detalle": "METAR 19 kt; EMA media 10 min 12.6 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCAS 281600Z 25019KT 9999 VCSH BKN026 14/10 Q1005=",
+"t": "2026-12-28 16:00",
+"tipo": "METAR",
+"visto": "2026-12-28 16:32"
+},
 "SCAT|2026-12-28 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "270008",
@@ -554,6 +569,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 15:12"
 },
+"SCGE|2026-12-28 16:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "370033",
+"detalle": "EMA racha 21 kt con media 10 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "María Dolores, Los Angeles Ad.",
+"oaci": "SCGE",
+"red": "SCGE 281600Z 20010KT CAVOK 25/14 Q1015",
+"regla": "Racha sin informar",
+"saclim": "METAR SCGE 281600Z 20010KT CAVOK 25/14 Q1015=",
+"t": "2026-12-28 16:00",
+"tipo": "METAR",
+"visto": "2026-12-28 16:32"
+},
 "SCGZ|2026-12-28 01:00|METAR|VRB con viento de 3 kt o más": {
 "auto": true,
 "cod": "550001",
@@ -838,6 +868,21 @@
 "t": "2026-12-28 16:00",
 "tipo": "METAR",
 "visto": "2026-12-28 15:54"
+},
+"SCPD|2026-12-28 16:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "330163",
+"detalle": "METAR VRB07; EMA 7 kt de 147°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCPD 281600Z VRB07KT CAVOK 29/14 Q1013=",
+"t": "2026-12-28 16:00",
+"tipo": "METAR",
+"visto": "2026-12-28 16:32"
 },
 "SCRD|2026-12-28 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
