@@ -359,6 +359,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 17:04"
 },
+"SCBA|2026-12-28 17:26|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 281726Z 29030G40KT 9999 BKN050 15/07 Q1000",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-28 17:26",
+"tipo": "METAR",
+"visto": "2026-12-28 18:10"
+},
 "SCCF|2026-12-28 00:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "220002",
@@ -624,7 +639,7 @@
 "oaci": "SCEL",
 "red": "SCEL 281200Z VRB04KT CAVOK 19/13 Q1014 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCEL 281200Z VRB04KT CAVOK 19/13 Q1014 NOSIG=",
+"saclim": null,
 "t": "2026-12-28 12:00",
 "tipo": "METAR",
 "visto": "2026-12-28 12:03"
@@ -793,6 +808,21 @@
 "t": "2026-12-28 17:00",
 "tipo": "METAR",
 "visto": "2026-12-28 17:23"
+},
+"SCGZ|2026-12-28 18:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "-RA con pluviómetro en 0 y HR 60 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCGZ 281800Z 26014KT 9999 -RA SCT036 BKN050 11/05 Q0976=",
+"t": "2026-12-28 18:00",
+"tipo": "METAR",
+"visto": "2026-12-28 18:10"
 },
 "SCIC|2026-12-28 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -1168,6 +1198,21 @@
 "t": "2026-12-28 16:00",
 "tipo": "METAR",
 "visto": "2026-12-28 15:54"
+},
+"SCRM|2026-12-28 18:00|METAR|Descriptor SH mal usado": {
+"auto": false,
+"cod": "950001",
+"detalle": "«SHSG»: SH solo con RA, SN, GS, GR, PL o UP",
+"grupo": "clave",
+"nivel": 2,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": "SCRM 281800Z 11035G45KT 3000 SHSG BKN012 OVC017 M00/M02 Q0974 NOSIG",
+"regla": "Descriptor SH mal usado",
+"saclim": "METAR SCRM 281800Z 11035G45KT 3000 SHSG BKN012 OVC017 M00/M02 Q0974 NOSIG=",
+"t": "2026-12-28 18:00",
+"tipo": "METAR",
+"visto": "2026-12-28 18:10"
 },
 "SCSE|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
