@@ -527,7 +527,7 @@
 "SCFM|2026-12-28 15:00|METAR|Lluvia sin señal en la EMA": {
 "auto": false,
 "cod": "530005",
-"detalle": "-SHRA con pluviómetro en 0 y HR 70 %",
+"detalle": "-SHRA con pluviómetro en 0 y HR 67 %",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Fuentes Martínez, Porvenir Ad.",
@@ -1018,6 +1018,21 @@
 "t": "2026-12-28 00:00",
 "tipo": "METAR",
 "visto": "2026-12-28 06:00"
+},
+"SCTE|2026-12-28 14:39|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 281439Z 23005KT 170V270 9999 -SHRA FEW010TCU BKN017 15/13 Q1015 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-28 14:39",
+"tipo": "METAR",
+"visto": "2026-12-28 15:21"
 },
 "SCTN|2026-12-28 07:00|METAR|No está en SACLIM": {
 "auto": true,

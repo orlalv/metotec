@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-28T15:06:23+00:00",
+ "inicio": "2026-12-28T15:16:54+00:00",
  "errores": [],
  "estaciones": 129,
- "con_datos": 124,
- "registros": 4353,
- "desde": "2026-12-28 14:06:00",
- "hasta": "2026-12-28 15:00:00",
+ "con_datos": 123,
+ "registros": 4735,
+ "desde": "2026-12-28 14:16:00",
+ "hasta": "2026-12-28 15:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6192,
  "wrf": "sin corridas nuevas",
@@ -23,30 +23,30 @@
   "2026122800_ecmwf",
   "2026122800_gfs"
  ],
- "wrf_ref": 728,
+ "wrf_ref": 624,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-28T14:50Z"
+  "ultima": "2026-12-28T15:00Z"
  },
  "externas": {
   "estaciones": 316,
   "con_vecinas": 111,
   "desactivadas": 0,
-  "generado": "2026-12-28T14:16:13Z",
-  "pp_archivadas": 10173,
-  "ta_archivadas": 10223,
+  "generado": "2026-12-28T15:16:29Z",
+  "pp_archivadas": 10343,
+  "ta_archivadas": 10395,
   "desviadas": 10,
   "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
-  "filas": 85666,
+  "filas": 85665,
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-28 14:00:00",
-  "obs": 19.4,
-  "fantasma": 19.4,
+  "momento": "2026-12-28 15:00:00",
+  "obs": 20.4,
+  "fantasma": 20.4,
   "dif": -0.0,
   "umbral": 4.09
  },
@@ -56,15 +56,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 3,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2009,
+ "ob_filas": 2012,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 511,
+  "observaciones": 512,
   "fallas": 0,
-  "hallazgos": 374,
+  "hallazgos": 381,
   "kv": "200",
   "completitud": "200"
  },
@@ -74,7 +74,7 @@
  ],
  "super": {
   "estaciones": 97,
-  "hallazgos": 51,
+  "hallazgos": 54,
   "kv": "200"
  },
  "historial": {
@@ -96,7 +96,7 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "200"
+  "lluvia_obs": "sin cambios"
  },
  "reputacion": {
   "resumen": {
@@ -116,19 +116,19 @@
   "errores": [],
   "red": 542,
   "saclim": 157,
-  "casos": 76,
-  "nuevos": 2,
+  "casos": 77,
+  "nuevos": 1,
   "synop": 100,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 30,
+ "alertas": 31,
  "resumen": {
   "bien": 112,
   "sospechoso": 10,
   "erróneo": 5,
   "sin datos": 2
  },
- "fin": "2026-12-28T15:13:23+00:00"
+ "fin": "2026-12-28T15:22:52+00:00"
 }
