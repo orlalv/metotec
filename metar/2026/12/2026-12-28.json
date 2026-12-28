@@ -24,7 +24,7 @@
 "oaci": "SCAR",
 "red": "SCAR 281000Z VRB03KT 9999 SCT014 BKN026 OVC064 25/22 Q1009",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCAR 281000Z VRB03KT 9999 SCT014 BKN026 OVC064 25/22 Q1009=",
+"saclim": null,
 "t": "2026-12-28 10:00",
 "tipo": "METAR",
 "visto": "2026-12-28 10:07"
@@ -907,7 +907,7 @@
 "nivel": 2,
 "nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
 "oaci": "SCRM",
-"red": null,
+"red": "SCRM 281600Z 11034KT 3000 -SHSG SCT011 OVC018 M00/M02 Q0974 NOSIG",
 "regla": "Descriptor SH mal usado",
 "saclim": "METAR SCRM 281600Z 11034KT 3000 -SHSG SCT011 OVC018 M00/M02 Q0974 NOSIG=",
 "t": "2026-12-28 16:00",
@@ -1078,6 +1078,21 @@
 "t": "2026-12-28 14:39",
 "tipo": "METAR",
 "visto": "2026-12-28 15:21"
+},
+"SCTE|2026-12-28 16:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "410005",
+"detalle": "METAR 19 °C; EMA en la ventana 16.5–17.1 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 281600Z 28006KT 230V320 9999 SCT015 BKN021 19/14 Q1015 NOSIG",
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCTE 281600Z 28006KT 230V320 9999 SCT015 BKN021 19/14 Q1015 NOSIG=",
+"t": "2026-12-28 16:00",
+"tipo": "METAR",
+"visto": "2026-12-28 16:15"
 },
 "SCTN|2026-12-28 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -1252,7 +1267,7 @@
 "nivel": 1,
 "nombre": "Pichoy, Valdivia Ad.",
 "oaci": "SCVD",
-"red": null,
+"red": "SCVD 281600Z VRB03KT 9999 BKN028 19/12 Q1016",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCVD 281600Z VRB03KT 9999 BKN028 19/12 Q1016=",
 "t": "2026-12-28 16:00",
