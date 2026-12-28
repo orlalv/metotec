@@ -419,6 +419,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 13:25"
 },
+"SCCY|2026-12-28 14:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450004",
+"detalle": "VRB15KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCY 281400Z VRB15G30KT 9999 BKN040 16/06 Q1001=",
+"t": "2026-12-28 14:00",
+"tipo": "METAR",
+"visto": "2026-12-28 14:04"
+},
 "SCEL|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "330021",
@@ -629,6 +644,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 13:03"
 },
+"SCIC|2026-12-28 14:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 281400Z VRB04KT CAVOK 23/14 Q1013=",
+"t": "2026-12-28 14:00",
+"tipo": "METAR",
+"visto": "2026-12-28 14:04"
+},
 "SCIE|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "360019",
@@ -689,6 +719,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 12:51"
 },
+"SCRD|2026-12-28 14:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330007",
+"detalle": "VRB06KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCRD 281400Z VRB06KT 9999 SCT010 20/14 Q1015=",
+"t": "2026-12-28 14:00",
+"tipo": "METAR",
+"visto": "2026-12-28 14:04"
+},
 "SCRM|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "950001",
@@ -704,6 +749,21 @@
 "tipo": "METAR",
 "visto": "2026-12-28 06:00"
 },
+"SCRM|2026-12-28 14:00|METAR|Descriptor SH mal usado": {
+"auto": false,
+"cod": "950001",
+"detalle": "«SHSG»: SH solo con RA, SN, GS, GR, PL o UP",
+"grupo": "clave",
+"nivel": 2,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": "SCRM 281400Z 11029KT 3500 SHSG SCT011 BKN023 00/M02 Q0974 RESHSN NOSIG",
+"regla": "Descriptor SH mal usado",
+"saclim": "METAR SCRM 281400Z 11029KT 3500 SHSG SCT011 BKN023 00/M02 Q0974 RESHSN NOSIG=",
+"t": "2026-12-28 14:00",
+"tipo": "METAR",
+"visto": "2026-12-28 14:04"
+},
 "SCSE|2026-12-28 00:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "290004",
@@ -718,6 +778,21 @@
 "t": "2026-12-28 00:00",
 "tipo": "METAR",
 "visto": "2026-12-28 06:00"
+},
+"SCSE|2026-12-28 13:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "290004",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "La Florida, La Serena Ad.",
+"oaci": "SCSE",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCSE 281300Z VRB02KT 9999 SCT015 20/16 Q1013=",
+"t": "2026-12-28 13:00",
+"tipo": "METAR",
+"visto": "2026-12-28 14:04"
 },
 "SCSN|2026-12-28 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -778,6 +853,21 @@
 "t": "2026-12-28 10:00",
 "tipo": "METAR",
 "visto": "2026-12-28 12:03"
+},
+"SCSN|2026-12-28 14:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330030",
+"detalle": "VRB07KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Santo Domingo, Ad.",
+"oaci": "SCSN",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCSN 281400Z VRB07KT CAVOK 20/14 Q1014=",
+"t": "2026-12-28 14:00",
+"tipo": "METAR",
+"visto": "2026-12-28 14:04"
 },
 "SCTB|2026-12-28 13:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
