@@ -1,19 +1,21 @@
 {
  "version": "0.1",
- "inicio": "2026-12-28T12:56:18+00:00",
- "errores": [],
+ "inicio": "2026-12-28T13:16:14+00:00",
+ "errores": [
+  "modelo_parcial: 1 lotes sin respuesta (lote 5: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=60))"
+ ],
  "estaciones": 130,
- "con_datos": 127,
- "registros": 5376,
- "desde": "2026-12-28 11:56:00",
- "hasta": "2026-12-28 12:50:00",
+ "con_datos": 124,
+ "registros": 4878,
+ "desde": "2026-12-28 12:16:00",
+ "hasta": "2026-12-28 13:10:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 0,
   "pendientes": 0,
   "horas": 0
  },
- "modelo": 6240,
+ "modelo": 5040,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026122700_ecmwf",
@@ -25,17 +27,17 @@
  ],
  "wrf_ref": 624,
  "satelite": {
-  "imagenes": 68,
-  "ultima": "2026-12-28T12:40Z"
+  "imagenes": 69,
+  "ultima": "2026-12-28T13:00Z"
  },
  "externas": {
   "estaciones": 316,
   "con_vecinas": 111,
   "desactivadas": 0,
-  "generado": "2026-12-28T12:16:19Z",
-  "pp_archivadas": 10363,
-  "ta_archivadas": 10414,
-  "desviadas": 11,
+  "generado": "2026-12-28T13:15:55Z",
+  "pp_archivadas": 10359,
+  "ta_archivadas": 10411,
+  "desviadas": 10,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -44,10 +46,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-28 12:00:00",
-  "obs": 18.1,
-  "fantasma": 18.1,
-  "dif": 0.0,
+  "momento": "2026-12-28 13:00:00",
+  "obs": 18.8,
+  "fantasma": 18.3,
+  "dif": 0.5,
   "umbral": 4.09
  },
  "vecina_virtual": 20,
@@ -59,12 +61,12 @@
  "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1755,
+ "ob_filas": 1758,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 498,
+  "observaciones": 502,
   "fallas": 0,
-  "hallazgos": 388,
+  "hallazgos": 375,
   "kv": "200",
   "completitud": "200"
  },
@@ -74,7 +76,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 55,
+  "hallazgos": 49,
   "kv": "200"
  },
  "historial": {
@@ -90,8 +92,8 @@
  "boletin": {
   "dia": "2026-12-28",
   "estaciones": 26,
-  "hallazgos": 4,
-  "cambios": 21,
+  "hallazgos": 3,
+  "cambios": 24,
   "kv": "200"
  },
  "productos": {
@@ -103,8 +105,8 @@
    "cuarentena": 5,
    "en_revision": 26,
    "operativa": 99,
-   "verde": 103,
-   "amarillo": 9,
+   "verde": 102,
+   "amarillo": 10,
    "rojo": 18,
    "listas_para_aprobar": 1
   },
@@ -114,21 +116,21 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
   "errores": [],
-  "red": 551,
+  "red": 555,
   "saclim": 120,
-  "casos": 80,
-  "nuevos": 2,
+  "casos": 81,
+  "nuevos": 1,
   "synop": 75,
   "kv": "200"
  },
  "marcas_archivadas": 1,
  "kv": "200",
- "alertas": 24,
+ "alertas": 29,
  "resumen": {
   "bien": 114,
   "sospechoso": 8,
   "erróneo": 5,
   "sin datos": 3
  },
- "fin": "2026-12-28T13:04:40+00:00"
+ "fin": "2026-12-28T13:26:21+00:00"
 }
