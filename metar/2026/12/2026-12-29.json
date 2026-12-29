@@ -194,6 +194,21 @@
 "tipo": "METAR",
 "visto": "2026-12-29 15:24"
 },
+"SCBA|2026-12-29 16:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "450005",
+"detalle": "METAR 13 °C; EMA en la ventana 10.5–11.0 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 291600Z 27015G25KT 240V300 9999 SCT060 13/01 Q1007",
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCBA 291600Z 27015G25KT 240V300 9999 SCT060 13/01 Q1007=",
+"t": "2026-12-29 16:00",
+"tipo": "METAR",
+"visto": "2026-12-29 16:12"
+},
 "SCCF|2026-12-29 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -937,7 +952,7 @@
 "nivel": 1,
 "nombre": "Pichoy, Valdivia Ad.",
 "oaci": "SCVD",
-"red": null,
+"red": "SCVD 291600Z VRB03KT 9999 BKN047 20/10 Q1017",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCVD 291600Z VRB03KT 9999 BKN047 20/10 Q1017=",
 "t": "2026-12-29 16:00",
