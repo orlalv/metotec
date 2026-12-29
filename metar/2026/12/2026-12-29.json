@@ -1,4 +1,34 @@
 {
+"SCAS|2026-12-29 16:00|METAR|Lectura de otra hora": {
+"auto": false,
+"cod": "450001",
+"detalle": "T calza con la EMA de una hora antes",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "Lectura de otra hora",
+"saclim": "METAR SCAS 291600Z 27010G20KT 210V320 9999 BKN026 10/08 Q1013=",
+"t": "2026-12-29 16:00",
+"tipo": "METAR",
+"visto": "2026-12-29 16:20"
+},
+"SCAS|2026-12-29 16:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "450001",
+"detalle": "METAR 10 °C; EMA en la ventana 11.6–11.9 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCAS 291600Z 27010G20KT 210V320 9999 BKN026 10/08 Q1013=",
+"t": "2026-12-29 16:00",
+"tipo": "METAR",
+"visto": "2026-12-29 16:20"
+},
 "SCAT|2026-12-29 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "270008",
@@ -793,6 +823,21 @@
 "t": "2026-12-29 15:05",
 "tipo": "METAR",
 "visto": "2026-12-29 15:40"
+},
+"SCTE|2026-12-29 16:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "410005",
+"detalle": "EMA racha 22 kt con media 10 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 291600Z 25008KT 210V300 9999 BKN035 BKN050 15/09 Q1017 NOSIG",
+"regla": "Racha sin informar",
+"saclim": "METAR SCTE 291600Z 25008KT 210V300 9999 BKN035 BKN050 15/09 Q1017 NOSIG=",
+"t": "2026-12-29 16:00",
+"tipo": "METAR",
+"visto": "2026-12-29 16:20"
 },
 "SCTN|2026-12-29 06:00|METAR|No está en SACLIM": {
 "auto": true,
