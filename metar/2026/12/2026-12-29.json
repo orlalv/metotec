@@ -419,6 +419,21 @@
 "tipo": "METAR",
 "visto": "2026-12-29 21:02"
 },
+"SCBA|2026-12-29 22:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "450005",
+"detalle": "METAR 15 °C; EMA en la ventana 13.0–13.4 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 292200Z 25012KT 9999 BKN065 15/M02 Q1011",
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCBA 292200Z 25012KT 9999 BKN065 15/M02 Q1011=",
+"t": "2026-12-29 22:00",
+"tipo": "METAR",
+"visto": "2026-12-29 22:05"
+},
 "SCCF|2026-12-29 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -763,6 +778,21 @@
 "t": "2026-12-29 18:00",
 "tipo": "METAR",
 "visto": "2026-12-29 18:22"
+},
+"SCGZ|2026-12-29 22:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "550001",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCGZ 292200Z VRB05KT 9999 SCT036 SCT080 07/05 Q1004=",
+"t": "2026-12-29 22:00",
+"tipo": "METAR",
+"visto": "2026-12-29 22:05"
 },
 "SCIC|2026-12-29 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -1254,7 +1284,7 @@
 "oaci": "SCTE",
 "red": "SCTE 291600Z 25008KT 210V300 9999 BKN035 BKN050 15/09 Q1017 NOSIG",
 "regla": "Racha sin informar",
-"saclim": "METAR SCTE 291600Z 25008KT 210V300 9999 BKN035 BKN050 15/09 Q1017 NOSIG=",
+"saclim": null,
 "t": "2026-12-29 16:00",
 "tipo": "METAR",
 "visto": "2026-12-29 16:20"
@@ -1464,7 +1494,7 @@
 "oaci": "SCVD",
 "red": "SCVD 291600Z VRB03KT 9999 BKN047 20/10 Q1017",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCVD 291600Z VRB03KT 9999 BKN047 20/10 Q1017=",
+"saclim": null,
 "t": "2026-12-29 16:00",
 "tipo": "METAR",
 "visto": "2026-12-29 15:53"
