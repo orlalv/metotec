@@ -1187,7 +1187,7 @@
 "SCRD|2026-12-29 23:00|METAR|T no calza con la EMA": {
 "auto": false,
 "cod": "330007",
-"detalle": "METAR 22 °C; EMA en la ventana 20.0–20.2 °C",
+"detalle": "METAR 22 °C; EMA en la ventana 19.8–20.2 °C",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Rodelillo, Ad.",
@@ -1198,6 +1198,21 @@
 "t": "2026-12-29 23:00",
 "tipo": "METAR",
 "visto": "2026-12-29 23:24"
+},
+"SCRD|2026-12-29 23:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 11 kt; EMA media 10 min 5.5 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 292300Z 19011KT CAVOK 22/12 Q1013=",
+"t": "2026-12-29 23:00",
+"tipo": "METAR",
+"visto": "2026-12-29 23:43"
 },
 "SCRM|2026-12-29 10:00|METAR|SACLIM y red distintos": {
 "auto": false,
@@ -1618,6 +1633,21 @@
 "t": "2026-12-29 16:00",
 "tipo": "METAR",
 "visto": "2026-12-29 15:53"
+},
+"SCVD|2026-12-29 23:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 292300Z AUTO 23011KT 200V260 CAVOK 17/08 Q1018",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-29 23:00",
+"tipo": "METAR",
+"visto": "2026-12-29 23:43"
 },
 "SCVM|2026-12-29 07:00|METAR|No llegó a la red": {
 "auto": false,
