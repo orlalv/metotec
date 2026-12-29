@@ -449,6 +449,21 @@
 "tipo": "METAR",
 "visto": "2026-12-29 22:05"
 },
+"SCBA|2026-12-29 23:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "450005",
+"detalle": "METAR 17 kt; EMA media 10 min 10.9 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 292300Z 29017G28KT 9999 BKN065 14/M01 Q1012",
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCBA 292300Z 29017G28KT 9999 BKN065 14/M01 Q1012=",
+"t": "2026-12-29 23:00",
+"tipo": "METAR",
+"visto": "2026-12-29 23:24"
+},
 "SCCF|2026-12-29 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -1153,6 +1168,36 @@
 "t": "2026-12-29 22:00",
 "tipo": "METAR",
 "visto": "2026-12-29 22:32"
+},
+"SCRD|2026-12-29 23:00|METAR|Lectura de otra hora": {
+"auto": false,
+"cod": "330007",
+"detalle": "T calza con la EMA de una hora antes",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Lectura de otra hora",
+"saclim": "METAR SCRD 292300Z 19011KT CAVOK 22/12 Q1013=",
+"t": "2026-12-29 23:00",
+"tipo": "METAR",
+"visto": "2026-12-29 23:24"
+},
+"SCRD|2026-12-29 23:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 22 °C; EMA en la ventana 20.0–20.2 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCRD 292300Z 19011KT CAVOK 22/12 Q1013=",
+"t": "2026-12-29 23:00",
+"tipo": "METAR",
+"visto": "2026-12-29 23:24"
 },
 "SCRM|2026-12-29 10:00|METAR|SACLIM y red distintos": {
 "auto": false,
