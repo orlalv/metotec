@@ -29,6 +29,21 @@
 "tipo": "METAR",
 "visto": "2026-12-29 00:32"
 },
+"SCCI|2026-12-29 04:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "520006",
+"detalle": "-SHRA con pluviómetro en 0 y HR 72 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 290400Z 28021G35KT 9999 -SHRA BKN020 BKN200 07/03 Q0989 NOSIG",
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCCI 290400Z 28021G35KT 9999 -SHRA BKN020 BKN200 07/03 Q0989 NOSIG=",
+"t": "2026-12-29 04:00",
+"tipo": "METAR",
+"visto": "2026-12-29 04:17"
+},
 "SCIE|2026-12-29 02:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "360019",
@@ -44,49 +59,34 @@
 "tipo": "METAR",
 "visto": "2026-12-29 02:42"
 },
-"SCVD|2026-12-29 00:00|METAR|No está en SACLIM": {
+"SCIE|2026-12-29 03:00|METAR|No está en SACLIM": {
 "auto": true,
-"cod": "390006",
+"cod": "360019",
 "detalle": "circuló por la red pero no está en el historial de SACLIM",
 "grupo": "red",
 "nivel": 1,
-"nombre": "Pichoy, Valdivia Ad.",
-"oaci": "SCVD",
-"red": "SCVD 290000Z AUTO 24008KT 220V280 9999 FEW045 BKN051 17/11 Q1015",
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 290300Z AUTO 22012KT CAVOK 17/13 Q1013",
 "regla": "No está en SACLIM",
 "saclim": null,
-"t": "2026-12-29 00:00",
+"t": "2026-12-29 03:00",
 "tipo": "METAR",
-"visto": "2026-12-29 00:51"
+"visto": "2026-12-29 04:17"
 },
-"SCVD|2026-12-29 01:00|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "390006",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
+"SCTE|2026-12-29 04:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "410005",
+"detalle": "VRB03KT",
+"grupo": "clave",
 "nivel": 1,
-"nombre": "Pichoy, Valdivia Ad.",
-"oaci": "SCVD",
-"red": "SCVD 290100Z AUTO 25005KT 200V280 9999 BKN042 16/12 Q1016",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-29 01:00",
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 290400Z VRB03KT 9999 BKN040 OVC052 13/12 Q1016 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTE 290400Z VRB03KT 9999 BKN040 OVC052 13/12 Q1016 NOSIG=",
+"t": "2026-12-29 04:00",
 "tipo": "METAR",
-"visto": "2026-12-29 01:43"
-},
-"SCVD|2026-12-29 02:00|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "390006",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Pichoy, Valdivia Ad.",
-"oaci": "SCVD",
-"red": "SCVD 290200Z AUTO 24004KT 220V290 9999 BKN043 16/12 Q1016",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-29 02:00",
-"tipo": "METAR",
-"visto": "2026-12-29 02:42"
+"visto": "2026-12-29 04:17"
 }
 }
