@@ -419,6 +419,21 @@
 "tipo": "METAR",
 "visto": "2026-12-29 21:02"
 },
+"SCBA|2026-12-29 22:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450005",
+"detalle": "EMA racha 23 kt con media 12 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 292200Z 25012KT 9999 BKN065 15/M02 Q1011",
+"regla": "Racha sin informar",
+"saclim": "METAR SCBA 292200Z 25012KT 9999 BKN065 15/M02 Q1011=",
+"t": "2026-12-29 22:00",
+"tipo": "METAR",
+"visto": "2026-12-29 22:20"
+},
 "SCBA|2026-12-29 22:00|METAR|T no calza con la EMA": {
 "auto": false,
 "cod": "450005",
@@ -598,6 +613,21 @@
 "t": "2026-12-29 19:00",
 "tipo": "METAR",
 "visto": "2026-12-29 19:13"
+},
+"SCCF|2026-12-29 22:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "220002",
+"detalle": "EMA racha 32 kt con media 20 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 292200Z 26020KT 9999 BKN070 23/12 Q1022",
+"regla": "Racha sin informar",
+"saclim": "METAR SCCF 292200Z 26020KT 9999 BKN070 23/12 Q1022=",
+"t": "2026-12-29 22:00",
+"tipo": "METAR",
+"visto": "2026-12-29 22:20"
 },
 "SCCI|2026-12-29 00:00|METAR|Racha sin informar": {
 "auto": false,
@@ -1318,6 +1348,36 @@
 "t": "2026-12-29 20:00",
 "tipo": "METAR",
 "visto": "2026-12-29 20:04"
+},
+"SCTE|2026-12-29 21:31|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 292131Z 15007KT 110V190 7000 -SHRA SCT019 BKN028 OVC045 13/11 Q1018 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-29 21:31",
+"tipo": "METAR",
+"visto": "2026-12-29 22:20"
+},
+"SCTE|2026-12-29 21:42|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 292142Z 20006KT 140V240 5000 SHRA FEW006 SCT024 OVC032 12/11 Q1018 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-29 21:42",
+"tipo": "METAR",
+"visto": "2026-12-29 22:20"
 },
 "SCTN|2026-12-29 06:00|METAR|No está en SACLIM": {
 "auto": true,
