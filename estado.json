@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-29T04:06:50+00:00",
+ "inicio": "2026-12-29T04:26:17+00:00",
  "errores": [],
  "estaciones": 129,
- "con_datos": 122,
- "registros": 4505,
- "desde": "2026-12-29 03:06:00",
- "hasta": "2026-12-29 04:00:00",
+ "con_datos": 124,
+ "registros": 5306,
+ "desde": "2026-12-29 03:25:01",
+ "hasta": "2026-12-29 04:20:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6192,
  "wrf": "sin corridas nuevas",
@@ -21,10 +21,10 @@
   "2026122812_ecmwf",
   "2026122812_gfs"
  ],
- "wrf_ref": 728,
+ "wrf_ref": 624,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2026-12-29T03:50Z"
+  "ultima": "2026-12-29T04:10Z"
  },
  "externas": {
   "estaciones": 318,
@@ -34,7 +34,7 @@
   "pp_archivadas": 9833,
   "ta_archivadas": 9880,
   "desviadas": 7,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -54,15 +54,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 6,
+ "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3641,
+ "ob_filas": 3729,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 521,
+  "observaciones": 493,
   "fallas": 0,
-  "hallazgos": 406,
+  "hallazgos": 407,
   "kv": "200",
   "completitud": "200"
  },
@@ -72,7 +72,7 @@
  ],
  "super": {
   "estaciones": 97,
-  "hallazgos": 45,
+  "hallazgos": 44,
   "kv": "200"
  },
  "historial": {
@@ -89,24 +89,6 @@
  "productos": {
   "extremas": "200",
   "lluvia_obs": "sin cambios"
- },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 12,
-   "revisar": 30,
-   "sin_dato_con_lluvia": 16,
-   "ok": 69
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 455,
-   "imerg_pasos_nuevos": 13,
-   "externas": 323
-  },
-  "kv": "200"
  },
  "reputacion": {
   "resumen": {
@@ -126,19 +108,19 @@
   "errores": [],
   "red": 422,
   "saclim": 77,
-  "casos": 33,
-  "nuevos": 3,
+  "casos": 32,
+  "nuevos": 0,
   "synop": 173,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 30,
+ "alertas": 15,
  "resumen": {
-  "bien": 115,
-  "sospechoso": 5,
+  "bien": 116,
+  "sospechoso": 4,
   "erróneo": 5,
   "sin datos": 4
  },
- "fin": "2026-12-29T04:18:56+00:00"
+ "fin": "2026-12-29T04:34:14+00:00"
 }
