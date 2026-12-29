@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-29T05:06:12+00:00",
+ "inicio": "2026-12-29T05:16:22+00:00",
  "errores": [],
  "estaciones": 129,
  "con_datos": 122,
- "registros": 4238,
- "desde": "2026-12-29 04:05:01",
- "hasta": "2026-12-29 05:00:00",
+ "registros": 4718,
+ "desde": "2026-12-29 04:16:00",
+ "hasta": "2026-12-29 05:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6192,
  "wrf": "sin corridas nuevas",
@@ -21,10 +21,10 @@
   "2026122812_ecmwf",
   "2026122812_gfs"
  ],
- "wrf_ref": 728,
+ "wrf_ref": 624,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-29T04:50Z"
+  "ultima": "2026-12-29T05:00Z"
  },
  "externas": {
   "estaciones": 318,
@@ -34,7 +34,7 @@
   "pp_archivadas": 9637,
   "ta_archivadas": 9683,
   "desviadas": 7,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -42,10 +42,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2026-12-29 04:00:00",
-  "obs": 17.0,
-  "fantasma": 19.1,
-  "dif": -2.1,
+  "momento": "2026-12-29 05:00:00",
+  "obs": 15.7,
+  "fantasma": 18.8,
+  "dif": -3.1,
   "umbral": 4.09
  },
  "vecina_virtual": 22,
@@ -54,15 +54,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 5,
+ "consenso_quitados": 4,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3765,
+ "ob_filas": 3768,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 515,
+  "observaciones": 486,
   "fallas": 0,
-  "hallazgos": 408,
+  "hallazgos": 407,
   "kv": "200",
   "completitud": "200"
  },
@@ -111,16 +111,16 @@
   "casos": 29,
   "nuevos": 0,
   "synop": 173,
-  "kv": "200"
+  "kv": "sin cambios"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 31,
+ "alertas": 30,
  "resumen": {
-  "bien": 113,
-  "sospechoso": 6,
+  "bien": 115,
+  "sospechoso": 4,
   "erróneo": 5,
   "sin datos": 5
  },
- "fin": "2026-12-29T05:13:36+00:00"
+ "fin": "2026-12-29T05:24:27+00:00"
 }
