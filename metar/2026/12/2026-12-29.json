@@ -309,7 +309,7 @@
 "oaci": "SCBA",
 "red": "SCBA 291500Z 29020KT 9999 BKN045 10/M00 Q1006",
 "regla": "Racha sin informar",
-"saclim": "METAR SCBA 291500Z 29020KT 9999 BKN045 10/M00 Q1006=",
+"saclim": null,
 "t": "2026-12-29 15:00",
 "tipo": "METAR",
 "visto": "2026-12-29 15:24"
@@ -373,6 +373,36 @@
 "t": "2026-12-29 19:00",
 "tipo": "METAR",
 "visto": "2026-12-29 20:43"
+},
+"SCBA|2026-12-29 21:00|METAR|Lectura de otra hora": {
+"auto": false,
+"cod": "450005",
+"detalle": "T calza con la EMA de una hora antes",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 292100Z 22008KT 200V280 9999 FEW040 BKN065 14/M02 Q1010",
+"regla": "Lectura de otra hora",
+"saclim": "METAR SCBA 292100Z 22008KT 200V280 9999 FEW040 BKN065 14/M02 Q1010=",
+"t": "2026-12-29 21:00",
+"tipo": "METAR",
+"visto": "2026-12-29 21:02"
+},
+"SCBA|2026-12-29 21:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "450005",
+"detalle": "METAR 14 °C; EMA en la ventana 12.4–12.5 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 292100Z 22008KT 200V280 9999 FEW040 BKN065 14/M02 Q1010",
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCBA 292100Z 22008KT 200V280 9999 FEW040 BKN065 14/M02 Q1010=",
+"t": "2026-12-29 21:00",
+"tipo": "METAR",
+"visto": "2026-12-29 21:02"
 },
 "SCCF|2026-12-29 06:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -474,7 +504,7 @@
 "oaci": "SCCF",
 "red": "SCCF 291500Z VRB07KT CAVOK 24/08 Q1023",
 "regla": "Racha sin informar",
-"saclim": "METAR SCCF 291500Z VRB07KT CAVOK 24/08 Q1023=",
+"saclim": null,
 "t": "2026-12-29 15:00",
 "tipo": "METAR",
 "visto": "2026-12-29 15:24"
@@ -489,7 +519,7 @@
 "oaci": "SCCF",
 "red": "SCCF 291500Z VRB07KT CAVOK 24/08 Q1023",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCF 291500Z VRB07KT CAVOK 24/08 Q1023=",
+"saclim": null,
 "t": "2026-12-29 15:00",
 "tipo": "METAR",
 "visto": "2026-12-29 15:04"
@@ -504,7 +534,7 @@
 "oaci": "SCCF",
 "red": "SCCF 291500Z VRB07KT CAVOK 24/08 Q1023",
 "regla": "VRB con viento firme en la EMA",
-"saclim": "METAR SCCF 291500Z VRB07KT CAVOK 24/08 Q1023=",
+"saclim": null,
 "t": "2026-12-29 15:00",
 "tipo": "METAR",
 "visto": "2026-12-29 15:24"
