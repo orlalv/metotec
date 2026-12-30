@@ -6,6 +6,7 @@ arman con lo que ingresó el observador en SACLIM:
   - agua caída 24 h = suma de los RRR6 de 18, 00, 06 y 12 UTC.
 Estaciones «en línea» (con minutario en METOTEC): se revisan como el boletín, contra la automática (qc/boletin.revisar_dia).
 Estaciones «sin datos en línea»: solo coherencia de lo que anotó el observador (Ts horaria, bloque de la extrema, RRR6 y ww).
+(Cañal Bajo, Osorno, no va: sale en el boletín.)
 Resultado: datos/boletin_ext/AAAA/MM/DD.json y la clave «qc/boletin_ext/AAAA-MM-DD» del KV.
 """
 import json, re
@@ -24,7 +25,7 @@ ESTACIONES = [
     ("450001", "Puerto Aysén Ad.", CL, "linea"), ("510005", "Teniente Gallardo, Puerto Natales Ad.", MAG, "linea"),
     ("530005", "Fuentes Martínez, Porvenir Ad.", MAG, "linea"),
     ("330066", "La Punta, Juan Fernández Ad.", CL, "sin"), ("340116", "Independencia, Rancagua Ad.", CL, "sin"),
-    ("400009", "Cañal Bajo, Osorno Ad.", CL, "sin"), ("420014", "Mocopulli Ad.", CL, "sin"), ("430004", "Alto Palena Ad.", CL, "sin"),
+    ("420014", "Mocopulli Ad.", CL, "sin"), ("430004", "Alto Palena Ad.", CL, "sin"),
     ("460001", "Chile Chico Ad.", CL, "sin"), ("470001", "Lord Cochrane Ad.", CL, "sin"),
 ]
 COLS = ["tn", "tn_h", "tx", "tx_h", "rr24"]
