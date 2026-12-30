@@ -194,6 +194,36 @@
 "tipo": "METAR",
 "visto": "2026-12-30 08:23"
 },
+"SCEL|2026-12-30 09:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "330021",
+"detalle": "METAR 15 °C; EMA en la ventana 16.9–17.0 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 300900Z VRB03KT CAVOK 15/10 Q1013 NOSIG",
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCEL 300900Z VRB03KT CAVOK 15/10 Q1013 NOSIG=",
+"t": "2026-12-30 09:00",
+"tipo": "METAR",
+"visto": "2026-12-30 09:04"
+},
+"SCEL|2026-12-30 09:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330021",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 300900Z VRB03KT CAVOK 15/10 Q1013 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCEL 300900Z VRB03KT CAVOK 15/10 Q1013 NOSIG=",
+"t": "2026-12-30 09:00",
+"tipo": "METAR",
+"visto": "2026-12-30 09:04"
+},
 "SCQP|2026-12-30 02:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
 "cod": "380029",
