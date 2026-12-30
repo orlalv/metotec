@@ -419,6 +419,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 22:34"
 },
+"SCBA|2026-12-30 22:08|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 302208Z AUTO 30027KT 9999 BKN140/// 14/06 Q1018",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 22:08",
+"tipo": "METAR",
+"visto": "2026-12-30 22:54"
+},
 "SCCF|2026-12-30 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -1183,6 +1198,21 @@
 "t": "2026-12-30 19:00",
 "tipo": "METAR",
 "visto": "2026-12-30 19:00"
+},
+"SCIP|2026-12-30 23:00|METAR|BR fuera de 1000–5000 m": {
+"auto": false,
+"cod": "270001",
+"detalle": "BR con 6000 m",
+"grupo": "clave",
+"nivel": 2,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": null,
+"regla": "BR fuera de 1000–5000 m",
+"saclim": "METAR SCIP 302300Z 11009KT 6000 -RA BR BKN005 OVC020 22/22 Q1019 NOSIG=",
+"t": "2026-12-30 23:00",
+"tipo": "METAR",
+"visto": "2026-12-30 22:54"
 },
 "SCNT|2026-12-30 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
