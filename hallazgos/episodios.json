@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-30 01:45",
-"visto": "2026-12-30 02:07",
+"fin": "2026-12-30 02:00",
+"visto": "2026-12-30 02:18",
 "detalle": [
-"HR · rango: 346 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,7 +35,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-29 23:55",
-"visto": "2026-12-30 02:07",
+"visto": "2026-12-30 02:18",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.6)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.9)",
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2026-12-30 00:28",
-"visto": "2026-12-30 02:07",
+"visto": "2026-12-30 02:18",
 "detalle": [
 "QFF · rango: 7 valores fuera de rango físico [900, 1080] (valor 523.4)",
 "QFE · rango: 7 valores fuera de lo habitual para la zona centro [936, 1016] (valor 505.0)",
@@ -75,26 +75,9 @@
 ],
 "nivel": 2,
 "fin": "2026-12-29 20:59",
-"visto": "2026-12-30 02:07",
+"visto": "2026-12-30 02:18",
 "detalle": [
-"radiación · rango: 346 valores fuera de rango físico [0, 1600] (valor 3029.05)"
-]
-},
-"200007|piranómetro (radiación)": {
-"codigo": "200007",
-"sensor": "piranómetro (radiación)",
-"inicio": "2026-12-29 14:59",
-"vars": [
-"Rad"
-],
-"pruebas": [
-"rango"
-],
-"nivel": 2,
-"fin": "2026-12-29 18:43",
-"visto": "2026-12-30 00:59",
-"detalle": [
-"radiación · rango: 44 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1363.75)"
+"radiación · rango: 361 valores fuera de rango físico [0, 1600] (valor 3029.05)"
 ]
 },
 "240005|termohigrómetro": {
@@ -109,7 +92,7 @@
 ],
 "nivel": 1,
 "fin": "2026-12-29 23:58",
-"visto": "2026-12-30 02:07",
+"visto": "2026-12-30 02:18",
 "detalle": [
 "Td · salto: meseta: de 23:58 a 23:59 (2 min) quedó desplazada +7.5 y volvió a -3.0; valor esperado ≈ -3.3 (valor 4.8)"
 ]
@@ -125,10 +108,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-30 01:45",
-"visto": "2026-12-30 02:07",
+"fin": "2026-12-30 01:59",
+"visto": "2026-12-30 02:18",
 "detalle": [
-"radiación · rango: 32 valores fuera de rango físico [0, 1600] (valor -1.7)"
+"radiación · rango: 47 valores fuera de rango físico [0, 1600] (valor -1.2)"
 ]
 },
 "260010|barómetro": {

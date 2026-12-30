@@ -1,4 +1,34 @@
 {
+"SCQP|2026-12-30 02:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "380029",
+"detalle": "METAR 10 kt; EMA media 10 min 4.6 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "La Araucanía Ad.",
+"oaci": "SCQP",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCQP 300200Z 24010KT CAVOK 13/08 Q1020=",
+"t": "2026-12-30 02:00",
+"tipo": "METAR",
+"visto": "2026-12-30 02:22"
+},
+"SCQP|2026-12-30 02:00|METAR|Viento repetido": {
+"auto": false,
+"cod": "380029",
+"detalle": "24010KT en 3 METAR seguidos; la EMA varió 6 kt y 15°",
+"grupo": "serie",
+"nivel": 1,
+"nombre": "La Araucanía Ad.",
+"oaci": "SCQP",
+"red": null,
+"regla": "Viento repetido",
+"saclim": "METAR SCQP 300200Z 24010KT CAVOK 13/08 Q1020=",
+"t": "2026-12-30 02:00",
+"tipo": "METAR",
+"visto": "2026-12-30 02:22"
+},
 "SCVD|2026-12-30 00:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "390006",
