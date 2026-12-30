@@ -809,6 +809,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 13:53"
 },
+"SCEL|2026-12-30 22:00|METAR|Td repetido": {
+"auto": false,
+"cod": "330021",
+"detalle": "7 °C igual que el METAR anterior; la EMA cambió -1.7 °C",
+"grupo": "serie",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 302200Z 21012KT CAVOK 33/07 Q1011 NOSIG",
+"regla": "Td repetido",
+"saclim": "METAR SCEL 302200Z 21012KT CAVOK 33/07 Q1011 NOSIG=",
+"t": "2026-12-30 22:00",
+"tipo": "METAR",
+"visto": "2026-12-30 22:04"
+},
 "SCFA|2026-12-30 13:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "230001",
@@ -864,7 +879,7 @@
 "oaci": "SCGE",
 "red": "SCGE 301600Z 19015KT 160V220 CAVOK 21/07 Q1017",
 "regla": "Racha sin informar",
-"saclim": "METAR SCGE 301600Z 19015KT 160V220 CAVOK 21/07 Q1017=",
+"saclim": null,
 "t": "2026-12-30 16:00",
 "tipo": "METAR",
 "visto": "2026-12-30 16:32"
