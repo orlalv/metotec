@@ -284,6 +284,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 09:21"
 },
+"SCCI|2026-12-30 12:15|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "520006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 301215Z 26034G44KT CAVOK 13/07 Q1003 NOSIG RMK AC LENT",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 12:15",
+"tipo": "METAR",
+"visto": "2026-12-30 12:54"
+},
 "SCCY|2026-12-30 11:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "450004",
@@ -479,6 +494,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 09:53"
 },
+"SCPD|2026-12-30 13:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330163",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCPD 301300Z VRB03KT CAVOK 24/11 Q1015=",
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 12:54"
+},
 "SCQP|2026-12-30 02:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
 "cod": "380029",
@@ -643,6 +673,21 @@
 "t": "2026-12-30 11:00",
 "tipo": "METAR",
 "visto": "2026-12-30 12:01"
+},
+"SCVD|2026-12-30 13:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "390006",
+"detalle": "VRB06KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVD 301300Z VRB06KT 9999 SCT040 15/09 Q1023=",
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 12:54"
 },
 "SCVM|2026-12-30 02:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
