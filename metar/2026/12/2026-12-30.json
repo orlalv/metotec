@@ -569,6 +569,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 16:32"
 },
+"SCGE|2026-12-30 17:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "370033",
+"detalle": "EMA racha 25 kt con media 14 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "María Dolores, Los Angeles Ad.",
+"oaci": "SCGE",
+"red": "SCGE 301700Z 17014KT 120V200 CAVOK 23/07 Q1017",
+"regla": "Racha sin informar",
+"saclim": "METAR SCGE 301700Z 17014KT 120V200 CAVOK 23/07 Q1017=",
+"t": "2026-12-30 17:00",
+"tipo": "METAR",
+"visto": "2026-12-30 17:23"
+},
 "SCGZ|2026-12-30 16:00|METAR|Racha sin informar": {
 "auto": false,
 "cod": "550001",
@@ -838,6 +853,21 @@
 "t": "2026-12-30 17:00",
 "tipo": "METAR",
 "visto": "2026-12-30 17:03"
+},
+"SCNT|2026-12-30 17:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "METAR 18 kt; EMA media 10 min 5.6 kt",
+"grupo": "ema",
+"nivel": 2,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCNT 301700Z VRB18G33KT 9999 FEW016 BKN040 16/06 Q1010=",
+"t": "2026-12-30 17:00",
+"tipo": "METAR",
+"visto": "2026-12-30 17:23"
 },
 "SCPD|2026-12-30 13:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
