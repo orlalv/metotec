@@ -194,6 +194,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 19:53"
 },
+"SCAS|2026-12-30 20:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "450001",
+"detalle": "METAR VRB10; EMA 9 kt de 223°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCAS 302000Z VRB10KT 9999 OVC046 17/09 Q1023=",
+"t": "2026-12-30 20:00",
+"tipo": "METAR",
+"visto": "2026-12-30 20:30"
+},
 "SCAT|2026-12-30 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "270008",
@@ -718,6 +733,21 @@
 "t": "2026-12-30 18:00",
 "tipo": "METAR",
 "visto": "2026-12-30 18:03"
+},
+"SCCY|2026-12-30 20:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450004",
+"detalle": "EMA racha 21 kt con media 11 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCCY 302000Z 24010KT 190V310 9999 FEW040 SCT100 OVC200 16/06 Q1020 RMK AC LENT=",
+"t": "2026-12-30 20:00",
+"tipo": "METAR",
+"visto": "2026-12-30 20:30"
 },
 "SCEL|2026-12-30 09:00|METAR|T no calza con la EMA": {
 "auto": false,
@@ -1274,6 +1304,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 19:38"
 },
+"SCRD|2026-12-30 20:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 15 kt; EMA media 10 min 4.7 kt",
+"grupo": "ema",
+"nivel": 2,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 302000Z 18015KT 150V210 CAVOK 30/12 Q1013=",
+"t": "2026-12-30 20:00",
+"tipo": "METAR",
+"visto": "2026-12-30 20:30"
+},
 "SCRM|2026-12-30 13:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "950001",
@@ -1288,6 +1333,21 @@
 "t": "2026-12-30 13:00",
 "tipo": "METAR",
 "visto": "2026-12-30 19:00"
+},
+"SCRM|2026-12-30 20:00|METAR|Dirección no calza con la EMA": {
+"auto": false,
+"cod": "950001",
+"detalle": "METAR 320°; EMA 266° (diferencia 51°)",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": "SCRM 302000Z 32011KT 9999 FEW003 BKN008 OVC020 01/01 Q0975 NOSIG",
+"regla": "Dirección no calza con la EMA",
+"saclim": "METAR SCRM 302000Z 32011KT 9999 FEW003 BKN008 OVC020 01/01 Q0975 NOSIG=",
+"t": "2026-12-30 20:00",
+"tipo": "METAR",
+"visto": "2026-12-30 20:30"
 },
 "SCSE|2026-12-30 13:00|METAR|No está en SACLIM": {
 "auto": false,
@@ -1408,6 +1468,21 @@
 "t": "2026-12-30 20:00",
 "tipo": "METAR",
 "visto": "2026-12-30 19:53"
+},
+"SCTB|2026-12-30 20:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "330019",
+"detalle": "METAR VRB09; EMA 8 kt de 234°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCTB 302000Z VRB09KT CAVOK 33/07 Q1013=",
+"t": "2026-12-30 20:00",
+"tipo": "METAR",
+"visto": "2026-12-30 20:30"
 },
 "SCTE|2026-12-30 12:00|METAR|SACLIM y red distintos": {
 "auto": false,
