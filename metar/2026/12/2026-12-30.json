@@ -264,7 +264,7 @@
 "oaci": "SCCI",
 "red": "SCCI 300800Z 26024KT 9999 FEW035 OVC080 10/05 Q1007 NOSIG",
 "regla": "Racha sin informar",
-"saclim": "METAR SCCI 300800Z 26024KT 9999 FEW035 OVC080 10/05 Q1007 NOSIG=",
+"saclim": null,
 "t": "2026-12-30 08:00",
 "tipo": "METAR",
 "visto": "2026-12-30 08:23"
@@ -382,7 +382,7 @@
 "nivel": 1,
 "nombre": "Pudahuel Santiago ",
 "oaci": "SCEL",
-"red": null,
+"red": "SCEL 301400Z VRB03KT CAVOK 25/11 Q1013 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCEL 301400Z VRB03KT CAVOK 25/11 Q1013 NOSIG=",
 "t": "2026-12-30 14:00",
@@ -547,12 +547,27 @@
 "nivel": 1,
 "nombre": "Carriel Sur, Concepción Ap.",
 "oaci": "SCIE",
-"red": null,
+"red": "SCIE 301400Z VRB06KT CAVOK 19/05 Q1017",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCIE 301400Z VRB06KT CAVOK 19/05 Q1017=",
 "t": "2026-12-30 14:00",
 "tipo": "METAR",
 "visto": "2026-12-30 13:53"
+},
+"SCNT|2026-12-30 14:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "510005",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCNT 301400Z VRB05KT 9999 VCSH FEW016 BKN043 14/08 Q1010=",
+"t": "2026-12-30 14:00",
+"tipo": "METAR",
+"visto": "2026-12-30 14:12"
 },
 "SCPD|2026-12-30 13:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
@@ -644,6 +659,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 12:01"
 },
+"SCTB|2026-12-30 14:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330019",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTB 301400Z VRB04KT CAVOK 25/12 Q1014=",
+"t": "2026-12-30 14:00",
+"tipo": "METAR",
+"visto": "2026-12-30 14:12"
+},
 "SCTE|2026-12-30 12:00|METAR|SACLIM y red distintos": {
 "auto": false,
 "cod": "410005",
@@ -658,6 +688,21 @@
 "t": "2026-12-30 12:00",
 "tipo": "METAR",
 "visto": "2026-12-30 12:13"
+},
+"SCTE|2026-12-30 13:36|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 301336Z 16010KT 140V210 9999 SCT024 BKN037 15/09 Q1025 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:36",
+"tipo": "METAR",
+"visto": "2026-12-30 14:12"
 },
 "SCVD|2026-12-30 07:00|METAR|No está en SACLIM": {
 "auto": true,
