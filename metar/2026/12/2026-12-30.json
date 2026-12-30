@@ -539,6 +539,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 12:01"
 },
+"SCTE|2026-12-30 12:00|METAR|SACLIM y red distintos": {
+"auto": false,
+"cod": "410005",
+"detalle": "SACLIM: 301200Z 21006KT FEW033 12/10 · red: 301204Z 19009KT FEW014 13/10",
+"grupo": "red",
+"nivel": 2,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 301204Z 19009KT 9999 FEW014 13/10 Q1025 NOSIG",
+"regla": "SACLIM y red distintos",
+"saclim": "METAR SCTE 301200Z 21006KT 9999 FEW033 12/10 Q1025 NOSIG=",
+"t": "2026-12-30 12:00",
+"tipo": "METAR",
+"visto": "2026-12-30 12:13"
+},
 "SCVD|2026-12-30 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "390006",
