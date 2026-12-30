@@ -189,7 +189,7 @@
 "oaci": "SCCI",
 "red": "SCCI 300500Z 26021KT CAVOK 09/05 Q1009 NOSIG",
 "regla": "Racha sin informar",
-"saclim": "METAR SCCI 300500Z 26021KT CAVOK 09/05 Q1009 NOSIG=",
+"saclim": null,
 "t": "2026-12-30 05:00",
 "tipo": "METAR",
 "visto": "2026-12-30 05:34"
@@ -238,6 +238,21 @@
 "t": "2026-12-30 09:00",
 "tipo": "METAR",
 "visto": "2026-12-30 09:21"
+},
+"SCCY|2026-12-30 11:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450004",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCY 301100Z VRB03KT 9999 FEW040 BKN200 07/04 Q1021=",
+"t": "2026-12-30 11:00",
+"tipo": "METAR",
+"visto": "2026-12-30 11:02"
 },
 "SCEL|2026-12-30 09:00|METAR|T no calza con la EMA": {
 "auto": false,
