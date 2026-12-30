@@ -434,6 +434,36 @@
 "tipo": "METAR",
 "visto": "2026-12-30 22:54"
 },
+"SCBA|2026-12-30 22:59|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 302259Z AUTO 29023KT 9999 SCT140/// 14/06 Q1018",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 22:59",
+"tipo": "METAR",
+"visto": "2026-12-30 23:41"
+},
+"SCBA|2026-12-30 22:59|METAR|Racha sin informar": {
+"auto": true,
+"cod": "450005",
+"detalle": "EMA racha 34 kt con media 23 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 302259Z AUTO 29023KT 9999 SCT140/// 14/06 Q1018",
+"regla": "Racha sin informar",
+"saclim": null,
+"t": "2026-12-30 22:59",
+"tipo": "METAR",
+"visto": "2026-12-30 23:41"
+},
 "SCCF|2026-12-30 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -924,7 +954,7 @@
 "oaci": "SCGE",
 "red": "SCGE 301700Z 17014KT 120V200 CAVOK 23/07 Q1017",
 "regla": "Racha sin informar",
-"saclim": "METAR SCGE 301700Z 17014KT 120V200 CAVOK 23/07 Q1017=",
+"saclim": null,
 "t": "2026-12-30 17:00",
 "tipo": "METAR",
 "visto": "2026-12-30 17:23"
@@ -1207,7 +1237,7 @@
 "nivel": 2,
 "nombre": "Mataveri  Isla de Pascua Ap.",
 "oaci": "SCIP",
-"red": null,
+"red": "SCIP 302300Z 11009KT 6000 -RA BR BKN005 OVC020 22/22 Q1019 NOSIG",
 "regla": "BR fuera de 1000–5000 m",
 "saclim": "METAR SCIP 302300Z 11009KT 6000 -RA BR BKN005 OVC020 22/22 Q1019 NOSIG=",
 "t": "2026-12-30 23:00",
@@ -1768,6 +1798,21 @@
 "t": "2026-12-30 13:00",
 "tipo": "METAR",
 "visto": "2026-12-30 13:22"
+},
+"SCVD|2026-12-30 23:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 302300Z AUTO 17010KT CAVOK 20/09 Q1020",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 23:00",
+"tipo": "METAR",
+"visto": "2026-12-30 23:41"
 },
 "SCVM|2026-12-30 02:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
