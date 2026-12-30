@@ -1319,6 +1319,36 @@
 "tipo": "METAR",
 "visto": "2026-12-30 20:30"
 },
+"SCRD|2026-12-30 21:00|METAR|Dirección no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 230°; EMA 169° (diferencia 60°)",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Dirección no calza con la EMA",
+"saclim": "METAR SCRD 302100Z 23011KT CAVOK 29/11 Q1012=",
+"t": "2026-12-30 21:00",
+"tipo": "METAR",
+"visto": "2026-12-30 21:43"
+},
+"SCRD|2026-12-30 21:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 11 kt; EMA media 10 min 5.9 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCRD 302100Z 23011KT CAVOK 29/11 Q1012=",
+"t": "2026-12-30 21:00",
+"tipo": "METAR",
+"visto": "2026-12-30 21:43"
+},
 "SCRM|2026-12-30 13:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "950001",
@@ -1352,7 +1382,7 @@
 "SCRM|2026-12-30 21:00|METAR|Dirección no calza con la EMA": {
 "auto": false,
 "cod": "950001",
-"detalle": "METAR 320°; EMA 231° (diferencia 75°)",
+"detalle": "METAR 320°; EMA 230° (diferencia 75°)",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
