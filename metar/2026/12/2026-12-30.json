@@ -1,4 +1,19 @@
 {
+"SCAR|2026-12-30 15:00|METAR|Falta T/Td": {
+"auto": false,
+"cod": "180005",
+"detalle": "sin grupo de temperatura",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Chacalluta, Arica Ap.",
+"oaci": "SCAR",
+"red": "SCAR 301500Z 22012KT 9999 SCT050 ///// Q1010",
+"regla": "Falta T/Td",
+"saclim": "METAR SCAR 301500Z 22012KT 9999 SCT050 ///// Q1010=",
+"t": "2026-12-30 15:00",
+"tipo": "METAR",
+"visto": "2026-12-30 15:13"
+},
 "SCAS|2026-12-30 15:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "450001",
@@ -309,7 +324,7 @@
 "oaci": "SCCI",
 "red": "SCCI 300900Z 26027KT CAVOK 10/06 Q1006 NOSIG",
 "regla": "Racha sin informar",
-"saclim": "METAR SCCI 300900Z 26027KT CAVOK 10/06 Q1006 NOSIG=",
+"saclim": null,
 "t": "2026-12-30 09:00",
 "tipo": "METAR",
 "visto": "2026-12-30 09:21"
@@ -414,7 +429,7 @@
 "oaci": "SCEL",
 "red": "SCEL 300900Z VRB03KT CAVOK 15/10 Q1013 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCEL 300900Z VRB03KT CAVOK 15/10 Q1013 NOSIG=",
+"saclim": null,
 "t": "2026-12-30 09:00",
 "tipo": "METAR",
 "visto": "2026-12-30 09:04"
@@ -493,6 +508,21 @@
 "t": "2026-12-30 09:00",
 "tipo": "METAR",
 "visto": "2026-12-30 12:01"
+},
+"SCIC|2026-12-30 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB07KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 301500Z VRB07KT CAVOK 20/11 Q1014=",
+"t": "2026-12-30 15:00",
+"tipo": "METAR",
+"visto": "2026-12-30 15:13"
 },
 "SCIE|2026-12-30 04:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -763,6 +793,21 @@
 "t": "2026-12-30 14:00",
 "tipo": "METAR",
 "visto": "2026-12-30 14:12"
+},
+"SCTB|2026-12-30 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330019",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Eulogio Sánchez, Tobalaba Ad.",
+"oaci": "SCTB",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCTB 301500Z VRB04KT CAVOK 27/12 Q1014=",
+"t": "2026-12-30 15:00",
+"tipo": "METAR",
+"visto": "2026-12-30 15:13"
 },
 "SCTE|2026-12-30 12:00|METAR|SACLIM y red distintos": {
 "auto": false,
