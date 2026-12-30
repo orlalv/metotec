@@ -1,28 +1,31 @@
 {
  "version": "0.1",
- "inicio": "2026-12-30T07:16:25+00:00",
+ "inicio": "2026-12-30T07:36:49+00:00",
  "errores": [],
- "estaciones": 105,
- "con_datos": 122,
- "registros": 4620,
- "desde": "2026-12-30 06:16:00",
- "hasta": "2026-12-30 07:10:00",
+ "estaciones": 129,
+ "con_datos": 124,
+ "registros": 4207,
+ "desde": "2026-12-30 06:35:01",
+ "hasta": "2026-12-30 07:25:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 1,
   "pendientes": 0,
-  "horas": 1
+  "horas": 2
  },
- "modelo": 6144,
- "wrf": "corridas nuevas",
- "nuevas": [
+ "modelo": 6192,
+ "wrf": "sin corridas nuevas",
+ "corridas": [
+  "2026122900_ecmwf",
+  "2026122900_gfs",
+  "2026122912_ecmwf",
+  "2026122912_gfs",
   "2026123000_gfs"
  ],
- "fallas": 23,
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-30T07:00Z"
+  "ultima": "2026-12-30T07:20Z"
  },
  "externas": {
   "estaciones": 320,
@@ -32,7 +35,7 @@
   "pp_archivadas": 10194,
   "ta_archivadas": 10230,
   "desviadas": 9,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -52,25 +55,25 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 4,
- "incendios_cerca": 0,
+ "consenso_quitados": 2,
+ "incendios_cerca": 2,
  "kv_incendios": "200",
- "ob_filas": 996,
+ "ob_filas": 1083,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 467,
   "fallas": 0,
   "hallazgos": 370,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-29",
   "2026-12-30"
  ],
  "super": {
-  "estaciones": 96,
-  "hallazgos": 41,
+  "estaciones": 97,
+  "hallazgos": 40,
   "kv": "200"
  },
  "historial": {
@@ -91,11 +94,11 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
-   "en_revision": 25,
-   "operativa": 99,
+   "en_revision": 27,
+   "operativa": 98,
    "verde": 103,
-   "amarillo": 10,
-   "rojo": 15,
+   "amarillo": 9,
+   "rojo": 17,
    "listas_para_aprobar": 2
   },
   "kv": "200"
@@ -106,19 +109,19 @@
   "errores": [],
   "red": 391,
   "saclim": 63,
-  "casos": 27,
-  "nuevos": 0,
+  "casos": 28,
+  "nuevos": 1,
   "synop": 36,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 29,
+ "alertas": 15,
  "resumen": {
   "bien": 114,
   "sospechoso": 5,
   "erróneo": 6,
-  "sin datos": 3
+  "sin datos": 4
  },
- "fin": "2026-12-30T07:27:31+00:00"
+ "fin": "2026-12-30T07:43:40+00:00"
 }
