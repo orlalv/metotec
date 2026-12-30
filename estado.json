@@ -1,29 +1,33 @@
 {
  "version": "0.1",
- "inicio": "2026-12-30T23:27:01+00:00",
- "errores": [
-  "modelo: lote 1: HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}; lote 2: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}; lote 3: HTTP 429 {\"error\":true,\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\"}"
- ],
- "estaciones": 105,
- "con_datos": 123,
- "registros": 5166,
- "desde": "2026-12-30 22:25:01",
- "hasta": "2026-12-30 23:19:00",
+ "inicio": "2026-12-30T23:46:37+00:00",
+ "errores": [],
+ "estaciones": 128,
+ "con_datos": 119,
+ "registros": 4657,
+ "desde": "2026-12-30 22:46:00",
+ "hasta": "2026-12-30 23:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
- "wrf": "corridas nuevas",
- "nuevas": [
-  "2026123012_ecmwf"
+ "modelo": 6144,
+ "wrf": "sin corridas nuevas",
+ "corridas": [
+  "2026122900_ecmwf",
+  "2026122900_gfs",
+  "2026122912_ecmwf",
+  "2026122912_gfs",
+  "2026123000_gfs",
+  "2026123012_ecmwf",
+  "2026123012_gfs"
  ],
- "fallas": 23,
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2026-12-30T23:20Z"
+  "ultima": "2026-12-30T23:30Z"
  },
  "externas": {
   "estaciones": 320,
@@ -33,7 +37,7 @@
   "pp_archivadas": 10080,
   "ta_archivadas": 10100,
   "desviadas": 17,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -41,7 +45,11 @@
   "activa": true
  },
  "fantasma": {
-  "estado": "sin datos"
+  "momento": "2026-12-30 23:00:00",
+  "obs": 22.2,
+  "fantasma": 23.4,
+  "dif": -1.2,
+  "umbral": 4.09
  },
  "vecina_virtual": 22,
  "tormentas": {
@@ -49,17 +57,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 2,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3089,
+ "ob_filas": 3129,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 546,
   "fallas": 0,
   "hallazgos": 370,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-29",
@@ -67,7 +75,7 @@
  ],
  "super": {
   "estaciones": 96,
-  "hallazgos": 57,
+  "hallazgos": 67,
   "kv": "200"
  },
  "historial": {
@@ -104,18 +112,18 @@
   "red": 449,
   "saclim": 174,
   "casos": 54,
-  "nuevos": 3,
+  "nuevos": 0,
   "synop": 153,
-  "kv": "200"
+  "kv": "sin cambios"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 31,
+ "alertas": 28,
  "resumen": {
-  "bien": 105,
-  "sospechoso": 15,
+  "bien": 104,
+  "sospechoso": 16,
   "erróneo": 7,
   "sin datos": 1
  },
- "fin": "2026-12-30T23:43:14+00:00"
+ "fin": "2026-12-30T23:53:18+00:00"
 }
