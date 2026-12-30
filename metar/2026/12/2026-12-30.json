@@ -479,6 +479,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 18:23"
 },
+"SCCF|2026-12-30 19:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "220002",
+"detalle": "EMA racha 28 kt con media 18 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 301900Z 26018KT 230V300 CAVOK 27/M00 Q1024",
+"regla": "Racha sin informar",
+"saclim": "METAR SCCF 301900Z 26018KT 230V300 CAVOK 27/M00 Q1024=",
+"t": "2026-12-30 19:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:14"
+},
 "SCCH|2026-12-30 13:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "360011",
@@ -809,6 +824,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 17:23"
 },
+"SCGE|2026-12-30 18:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "370033",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "María Dolores, Los Angeles Ad.",
+"oaci": "SCGE",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCGE 301800Z 19016KT 150V210 CAVOK 25/07 Q1016=",
+"t": "2026-12-30 18:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:14"
+},
 "SCGZ|2026-12-30 16:00|METAR|Racha sin informar": {
 "auto": false,
 "cod": "550001",
@@ -1057,7 +1087,7 @@
 "nivel": 2,
 "nombre": "Mataveri  Isla de Pascua Ap.",
 "oaci": "SCIP",
-"red": null,
+"red": "SCIP 301900Z 12012KT 6000 -DZ BR BKN010 BKN031 24/21 Q1020 NOSIG",
 "regla": "BR fuera de 1000–5000 m",
 "saclim": "METAR SCIP 301900Z 12012KT 6000 -DZ BR BKN010 BKN031 24/21 Q1020 NOSIG=",
 "t": "2026-12-30 19:00",
