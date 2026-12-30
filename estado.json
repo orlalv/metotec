@@ -1,19 +1,19 @@
 {
  "version": "0.1",
- "inicio": "2026-12-30T20:56:51+00:00",
+ "inicio": "2026-12-30T21:06:15+00:00",
  "errores": [],
- "estaciones": 130,
- "con_datos": 126,
- "registros": 5322,
- "desde": "2026-12-30 19:55:01",
- "hasta": "2026-12-30 20:50:00",
+ "estaciones": 128,
+ "con_datos": 123,
+ "registros": 4248,
+ "desde": "2026-12-30 20:06:00",
+ "hasta": "2026-12-30 21:00:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 1
  },
- "modelo": 6240,
+ "modelo": 6144,
  "wrf": "sin corridas nuevas",
  "corridas": [
   "2026122900_ecmwf",
@@ -23,19 +23,19 @@
   "2026123000_gfs",
   "2026123012_gfs"
  ],
- "wrf_ref": 624,
+ "wrf_ref": 728,
  "satelite": {
-  "imagenes": 69,
-  "ultima": "2026-12-30T20:40Z"
+  "imagenes": 70,
+  "ultima": "2026-12-30T20:50Z"
  },
  "externas": {
   "estaciones": 320,
   "con_vecinas": 111,
   "desactivadas": 0,
   "generado": "2026-12-30T20:26:18Z",
-  "pp_archivadas": 10127,
-  "ta_archivadas": 10150,
-  "desviadas": 20,
+  "pp_archivadas": 9925,
+  "ta_archivadas": 9947,
+  "desviadas": 15,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -57,14 +57,14 @@
   "catalogados": 0
  },
  "consenso_quitados": 4,
- "incendios_cerca": 3,
+ "incendios_cerca": 1,
  "kv_incendios": "200",
  "ob_filas": 2757,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 551,
   "fallas": 0,
-  "hallazgos": 374,
+  "hallazgos": 375,
   "kv": "200",
   "completitud": "200"
  },
@@ -73,7 +73,7 @@
   "2026-12-30"
  ],
  "super": {
-  "estaciones": 98,
+  "estaciones": 96,
   "hallazgos": 69,
   "kv": "200"
  },
@@ -94,12 +94,12 @@
  },
  "reputacion": {
   "resumen": {
-   "cuarentena": 5,
-   "en_revision": 26,
+   "cuarentena": 4,
+   "en_revision": 25,
    "operativa": 99,
    "verde": 102,
    "amarillo": 11,
-   "rojo": 17,
+   "rojo": 15,
    "listas_para_aprobar": 2
   },
   "kv": "200"
@@ -108,7 +108,7 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
   "errores": [],
-  "red": 466,
+  "red": 470,
   "saclim": 188,
   "casos": 60,
   "nuevos": 0,
@@ -119,10 +119,10 @@
  "kv": "200",
  "alertas": 40,
  "resumen": {
-  "bien": 103,
-  "sospechoso": 17,
+  "bien": 106,
+  "sospechoso": 14,
   "erróneo": 7,
-  "sin datos": 3
+  "sin datos": 1
  },
- "fin": "2026-12-30T21:03:47+00:00"
+ "fin": "2026-12-30T21:13:21+00:00"
 }
