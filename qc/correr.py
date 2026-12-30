@@ -16,7 +16,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
 import kvlimite as KVL
-import dmc, pruebas as P, superauto as SUP, modelo as MO, wrf as WRF, sensorial as SEN, satelite as SAT, historial as HIS, incendios_qc as INC, boletin as BOL, productos as PRO, pluviometros as PLU, reputacion as REP, externas_vec as EV
+import dmc, pruebas as P, superauto as SUP, modelo as MO, wrf as WRF, sensorial as SEN, satelite as SAT, historial as HIS, incendios_qc as INC, boletin as BOL, boletin_ext as BOLX, productos as PRO, pluviometros as PLU, reputacion as REP, externas_vec as EV
 
 VERSION = "0.1"
 
@@ -591,6 +591,10 @@ def main():
             estado["boletin"] = BOL.correr(a.datos, forzar=a.boletin == "si", subir=subir_kv)
         except Exception:
             estado["errores"].append(f"boletin: {traceback.format_exc(limit=2)}")
+        try:   # boletín extendido: estaciones DMC con observador que no salen en el informe (mismo horario)
+            estado["boletin_ext"] = BOLX.correr(a.datos, forzar=a.boletin == "si", subir=subir_kv)
+        except Exception:
+            estado["errores"].append(f"boletin_ext: {traceback.format_exc(limit=2)}")
     if not a.json:   # productos públicos: extremas del día y lluvia con observador
         try:
             estado["productos"] = PRO.correr(a.datos, subir=subir_kv)

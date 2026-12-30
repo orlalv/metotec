@@ -122,8 +122,9 @@ def _v(o, el, comp=None):
 
 
 # ----------------------------------------------------------------------------------------------- revisión
-def revisar_dia(dia, bol, raiz, ayer=None):
-    """bol: boletín de hoy (descargar). ayer: boletín (o resultado guardado) del día anterior. Devuelve el resultado."""
+def revisar_dia(dia, bol, raiz, ayer=None, codigos=None):
+    """bol: boletín de hoy (descargar). ayer: boletín (o resultado guardado) del día anterior. Devuelve el resultado.
+    codigos: función nombre → (automática, observador, zona); por defecto la lista del boletín (la usa el boletín extendido)."""
     t12 = pd.Timestamp(f"{dia} 12:00")
     A = ema(raiz, t12 - pd.Timedelta(hours=36), t12)
     OBS = observador(raiz, dia)
@@ -131,7 +132,7 @@ def revisar_dia(dia, bol, raiz, ayer=None):
     filas, items = [], []
     for f in bol["filas"]:
         nom, v = f["nombre"], f["v"]
-        ce, co, zona = _codigos(nom)
+        ce, co, zona = (codigos or _codigos)(nom)
         Z = ZoneInfo(zona)
         loc = lambda t: t.tz_localize("UTC").tz_convert(Z).tz_localize(None)
         marcas = {}
