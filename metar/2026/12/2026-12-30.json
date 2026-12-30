@@ -1,4 +1,19 @@
 {
+"SCAR|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "180005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Chacalluta, Arica Ap.",
+"oaci": "SCAR",
+"red": "SCAR 301300Z 30004KT 250V350 9999 SCT023 BKN059 27/20 Q1011",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
 "SCAR|2026-12-30 15:00|METAR|Falta T/Td": {
 "auto": false,
 "cod": "180005",
@@ -133,6 +148,21 @@
 "t": "2026-12-30 18:00",
 "tipo": "METAR",
 "visto": "2026-12-30 18:42"
+},
+"SCAS|2026-12-30 19:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450001",
+"detalle": "VRB15KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCAS 301900Z VRB15KT 9999 BKN046 19/09 Q1023=",
+"t": "2026-12-30 19:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
 },
 "SCAT|2026-12-30 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -314,6 +344,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 08:50"
 },
+"SCBA|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 301300Z 30018KT CAVOK 12/04 Q1019",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
 "SCCF|2026-12-30 06:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "220002",
@@ -404,6 +449,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 10:43"
 },
+"SCCF|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "220002",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 301300Z 11009KT 070V140 CAVOK 20/07 Q1025",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
 "SCCF|2026-12-30 18:00|METAR|Racha sin informar": {
 "auto": false,
 "cod": "220002",
@@ -418,6 +478,21 @@
 "t": "2026-12-30 18:00",
 "tipo": "METAR",
 "visto": "2026-12-30 18:23"
+},
+"SCCH|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "360011",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "General Bernardo O'Higgins, Chillán Ad.",
+"oaci": "SCCH",
+"red": "SCCH 301300Z 21011KT CAVOK 16/08 Q1016",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
 },
 "SCCI|2026-12-30 05:00|METAR|Racha sin informar": {
 "auto": false,
@@ -493,6 +568,21 @@
 "t": "2026-12-30 12:15",
 "tipo": "METAR",
 "visto": "2026-12-30 12:54"
+},
+"SCCI|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "520006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 301300Z 26038G49KT CAVOK 13/07 Q1003 NOSIG RMK AC LENT",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
 },
 "SCCY|2026-12-30 11:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
@@ -614,6 +704,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 09:04"
 },
+"SCEL|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "330021",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pudahuel Santiago ",
+"oaci": "SCEL",
+"red": "SCEL 301300Z VRB02KT CAVOK 23/10 Q1014 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
 "SCEL|2026-12-30 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "330021",
@@ -629,6 +734,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 13:53"
 },
+"SCFA|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "230001",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Cerro Moreno Antofagasta Ap.",
+"oaci": "SCFA",
+"red": "SCFA 301300Z 20011KT 9999 BKN019 24/21 Q1012 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
 "SCGE|2026-12-30 12:00|METAR|Racha sin informar": {
 "auto": false,
 "cod": "370033",
@@ -643,6 +763,21 @@
 "t": "2026-12-30 12:00",
 "tipo": "METAR",
 "visto": "2026-12-30 12:34"
+},
+"SCGE|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "370033",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "María Dolores, Los Angeles Ad.",
+"oaci": "SCGE",
+"red": "SCGE 301300Z 17018KT CAVOK 15/06 Q1018",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
 },
 "SCGE|2026-12-30 16:00|METAR|Racha sin informar": {
 "auto": false,
@@ -854,6 +989,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 09:53"
 },
+"SCIE|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "360019",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 301300Z 21006KT 150V250 CAVOK 18/07 Q1017",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
 "SCIE|2026-12-30 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "360019",
@@ -883,6 +1033,36 @@
 "t": "2026-12-30 14:00",
 "tipo": "METAR",
 "visto": "2026-12-30 14:23"
+},
+"SCIP|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "270001",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": "SCIP 301300Z 11012KT 9999 FEW018 SCT030 BKN230 20/18 Q1018 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
+"SCIP|2026-12-30 19:00|METAR|BR fuera de 1000–5000 m": {
+"auto": false,
+"cod": "270001",
+"detalle": "BR con 6000 m",
+"grupo": "clave",
+"nivel": 2,
+"nombre": "Mataveri  Isla de Pascua Ap.",
+"oaci": "SCIP",
+"red": null,
+"regla": "BR fuera de 1000–5000 m",
+"saclim": "METAR SCIP 301900Z 12012KT 6000 -DZ BR BKN010 BKN031 24/21 Q1020 NOSIG=",
+"t": "2026-12-30 19:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
 },
 "SCNT|2026-12-30 14:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
@@ -1019,6 +1199,36 @@
 "tipo": "METAR",
 "visto": "2026-12-30 02:22"
 },
+"SCRM|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "950001",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": "SCRM 301300Z 30009KT 0900 FG VV002 01/01 Q0979 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
+"SCSE|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "290004",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "La Florida, La Serena Ad.",
+"oaci": "SCSE",
+"red": "SCSE 301300Z VRB02KT 9999 FEW018 22/16 Q1013",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
 "SCSN|2026-12-30 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "330030",
@@ -1139,6 +1349,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 18:03"
 },
+"SCTE|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "410005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Tepual  Puerto Montt Ap.",
+"oaci": "SCTE",
+"red": "SCTE 301300Z 20008KT 9999 FEW017 SCT020 13/10 Q1025 NOSIG",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
 "SCTE|2026-12-30 13:36|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "410005",
@@ -1229,6 +1454,21 @@
 "tipo": "METAR",
 "visto": "2026-12-30 12:01"
 },
+"SCVD|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 301300Z VRB06KT 9999 FEW030 SCT040 15/09 Q1023",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
+},
 "SCVD|2026-12-30 13:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "390006",
@@ -1239,7 +1479,7 @@
 "oaci": "SCVD",
 "red": "SCVD 301300Z VRB06KT 9999 FEW030 SCT040 15/09 Q1023",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCVD 301300Z VRB06KT 9999 FEW030 SCT040 15/09 Q1023=",
+"saclim": null,
 "t": "2026-12-30 13:00",
 "tipo": "METAR",
 "visto": "2026-12-30 12:54"
@@ -1254,7 +1494,7 @@
 "oaci": "SCVD",
 "red": "SCVD 301300Z VRB06KT 9999 FEW030 SCT040 15/09 Q1023",
 "regla": "VRB con viento firme en la EMA",
-"saclim": "METAR SCVD 301300Z VRB06KT 9999 FEW030 SCT040 15/09 Q1023=",
+"saclim": null,
 "t": "2026-12-30 13:00",
 "tipo": "METAR",
 "visto": "2026-12-30 13:22"
@@ -1273,5 +1513,20 @@
 "t": "2026-12-30 02:00",
 "tipo": "METAR",
 "visto": "2026-12-30 02:11"
+},
+"SCVM|2026-12-30 13:00|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "320041",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": "SCVM 301300Z 33004KT 250V040 CAVOK 21/13 Q1013",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2026-12-30 13:00",
+"tipo": "METAR",
+"visto": "2026-12-30 19:00"
 }
 }
