@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2026-12-30 12:30",
-"visto": "2026-12-30 12:49",
+"fin": "2026-12-30 12:45",
+"visto": "2026-12-30 13:08",
 "detalle": [
-"HR · rango: 391 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 346 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,10 +35,10 @@
 ],
 "nivel": 2,
 "fin": "2026-12-30 10:08",
-"visto": "2026-12-30 12:49",
+"visto": "2026-12-30 13:08",
 "detalle": [
-"QFF · rango: 8 valores fuera de rango físico [900, 1080] (valor 518.1)",
-"QFE · rango: 8 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.9)",
+"QFF · rango: 8 valores fuera de rango físico [900, 1080] (valor 516.4)",
+"QFE · rango: 8 valores fuera de lo habitual para la zona sur [946, 1026] (valor 502.3)",
 "QFE · salto: meseta: de 10:08 a 11:20 (73 min) quedó desplazada +492.5 y volvió a 503.4; valor esperado ≈ 502.5 (valor 994.6)"
 ]
 },
@@ -56,10 +56,10 @@
 ],
 "nivel": 2,
 "fin": "2026-12-30 08:45",
-"visto": "2026-12-30 12:49",
+"visto": "2026-12-30 13:08",
 "detalle": [
-"QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 522.2)",
-"QFE · rango: 6 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.1)",
+"QFF · rango: 6 valores fuera de rango físico [900, 1080] (valor 522.1)",
+"QFE · rango: 6 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.0)",
 "QFE · salto: meseta: de 08:45 a 09:43 (59 min) quedó desplazada +475.2 y volvió a 503.3; valor esperado ≈ 503.1 (valor 978.2)"
 ]
 },
@@ -74,10 +74,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-30 06:59",
-"visto": "2026-12-30 12:49",
+"fin": "2026-12-30 07:59",
+"visto": "2026-12-30 13:08",
 "detalle": [
-"radiación · rango: 391 valores fuera de rango físico [0, 1600] (valor 7324.68)"
+"radiación · rango: 346 valores fuera de rango físico [0, 1600] (valor 7542.69)"
 ]
 },
 "550001|piranómetro (radiación)": {
@@ -91,10 +91,10 @@
 "rango"
 ],
 "nivel": 2,
-"fin": "2026-12-30 06:59",
-"visto": "2026-12-30 12:49",
+"fin": "2026-12-30 07:55",
+"visto": "2026-12-30 13:08",
 "detalle": [
-"radiación · rango: 116 valores fuera de rango físico [0, 1600] (valor -1.0)"
+"radiación · rango: 56 valores fuera de rango físico [0, 1600] (valor -0.1)"
 ]
 },
 "360046|piranómetro (radiación)": {
@@ -109,9 +109,26 @@
 ],
 "nivel": 1,
 "fin": "2026-12-30 10:59",
-"visto": "2026-12-30 12:49",
+"visto": "2026-12-30 13:08",
 "detalle": [
-"radiación · rango: 34 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1360.02)"
+"radiación · rango: 44 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1360.02)"
+]
+},
+"260010|barómetro": {
+"codigo": "260010",
+"sensor": "barómetro",
+"inicio": "2026-12-30 09:40",
+"vars": [
+"P_est"
+],
+"pruebas": [
+"pegado"
+],
+"nivel": 1,
+"fin": "2026-12-30 12:40",
+"visto": "2026-12-30 13:08",
+"detalle": [
+"QFE · pegado: sin cambio durante 3 h (valor 840.0)"
 ]
 }
 }
