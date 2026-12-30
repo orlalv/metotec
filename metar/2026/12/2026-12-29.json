@@ -359,6 +359,21 @@
 "tipo": "METAR",
 "visto": "2026-12-29 18:22"
 },
+"SCBA|2026-12-29 19:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "450005",
+"detalle": "EMA racha 27 kt con media 15 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 291900Z 23015KT 9999 BKN060 13/M04 Q1007",
+"regla": "Racha sin informar",
+"saclim": null,
+"t": "2026-12-29 19:00",
+"tipo": "METAR",
+"visto": "2026-12-30 01:02"
+},
 "SCBA|2026-12-29 19:00|METAR|SACLIM y red distintos": {
 "auto": false,
 "cod": "450005",
@@ -624,7 +639,7 @@
 "oaci": "SCCF",
 "red": "SCCF 291900Z 27018KT CAVOK 25/05 Q1023",
 "regla": "Racha sin informar",
-"saclim": "METAR SCCF 291900Z 27018KT CAVOK 25/05 Q1023=",
+"saclim": null,
 "t": "2026-12-29 19:00",
 "tipo": "METAR",
 "visto": "2026-12-29 19:13"
@@ -1404,7 +1419,7 @@
 "oaci": "SCTE",
 "red": "SCTE 291900Z 26012KT 220V320 9999 FEW040 BKN060 17/07 Q1017 NOSIG",
 "regla": "Racha sin informar",
-"saclim": "METAR SCTE 291900Z 26012KT 220V320 9999 FEW040 BKN060 17/07 Q1017 NOSIG=",
+"saclim": null,
 "t": "2026-12-29 19:00",
 "tipo": "METAR",
 "visto": "2026-12-29 19:35"
