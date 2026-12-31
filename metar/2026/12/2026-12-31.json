@@ -399,7 +399,7 @@
 "oaci": "SCFA",
 "red": "SCFA 311100Z VRB03KT 9999 SCT031 BKN042 24/21 Q1012 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCFA 311100Z VRB03KT 9999 SCT031 BKN042 24/21 Q1012 NOSIG=",
+"saclim": null,
 "t": "2026-12-31 11:00",
 "tipo": "METAR",
 "visto": "2026-12-31 11:02"
@@ -493,6 +493,36 @@
 "t": "2026-12-31 16:00",
 "tipo": "METAR",
 "visto": "2026-12-31 16:32"
+},
+"SCGZ|2026-12-31 17:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "-SHRA con pluviómetro en 0 y HR 73 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCGZ 311700Z 26018G29KT 230V290 9999 -SHRA SCT040 SCT050 09/04 Q1007=",
+"t": "2026-12-31 17:00",
+"tipo": "METAR",
+"visto": "2026-12-31 17:03"
+},
+"SCGZ|2026-12-31 17:00|METAR|QNH no calza con la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "METAR 1007 hPa; EMA en la ventana 1009.5–1009.6 hPa",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "QNH no calza con la EMA",
+"saclim": "METAR SCGZ 311700Z 26018G29KT 230V290 9999 -SHRA SCT040 SCT050 09/04 Q1007=",
+"t": "2026-12-31 17:00",
+"tipo": "METAR",
+"visto": "2026-12-31 17:03"
 },
 "SCIC|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
