@@ -74,6 +74,21 @@
 "tipo": "METAR",
 "visto": "2026-12-31 19:03"
 },
+"SCAS|2026-12-31 19:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "450001",
+"detalle": "METAR VRB17; EMA 14 kt de 231°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCAS 311900Z VRB17G28KT CAVOK 22/11 Q1019=",
+"t": "2026-12-31 19:00",
+"tipo": "METAR",
+"visto": "2026-12-31 19:44"
+},
 "SCAT|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "270008",
@@ -883,6 +898,21 @@
 "t": "2026-12-31 16:00",
 "tipo": "METAR",
 "visto": "2026-12-31 16:32"
+},
+"SCRD|2026-12-31 19:00|METAR|Dirección no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 340°; EMA 286° (diferencia 54°)",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Dirección no calza con la EMA",
+"saclim": "METAR SCRD 311900Z 34005KT 6000 NSC 23/15 Q1013=",
+"t": "2026-12-31 19:00",
+"tipo": "METAR",
+"visto": "2026-12-31 19:44"
 },
 "SCSN|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
