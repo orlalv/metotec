@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-31T12:06:23+00:00",
+ "inicio": "2026-12-31T12:26:37+00:00",
  "errores": [],
  "estaciones": 129,
- "con_datos": 124,
- "registros": 4428,
- "desde": "2026-12-31 11:05:01",
- "hasta": "2026-12-31 12:00:00",
+ "con_datos": 126,
+ "registros": 5308,
+ "desde": "2026-12-31 11:25:01",
+ "hasta": "2026-12-31 12:20:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 1
+  "horas": 0
  },
  "modelo": 6192,
  "wrf": "sin corridas nuevas",
@@ -22,19 +22,19 @@
   "2026123100_ecmwf",
   "2026123100_gfs"
  ],
- "wrf_ref": 728,
+ "wrf_ref": 624,
  "satelite": {
   "imagenes": 71,
-  "ultima": "2026-12-31T11:50Z"
+  "ultima": "2026-12-31T12:10Z"
  },
  "externas": {
   "estaciones": 312,
   "con_vecinas": 111,
   "desactivadas": 0,
-  "generado": "2026-12-31T11:32:30Z",
-  "pp_archivadas": 9975,
-  "ta_archivadas": 9982,
-  "desviadas": 15,
+  "generado": "2026-12-31T12:26:17Z",
+  "pp_archivadas": 10213,
+  "ta_archivadas": 10220,
+  "desviadas": 19,
   "kv_desvio": "200"
  },
  "calibracion": {
@@ -55,15 +55,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 6,
+ "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1627,
+ "ob_filas": 1713,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 495,
+  "observaciones": 497,
   "fallas": 0,
-  "hallazgos": 379,
+  "hallazgos": 376,
   "kv": "200",
   "completitud": "200"
  },
@@ -73,7 +73,7 @@
  ],
  "super": {
   "estaciones": 97,
-  "hallazgos": 78,
+  "hallazgos": 67,
   "kv": "200"
  },
  "historial": {
@@ -89,19 +89,19 @@
  "boletin": {
   "dia": "2026-12-31",
   "estaciones": 26,
-  "hallazgos": 20,
+  "hallazgos": 19,
   "cambios": 2,
   "kv": "200"
  },
  "boletin_ext": {
   "dia": "2026-12-31",
   "estaciones": 16,
-  "hallazgos": 1,
+  "hallazgos": 5,
   "kv": "200"
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "sin cambios"
+  "lluvia_obs": "200"
  },
  "reputacion": {
   "resumen": {
@@ -121,19 +121,19 @@
   "errores": [],
   "red": 564,
   "saclim": 99,
-  "casos": 74,
-  "nuevos": 0,
+  "casos": 75,
+  "nuevos": 1,
   "synop": 76,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 41,
+ "alertas": 18,
  "resumen": {
-  "bien": 105,
-  "sospechoso": 15,
-  "erróneo": 7,
+  "bien": 114,
+  "sospechoso": 7,
+  "erróneo": 6,
   "sin datos": 2
  },
- "fin": "2026-12-31T12:16:00+00:00"
+ "fin": "2026-12-31T12:33:48+00:00"
 }
