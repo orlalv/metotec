@@ -119,6 +119,36 @@
 "tipo": "METAR",
 "visto": "2026-12-31 05:02"
 },
+"SCFA|2026-12-31 08:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "230001",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Cerro Moreno Antofagasta Ap.",
+"oaci": "SCFA",
+"red": "SCFA 310800Z VRB03KT 9999 SCT012 BKN030 23/21 Q1010 NOSIG",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCFA 310800Z VRB03KT 9999 SCT012 BKN030 23/21 Q1010 NOSIG=",
+"t": "2026-12-31 08:00",
+"tipo": "METAR",
+"visto": "2026-12-31 08:02"
+},
+"SCGZ|2026-12-31 08:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "-RA con pluviómetro en 0 y HR 71 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCGZ 310800Z 24018G29KT 9999 -RA FEW020 SCT036 BKN050 06/00 Q1002=",
+"t": "2026-12-31 08:00",
+"tipo": "METAR",
+"visto": "2026-12-31 08:02"
+},
 "SCTE|2026-12-31 07:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
 "cod": "410005",
