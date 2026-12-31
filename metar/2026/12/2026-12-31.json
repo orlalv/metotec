@@ -239,6 +239,21 @@
 "tipo": "METAR",
 "visto": "2026-12-31 13:53"
 },
+"SCCF|2026-12-31 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "220002",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCF 311500Z VRB05KT CAVOK 25/M01 Q1026=",
+"t": "2026-12-31 15:00",
+"tipo": "METAR",
+"visto": "2026-12-31 15:03"
+},
 "SCCI|2026-12-31 05:00|METAR|QNH no calza con la EMA": {
 "auto": false,
 "cod": "520006",
@@ -434,6 +449,21 @@
 "tipo": "METAR",
 "visto": "2026-12-31 14:32"
 },
+"SCGZ|2026-12-31 15:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "-RA con pluviómetro en 0 y HR 62 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCGZ 311500Z 24018G29KT 9999 -RA FEW020 SCT030 BKN036 09/04 Q1008=",
+"t": "2026-12-31 15:00",
+"tipo": "METAR",
+"visto": "2026-12-31 15:03"
+},
 "SCIC|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "340031",
@@ -553,6 +583,21 @@
 "t": "2026-12-31 14:00",
 "tipo": "METAR",
 "visto": "2026-12-31 14:32"
+},
+"SCPD|2026-12-31 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "330163",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Peldehue Ad.",
+"oaci": "SCPD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCPD 311500Z VRB05KT CAVOK 33/10 Q1012=",
+"t": "2026-12-31 15:00",
+"tipo": "METAR",
+"visto": "2026-12-31 15:03"
 },
 "SCSN|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
