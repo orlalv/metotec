@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-31T10:26:35+00:00",
+ "inicio": "2026-12-31T10:36:46+00:00",
  "errores": [],
  "estaciones": 128,
- "con_datos": 126,
- "registros": 5195,
- "desde": "2026-12-31 09:26:00",
- "hasta": "2026-12-31 10:20:00",
+ "con_datos": 125,
+ "registros": 4349,
+ "desde": "2026-12-31 09:35:01",
+ "hasta": "2026-12-31 10:30:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6144,
  "wrf": "sin corridas nuevas",
@@ -24,7 +24,7 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2026-12-31T10:10Z"
+  "ultima": "2026-12-31T10:20Z"
  },
  "externas": {
   "estaciones": 312,
@@ -57,13 +57,13 @@
  "consenso_quitados": 6,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1453,
+ "ob_filas": 1463,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 463,
   "fallas": 0,
   "hallazgos": 373,
-  "kv": "200",
+  "kv": "sin cambios",
   "completitud": "sin cambios"
  },
  "diario": [
@@ -72,7 +72,7 @@
  ],
  "super": {
   "estaciones": 96,
-  "hallazgos": 81,
+  "hallazgos": 80,
   "kv": "200"
  },
  "historial": {
@@ -107,8 +107,8 @@
    "cuarentena": 4,
    "en_revision": 25,
    "operativa": 99,
-   "verde": 102,
-   "amarillo": 11,
+   "verde": 103,
+   "amarillo": 10,
    "rojo": 15,
    "listas_para_aprobar": 2
   },
@@ -120,19 +120,19 @@
   "errores": [],
   "red": 567,
   "saclim": 78,
-  "casos": 52,
-  "nuevos": 0,
+  "casos": 53,
+  "nuevos": 1,
   "synop": 52,
-  "kv": "sin cambios"
+  "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 24,
+ "alertas": 19,
  "resumen": {
-  "bien": 109,
-  "sospechoso": 11,
+  "bien": 110,
+  "sospechoso": 10,
   "erróneo": 6,
   "sin datos": 2
  },
- "fin": "2026-12-31T10:33:38+00:00"
+ "fin": "2026-12-31T10:45:03+00:00"
 }
