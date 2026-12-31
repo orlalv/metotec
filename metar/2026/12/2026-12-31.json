@@ -399,7 +399,7 @@
 "oaci": "SCCF",
 "red": "SCCF 311500Z VRB05KT CAVOK 25/M01 Q1026",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCF 311500Z VRB05KT CAVOK 25/M01 Q1026=",
+"saclim": null,
 "t": "2026-12-31 15:00",
 "tipo": "METAR",
 "visto": "2026-12-31 15:03"
@@ -493,6 +493,21 @@
 "t": "2026-12-31 20:00",
 "tipo": "METAR",
 "visto": "2026-12-31 20:04"
+},
+"SCCY|2026-12-31 21:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450004",
+"detalle": "VRB06KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Teniente Vidal, Coyhaique Ad.",
+"oaci": "SCCY",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCY 312100Z VRB06KT CAVOK 26/10 Q1016=",
+"t": "2026-12-31 21:00",
+"tipo": "METAR",
+"visto": "2026-12-31 21:03"
 },
 "SCEL|2026-12-31 05:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
@@ -793,6 +808,21 @@
 "t": "2026-12-31 09:00",
 "tipo": "METAR",
 "visto": "2026-12-31 12:03"
+},
+"SCIC|2026-12-31 21:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 312100Z VRB05KT CAVOK 34/12 Q1008=",
+"t": "2026-12-31 21:00",
+"tipo": "METAR",
+"visto": "2026-12-31 21:03"
 },
 "SCNT|2026-12-31 11:00|METAR|Velocidad no calza con la EMA": {
 "auto": false,
