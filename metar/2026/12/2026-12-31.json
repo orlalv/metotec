@@ -43,5 +43,20 @@
 "t": "2026-12-31 01:00",
 "tipo": "METAR",
 "visto": "2026-12-31 01:44"
+},
+"SCVM|2026-12-31 01:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "320041",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCVM 310100Z 31006KT CAVOK 19/13 Q1013=",
+"t": "2026-12-31 01:00",
+"tipo": "METAR",
+"visto": "2026-12-31 02:05"
 }
 }
