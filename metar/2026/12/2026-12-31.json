@@ -1,8 +1,23 @@
 {
+"SCBA|2026-12-31 04:59|METAR|Racha sin informar": {
+"auto": true,
+"cod": "450005",
+"detalle": "EMA racha 29 kt con media 16 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 310459Z AUTO 28016KT 9999 NCD 10/06 Q1017",
+"regla": "Racha sin informar",
+"saclim": null,
+"t": "2026-12-31 04:59",
+"tipo": "METAR",
+"visto": "2026-12-31 05:22"
+},
 "SCCI|2026-12-31 05:00|METAR|QNH no calza con la EMA": {
 "auto": false,
 "cod": "520006",
-"detalle": "METAR 994 hPa; EMA en la ventana 1008.5–1008.6 hPa",
+"detalle": "METAR 994 hPa; EMA en la ventana 1008.5–1008.7 hPa",
 "grupo": "ema",
 "nivel": 2,
 "nombre": "Carlos Ibañez, Punta Arenas Ap.",
@@ -32,7 +47,7 @@
 "SCCI|2026-12-31 05:00|METAR|T no calza con la EMA": {
 "auto": false,
 "cod": "520006",
-"detalle": "METAR 12 °C; EMA en la ventana 9.4–9.5 °C",
+"detalle": "METAR 12 °C; EMA en la ventana 9.2–10.0 °C",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Carlos Ibañez, Punta Arenas Ap.",
@@ -47,7 +62,7 @@
 "SCCI|2026-12-31 05:00|METAR|Td no calza con la EMA": {
 "auto": false,
 "cod": "520006",
-"detalle": "METAR 5 °C; EMA en la ventana 2.1–2.5 °C",
+"detalle": "METAR 5 °C; EMA en la ventana 1.7–2.5 °C",
 "grupo": "ema",
 "nivel": 1,
 "nombre": "Carlos Ibañez, Punta Arenas Ap.",
@@ -58,6 +73,21 @@
 "t": "2026-12-31 05:00",
 "tipo": "METAR",
 "visto": "2026-12-31 05:02"
+},
+"SCCI|2026-12-31 05:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "520006",
+"detalle": "METAR 20 kt; EMA media 10 min 12.9 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 310500Z 27012KT 9999 SCT040 10/03 Q1008 NOSIG",
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCCI 310500Z 26020KT 9999 SCT040 12/05 Q0994 NOSIG=",
+"t": "2026-12-31 05:00",
+"tipo": "METAR",
+"visto": "2026-12-31 05:22"
 },
 "SCEL|2026-12-31 05:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
