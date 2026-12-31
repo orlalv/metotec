@@ -464,6 +464,21 @@
 "tipo": "METAR",
 "visto": "2026-12-31 15:03"
 },
+"SCGZ|2026-12-31 16:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "550001",
+"detalle": "EMA racha 33 kt con media 18 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCGZ 311600Z 24019KT 9999 SCT030 BKN036 11/02 Q1009=",
+"t": "2026-12-31 16:00",
+"tipo": "METAR",
+"visto": "2026-12-31 16:32"
+},
 "SCIC|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "340031",
@@ -628,6 +643,21 @@
 "t": "2026-12-31 15:00",
 "tipo": "METAR",
 "visto": "2026-12-31 15:43"
+},
+"SCRD|2026-12-31 16:00|METAR|Dirección no calza con la EMA": {
+"auto": false,
+"cod": "330007",
+"detalle": "METAR 360°; EMA 305° (diferencia 55°)",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Rodelillo, Ad.",
+"oaci": "SCRD",
+"red": null,
+"regla": "Dirección no calza con la EMA",
+"saclim": "METAR SCRD 311600Z 36010KT CAVOK 22/14 Q1013=",
+"t": "2026-12-31 16:00",
+"tipo": "METAR",
+"visto": "2026-12-31 16:32"
 },
 "SCSN|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
