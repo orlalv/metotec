@@ -232,7 +232,7 @@
 "nivel": 1,
 "nombre": "El Loa, Calama Ad.",
 "oaci": "SCCF",
-"red": null,
+"red": "SCCF 311400Z VRB04KT CAVOK 24/01 Q1027",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCCF 311400Z VRB04KT CAVOK 24/01 Q1027=",
 "t": "2026-12-31 14:00",
@@ -322,7 +322,7 @@
 "nivel": 1,
 "nombre": "Pudahuel Santiago ",
 "oaci": "SCEL",
-"red": null,
+"red": "SCEL 311400Z VRB03KT CAVOK 29/09 Q1011 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCEL 311400Z VRB03KT CAVOK 29/09 Q1011 NOSIG=",
 "t": "2026-12-31 14:00",
@@ -339,7 +339,7 @@
 "oaci": "SCFA",
 "red": "SCFA 310800Z VRB03KT 9999 SCT012 BKN030 23/21 Q1010 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCFA 310800Z VRB03KT 9999 SCT012 BKN030 23/21 Q1010 NOSIG=",
+"saclim": null,
 "t": "2026-12-31 08:00",
 "tipo": "METAR",
 "visto": "2026-12-31 08:02"
@@ -369,7 +369,7 @@
 "oaci": "SCGZ",
 "red": "SCGZ 310800Z 24018G29KT 9999 -RA FEW020 SCT036 BKN050 06/00 Q1002",
 "regla": "Lluvia sin señal en la EMA",
-"saclim": "METAR SCGZ 310800Z 24018G29KT 9999 -RA FEW020 SCT036 BKN050 06/00 Q1002=",
+"saclim": null,
 "t": "2026-12-31 08:00",
 "tipo": "METAR",
 "visto": "2026-12-31 08:02"
@@ -478,6 +478,21 @@
 "t": "2026-12-31 13:00",
 "tipo": "METAR",
 "visto": "2026-12-31 13:34"
+},
+"SCNT|2026-12-31 14:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "METAR 16 °C; EMA en la ventana 14.2–14.5 °C",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCNT 311400Z 22020KT 9999 BKN040 16/07 Q1018=",
+"t": "2026-12-31 14:00",
+"tipo": "METAR",
+"visto": "2026-12-31 14:13"
 },
 "SCSN|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
