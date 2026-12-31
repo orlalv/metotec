@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2026-12-31T13:26:25+00:00",
+ "inicio": "2026-12-31T13:46:28+00:00",
  "errores": [],
  "estaciones": 129,
- "con_datos": 126,
- "registros": 5367,
- "desde": "2026-12-31 12:26:00",
- "hasta": "2026-12-31 13:20:00",
+ "con_datos": 121,
+ "registros": 4852,
+ "desde": "2026-12-31 12:46:00",
+ "hasta": "2026-12-31 13:40:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6192,
  "wrf": "sin corridas nuevas",
@@ -25,7 +25,7 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 71,
-  "ultima": "2026-12-31T13:10Z"
+  "ultima": "2026-12-31T13:30Z"
  },
  "externas": {
   "estaciones": 312,
@@ -35,7 +35,7 @@
   "pp_archivadas": 10209,
   "ta_archivadas": 10215,
   "desviadas": 19,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -58,14 +58,14 @@
  "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1840,
+ "ob_filas": 1874,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 505,
   "fallas": 0,
   "hallazgos": 363,
-  "kv": "200",
-  "completitud": "200"
+  "kv": "sin cambios",
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-30",
@@ -101,7 +101,7 @@
  },
  "productos": {
   "extremas": "200",
-  "lluvia_obs": "200"
+  "lluvia_obs": "sin cambios"
  },
  "reputacion": {
   "resumen": {
@@ -120,20 +120,20 @@
   "aerodromos": 35,
   "errores": [],
   "red": 563,
-  "saclim": 118,
-  "casos": 69,
-  "nuevos": 1,
+  "saclim": 140,
+  "casos": 71,
+  "nuevos": 2,
   "synop": 76,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 19,
+ "alertas": 13,
  "resumen": {
-  "bien": 111,
-  "sospechoso": 10,
+  "bien": 114,
+  "sospechoso": 7,
   "erróneo": 6,
   "sin datos": 2
  },
- "fin": "2026-12-31T13:35:30+00:00"
+ "fin": "2026-12-31T13:54:37+00:00"
 }
