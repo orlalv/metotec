@@ -404,51 +404,6 @@
 "tipo": "METAR",
 "visto": "2026-12-30 19:00"
 },
-"SCBA|2026-12-30 21:59|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "450005",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Balmaceda Ad.",
-"oaci": "SCBA",
-"red": "SCBA 302159Z AUTO 29027KT 0000 // FEW110/// OVC140/// 14/06 Q1017",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-30 21:59",
-"tipo": "METAR",
-"visto": "2026-12-30 22:34"
-},
-"SCBA|2026-12-30 22:08|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "450005",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Balmaceda Ad.",
-"oaci": "SCBA",
-"red": "SCBA 302208Z AUTO 30027KT 9999 BKN140/// 14/06 Q1018",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-30 22:08",
-"tipo": "METAR",
-"visto": "2026-12-30 22:54"
-},
-"SCBA|2026-12-30 22:59|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "450005",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Balmaceda Ad.",
-"oaci": "SCBA",
-"red": "SCBA 302259Z AUTO 29023KT 9999 SCT140/// 14/06 Q1018",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-30 22:59",
-"tipo": "METAR",
-"visto": "2026-12-30 23:41"
-},
 "SCBA|2026-12-30 22:59|METAR|Racha sin informar": {
 "auto": true,
 "cod": "450005",
@@ -463,21 +418,6 @@
 "t": "2026-12-30 22:59",
 "tipo": "METAR",
 "visto": "2026-12-30 23:41"
-},
-"SCBA|2026-12-30 23:59|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "450005",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Balmaceda Ad.",
-"oaci": "SCBA",
-"red": "SCBA 302359Z AUTO 28027KT 9999 NCD 13/06 Q1017",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2026-12-30 23:59",
-"tipo": "METAR",
-"visto": "2026-12-31 00:42"
 },
 "SCCF|2026-12-30 06:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -1494,7 +1434,7 @@
 "oaci": "SCRM",
 "red": "SCRM 302100Z 32011KT 9999 FEW010 BKN026 BKN043 01/01 Q0975 NOSIG",
 "regla": "Dirección no calza con la EMA",
-"saclim": "METAR SCRM 302100Z 32011KT 9999 FEW010 BKN026 BKN043 01/01 Q0975 NOSIG=",
+"saclim": null,
 "t": "2026-12-30 21:00",
 "tipo": "METAR",
 "visto": "2026-12-30 21:23"
