@@ -299,6 +299,21 @@
 "tipo": "METAR",
 "visto": "2026-12-31 05:22"
 },
+"SCCI|2026-12-31 14:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "520006",
+"detalle": "EMA racha 30 kt con media 19 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "SCCI 311400Z 25019KT 9999 FEW040 14/01 Q1013 NOSIG",
+"regla": "Racha sin informar",
+"saclim": "METAR SCCI 311400Z 25019KT 9999 FEW040 14/01 Q1013 NOSIG=",
+"t": "2026-12-31 14:00",
+"tipo": "METAR",
+"visto": "2026-12-31 14:32"
+},
 "SCEL|2026-12-31 05:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "330021",
@@ -388,6 +403,36 @@
 "t": "2026-12-31 10:00",
 "tipo": "METAR",
 "visto": "2026-12-31 10:20"
+},
+"SCGZ|2026-12-31 14:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "-RA con pluviómetro en 0 y HR 71 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCGZ 311400Z 24017KT 9999 -RA FEW030 BKN036 08/04 Q1008=",
+"t": "2026-12-31 14:00",
+"tipo": "METAR",
+"visto": "2026-12-31 14:32"
+},
+"SCGZ|2026-12-31 14:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "550001",
+"detalle": "EMA racha 30 kt con media 16 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCGZ 311400Z 24017KT 9999 -RA FEW030 BKN036 08/04 Q1008=",
+"t": "2026-12-31 14:00",
+"tipo": "METAR",
+"visto": "2026-12-31 14:32"
 },
 "SCIC|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -493,6 +538,21 @@
 "t": "2026-12-31 14:00",
 "tipo": "METAR",
 "visto": "2026-12-31 14:13"
+},
+"SCNT|2026-12-31 14:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "METAR 20 kt; EMA media 10 min 13.4 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCNT 311400Z 22020KT 9999 BKN040 16/07 Q1018=",
+"t": "2026-12-31 14:00",
+"tipo": "METAR",
+"visto": "2026-12-31 14:32"
 },
 "SCSN|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
