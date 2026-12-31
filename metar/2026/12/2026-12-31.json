@@ -172,7 +172,7 @@
 "nivel": 1,
 "nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
 "oaci": "SCGZ",
-"red": null,
+"red": "SCGZ 310800Z 24018G29KT 9999 -RA FEW020 SCT036 BKN050 06/00 Q1002",
 "regla": "Lluvia sin señal en la EMA",
 "saclim": "METAR SCGZ 310800Z 24018G29KT 9999 -RA FEW020 SCT036 BKN050 06/00 Q1002=",
 "t": "2026-12-31 08:00",
@@ -193,6 +193,21 @@
 "t": "2026-12-31 07:00",
 "tipo": "METAR",
 "visto": "2026-12-31 07:37"
+},
+"SCTN|2026-12-31 01:00|METAR|FG con visibilidad ≥ 1000 m": {
+"auto": true,
+"cod": "420015",
+"detalle": "FG con 9999 m",
+"grupo": "clave",
+"nivel": 2,
+"nombre": "Nueva Chaitén",
+"oaci": "SCTN",
+"red": "SCTN 310100Z AUTO 17010KT 140V210 9999 FG FEW015 13/11 Q1024",
+"regla": "FG con visibilidad ≥ 1000 m",
+"saclim": null,
+"t": "2026-12-31 01:00",
+"tipo": "METAR",
+"visto": "2026-12-31 10:05"
 },
 "SCVM|2026-12-31 01:00|METAR|No llegó a la red": {
 "auto": false,
