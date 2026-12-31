@@ -29,6 +29,21 @@
 "tipo": "METAR",
 "visto": "2026-12-31 17:43"
 },
+"SCAS|2026-12-31 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450001",
+"detalle": "VRB15KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Puerto Aysén Ad.",
+"oaci": "SCAS",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCAS 311800Z VRB15KT CAVOK 21/12 Q1019=",
+"t": "2026-12-31 18:00",
+"tipo": "METAR",
+"visto": "2026-12-31 18:02"
+},
 "SCAT|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "270008",
@@ -73,6 +88,21 @@
 "t": "2026-12-31 09:00",
 "tipo": "METAR",
 "visto": "2026-12-31 12:03"
+},
+"SCAT|2026-12-31 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "270008",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Desierto de Atacama, Caldera  Ad.",
+"oaci": "SCAT",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCAT 311800Z VRB03KT 9999 SCT018 BKN022 24/18 Q1013=",
+"t": "2026-12-31 18:00",
+"tipo": "METAR",
+"visto": "2026-12-31 18:02"
 },
 "SCBA|2026-12-31 04:59|METAR|Racha sin informar": {
 "auto": true,
@@ -538,6 +568,51 @@
 "t": "2026-12-31 17:00",
 "tipo": "METAR",
 "visto": "2026-12-31 17:03"
+},
+"SCGZ|2026-12-31 18:00|METAR|Llovizna con aire seco": {
+"auto": false,
+"cod": "550001",
+"detalle": "DZ con T−Td 7 °C",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Llovizna con aire seco",
+"saclim": "METAR SCGZ 311800Z 25019KT 220V280 9999 -DZ FEW015 SCT030 BKN043 11/04 Q1010=",
+"t": "2026-12-31 18:00",
+"tipo": "METAR",
+"visto": "2026-12-31 18:02"
+},
+"SCGZ|2026-12-31 18:00|METAR|Lluvia sin señal en la EMA": {
+"auto": false,
+"cod": "550001",
+"detalle": "-DZ con pluviómetro en 0 y HR 56 %",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Lluvia sin señal en la EMA",
+"saclim": "METAR SCGZ 311800Z 25019KT 220V280 9999 -DZ FEW015 SCT030 BKN043 11/04 Q1010=",
+"t": "2026-12-31 18:00",
+"tipo": "METAR",
+"visto": "2026-12-31 18:02"
+},
+"SCGZ|2026-12-31 18:00|METAR|Td repetido": {
+"auto": false,
+"cod": "550001",
+"detalle": "4 °C igual que el METAR anterior; la EMA cambió -1.7 °C",
+"grupo": "serie",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Td repetido",
+"saclim": "METAR SCGZ 311800Z 25019KT 220V280 9999 -DZ FEW015 SCT030 BKN043 11/04 Q1010=",
+"t": "2026-12-31 18:00",
+"tipo": "METAR",
+"visto": "2026-12-31 18:02"
 },
 "SCIC|2026-12-31 07:00|METAR|No está en SACLIM": {
 "auto": true,
