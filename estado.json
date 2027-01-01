@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2027-01-01T06:06:10+00:00",
+ "inicio": "2027-01-01T06:16:17+00:00",
  "errores": [],
  "estaciones": 130,
  "con_datos": 123,
- "registros": 4194,
- "desde": "2027-01-01 05:06:00",
- "hasta": "2027-01-01 06:00:00",
+ "registros": 4766,
+ "desde": "2027-01-01 05:16:00",
+ "hasta": "2027-01-01 06:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -21,10 +21,10 @@
   "2027013112_ecmwf",
   "2027013112_gfs"
  ],
- "wrf_ref": 728,
+ "wrf_ref": 624,
  "satelite": {
   "imagenes": 71,
-  "ultima": "2027-01-01T05:50Z"
+  "ultima": "2027-01-01T06:00Z"
  },
  "externas": {
   "estaciones": 310,
@@ -34,7 +34,7 @@
   "pp_archivadas": 9671,
   "ta_archivadas": 9671,
   "desviadas": 16,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -42,10 +42,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2027-01-01 05:00:00",
-  "obs": 22.0,
-  "fantasma": 21.6,
-  "dif": 0.4,
+  "momento": "2027-01-01 06:00:00",
+  "obs": 21.8,
+  "fantasma": 21.3,
+  "dif": 0.5,
   "umbral": 4.09
  },
  "vecina_virtual": 22,
@@ -54,15 +54,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 3,
+ "consenso_quitados": 4,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 870,
+ "ob_filas": 873,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 503,
+  "observaciones": 463,
   "fallas": 0,
-  "hallazgos": 335,
+  "hallazgos": 341,
   "kv": "200",
   "completitud": "200"
  },
@@ -72,7 +72,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 69,
+  "hallazgos": 64,
   "kv": "200"
  },
  "historial": {
@@ -112,16 +112,16 @@
   "casos": 15,
   "nuevos": 0,
   "synop": 36,
-  "kv": "200"
+  "kv": "sin cambios"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 19,
+ "alertas": 18,
  "resumen": {
   "bien": 112,
   "sospechoso": 6,
   "erróneo": 7,
   "sin datos": 5
  },
- "fin": "2027-01-01T06:12:56+00:00"
+ "fin": "2027-01-01T06:22:54+00:00"
 }
