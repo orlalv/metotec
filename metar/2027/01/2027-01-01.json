@@ -239,6 +239,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 21:02"
 },
+"SCBA|2027-01-01 21:00|METAR|VRB con viento firme en la EMA": {
+"auto": false,
+"cod": "450005",
+"detalle": "METAR VRB07; EMA 7 kt de 266°",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 012100Z VRB07KT 9999 FEW065 30/05 Q1015",
+"regla": "VRB con viento firme en la EMA",
+"saclim": "METAR SCBA 012100Z VRB07KT 9999 FEW065 30/05 Q1015=",
+"t": "2027-01-01 21:00",
+"tipo": "METAR",
+"visto": "2027-01-01 21:33"
+},
 "SCCF|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "220002",
@@ -718,6 +733,21 @@
 "t": "2027-01-01 15:00",
 "tipo": "METAR",
 "visto": "2027-01-01 15:24"
+},
+"SCGZ|2027-01-01 21:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "550001",
+"detalle": "EMA racha 32 kt con media 21 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCGZ 012100Z 30021KT 9999 SCT030 BKN043 11/07 Q1010=",
+"t": "2027-01-01 21:00",
+"tipo": "METAR",
+"visto": "2027-01-01 21:33"
 },
 "SCIC|2027-01-01 07:00|METAR|No está en SACLIM": {
 "auto": true,
