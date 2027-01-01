@@ -104,6 +104,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 08:43"
 },
+"SCCF|2027-01-01 09:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "220002",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 010900Z AUTO 13015KT 9999 NCD 12/04 Q1025",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-01 09:00",
+"tipo": "METAR",
+"visto": "2027-01-01 09:52"
+},
 "SCCI|2027-01-01 03:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "520006",
@@ -164,6 +179,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 09:00"
 },
+"SCGZ|2027-01-01 09:00|METAR|Racha sin informar": {
+"auto": true,
+"cod": "550001",
+"detalle": "EMA racha 26 kt con media 15 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": "SCGZ 010900Z AUTO 26015KT 9999 -RA OVC031/// 11/07 Q1008",
+"regla": "Racha sin informar",
+"saclim": null,
+"t": "2027-01-01 09:00",
+"tipo": "METAR",
+"visto": "2027-01-01 09:52"
+},
 "SCIE|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "360019",
@@ -193,6 +223,21 @@
 "t": "2027-01-01 03:00",
 "tipo": "METAR",
 "visto": "2027-01-01 09:00"
+},
+"SCIE|2027-01-01 09:12|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "360019",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 010912Z 01004KT 320V040 2500 BR OVC004 15/14 Q1010",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-01 09:12",
+"tipo": "METAR",
+"visto": "2027-01-01 09:52"
 },
 "SCIP|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
