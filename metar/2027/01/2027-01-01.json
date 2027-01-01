@@ -599,6 +599,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 10:24"
 },
+"SCIE|2027-01-01 12:34|METAR|No está en SACLIM": {
+"auto": false,
+"cod": "360019",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 011234Z 03005KT 330V060 1600 BKN002 BKN005 15/14 Q1011",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-01 12:34",
+"tipo": "METAR",
+"visto": "2027-01-01 13:10"
+},
 "SCIP|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "270001",
