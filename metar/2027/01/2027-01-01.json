@@ -224,6 +224,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 18:12"
 },
+"SCBA|2027-01-01 21:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450005",
+"detalle": "VRB07KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 012100Z VRB07KT 9999 FEW065 30/05 Q1015",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCBA 012100Z VRB07KT 9999 FEW065 30/05 Q1015=",
+"t": "2027-01-01 21:00",
+"tipo": "METAR",
+"visto": "2027-01-01 21:02"
+},
 "SCCF|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "220002",
@@ -399,7 +414,7 @@
 "oaci": "SCCH",
 "red": "SCCH 011500Z VRB04KT CAVOK 26/15 Q1010",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCCH 011500Z VRB04KT CAVOK 26/15 Q1010=",
+"saclim": null,
 "t": "2027-01-01 15:00",
 "tipo": "METAR",
 "visto": "2027-01-01 15:12"
@@ -793,6 +808,21 @@
 "t": "2027-01-01 17:00",
 "tipo": "METAR",
 "visto": "2027-01-01 17:03"
+},
+"SCIC|2027-01-01 21:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB05KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 012100Z VRB05KT CAVOK 33/15 Q1009 RMK CU EN CORD=",
+"t": "2027-01-01 21:00",
+"tipo": "METAR",
+"visto": "2027-01-01 21:02"
 },
 "SCIE|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
@@ -1479,7 +1509,7 @@
 "oaci": "SCVD",
 "red": "SCVD 011500Z VRB03KT CAVOK 21/15 Q1013",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCVD 011500Z VRB03KT CAVOK 21/15 Q1013=",
+"saclim": null,
 "t": "2027-01-01 15:00",
 "tipo": "METAR",
 "visto": "2027-01-01 14:54"
