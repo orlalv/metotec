@@ -14,6 +14,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 01:02"
 },
+"SCBA|2027-01-01 00:59|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 010059Z AUTO 23006KT 9999 NCD 16/10 Q1017",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-01 00:59",
+"tipo": "METAR",
+"visto": "2027-01-01 01:53"
+},
 "SCCF|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "220002",
@@ -163,6 +178,21 @@
 "t": "2027-01-01 00:00",
 "tipo": "METAR",
 "visto": "2027-01-01 00:43"
+},
+"SCVD|2027-01-01 01:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 010100Z AUTO 19003KT CAVOK 17/12 Q1014",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-01 01:00",
+"tipo": "METAR",
+"visto": "2027-01-01 01:53"
 },
 "SCVM|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
