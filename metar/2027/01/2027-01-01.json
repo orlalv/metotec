@@ -209,6 +209,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 02:43"
 },
+"SCVD|2027-01-01 03:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 010300Z AUTO VRB02KT CAVOK 14/11 Q1015",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-01 03:00",
+"tipo": "METAR",
+"visto": "2027-01-01 03:43"
+},
 "SCVM|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "320041",
