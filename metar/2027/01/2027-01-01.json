@@ -254,6 +254,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 21:33"
 },
+"SCBA|2027-01-01 21:59|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 012159Z AUTO 30008KT 270V330 9999 NCD 29/02 Q1014",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-01 21:59",
+"tipo": "METAR",
+"visto": "2027-01-01 22:53"
+},
 "SCCF|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "220002",
