@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2027-01-01T08:16:42+00:00",
+ "inicio": "2027-01-01T08:36:23+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 123,
- "registros": 4854,
- "desde": "2027-01-01 07:16:00",
- "hasta": "2027-01-01 08:10:00",
+ "con_datos": 125,
+ "registros": 4294,
+ "desde": "2027-01-01 07:36:00",
+ "hasta": "2027-01-01 08:30:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -25,7 +25,7 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 71,
-  "ultima": "2027-01-01T08:00Z"
+  "ultima": "2027-01-01T08:20Z"
  },
  "externas": {
   "estaciones": 310,
@@ -35,7 +35,7 @@
   "pp_archivadas": 9314,
   "ta_archivadas": 9314,
   "desviadas": 12,
-  "kv_desvio": "200"
+  "kv_desvio": "sin cambios"
  },
  "calibracion": {
   "dias": 31,
@@ -55,17 +55,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 11,
+ "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 1123,
+ "ob_filas": 1214,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 459,
   "fallas": 0,
   "hallazgos": 340,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-31",
@@ -95,11 +95,11 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 5,
-   "en_revision": 25,
-   "operativa": 100,
+   "en_revision": 26,
+   "operativa": 99,
    "verde": 103,
-   "amarillo": 12,
-   "rojo": 15,
+   "amarillo": 11,
+   "rojo": 16,
    "listas_para_aprobar": 2
   },
   "kv": "200"
@@ -110,19 +110,19 @@
   "errores": [],
   "red": 379,
   "saclim": 63,
-  "casos": 15,
-  "nuevos": 0,
+  "casos": 16,
+  "nuevos": 1,
   "synop": 36,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 20,
+ "alertas": 15,
  "resumen": {
-  "bien": 110,
+  "bien": 111,
   "sospechoso": 8,
-  "erróneo": 7,
+  "erróneo": 6,
   "sin datos": 5
  },
- "fin": "2027-01-01T08:24:55+00:00"
+ "fin": "2027-01-01T08:44:29+00:00"
 }

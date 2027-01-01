@@ -59,6 +59,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 07:43"
 },
+"SCCF|2027-01-01 08:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "220002",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 010800Z AUTO 12016KT 9999 NCD 11/03 Q1026",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-01 08:00",
+"tipo": "METAR",
+"visto": "2027-01-01 08:43"
+},
 "SCFA|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "230001",
