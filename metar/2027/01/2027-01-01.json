@@ -194,6 +194,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 15:54"
 },
+"SCBA|2027-01-01 18:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "450005",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 011800Z VRB03KT CAVOK 27/06 Q1016",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCBA 011800Z VRB03KT CAVOK 27/06 Q1016=",
+"t": "2027-01-01 18:00",
+"tipo": "METAR",
+"visto": "2027-01-01 18:12"
+},
 "SCCF|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "220002",
@@ -314,6 +329,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 14:02"
 },
+"SCCF|2027-01-01 18:00|METAR|Td repetido": {
+"auto": false,
+"cod": "220002",
+"detalle": "1 °C igual que el METAR anterior; la EMA cambió -1.8 °C",
+"grupo": "serie",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 011800Z 27023KT CAVOK 27/01 Q1024",
+"regla": "Td repetido",
+"saclim": "METAR SCCF 011800Z 27023KT CAVOK 27/01 Q1024=",
+"t": "2027-01-01 18:00",
+"tipo": "METAR",
+"visto": "2027-01-01 18:12"
+},
 "SCCH|2027-01-01 13:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
 "cod": "360011",
@@ -382,7 +412,7 @@
 "nivel": 1,
 "nombre": "General Bernardo O'Higgins, Chillán Ad.",
 "oaci": "SCCH",
-"red": null,
+"red": "SCCH 011800Z VRB04KT CAVOK 32/14 Q1009",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCCH 011800Z VRB04KT CAVOK 32/14 Q1009=",
 "t": "2027-01-01 18:00",
@@ -429,7 +459,7 @@
 "oaci": "SCEL",
 "red": "SCEL 011200Z VRB03KT CAVOK 21/11 Q1012 NOSIG",
 "regla": "VRB con viento de 3 kt o más",
-"saclim": "METAR SCEL 011200Z VRB03KT CAVOK 21/11 Q1012 NOSIG=",
+"saclim": null,
 "t": "2027-01-01 12:00",
 "tipo": "METAR",
 "visto": "2027-01-01 12:14"
@@ -487,7 +517,7 @@
 "nivel": 1,
 "nombre": "María Dolores, Los Angeles Ad.",
 "oaci": "SCGE",
-"red": null,
+"red": "SCGE 011800Z VRB05KT CAVOK 34/14 Q1009",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCGE 011800Z VRB05KT CAVOK 34/14 Q1009=",
 "t": "2027-01-01 18:00",
