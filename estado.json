@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2027-01-01T16:26:11+00:00",
+ "inicio": "2027-01-01T16:36:43+00:00",
  "errores": [],
  "estaciones": 128,
- "con_datos": 124,
- "registros": 5208,
- "desde": "2027-01-01 15:25:01",
- "hasta": "2027-01-01 16:15:01",
+ "con_datos": 126,
+ "registros": 4257,
+ "desde": "2027-01-01 15:35:01",
+ "hasta": "2027-01-01 16:25:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 0,
+  "aplicados": 1,
   "pendientes": 0,
-  "horas": 0
+  "horas": 2
  },
  "modelo": 6144,
  "wrf": "sin corridas nuevas",
@@ -26,7 +26,7 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 72,
-  "ultima": "2027-01-01T16:10Z"
+  "ultima": "2027-01-01T16:20Z"
  },
  "externas": {
   "estaciones": 310,
@@ -56,17 +56,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 3,
- "incendios_cerca": 1,
+ "consenso_quitados": 2,
+ "incendios_cerca": 3,
  "kv_incendios": "200",
- "ob_filas": 2203,
+ "ob_filas": 2215,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 505,
   "fallas": 0,
   "hallazgos": 337,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2026-12-31",
@@ -96,11 +96,11 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 4,
-   "en_revision": 24,
-   "operativa": 100,
+   "en_revision": 25,
+   "operativa": 99,
    "verde": 103,
-   "amarillo": 12,
-   "rojo": 13,
+   "amarillo": 11,
+   "rojo": 14,
    "listas_para_aprobar": 2
   },
   "kv": "200"
@@ -109,22 +109,22 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
   "errores": [
-   "red: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+   "red: HTTPSConnectionPool(host='mesonet.agron.iastate.edu', port=443): Read timed out. (read timeout=90)"
   ],
   "saclim": 150,
   "casos": 23,
-  "nuevos": 1,
+  "nuevos": 0,
   "synop": 93,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 14,
+ "alertas": 16,
  "resumen": {
-  "bien": 116,
-  "sospechoso": 5,
+  "bien": 114,
+  "sospechoso": 7,
   "erróneo": 5,
   "sin datos": 2
  },
- "fin": "2027-01-01T16:33:44+00:00"
+ "fin": "2027-01-01T16:46:01+00:00"
 }
