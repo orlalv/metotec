@@ -442,7 +442,7 @@
 "nivel": 1,
 "nombre": "General Bernardo O'Higgins, Chillán Ad.",
 "oaci": "SCCH",
-"red": null,
+"red": "SCCH 011900Z VRB04KT CAVOK 34/15 Q1009",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCCH 011900Z VRB04KT CAVOK 34/15 Q1009=",
 "t": "2027-01-01 19:00",
@@ -928,6 +928,21 @@
 "t": "2027-01-01 18:00",
 "tipo": "METAR",
 "visto": "2027-01-01 18:22"
+},
+"SCNT|2027-01-01 19:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "METAR 20 kt; EMA media 10 min 12.4 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCNT 011900Z 21020KT 9999 SCT050 17/06 Q1019=",
+"t": "2027-01-01 19:00",
+"tipo": "METAR",
+"visto": "2027-01-01 19:28"
 },
 "SCPD|2027-01-01 17:00|METAR|VRB con viento de 3 kt o más": {
 "auto": false,
