@@ -554,6 +554,21 @@
 "tipo": "METAR",
 "visto": "2027-01-01 12:14"
 },
+"SCGZ|2027-01-01 15:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "550001",
+"detalle": "EMA racha 28 kt con media 16 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCGZ 011500Z 28017KT 9999 SCT030 BKN043 13/06 Q1010=",
+"t": "2027-01-01 15:00",
+"tipo": "METAR",
+"visto": "2027-01-01 15:24"
+},
 "SCIC|2027-01-01 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "340031",
@@ -733,6 +748,21 @@
 "t": "2027-01-01 13:00",
 "tipo": "METAR",
 "visto": "2027-01-01 12:53"
+},
+"SCNT|2027-01-01 15:00|METAR|Velocidad no calza con la EMA": {
+"auto": false,
+"cod": "510005",
+"detalle": "METAR 19 kt; EMA media 10 min 11.8 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Teniente Gallardo, Puerto Natales Ad.",
+"oaci": "SCNT",
+"red": null,
+"regla": "Velocidad no calza con la EMA",
+"saclim": "METAR SCNT 011500Z 21019G30KT 9999 BKN050 SCT200 17/07 Q1020=",
+"t": "2027-01-01 15:00",
+"tipo": "METAR",
+"visto": "2027-01-01 15:24"
 },
 "SCRM|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,

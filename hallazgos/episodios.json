@@ -14,10 +14,10 @@
 "salto"
 ],
 "nivel": 2,
-"fin": "2027-01-01 14:45",
-"visto": "2027-01-01 15:07",
+"fin": "2027-01-01 15:00",
+"visto": "2027-01-01 15:19",
 "detalle": [
-"HR · rango: 346 valores fuera de rango físico [1, 100] (valor 0.0)",
+"HR · rango: 361 valores fuera de rango físico [1, 100] (valor 0.0)",
 "HR · pegado: sin cambio durante 10 h (valor 0.0)"
 ]
 },
@@ -35,10 +35,10 @@
 ],
 "nivel": 2,
 "fin": "2027-01-01 10:56",
-"visto": "2027-01-01 15:07",
+"visto": "2027-01-01 15:19",
 "detalle": [
-"QFF · rango: 4 valores fuera de rango físico [900, 1080] (valor 517.4)",
-"QFE · rango: 4 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.4)",
+"QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 517.4)",
+"QFE · rango: 5 valores fuera de lo habitual para la zona sur [946, 1026] (valor 503.4)",
 "QFE · salto: meseta: de 10:56 a 12:08 (73 min) quedó desplazada +482.9 y volvió a 504.6; valor esperado ≈ 503.8 (valor 986.7)"
 ]
 },
@@ -56,7 +56,7 @@
 ],
 "nivel": 2,
 "fin": "2027-01-01 10:36",
-"visto": "2027-01-01 15:07",
+"visto": "2027-01-01 15:19",
 "detalle": [
 "QFF · rango: 9 valores fuera de rango físico [900, 1080] (valor 521.5)",
 "QFE · rango: 9 valores fuera de lo habitual para la zona centro [936, 1016] (valor 502.4)",
@@ -75,9 +75,9 @@
 ],
 "nivel": 2,
 "fin": "2027-01-01 09:59",
-"visto": "2027-01-01 15:07",
+"visto": "2027-01-01 15:19",
 "detalle": [
-"radiación · rango: 346 valores fuera de rango físico [0, 1600] (valor 8471.2)"
+"radiación · rango: 361 valores fuera de rango físico [0, 1600] (valor 8471.2)"
 ]
 },
 "550001|piranómetro (radiación)": {
@@ -109,9 +109,26 @@
 ],
 "nivel": 1,
 "fin": "2027-01-01 14:40",
-"visto": "2027-01-01 15:07",
+"visto": "2027-01-01 15:19",
 "detalle": [
 "QFE · pegado: sin cambio durante 3 h (valor 841.0)"
+]
+},
+"200007|piranómetro (radiación)": {
+"codigo": "200007",
+"sensor": "piranómetro (radiación)",
+"inicio": "2027-01-01 14:59",
+"vars": [
+"Rad"
+],
+"pruebas": [
+"rango"
+],
+"nivel": 1,
+"fin": "2027-01-01 14:59",
+"visto": "2027-01-01 15:19",
+"detalle": [
+"radiación · rango: 12 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1380.18)"
 ]
 }
 }
