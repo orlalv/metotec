@@ -202,7 +202,7 @@
 "nivel": 1,
 "nombre": "Balmaceda Ad.",
 "oaci": "SCBA",
-"red": null,
+"red": "SCBA 011600Z VRB03KT CAVOK 25/07 Q1018",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCBA 011600Z VRB03KT CAVOK 25/07 Q1018=",
 "t": "2027-01-01 16:00",
@@ -382,7 +382,7 @@
 "nivel": 1,
 "nombre": "General Bernardo O'Higgins, Chillán Ad.",
 "oaci": "SCCH",
-"red": null,
+"red": "SCCH 011600Z VRB04KT CAVOK 28/16 Q1010",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCCH 011600Z VRB04KT CAVOK 28/16 Q1010=",
 "t": "2027-01-01 16:00",
@@ -658,6 +658,21 @@
 "t": "2027-01-01 14:00",
 "tipo": "METAR",
 "visto": "2027-01-01 14:02"
+},
+"SCIC|2027-01-01 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "340031",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Freire, Curicó Ad.",
+"oaci": "SCIC",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCIC 011600Z VRB04KT CAVOK 29/10 Q1011=",
+"t": "2027-01-01 16:00",
+"tipo": "METAR",
+"visto": "2027-01-01 16:16"
 },
 "SCIE|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
@@ -1258,6 +1273,21 @@
 "t": "2027-01-01 15:00",
 "tipo": "METAR",
 "visto": "2027-01-01 15:12"
+},
+"SCVD|2027-01-01 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "390006",
+"detalle": "VRB04KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 011600Z VRB04KT CAVOK 25/16 Q1012",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVD 011600Z VRB04KT CAVOK 25/16 Q1012=",
+"t": "2027-01-01 16:00",
+"tipo": "METAR",
+"visto": "2027-01-01 16:16"
 },
 "SCVM|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
