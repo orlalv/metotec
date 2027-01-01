@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2027-01-01T01:07:08+00:00",
+ "inicio": "2027-01-01T01:26:31+00:00",
  "errores": [],
  "estaciones": 131,
  "con_datos": 122,
- "registros": 4179,
- "desde": "2027-01-01 00:05:01",
- "hasta": "2027-01-01 00:55:00",
- "horas_archivadas": 1,
+ "registros": 5073,
+ "desde": "2027-01-01 00:26:00",
+ "hasta": "2027-01-01 01:15:01",
+ "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6288,
  "wrf": "sin corridas nuevas",
@@ -24,17 +24,17 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2027-01-01T00:50Z"
+  "ultima": "2027-01-01T01:10Z"
  },
  "externas": {
   "estaciones": 310,
   "con_vecinas": 111,
   "desactivadas": 0,
-  "generado": "2027-01-01T00:17:13Z",
-  "pp_archivadas": 10293,
-  "ta_archivadas": 10294,
-  "desviadas": 26,
-  "kv_desvio": "sin cambios"
+  "generado": "2027-01-01T01:26:12Z",
+  "pp_archivadas": 10253,
+  "ta_archivadas": 10254,
+  "desviadas": 25,
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -42,10 +42,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2027-01-01 00:00:00",
-  "obs": 23.4,
-  "fantasma": 24.2,
-  "dif": -0.8,
+  "momento": "2027-01-01 01:00:00",
+  "obs": 22.9,
+  "fantasma": 23.6,
+  "dif": -0.7,
   "umbral": 4.09
  },
  "vecina_virtual": 22,
@@ -54,13 +54,13 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 5,
+ "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3262,
+ "ob_filas": 3335,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 546,
+  "observaciones": 519,
   "fallas": 0,
   "hallazgos": 341,
   "kv": "200",
@@ -72,7 +72,7 @@
  ],
  "super": {
   "estaciones": 99,
-  "hallazgos": 71,
+  "hallazgos": 72,
   "kv": "200"
  },
  "historial": {
@@ -109,19 +109,19 @@
   "errores": [],
   "red": 422,
   "saclim": 125,
-  "casos": 38,
-  "nuevos": 1,
+  "casos": 40,
+  "nuevos": 2,
   "synop": 165,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 25,
+ "alertas": 17,
  "resumen": {
-  "bien": 108,
-  "sospechoso": 14,
-  "erróneo": 4,
+  "bien": 112,
+  "sospechoso": 9,
+  "erróneo": 5,
   "sin datos": 5
  },
- "fin": "2027-01-01T01:13:54+00:00"
+ "fin": "2027-01-01T01:35:09+00:00"
 }
