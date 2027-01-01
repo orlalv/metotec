@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2027-01-01T02:36:12+00:00",
+ "inicio": "2027-01-01T02:56:26+00:00",
  "errores": [],
  "estaciones": 132,
- "con_datos": 124,
- "registros": 4286,
- "desde": "2027-01-01 01:36:00",
- "hasta": "2027-01-01 02:30:00",
+ "con_datos": 125,
+ "registros": 5303,
+ "desde": "2027-01-01 01:56:00",
+ "hasta": "2027-01-01 02:50:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6336,
  "wrf": "sin corridas nuevas",
@@ -24,7 +24,7 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2027-01-01T02:20Z"
+  "ultima": "2027-01-01T02:40Z"
  },
  "externas": {
   "estaciones": 310,
@@ -34,7 +34,7 @@
   "pp_archivadas": 10289,
   "ta_archivadas": 10290,
   "desviadas": 21,
-  "kv_desvio": "sin cambios"
+  "kv_desvio": "200"
  },
  "calibracion": {
   "dias": 31,
@@ -50,29 +50,21 @@
  },
  "vecina_virtual": 22,
  "tormentas": {
-  "eventos": [
-   {
-    "codigo": "350028",
-    "tipo": "sensor",
-    "ini": "2026-12-31 23:36:00",
-    "fin": "2027-01-01 00:05:00",
-    "caida": 4.7
-   }
-  ],
+  "eventos": [],
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 4,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3478,
+ "ob_filas": 3512,
  "sensorial": {
-  "estaciones": 63,
-  "observaciones": 512,
-  "fallas": 0,
-  "hallazgos": 341,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "estaciones": 62,
+  "observaciones": 508,
+  "fallas": 1,
+  "hallazgos": 335,
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2026-12-31",
@@ -102,11 +94,11 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 6,
-   "en_revision": 27,
-   "operativa": 99,
+   "en_revision": 26,
+   "operativa": 100,
    "verde": 102,
-   "amarillo": 11,
-   "rojo": 19,
+   "amarillo": 12,
+   "rojo": 18,
    "listas_para_aprobar": 2
   },
   "kv": "200"
@@ -115,21 +107,21 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
   "errores": [],
-  "red": 411,
-  "saclim": 105,
-  "casos": 38,
-  "nuevos": 2,
-  "synop": 165,
+  "red": 404,
+  "saclim": 90,
+  "casos": 30,
+  "nuevos": 1,
+  "synop": 177,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 23,
+ "alertas": 26,
  "resumen": {
-  "bien": 104,
-  "sospechoso": 17,
-  "erróneo": 5,
-  "sin datos": 6
+  "bien": 106,
+  "sospechoso": 15,
+  "erróneo": 6,
+  "sin datos": 5
  },
- "fin": "2027-01-01T02:44:18+00:00"
+ "fin": "2027-01-01T03:05:19+00:00"
 }

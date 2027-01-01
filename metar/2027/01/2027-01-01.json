@@ -14,36 +14,6 @@
 "tipo": "METAR",
 "visto": "2027-01-01 01:02"
 },
-"SCBA|2027-01-01 00:59|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "450005",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Balmaceda Ad.",
-"oaci": "SCBA",
-"red": "SCBA 010059Z AUTO 23006KT 9999 NCD 16/10 Q1017",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2027-01-01 00:59",
-"tipo": "METAR",
-"visto": "2027-01-01 01:53"
-},
-"SCBA|2027-01-01 01:59|METAR|No está en SACLIM": {
-"auto": true,
-"cod": "450005",
-"detalle": "circuló por la red pero no está en el historial de SACLIM",
-"grupo": "red",
-"nivel": 1,
-"nombre": "Balmaceda Ad.",
-"oaci": "SCBA",
-"red": "SCBA 010159Z AUTO 27009KT 9999 NCD 16/10 Q1018",
-"regla": "No está en SACLIM",
-"saclim": null,
-"t": "2027-01-01 01:59",
-"tipo": "METAR",
-"visto": "2027-01-01 02:43"
-},
 "SCCF|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
 "cod": "220002",
@@ -103,6 +73,21 @@
 "t": "2027-01-01 00:00",
 "tipo": "METAR",
 "visto": "2027-01-01 01:02"
+},
+"SCRM|2027-01-01 00:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "950001",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "C.M.A. Eduardo Frei Montalva, Antártica ",
+"oaci": "SCRM",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCRM 010000Z 35006KT 9999 BKN009 01/M01 Q0990 NOSIG=",
+"t": "2027-01-01 00:00",
+"tipo": "METAR",
+"visto": "2027-01-01 03:03"
 },
 "SCSE|2027-01-01 00:00|METAR|No llegó a la red": {
 "auto": false,
