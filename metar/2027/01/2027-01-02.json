@@ -134,6 +134,21 @@
 "tipo": "METAR",
 "visto": "2027-01-02 07:00"
 },
+"SCIE|2027-01-02 08:00|METAR|VRB con viento de 3 kt o más": {
+"auto": true,
+"cod": "360019",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 020800Z AUTO VRB03KT 9999 OVC011/// 17/15 Q1011",
+"regla": "VRB con viento de 3 kt o más",
+"saclim": null,
+"t": "2027-01-02 08:00",
+"tipo": "METAR",
+"visto": "2027-01-02 08:03"
+},
 "SCIP|2027-01-02 01:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "270001",
@@ -193,5 +208,20 @@
 "t": "2027-01-02 01:00",
 "tipo": "METAR",
 "visto": "2027-01-02 07:00"
+},
+"SCVM|2027-01-02 07:00|METAR|No llegó a la red": {
+"auto": false,
+"cod": "320041",
+"detalle": "está en SACLIM pero no en la copia internacional, que sí trae mensajes posteriores",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Viña del Mar  Ad. (Torquemada)",
+"oaci": "SCVM",
+"red": null,
+"regla": "No llegó a la red",
+"saclim": "METAR SCVM 020700Z 33002KT 6000 OVC012 18/15 Q1013=",
+"t": "2027-01-02 07:00",
+"tipo": "METAR",
+"visto": "2027-01-02 08:03"
 }
 }
