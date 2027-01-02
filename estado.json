@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2027-01-02T04:06:38+00:00",
+ "inicio": "2027-01-02T04:16:20+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 122,
- "registros": 4226,
- "desde": "2027-01-02 03:06:00",
- "hasta": "2027-01-02 04:00:00",
+ "con_datos": 121,
+ "registros": 4689,
+ "desde": "2027-01-02 03:15:01",
+ "hasta": "2027-01-02 04:10:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -20,10 +20,10 @@
   "2027010100_gfs",
   "2027010112_gfs"
  ],
- "wrf_ref": 728,
+ "wrf_ref": 624,
  "satelite": {
   "imagenes": 69,
-  "ultima": "2027-01-02T03:50Z"
+  "ultima": "2027-01-02T04:00Z"
  },
  "externas": {
   "estaciones": 305,
@@ -41,10 +41,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2027-01-02 03:00:00",
-  "obs": 21.5,
-  "fantasma": 21.6,
-  "dif": -0.1,
+  "momento": "2027-01-02 04:00:00",
+  "obs": 21.6,
+  "fantasma": 21.2,
+  "dif": 0.4,
   "umbral": 4.09
  },
  "vecina_virtual": 22,
@@ -53,13 +53,13 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 1,
+ "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3630,
+ "ob_filas": 3633,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 510,
+  "observaciones": 485,
   "fallas": 0,
   "hallazgos": 338,
   "kv": "200",
@@ -71,7 +71,7 @@
  ],
  "super": {
   "estaciones": 98,
-  "hallazgos": 57,
+  "hallazgos": 55,
   "kv": "200"
  },
  "historial": {
@@ -89,24 +89,6 @@
  "productos": {
   "extremas": "200",
   "lluvia_obs": "sin cambios"
- },
- "pluviometros": {
-  "resumen": {
-   "sospecha_obstruccion": 13,
-   "revisar": 30,
-   "sin_dato_con_lluvia": 16,
-   "ok": 68
-  },
-  "fuentes": {
-   "vecinas": true,
-   "modelo": true,
-   "satelite": true,
-   "imerg": true,
-   "satelite_horas": 460,
-   "imerg_pasos_nuevos": 12,
-   "externas": 324
-  },
-  "kv": "200"
  },
  "reputacion": {
   "resumen": {
@@ -126,19 +108,19 @@
   "errores": [],
   "red": 417,
   "saclim": 79,
-  "casos": 28,
-  "nuevos": 0,
+  "casos": 29,
+  "nuevos": 1,
   "synop": 164,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 19,
+ "alertas": 20,
  "resumen": {
   "bien": 112,
   "sospechoso": 9,
   "erróneo": 6,
   "sin datos": 3
  },
- "fin": "2027-01-02T04:13:37+00:00"
+ "fin": "2027-01-02T04:23:39+00:00"
 }
