@@ -1,4 +1,19 @@
 {
+"SCCF|2027-01-02 06:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "220002",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 020600Z AUTO 10011KT 9999 NCD 11/01 Q1028",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-02 06:00",
+"tipo": "METAR",
+"visto": "2027-01-02 06:43"
+},
 "SCCI|2027-01-02 06:00|METAR|Racha sin informar": {
 "auto": false,
 "cod": "520006",
@@ -163,5 +178,20 @@
 "t": "2027-01-02 05:24",
 "tipo": "METAR",
 "visto": "2027-01-02 06:12"
+},
+"SCIE|2027-01-02 06:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "360019",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 020600Z AUTO VRB02KT 9999 OVC013/// 16/15 Q1011",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-02 06:00",
+"tipo": "METAR",
+"visto": "2027-01-02 06:43"
 }
 }
