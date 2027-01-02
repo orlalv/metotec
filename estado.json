@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2027-01-02T06:36:28+00:00",
+ "inicio": "2027-01-02T06:56:37+00:00",
  "errores": [],
  "estaciones": 130,
- "con_datos": 124,
- "registros": 4675,
- "desde": "2027-01-02 05:36:00",
- "hasta": "2027-01-02 06:30:00",
+ "con_datos": 125,
+ "registros": 5248,
+ "desde": "2027-01-02 05:56:00",
+ "hasta": "2027-01-02 06:50:00",
  "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6240,
  "wrf": "sin corridas nuevas",
@@ -23,7 +23,7 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 70,
-  "ultima": "2027-01-02T06:20Z"
+  "ultima": "2027-01-02T06:40Z"
  },
  "externas": {
   "estaciones": 305,
@@ -53,17 +53,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 0,
+ "consenso_quitados": 1,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 970,
+ "ob_filas": 997,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 469,
+  "observaciones": 486,
   "fallas": 0,
-  "hallazgos": 338,
-  "kv": "sin cambios",
-  "completitud": "sin cambios"
+  "hallazgos": 332,
+  "kv": "200",
+  "completitud": "200"
  },
  "diario": [
   "2027-01-01",
@@ -93,11 +93,11 @@
  "reputacion": {
   "resumen": {
    "cuarentena": 5,
-   "en_revision": 25,
-   "operativa": 100,
-   "verde": 104,
+   "en_revision": 24,
+   "operativa": 101,
+   "verde": 105,
    "amarillo": 11,
-   "rojo": 15,
+   "rojo": 14,
    "listas_para_aprobar": 2
   },
   "kv": "200"
@@ -106,21 +106,21 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
   "errores": [],
-  "red": 407,
-  "saclim": 63,
-  "casos": 36,
-  "nuevos": 2,
+  "red": 389,
+  "saclim": 60,
+  "casos": 34,
+  "nuevos": 9,
   "synop": 33,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 13,
+ "alertas": 22,
  "resumen": {
-  "bien": 113,
-  "sospechoso": 7,
+  "bien": 107,
+  "sospechoso": 13,
   "erróneo": 6,
   "sin datos": 4
  },
- "fin": "2027-01-02T06:44:03+00:00"
+ "fin": "2027-01-02T07:01:37+00:00"
 }
