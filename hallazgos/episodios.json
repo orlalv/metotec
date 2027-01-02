@@ -15,9 +15,9 @@
 ],
 "nivel": 2,
 "fin": "2027-01-02 15:15",
-"visto": "2027-01-02 17:49",
+"visto": "2027-01-02 18:09",
 "detalle": [
-"HR · rango: 387 valores fuera de rango físico [1, 100] (valor 0.0)"
+"HR · rango: 400 valores fuera de rango físico [1, 100] (valor 0.0)"
 ]
 },
 "390029|barómetro": {
@@ -34,7 +34,7 @@
 ],
 "nivel": 2,
 "fin": "2027-01-02 14:46",
-"visto": "2027-01-02 17:49",
+"visto": "2027-01-02 18:09",
 "detalle": [
 "QFF · rango: 8 valores fuera de rango físico [900, 1080] (valor 519.0)",
 "QFE · rango: 8 valores fuera de lo habitual para la zona sur [946, 1026] (valor 505.3)",
@@ -55,7 +55,7 @@
 ],
 "nivel": 2,
 "fin": "2027-01-02 11:53",
-"visto": "2027-01-02 17:49",
+"visto": "2027-01-02 18:09",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 523.7)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona centro [936, 1016] (valor 504.7)",
@@ -74,9 +74,9 @@
 ],
 "nivel": 2,
 "fin": "2027-01-02 11:59",
-"visto": "2027-01-02 17:49",
+"visto": "2027-01-02 18:09",
 "detalle": [
-"radiación · rango: 331 valores fuera de rango físico [0, 1600] (valor 5955.59)"
+"radiación · rango: 344 valores fuera de rango físico [0, 1600] (valor 5955.59)"
 ]
 },
 "200007|piranómetro (radiación)": {
@@ -89,11 +89,12 @@
 "pruebas": [
 "rango"
 ],
-"nivel": 1,
-"fin": "2027-01-02 14:59",
-"visto": "2027-01-02 17:49",
+"nivel": 2,
+"fin": "2027-01-02 17:36",
+"visto": "2027-01-02 18:09",
 "detalle": [
-"radiación · rango: 164 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1385.1)"
+"radiación · rango: 2 valores fuera de rango físico [0, 1600] (valor 1612.71)",
+"radiación · rango: 175 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1385.1)"
 ]
 },
 "950001|barómetro": {
@@ -108,9 +109,9 @@
 ],
 "nivel": 1,
 "fin": "2027-01-02 14:52",
-"visto": "2027-01-02 17:49",
+"visto": "2027-01-02 18:09",
 "detalle": [
-"QFE · rango: 152 valores fuera de lo habitual para la zona Antártica [968, 1048] (valor 967.8)"
+"QFE · rango: 167 valores fuera de lo habitual para la zona Antártica [968, 1048] (valor 967.8)"
 ]
 }
 }
