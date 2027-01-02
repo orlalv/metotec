@@ -1,17 +1,17 @@
 {
  "version": "0.1",
- "inicio": "2027-01-02T17:06:41+00:00",
+ "inicio": "2027-01-02T17:16:27+00:00",
  "errores": [],
  "estaciones": 128,
  "con_datos": 124,
- "registros": 4276,
- "desde": "2027-01-02 16:06:00",
- "hasta": "2027-01-02 16:55:00",
- "horas_archivadas": 1,
+ "registros": 4808,
+ "desde": "2027-01-02 16:16:00",
+ "hasta": "2027-01-02 17:10:00",
+ "horas_archivadas": 2,
  "respaldo": {
-  "aplicados": 1,
+  "aplicados": 0,
   "pendientes": 0,
-  "horas": 2
+  "horas": 0
  },
  "modelo": 6144,
  "wrf": "sin corridas nuevas",
@@ -25,15 +25,15 @@
  "wrf_ref": 624,
  "satelite": {
   "imagenes": 71,
-  "ultima": "2027-01-02T16:50Z"
+  "ultima": "2027-01-02T17:00Z"
  },
  "externas": {
   "estaciones": 303,
   "con_vecinas": 110,
   "desactivadas": 0,
   "generado": "2027-01-02T16:39:24Z",
-  "pp_archivadas": 3052,
-  "ta_archivadas": 3052,
+  "pp_archivadas": 2851,
+  "ta_archivadas": 2851,
   "desviadas": 0,
   "kv_desvio": "sin cambios"
  },
@@ -43,10 +43,10 @@
   "activa": true
  },
  "fantasma": {
-  "momento": "2027-01-02 16:00:00",
-  "obs": 24.0,
-  "fantasma": 23.0,
-  "dif": 1.0,
+  "momento": "2027-01-02 17:00:00",
+  "obs": 24.8,
+  "fantasma": 23.6,
+  "dif": 1.2,
   "umbral": 4.09
  },
  "vecina_virtual": 22,
@@ -55,15 +55,15 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 13,
+ "consenso_quitados": 16,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 2247,
+ "ob_filas": 2250,
  "sensorial": {
   "estaciones": 63,
-  "observaciones": 513,
+  "observaciones": 509,
   "fallas": 0,
-  "hallazgos": 334,
+  "hallazgos": 335,
   "kv": "200",
   "completitud": "200"
  },
@@ -73,7 +73,7 @@
  ],
  "super": {
   "estaciones": 96,
-  "hallazgos": 66,
+  "hallazgos": 72,
   "kv": "200"
  },
  "historial": {
@@ -110,19 +110,19 @@
   "errores": [],
   "red": 524,
   "saclim": 167,
-  "casos": 60,
+  "casos": 61,
   "nuevos": 1,
   "synop": 92,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 24,
+ "alertas": 28,
  "resumen": {
   "bien": 108,
   "sospechoso": 13,
   "erróneo": 5,
   "sin datos": 2
  },
- "fin": "2027-01-02T17:13:32+00:00"
+ "fin": "2027-01-02T17:23:54+00:00"
 }
