@@ -359,6 +359,21 @@
 "tipo": "METAR",
 "visto": "2027-01-02 12:23"
 },
+"SCCI|2027-01-02 15:00|METAR|SACLIM y red distintos": {
+"auto": false,
+"cod": "520006",
+"detalle": "SACLIM: — · red: COR",
+"grupo": "red",
+"nivel": 2,
+"nombre": "Carlos Ibañez, Punta Arenas Ap.",
+"oaci": "SCCI",
+"red": "COR SCCI 021500Z 27031G44KT 9999 FEW030 BKN220 17/09 Q1008 NOSIG",
+"regla": "SACLIM y red distintos",
+"saclim": "METAR SCCI 021500Z 27031G44KT 9999 FEW030 BKN220 17/09 Q1008 NOSIG=",
+"t": "2027-01-02 15:00",
+"tipo": "METAR",
+"visto": "2027-01-02 15:03"
+},
 "SCEL|2027-01-02 01:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "330021",
@@ -1033,6 +1048,21 @@
 "t": "2027-01-02 14:00",
 "tipo": "METAR",
 "visto": "2027-01-02 13:51"
+},
+"SCVD|2027-01-02 15:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "390006",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCVD 021500Z VRB03KT CAVOK 25/16 Q1011=",
+"t": "2027-01-02 15:00",
+"tipo": "METAR",
+"visto": "2027-01-02 15:03"
 },
 "SCVM|2027-01-02 01:00|METAR|No está en SACLIM": {
 "auto": false,
