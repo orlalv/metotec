@@ -104,6 +104,36 @@
 "tipo": "METAR",
 "visto": "2027-01-02 14:03"
 },
+"SCAT|2027-01-02 16:00|METAR|T no calza con la EMA": {
+"auto": false,
+"cod": "270008",
+"detalle": "METAR 37 °C; EMA en la ventana 26.0–26.3 °C",
+"grupo": "ema",
+"nivel": 2,
+"nombre": "Desierto de Atacama, Caldera  Ad.",
+"oaci": "SCAT",
+"red": null,
+"regla": "T no calza con la EMA",
+"saclim": "METAR SCAT 021600Z VRB06KT 9999 BKN030 BKN200 37/15 Q1014=",
+"t": "2027-01-02 16:00",
+"tipo": "METAR",
+"visto": "2027-01-02 16:06"
+},
+"SCAT|2027-01-02 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "270008",
+"detalle": "VRB06KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "Desierto de Atacama, Caldera  Ad.",
+"oaci": "SCAT",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCAT 021600Z VRB06KT 9999 BKN030 BKN200 37/15 Q1014=",
+"t": "2027-01-02 16:00",
+"tipo": "METAR",
+"visto": "2027-01-02 16:06"
+},
 "SCBA|2027-01-02 06:59|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "450005",
@@ -313,6 +343,21 @@
 "t": "2027-01-02 15:00",
 "tipo": "METAR",
 "visto": "2027-01-02 15:22"
+},
+"SCCH|2027-01-02 16:00|METAR|VRB con viento de 3 kt o más": {
+"auto": false,
+"cod": "360011",
+"detalle": "VRB03KT",
+"grupo": "clave",
+"nivel": 1,
+"nombre": "General Bernardo O'Higgins, Chillán Ad.",
+"oaci": "SCCH",
+"red": null,
+"regla": "VRB con viento de 3 kt o más",
+"saclim": "METAR SCCH 021600Z VRB03KT CAVOK 26/15 Q1013=",
+"t": "2027-01-02 16:00",
+"tipo": "METAR",
+"visto": "2027-01-02 16:06"
 },
 "SCCI|2027-01-02 01:00|METAR|No está en SACLIM": {
 "auto": false,
