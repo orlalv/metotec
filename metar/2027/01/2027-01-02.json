@@ -464,6 +464,21 @@
 "tipo": "METAR",
 "visto": "2027-01-02 13:33"
 },
+"SCGZ|2027-01-02 14:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "550001",
+"detalle": "EMA racha 30 kt con media 20 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCGZ 021400Z 26020KT 9999 FEW036 SCT050 BKN200 18/07 Q0999=",
+"t": "2027-01-02 14:00",
+"tipo": "METAR",
+"visto": "2027-01-02 14:23"
+},
 "SCIC|2027-01-02 07:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "340031",
@@ -1012,7 +1027,7 @@
 "nivel": 1,
 "nombre": "Pichoy, Valdivia Ad.",
 "oaci": "SCVD",
-"red": null,
+"red": "SCVD 021400Z VRB03KT CAVOK 24/15 Q1011",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCVD 021400Z VRB03KT CAVOK 24/15 Q1011=",
 "t": "2027-01-02 14:00",
