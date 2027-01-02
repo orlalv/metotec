@@ -14,6 +14,36 @@
 "tipo": "METAR",
 "visto": "2027-01-02 01:43"
 },
+"SCBA|2027-01-02 01:59|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "450005",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Balmaceda Ad.",
+"oaci": "SCBA",
+"red": "SCBA 020159Z AUTO VRB02KT 9999 NCD 18/08 Q1014",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-02 01:59",
+"tipo": "METAR",
+"visto": "2027-01-02 02:43"
+},
+"SCIE|2027-01-02 02:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "360019",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Carriel Sur, Concepción Ap.",
+"oaci": "SCIE",
+"red": "SCIE 020200Z AUTO 36003KT 300V030 9999 OVC012/// 17/15 Q1013",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-02 02:00",
+"tipo": "METAR",
+"visto": "2027-01-02 02:43"
+},
 "SCVD|2027-01-02 00:00|METAR|No está en SACLIM": {
 "auto": true,
 "cod": "390006",
@@ -43,5 +73,20 @@
 "t": "2027-01-02 01:00",
 "tipo": "METAR",
 "visto": "2027-01-02 01:43"
+},
+"SCVD|2027-01-02 02:00|METAR|No está en SACLIM": {
+"auto": true,
+"cod": "390006",
+"detalle": "circuló por la red pero no está en el historial de SACLIM",
+"grupo": "red",
+"nivel": 1,
+"nombre": "Pichoy, Valdivia Ad.",
+"oaci": "SCVD",
+"red": "SCVD 020200Z AUTO VRB02KT CAVOK 21/19 Q1010",
+"regla": "No está en SACLIM",
+"saclim": null,
+"t": "2027-01-02 02:00",
+"tipo": "METAR",
+"visto": "2027-01-02 02:43"
 }
 }

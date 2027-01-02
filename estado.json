@@ -1,12 +1,12 @@
 {
  "version": "0.1",
- "inicio": "2027-01-02T02:16:37+00:00",
+ "inicio": "2027-01-02T02:36:16+00:00",
  "errores": [],
  "estaciones": 132,
- "con_datos": 121,
- "registros": 4726,
- "desde": "2027-01-02 01:16:00",
- "hasta": "2027-01-02 02:10:00",
+ "con_datos": 122,
+ "registros": 4376,
+ "desde": "2027-01-02 01:36:00",
+ "hasta": "2027-01-02 02:30:00",
  "horas_archivadas": 2,
  "respaldo": {
   "aplicados": 1,
@@ -22,8 +22,8 @@
  ],
  "wrf_ref": 624,
  "satelite": {
-  "imagenes": 70,
-  "ultima": "2027-01-02T02:00Z"
+  "imagenes": 69,
+  "ultima": "2027-01-02T02:20Z"
  },
  "externas": {
   "estaciones": 305,
@@ -53,17 +53,17 @@
   "saltos_explicados": 0,
   "catalogados": 0
  },
- "consenso_quitados": 2,
+ "consenso_quitados": 0,
  "incendios_cerca": 0,
  "kv_incendios": "200",
- "ob_filas": 3381,
+ "ob_filas": 3472,
  "sensorial": {
   "estaciones": 63,
   "observaciones": 504,
   "fallas": 0,
   "hallazgos": 333,
   "kv": "200",
-  "completitud": "200"
+  "completitud": "sin cambios"
  },
  "diario": [
   "2027-01-01",
@@ -106,21 +106,21 @@
   "version": "metar-1 (2026-12-22)",
   "aerodromos": 35,
   "errores": [],
-  "red": 413,
+  "red": 415,
   "saclim": 112,
-  "casos": 38,
-  "nuevos": 0,
+  "casos": 41,
+  "nuevos": 3,
   "synop": 153,
   "kv": "200"
  },
  "marcas_archivadas": 0,
  "kv": "200",
- "alertas": 24,
+ "alertas": 14,
  "resumen": {
-  "bien": 110,
-  "sospechoso": 10,
+  "bien": 114,
+  "sospechoso": 6,
   "erróneo": 6,
   "sin datos": 6
  },
- "fin": "2027-01-02T02:25:12+00:00"
+ "fin": "2027-01-02T02:45:17+00:00"
 }
