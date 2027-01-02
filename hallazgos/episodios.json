@@ -15,9 +15,9 @@
 ],
 "nivel": 2,
 "fin": "2027-01-02 15:15",
-"visto": "2027-01-02 16:49",
+"visto": "2027-01-02 17:09",
 "detalle": [
-"HR · rango: 389 valores fuera de rango físico [1, 100] (valor 0.0)"
+"HR · rango: 403 valores fuera de rango físico [1, 100] (valor 0.0)"
 ]
 },
 "390029|barómetro": {
@@ -34,7 +34,7 @@
 ],
 "nivel": 2,
 "fin": "2027-01-02 10:43",
-"visto": "2027-01-02 16:49",
+"visto": "2027-01-02 17:09",
 "detalle": [
 "QFF · rango: 7 valores fuera de rango físico [900, 1080] (valor 518.1)",
 "QFE · rango: 7 valores fuera de lo habitual para la zona sur [946, 1026] (valor 504.3)",
@@ -55,7 +55,7 @@
 ],
 "nivel": 2,
 "fin": "2027-01-02 10:53",
-"visto": "2027-01-02 16:49",
+"visto": "2027-01-02 17:09",
 "detalle": [
 "QFF · rango: 5 valores fuera de rango físico [900, 1080] (valor 522.9)",
 "QFE · rango: 5 valores fuera de lo habitual para la zona centro [936, 1016] (valor 503.8)",
@@ -74,26 +74,9 @@
 ],
 "nivel": 2,
 "fin": "2027-01-02 10:45",
-"visto": "2027-01-02 16:49",
+"visto": "2027-01-02 17:09",
 "detalle": [
-"radiación · rango: 287 valores fuera de rango físico [0, 1600] (valor 9128.44)"
-]
-},
-"280010|barómetro": {
-"codigo": "280010",
-"sensor": "barómetro",
-"inicio": "2027-01-02 09:40",
-"vars": [
-"P_est"
-],
-"pruebas": [
-"pegado"
-],
-"nivel": 1,
-"fin": "2027-01-02 15:40",
-"visto": "2027-01-02 15:59",
-"detalle": [
-"QFE · pegado: sin cambio durante 3 h (valor 997.0)"
+"radiación · rango: 302 valores fuera de rango físico [0, 1600] (valor 9128.44)"
 ]
 },
 "200007|piranómetro (radiación)": {
@@ -108,9 +91,9 @@
 ],
 "nivel": 1,
 "fin": "2027-01-02 14:59",
-"visto": "2027-01-02 16:49",
+"visto": "2027-01-02 17:09",
 "detalle": [
-"radiación · rango: 104 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1385.1)"
+"radiación · rango: 119 minutos sobre 1360 W/m² (posible sensor descalibrado) (valor 1385.1)"
 ]
 },
 "950001|barómetro": {
@@ -125,9 +108,9 @@
 ],
 "nivel": 1,
 "fin": "2027-01-02 14:52",
-"visto": "2027-01-02 16:49",
+"visto": "2027-01-02 17:09",
 "detalle": [
-"QFE · rango: 92 valores fuera de lo habitual para la zona Antártica [968, 1048] (valor 967.8)"
+"QFE · rango: 107 valores fuera de lo habitual para la zona Antártica [968, 1048] (valor 967.8)"
 ]
 }
 }
