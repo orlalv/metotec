@@ -107,7 +107,7 @@
 "SCAT|2027-01-02 16:00|METAR|T no calza con la EMA": {
 "auto": false,
 "cod": "270008",
-"detalle": "METAR 37 °C; EMA en la ventana 26.0–26.3 °C",
+"detalle": "METAR 37 °C; EMA en la ventana 26.0–27.6 °C",
 "grupo": "ema",
 "nivel": 2,
 "nombre": "Desierto de Atacama, Caldera  Ad.",
@@ -352,7 +352,7 @@
 "nivel": 1,
 "nombre": "General Bernardo O'Higgins, Chillán Ad.",
 "oaci": "SCCH",
-"red": null,
+"red": "SCCH 021600Z VRB03KT CAVOK 26/15 Q1013",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCCH 021600Z VRB03KT CAVOK 26/15 Q1013=",
 "t": "2027-01-02 16:00",
@@ -568,6 +568,21 @@
 "t": "2027-01-02 15:00",
 "tipo": "METAR",
 "visto": "2027-01-02 15:22"
+},
+"SCGZ|2027-01-02 16:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "550001",
+"detalle": "EMA racha 32 kt con media 20 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCGZ 021600Z 25021KT 9999 SCT045 17/04 Q0999=",
+"t": "2027-01-02 16:00",
+"tipo": "METAR",
+"visto": "2027-01-02 16:24"
 },
 "SCIC|2027-01-02 07:00|METAR|No está en SACLIM": {
 "auto": true,
