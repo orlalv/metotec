@@ -299,6 +299,21 @@
 "tipo": "METAR",
 "visto": "2027-01-02 10:44"
 },
+"SCCF|2027-01-02 15:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "220002",
+"detalle": "EMA racha 25 kt con media 13 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "El Loa, Calama Ad.",
+"oaci": "SCCF",
+"red": "SCCF 021500Z 28010KT 250V320 CAVOK 26/M00 Q1027",
+"regla": "Racha sin informar",
+"saclim": "METAR SCCF 021500Z 28010KT 250V320 CAVOK 26/M00 Q1027=",
+"t": "2027-01-02 15:00",
+"tipo": "METAR",
+"visto": "2027-01-02 15:22"
+},
 "SCCI|2027-01-02 01:00|METAR|No está en SACLIM": {
 "auto": false,
 "cod": "520006",
@@ -493,6 +508,21 @@
 "t": "2027-01-02 14:00",
 "tipo": "METAR",
 "visto": "2027-01-02 14:23"
+},
+"SCGZ|2027-01-02 15:00|METAR|Racha sin informar": {
+"auto": false,
+"cod": "550001",
+"detalle": "EMA racha 31 kt con media 19 kt",
+"grupo": "ema",
+"nivel": 1,
+"nombre": "Guardiamarina Zañartu, Pto Williams Ad.",
+"oaci": "SCGZ",
+"red": null,
+"regla": "Racha sin informar",
+"saclim": "METAR SCGZ 021500Z 24019KT 9999 SCT045 18/06 Q0999=",
+"t": "2027-01-02 15:00",
+"tipo": "METAR",
+"visto": "2027-01-02 15:22"
 },
 "SCIC|2027-01-02 07:00|METAR|No está en SACLIM": {
 "auto": true,
@@ -1057,7 +1087,7 @@
 "nivel": 1,
 "nombre": "Pichoy, Valdivia Ad.",
 "oaci": "SCVD",
-"red": null,
+"red": "SCVD 021500Z VRB03KT CAVOK 25/16 Q1011",
 "regla": "VRB con viento de 3 kt o más",
 "saclim": "METAR SCVD 021500Z VRB03KT CAVOK 25/16 Q1011=",
 "t": "2027-01-02 15:00",
